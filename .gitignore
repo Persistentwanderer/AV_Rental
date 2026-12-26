@@ -9,3 +9,17 @@ node_modules/
 scripts/composer.phar
 evidence/docs-sitemap.xml
 evidence/.unused-placeholder
+
+# Local Kubernetes secrets and Terraform state
+k8s/**/secret.yaml
+k8s/**/*-secret.yaml
+!k8s/**/*.example.yaml
+infra/ovh/terraform/.terraform/
+infra/ovh/terraform/*.tfstate
+infra/ovh/terraform/*.tfstate.*
+infra/ovh/terraform/*.tfvars
+!infra/ovh/terraform/terraform.tfvars.example
+
+# Python bytecode
+__pycache__/
+*.py[cod]

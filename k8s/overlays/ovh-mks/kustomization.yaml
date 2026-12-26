@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+# Replace with your OVH Private Registry or GHCR image paths and immutable tag.
+images:
+  - name: signals-php
+    newName: ghcr.io/persistentwanderer/av-rental-signals-php
+    newTag: v0.1.0
+  - name: signals-web
+    newName: ghcr.io/persistentwanderer/av-rental-signals-web
+    newTag: v0.1.0
+
+# Uncomment if pulling from a private registry (secret created by scripts/ovh/create-secrets.sh).
+# patches:
+#   - target:
+#       kind: ServiceAccount
+#       name: signals-app
+#     patch: |-
+#       - op: add
+#         path: /imagePullSecrets
+#         value:
+#           - name: registry-credentials
+
+patches:
+  - path: patches/storageclass-patch.yaml
+  - path: patches/configmap-patch.yaml
+  - path: patches/ingress-patch.yaml
+  - path: patches/resources-patch.yaml

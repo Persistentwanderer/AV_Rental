@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars (gitignored) and replace with your OVH Public Cloud project ID.
+ovh_service_name        = "00000000000000000000000000000000"
+region                  = "GRA11"
+cluster_name            = "av-rental-trial-mks"
+kubernetes_version      = "1.32"
+node_flavor             = "b3-8"
+desired_nodes           = 2
+min_nodes               = 2
+max_nodes               = 3
+enable_private_registry = false
+registry_plan           = "SMALL"

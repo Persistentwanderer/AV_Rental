@@ -1,0 +1,12 @@
+# Update DB_HOST, DB_PORT, REDIS_HOST, and REDIS_PORT to your OVH Managed Database endpoints.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: signals-config
+data:
+  DB_HOST: "replace-with-ovh-postgres-host.database.cloud.ovh.net"
+  DB_PORT: "20184"
+  DB_SSLMODE: "require"
+  REDIS_HOST: "replace-with-ovh-valkey-host.database.cloud.ovh.net"
+  REDIS_PORT: "20184"
+  REDIS_SCHEME: "tls"

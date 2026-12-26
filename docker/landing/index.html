@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AV Rental — Signals Public Free Trial Sandbox</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131a30;
+      --surface-alt: #1a2340;
+      --border: #2a3558;
+      --text: #e8ecf8;
+      --muted: #a5b0cf;
+      --accent: #4f8cff;
+      --accent-hover: #6aa0ff;
+      --warn-bg: #2f2410;
+      --warn-border: #b8872f;
+      --warn-text: #ffd98a;
+      --status-bg: #122938;
+      --status-border: #368fb5;
+      --status-text: #a8e2ff;
+      --ok: #34d399;
+      --ok-bg: rgba(52, 211, 153, 0.14);
+      --warn-pill-bg: rgba(245, 185, 66, 0.16);
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    header {
+      margin-bottom: 22px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(79, 140, 255, 0.14);
+      border: 1px solid rgba(79, 140, 255, 0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .health-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .health-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--muted);
+    }
+
+    .health-pill.online {
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.4);
+      background: var(--ok-bg);
+    }
+
+    .health-pill.online .health-dot { background: var(--ok); }
+
+    .health-pill.resetting {
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+      background: var(--warn-pill-bg);
+    }
+
+    .health-pill.resetting .health-dot { background: #f5b942; }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 38px);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .banner {
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .banner strong { display: block; margin-bottom: 4px; }
+
+    .banner.status {
+      border-color: var(--status-border);
+      background: var(--status-bg);
+      color: var(--status-text);
+    }
+
+    .hidden { display: none !important; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 22px;
+    }
+
+    @media (min-width: 760px) {
+      .grid { grid-template-columns: 1.05fr 0.95fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .copy-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .value-box {
+      flex: 1;
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .btn-small {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-small:hover { border-color: var(--accent); }
+
+    .btn-small.copied {
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .meta strong { color: var(--text); }
+    .meta strong.soon { color: var(--warn-text); }
+
+    ul.checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+    }
+
+    ul.checklist li {
+      margin-bottom: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    ul.checklist li.done {
+      border-color: rgba(52, 211, 153, 0.4);
+      opacity: 0.85;
+    }
+
+    ul.checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    ul.checklist input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--ok);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    ul.checklist strong { color: var(--text); }
+
+    .checklist-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-size: 12.5px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="top-bar">
+        <span class="badge">Public Free Trial Sandbox</span>
+        <span id="health-pill" class="health-pill" role="status" aria-live="polite">
+          <span class="health-dot" aria-hidden="true"></span>
+          <span id="health-text">Checking status…</span>
+        </span>
+      </div>
+      <h1>AV Rental — Signals</h1>
+      <p class="subtitle">Explore nested dry-hire rentals, partial returns, damage dispositions, and isolated extensions in a live shared workspace.</p>
+    </header>
+
+    <section id="status-banner" class="banner status hidden" role="status">
+      <strong>Service Notice</strong>
+      <span id="status-notice-text"></span>
+    </section>
+
+    <section class="banner" role="alert">
+      <strong>Shared sandbox — please do not enter real or confidential data.</strong>
+      Changes are visible to other trial visitors, outbound email is disabled, and the database is automatically wiped and re-seeded on schedule (<span id="reset-schedule-inline">Every 6 hours UTC</span>).
+    </section>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="access-heading">
+        <div class="card-head">
+          <h2 id="access-heading">Demo Account Access</h2>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Demo Email</span>
+          <div class="copy-row">
+            <div class="value-box" id="demo-email">Loading…</div>
+            <button class="btn-small" type="button" data-copy-field="email">Copy</button>
+          </div>
+        </div>
+
+        <div class="field" id="password-field">
+          <span class="field-label">Demo Password</span>
+          <div class="copy-row">
+            <div class="value-box" id="demo-password">Loading…</div>
+            <button class="btn-small" id="toggle-password-btn" type="button" aria-pressed="false">Show</button>
+            <button class="btn-small" id="copy-password-btn" type="button" data-copy-field="password">Copy</button>
+          </div>
+        </div>
+
+        <p id="password-fallback" class="hidden" style="font-size: 14px; color: var(--muted); margin: 0 0 12px;">
+          Credentials are not published on this page. Request trial credentials from the sandbox operator to sign in.
+        </p>
+
+        <a id="launch-login" class="btn-primary" href="/login">Launch Trial Login &rarr;</a>
+
+        <div class="meta">
+          <div>Reset schedule: <strong id="reset-schedule">Every 6 hours (UTC)</strong></div>
+          <div>Next scheduled reset: <strong id="next-reset">Calculating…</strong></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="checklist-heading">
+        <div class="card-head">
+          <h2 id="checklist-heading">5-Minute Guided Tour</h2>
+          <span id="tour-progress" class="progress-label">0 / 5 completed</span>
+        </div>
+        <ul class="checklist" id="tour-checklist">
+          <li data-step="0"><label><input type="checkbox" data-check="0"><span><strong>Open the festival tree:</strong> Inspect root job (<code>R0</code>) and its independent truck rentals (<strong>Truck A</strong> and <strong>Truck B</strong>).</span></label></li>
+          <li data-step="1"><label><input type="checkbox" data-check="1"><span><strong>Check nested accessories:</strong> View fixture lines with attached clamps and power cables persisted under Truck B.</span></label></li>
+          <li data-step="2"><label><input type="checkbox" data-check="2"><span><strong>Dispatch both trucks:</strong> Verify separate fulfilment traces exist for Truck A and Truck B.</span></label></li>
+          <li data-step="3"><label><input type="checkbox" data-check="3"><span><strong>Partially return Truck A:</strong> Check in part of the load and log damaged or missing items without touching Truck B.</span></label></li>
+          <li data-step="4"><label><input type="checkbox" data-check="4"><span><strong>Extend Truck A only:</strong> Extend Truck A into follow-on window (<code>A1</code>) while A's original record and Truck B's dates remain unchanged.</span></label></li>
+        </ul>
+        <div class="checklist-actions">
+          <span>Saved in this browser only</span>
+          <button type="button" id="reset-checklist" class="btn-link">Reset checklist</button>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <span>Restricted non-admin demo account · Public self-registration disabled.</span>
+      <span>
+        <a href="/docs/api">API Docs</a>
+        <span id="website-link-wrap" class="hidden"> · <a id="website-link" href="#">About this project</a></span>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "av_rental_signals_trial_tour_v1";
+      var defaults = {
+        demoEmail: "trial@example.invalid",
+        demoPassword: "",
+        resetIntervalHours: 6,
+        resetScheduleLabel: "Every 6 hours (00:00, 06:00, 12:00, 18:00 UTC)",
+        loginUrl: "/login",
+        websiteUrl: "",
+        statusNotice: ""
+      };
+      var activeConfig = Object.assign({}, defaults);
+      var passwordVisible = false;
+
+      function maskPassword(pw) {
+        return "•".repeat(Math.max(8, Math.min(20, pw.length)));
+      }
+
+      function renderPassword() {
+        var box = document.getElementById("demo-password");
+        var toggle = document.getElementById("toggle-password-btn");
+        if (!activeConfig.demoPassword) return;
+        box.textContent = passwordVisible ? activeConfig.demoPassword : maskPassword(activeConfig.demoPassword);
+        toggle.textContent = passwordVisible ? "Hide" : "Show";
+        toggle.setAttribute("aria-pressed", passwordVisible ? "true" : "false");
+      }
+
+      function updateNextReset() {
+        var el = document.getElementById("next-reset");
+        var hours = Number(activeConfig.resetIntervalHours);
+        if (!Number.isFinite(hours) || hours <= 0) {
+          el.textContent = "Scheduled by operator";
+          el.classList.remove("soon");
+          return;
+        }
+        var now = new Date();
+        var intervalMs = hours * 3600 * 1000;
+        var utcDayStart = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+        var elapsed = now.getTime() - utcDayStart;
+        var nextMs = utcDayStart + (Math.floor(elapsed / intervalMs) + 1) * intervalMs;
+        var next = new Date(nextMs);
+        var mins = Math.max(1, Math.round((nextMs - now.getTime()) / 60000));
+        var h = Math.floor(mins / 60);
+        var m = mins % 60;
+        var eta = h > 0 ? h + "h " + m + "m" : m + "m";
+        el.textContent = next.toISOString().replace("T", " ").slice(0, 16) + " UTC (in ~" + eta + ")";
+        el.classList.toggle("soon", mins <= 10);
+      }
+
+      function copyWithFallback(text, btn) {
+        function done() {
+          var orig = btn.textContent;
+          btn.textContent = "Copied";
+          btn.classList.add("copied");
+          setTimeout(function () {
+            btn.textContent = orig;
+            btn.classList.remove("copied");
+          }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            legacyCopy(text, done);
+          });
+          return;
+        }
+        legacyCopy(text, done);
+      }
+
+      function legacyCopy(text, done) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "absolute";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          done();
+        } catch (_err) {
+          // ignore
+        }
+        document.body.removeChild(area);
+      }
+
+      function loadTourState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (_err) {
+          return {};
+        }
+      }
+
+      function saveTourState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          // ignore storage errors
+        }
+      }
+
+      function renderTour() {
+        var state = loadTourState();
+        var doneCount = 0;
+        var boxes = document.querySelectorAll("#tour-checklist input[data-check]");
+        boxes.forEach(function (box) {
+          var id = box.getAttribute("data-check");
+          var checked = Boolean(state[id]);
+          box.checked = checked;
+          var li = box.closest("li");
+          if (li) li.classList.toggle("done", checked);
+          if (checked) doneCount += 1;
+        });
+        document.getElementById("tour-progress").textContent = doneCount + " / " + boxes.length + " completed";
+      }
+
+      function pollHealth() {
+        var pill = document.getElementById("health-pill");
+        var text = document.getElementById("health-text");
+        fetch("/readyz", { cache: "no-store" })
+          .then(function (res) {
+            pill.classList.remove("online", "resetting");
+            if (res.ok) {
+              pill.classList.add("online");
+              text.textContent = "Sandbox Online";
+              setTimeout(pollHealth, 60000);
+            } else if (res.status === 503) {
+              pill.classList.add("resetting");
+              text.textContent = "Resetting — back in ~60s";
+              setTimeout(pollHealth, 10000);
+            } else {
+              text.textContent = "Status unavailable (" + res.status + ")";
+              setTimeout(pollHealth, 30000);
+            }
+          })
+          .catch(function () {
+            pill.classList.remove("online", "resetting");
+            text.textContent = "Offline / Preview";
+            setTimeout(pollHealth, 60000);
+          });
+      }
+
+      function applyConfig(cfg) {
+        activeConfig = Object.assign({}, defaults, cfg || {});
+        document.getElementById("demo-email").textContent = activeConfig.demoEmail || "Request credentials";
+        document.getElementById("reset-schedule").textContent = activeConfig.resetScheduleLabel;
+        document.getElementById("reset-schedule-inline").textContent = activeConfig.resetScheduleLabel;
+        document.getElementById("launch-login").setAttribute("href", activeConfig.loginUrl || "/login");
+        updateNextReset();
+
+        var pwField = document.getElementById("password-field");
+        var pwFallback = document.getElementById("password-fallback");
+        if (activeConfig.demoPassword) {
+          renderPassword();
+          pwField.classList.remove("hidden");
+          pwFallback.classList.add("hidden");
+        } else {
+          pwField.classList.add("hidden");
+          pwFallback.classList.remove("hidden");
+        }
+
+        var statusBanner = document.getElementById("status-banner");
+        if (activeConfig.statusNotice) {
+          document.getElementById("status-notice-text").textContent = activeConfig.statusNotice;
+          statusBanner.classList.remove("hidden");
+        } else {
+          statusBanner.classList.add("hidden");
+        }
+
+        var websiteWrap = document.getElementById("website-link-wrap");
+        var websiteLink = document.getElementById("website-link");
+        if (activeConfig.websiteUrl) {
+          websiteLink.setAttribute("href", activeConfig.websiteUrl);
+          websiteWrap.classList.remove("hidden");
+        } else {
+          websiteWrap.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("toggle-password-btn").addEventListener("click", function () {
+        passwordVisible = !passwordVisible;
+        renderPassword();
+      });
+
+      document.querySelectorAll("[data-copy-field]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var field = btn.getAttribute("data-copy-field");
+          var val = field === "password" ? activeConfig.demoPassword : activeConfig.demoEmail;
+          if (!val) return;
+          copyWithFallback(val, btn);
+        });
+      });
+
+      document.querySelectorAll("#tour-checklist input[data-check]").forEach(function (box) {
+        box.addEventListener("change", function () {
+          var state = loadTourState();
+          state[box.getAttribute("data-check")] = box.checked;
+          saveTourState(state);
+          renderTour();
+        });
+      });
+
+      document.getElementById("reset-checklist").addEventListener("click", function () {
+        saveTourState({});
+        renderTour();
+      });
+
+      renderTour();
+      pollHealth();
+      setInterval(updateNextReset, 30000);
+
+      fetch("/trial/config.json", { cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("config fetch failed");
+          return res.json();
+        })
+        .then(applyConfig)
+        .catch(function () {
+          applyConfig(defaults);
+        });
+    })();
+  </script>
+</body>
+</html>

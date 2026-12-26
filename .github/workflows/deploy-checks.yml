@@ -1,0 +1,49 @@
+name: deploy-checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check no live secrets or .env files are committed
+        run: |
+          if git ls-files | grep -E '(^\.env$|\.env\.|^k8s/.*/secret\.yaml$|^k8s/.*-secret\.yaml$|\.tfstate)' | grep -vE '\.env\.example$'; then
+            echo "ERROR: Sensitive file tracked in git." >&2
+            exit 1
+          fi
+
+      - name: Render Kustomize manifests
+        run: |
+          kubectl kustomize k8s/base >/dev/null
+          kubectl kustomize k8s/overlays/ovh-mks >/dev/null
+          kubectl kustomize k8s/overlays/ovh-managed-db >/dev/null
+          kubectl kustomize k8s/website >/dev/null
+
+      - name: Syntax-check shell and Python scripts
+        run: |
+          for s in docker/entrypoint.sh docker/prod-entrypoint.sh scripts/*.sh scripts/trial/*.sh; do
+            sh -n "$s"
+          done
+          for s in scripts/ovh/*.sh scripts/preview-website.sh; do
+            bash -n "$s"
+          done
+          python3 -m py_compile scripts/trial/verify-scenario.py
+
+      - name: Validate JSON configs
+        run: |
+          python3 -m json.tool docker/landing/config.example.json >/dev/null
+          python3 -m json.tool website/site-config.example.json >/dev/null
+          python3 -m json.tool website/site-config.json >/dev/null
+
+      - name: Run deployment & scenario verifier unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate local Compose file
+        env:
+          POSTGRES_PASSWORD: ci-validation-placeholder
+        run: docker compose --profile application config --quiet

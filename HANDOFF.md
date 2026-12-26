@@ -19,6 +19,13 @@ there**.
 - `SCENARIO.md`: concrete acceptance test.
 - `compose.yaml`: eventual complete app stack.
 - `compose.infrastructure.yaml`: Postgres and Redis only.
+- `docker/production.Dockerfile`, `docker/nginx/`, `docker/php/`, `docker/landing/`: production container targets and `/trial/` landing portal.
+- `k8s/`: Kustomize base, OVH MKS overlays (`ovh-mks`, `ovh-managed-db`), and cluster add-on configs.
+- `infra/ovh/terraform/`: optional OVH MKS Terraform module.
+- `scripts/trial/` & `scripts/ovh/`: trial bootstrap/reset, `verify-scenario.py`, and OVH operator scripts (`configure`, `preflight`, `bootstrap`, `reset-now`, `deploy`, `verify`).
+- `website/`, `docker/distribution.Dockerfile`, & `docs/website-copy.md`: standalone distribution website template and copy deck (preview locally with `./scripts/preview-website.sh`).
+- `tests/` & `Makefile`: automated invariant tests and shortcut targets.
+- `docs/ovh-mks-trial-deployment.md`: OVH MKS public free-trial deployment runbook.
 - `evidence/`: probe output from the spike.
 
 The original handoff referred to a local directory `/workspace/av-rental-signals`. Those files are the repository root of this `signals` branch. The implemented hire desk is on the `erpnext` branch, not here.

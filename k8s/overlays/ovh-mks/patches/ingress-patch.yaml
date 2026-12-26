@@ -1,0 +1,21 @@
+# Update trial.example.com to your real DNS hostname before deploying to OVH MKS.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: signals-trial
+spec:
+  tls:
+    - hosts:
+        - rental-erp.zalfie.com
+      secretName: signals-trial-tls
+  rules:
+    - host: rental-erp.zalfie.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: signals-web
+                port:
+                  number: 80

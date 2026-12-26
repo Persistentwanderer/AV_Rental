@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: signals-config
+data:
+  APP_NAME: "AV Rental Trial"
+  APP_ENV: "trial"
+  APP_DEBUG: "false"
+  APP_URL: "https://trial.example.com"
+  LOG_CHANNEL: "stderr"
+  LOG_LEVEL: "warning"
+
+  DB_CONNECTION: "pgsql"
+  DB_HOST: "postgres"
+  DB_PORT: "5432"
+  DB_DATABASE: "signals"
+  DB_USERNAME: "signals"
+
+  CACHE_STORE: "redis"
+  SESSION_DRIVER: "redis"
+  SESSION_COOKIE: "signals_session"
+  SESSION_SECURE_COOKIE: "true"
+  SESSION_HTTP_ONLY: "true"
+  SESSION_SAME_SITE: "lax"
+  QUEUE_CONNECTION: "redis"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  REDIS_CLIENT: "phpredis"
+
+  APP_MAINTENANCE_DRIVER: "cache"
+  APP_MAINTENANCE_STORE: "redis"
+
+  # Outbound mail and broadcasts are intentionally logged only in the public sandbox.
+  MAIL_MAILER: "log"
+  BROADCAST_CONNECTION: "log"
+  FILESYSTEM_DISK: "local"
+
+  TRIAL_SANDBOX_MODE: "true"
+  TRIAL_USE_UPSTREAM_DEMO: "true"
+  TRIAL_COMPANY_NAME: "AV Rental Trial Desk"
+  TRIAL_COMPANY_EMAIL: "trial-desk@example.invalid"
+  TRIAL_WAREHOUSE_NAME: "Main Warehouse"
+  TRIAL_DEMO_NAME: "Trial Visitor"
+  TRIAL_DEMO_ROLE: "operator"

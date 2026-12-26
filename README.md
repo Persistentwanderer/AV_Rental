@@ -84,3 +84,20 @@ docker compose run --rm app php artisan signals:setup --no-interaction --blank -
 Confirm the flags with `php artisan signals:setup --help` after install. Then run [SCENARIO.md](SCENARIO.md). Acceptance is a partial return and an extension on one child rental while the sibling and the parent keep their own dates and state. Do not treat HTTP 200 alone as a pass.
 
 No alternate fork is treated as upstream. Until `framework-core` is a legitimate checkout, this branch stays a scaffold.
+
+## Public free-trial deployment (OVH MKS)
+
+This branch includes a hardened deployment setup for hosting a **shared public free-trial sandbox** on **OVH Public Cloud / Managed Kubernetes (MKS)** once upstream `framework-core` source becomes available:
+
+- `docker/production.Dockerfile`: multi-stage, multi-target images (`php` with PHP 8.4-FPM + `web` with unprivileged Nginx), preserving the fail-fast check when `framework-core/` is empty.
+- `docker/landing/` & `docker/nginx/default.conf`: static `/trial/` landing portal with session-aware `/` redirect, demo credentials loaded from a ConfigMap, security headers, and `/register` blocked (`403`).
+- `scripts/trial/`: idempotent `bootstrap-trial.sh`, restricted non-admin `provision-demo-user.sh`, and guarded Redis-maintenance `reset-sandbox.sh`.
+- `k8s/`: Kustomize `base`, `overlays/ovh-mks`, optional `overlays/ovh-managed-db`, and `platform/` add-on configs (`ingress-nginx` + `cert-manager`).
+- `infra/ovh/terraform/`: optional Terraform module to provision OVH MKS (plus optional Private Registry).
+- `scripts/ovh/`: `configure.sh`, `preflight.sh`, `build-and-push.sh`, idempotent `create-secrets.sh`, `deploy.sh`, `bootstrap.sh`, `reset-now.sh`, and `verify-trial.sh`.
+- `scripts/trial/verify-scenario.py`: 7-step `SCENARIO.md` two-truck acceptance evaluator with token redaction.
+- `website/` & `docs/website-copy.md`: standalone, zero-dependency distribution website template and copy-paste copy deck (`docker/distribution.Dockerfile`, `./scripts/preview-website.sh`).
+- `tests/` & `Makefile`: manifest/Nginx/config invariant unit tests, scenario verifier tests, and common command shortcuts.
+- `.github/workflows/deploy-checks.yml`: CI validation for Kustomize manifests, shell/Python scripts, JSON configs, unit tests, and Compose.
+
+See the full runbook in [docs/ovh-mks-trial-deployment.md](docs/ovh-mks-trial-deployment.md) and website copy template in [docs/website-copy.md](docs/website-copy.md).

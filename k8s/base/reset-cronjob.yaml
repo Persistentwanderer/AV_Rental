@@ -1,0 +1,68 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: signals-sandbox-reset
+  labels:
+    app.kubernetes.io/component: reset
+spec:
+  schedule: "0 */6 * * *"
+  timeZone: "UTC"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 600
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/component: reset
+        spec:
+          serviceAccountName: signals-app
+          automountServiceAccountToken: false
+          restartPolicy: OnFailure
+          containers:
+            - name: reset
+              image: signals-php:latest
+              imagePullPolicy: IfNotPresent
+              args: ["/usr/local/bin/trial/reset-sandbox.sh"]
+              env:
+                - name: APP_ROLE
+                  value: reset
+                - name: SKIP_ARTISAN_CACHE
+                  value: "1"
+              envFrom:
+                - configMapRef:
+                    name: signals-config
+                - secretRef:
+                    name: signals-secrets
+              volumeMounts:
+                - name: storage
+                  mountPath: /var/www/signals/storage
+                - name: tmp
+                  mountPath: /tmp
+              securityContext:
+                runAsNonRoot: true
+                runAsUser: 1000
+                runAsGroup: 1000
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop: ["ALL"]
+                seccompProfile:
+                  type: RuntimeDefault
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  cpu: 500m
+                  memory: 512Mi
+          volumes:
+            - name: storage
+              emptyDir:
+                sizeLimit: 512Mi
+            - name: tmp
+              emptyDir:
+                sizeLimit: 128Mi

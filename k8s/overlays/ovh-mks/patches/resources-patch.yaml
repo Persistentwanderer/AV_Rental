@@ -1,0 +1,42 @@
+# Resource tuning for a 2x b3-8 OVH MKS free-trial node pool.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: signals-app
+spec:
+  template:
+    spec:
+      containers:
+        - name: php
+          resources:
+            requests:
+              cpu: 250m
+              memory: 384Mi
+            limits:
+              cpu: "1"
+              memory: 768Mi
+        - name: web
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 192Mi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+spec:
+  template:
+    spec:
+      containers:
+        - name: postgres
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 1536Mi
