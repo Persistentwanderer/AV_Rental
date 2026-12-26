@@ -1,0 +1,13 @@
+{
+  "brandName": "AV Rental — Signals",
+  "tagline": "Dry-hire software built for the second week of the show.",
+  "mode": "pre-release",
+  "trialUrl": "https://trial.example.com/trial/",
+  "repoUrl": "https://github.com/Persistentwanderer/AV_Rental",
+  "docsUrl": "https://github.com/Persistentwanderer/AV_Rental/blob/signals/docs/ovh-mks-trial-deployment.md",
+  "waitlistUrl": "mailto:hello@example.com?subject=AV%20Rental%20Signals%20Trial%20Release%20Notice",
+  "contactEmail": "hello@example.com",
+  "ovhRegion": "GRA11 (EU)",
+  "resetScheduleLabel": "Every 6 hours (00:00, 06:00, 12:00, 18:00 UTC)",
+  "upstreamStatusNote": "Upstream signals-rental/framework-core source is not yet publicly released. This distribution kit fails fast until official code is installed — no placeholder app is served."
+}

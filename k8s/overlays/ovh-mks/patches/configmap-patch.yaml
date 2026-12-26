@@ -1,0 +1,7 @@
+# Update APP_URL to match your OVH MKS public Ingress hostname.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: signals-config
+data:
+  APP_URL: "https://rental-erp.zalfie.com"

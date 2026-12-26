@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AV Rental — Signals — Public Trial &amp; OVH MKS Distribution Kit</title>
+  <meta name="description" content="Dry-hire workflows built for week two: break shows into independent trucks, log partial returns and damage without rewriting siblings, and deploy cleanly on OVH MKS.">
+  <link rel="canonical" href="https://rental-erp.zalfie.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rental-erp.zalfie.com/">
+  <meta property="og:title" content="AV Rental — Signals — Nested AV Dry-Hire &amp; OVH MKS Trial Kit">
+  <meta property="og:description" content="Keep Truck B untouched when Truck A comes home broken. Packaged for OVH Public Cloud Managed Kubernetes.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span data-bind="brandName">AV Rental — Signals</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#problem">Problem</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#explainer">Two-Truck Model</a>
+        <a href="#self-host">OVH MKS</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a id="nav-cta" class="btn btn-secondary" style="padding: 8px 14px; font-size: 13px;" href="https://github.com/Persistentwanderer/AV_Rental">Get Notified</a>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <div id="status-strip" class="status-strip" role="status">
+      Pre-release: Upstream signals-rental/framework-core source is not yet publicly released. This distribution kit fails fast until official code is installed — no placeholder app is served.
+    </div>
+
+    <section class="hero">
+      <span id="hero-badge" class="badge">Open-Source Distribution Kit · Upstream Signals Pending</span>
+      <h1 id="hero-headline">Dry-hire software built for the second week of the show.</h1>
+      <p class="lead">
+        Break a festival into independent truck rentals and nested accessories. Check in partial returns, record damage, and extend one truck without moving another's dates — packaged as a self-hostable public trial kit for OVH Public Cloud Managed Kubernetes.
+      </p>
+      <div class="cta-row">
+        <a id="primary-cta" class="btn btn-primary" href="mailto:hello@example.com?subject=AV%20Rental%20Signals%20Trial%20Release%20Notice">Join Release Notice &rarr;</a>
+        <a id="secondary-cta" class="btn btn-secondary" href="https://github.com/Persistentwanderer/AV_Rental">Browse Deployment Kit</a>
+      </div>
+    </section>
+
+    <section id="problem" class="block">
+      <h2 class="section-title">Why flat sales orders break on week two</h2>
+      <p class="section-lead">
+        A festival quote looks clean on day one. On week two, Truck A comes back early with two damaged washes and needs a three-day extension on the rest of its load — while Truck B keeps running untouched.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Flat Order Workaround</h3>
+          <p>Every partial return or extension edits the single order document. The original baseline disappears, sibling truck manifests collide, and you lose the trail of who changed what.</p>
+        </div>
+        <div class="card">
+          <h3>Nested Rental Tree (Signals Model)</h3>
+          <p>Each show is a root context (<code>R0</code>) with independent child rentals (<strong>Truck A</strong>, <strong>Truck B</strong>) and persisted accessory lines. Exceptions stay scoped to the node they touch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="block">
+      <h2 class="section-title">Core Capabilities</h2>
+      <p class="section-lead">Focused on AV and lighting dry-hire operations, hosted cleanly in the EU on OVH Public Cloud.</p>
+      <div class="grid-4">
+        <div class="card">
+          <h3>Nested Trees</h3>
+          <p>Model Show &rarr; Truck &rarr; Zone hierarchies with persisted included accessories (fixture &rarr; clamp &rarr; cable).</p>
+        </div>
+        <div class="card">
+          <h3>Partial Returns</h3>
+          <p>Check in what actually arrived, log damaged/missing dispositions, and keep remaining items open per truck.</p>
+        </div>
+        <div class="card">
+          <h3>Isolated Extensions</h3>
+          <p>Extend Truck A into child <code>A1</code> for the new window without mutating Truck A's original record or Truck B.</p>
+        </div>
+        <div class="card">
+          <h3>Safe Public Sandbox</h3>
+          <p>Restricted non-admin demo account, disabled outbound email, blocked signup, and automatic <span data-bind="resetScheduleLabel">Every 6 hours UTC</span> resets.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="explainer" class="block">
+      <h2 class="section-title">Interactive Two-Truck Scenario Explainer</h2>
+      <p class="section-lead">
+        Step through the <code>SCENARIO.md</code> acceptance flow below. <em>Note: this is a static architectural walkthrough of the target Signals model, not a live backend connection.</em>
+      </p>
+      <div class="sim-steps" role="tablist" aria-label="Scenario steps">
+        <button class="sim-tab active" type="button" role="tab" aria-selected="true" data-sim-step="0">1. Planned Tree</button>
+        <button class="sim-tab" type="button" role="tab" aria-selected="false" data-sim-step="1">2. Dispatch A &amp; B</button>
+        <button class="sim-tab" type="button" role="tab" aria-selected="false" data-sim-step="2">3. Partial Return + Damage (A)</button>
+        <button class="sim-tab" type="button" role="tab" aria-selected="false" data-sim-step="3">4. Extend A &rarr; A1</button>
+      </div>
+      <div id="sim-grid" class="sim-grid"></div>
+      <p id="sim-note" class="sim-note"></p>
+      <noscript>
+        <p class="sim-note">Enable JavaScript to step through the interactive scenario cards. See <code>SCENARIO.md</code> in the repository for the full 7-step acceptance checklist.</p>
+      </noscript>
+    </section>
+
+    <section id="self-host" class="block">
+      <h2 class="section-title">Self-Host on OVH Public Cloud MKS</h2>
+      <p class="section-lead">
+        Same Kustomize manifests, non-root containers, TLS automation, and strict <code>NetworkPolicy</code> egress isolation used for the public trial — defaulting to EU region <strong data-bind="ovhRegion">GRA11 (EU)</strong>.
+      </p>
+      <div class="code-card">
+        <button class="copy-btn" type="button" data-copy-code="ovh-quickstart">Copy</button>
+        <pre id="ovh-quickstart">git clone https://github.com/Persistentwanderer/AV_Rental.git
+cd AV_Rental && git checkout signals
+
+./scripts/ovh/configure.sh --domain rental-erp.zalfie.com --registry ghcr.io/your-org --ops-email ops@your-domain.tld
+./scripts/ovh/preflight.sh
+./scripts/ovh/create-secrets.sh
+./scripts/ovh/deploy.sh
+./scripts/ovh/bootstrap.sh</pre>
+      </div>
+      <p class="section-lead" style="margin-top: 14px; margin-bottom: 0; font-size: 14px;">
+        Read the complete runbook in <a data-href="docsUrl" href="https://github.com/Persistentwanderer/AV_Rental/blob/signals/docs/ovh-mks-trial-deployment.md">docs/ovh-mks-trial-deployment.md</a>. Production builds fail fast until official <code>signals-rental/framework-core</code> source is placed in <code>framework-core/</code>.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2 class="section-title">Scope at a Glance</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Built For (Current Kit)</th>
+            <th>Out of Scope (Not Claimed)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Nested AV &amp; lighting dry-hire jobs (Show &rarr; Truck &rarr; Zone)</td>
+            <td>Crew scheduling &amp; call-sheet payroll</td>
+          </tr>
+          <tr>
+            <td>Partial returns, damage &amp; missing item dispositions</td>
+            <td>Truck routing &amp; GPS fleet telematics</td>
+          </tr>
+          <tr>
+            <td>Independent extensions without mutating sibling rentals</td>
+            <td>Automated invoicing &amp; payment processing</td>
+          </tr>
+          <tr>
+            <td>Shared public sandbox with automated 6h reset &amp; OVH MKS IaC</td>
+            <td>Barcode / RFID hardware integrations</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="faq" class="block">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <details>
+        <summary>When will the live Signals free trial launch?</summary>
+        <p>Official <code>signals-rental/framework-core</code> source is not yet publicly obtainable (see <code>SPIKE.md</code>). The OVH MKS deployment kit, sandbox landing portal, auto-reset CronJob, and <code>SCENARIO.md</code> API verifier are ready to run as soon as upstream source ships.</p>
+      </details>
+      <details>
+        <summary>How does the shared sandbox stay clean and safe?</summary>
+        <p>Public self-registration is blocked (<code>403</code>), outbound mail is logged only (<code>MAIL_MAILER=log</code>), Kubernetes <code>NetworkPolicy</code> blocks outbound internet egress from app pods, and a scheduled CronJob resets PostgreSQL inside Redis-backed maintenance mode.</p>
+      </details>
+      <details>
+        <summary>Can I switch from in-cluster PostgreSQL/Redis to OVH Managed Databases?</summary>
+        <p>Yes. Use the included <code>k8s/overlays/ovh-managed-db</code> Kustomize overlay to remove in-cluster Postgres/Redis workloads and enable TLS connections to OVH Managed PostgreSQL and Valkey.</p>
+      </details>
+      <details>
+        <summary>Can I deploy this distribution website right now?</summary>
+        <p>Yes. <code>docker/distribution.Dockerfile</code> packages <code>website/</code> as a standalone, non-root Nginx container that serves this page independently of Signals.</p>
+      </details>
+    </section>
+
+    <footer>
+      <div><strong data-bind="brandName">AV Rental — Signals</strong> · Hosted-ready for OVH Public Cloud MKS</div>
+      <div>
+        <a data-href="repoUrl" href="https://github.com/Persistentwanderer/AV_Rental">GitHub</a> ·
+        <a data-href="docsUrl" href="https://github.com/Persistentwanderer/AV_Rental/blob/signals/docs/ovh-mks-trial-deployment.md">OVH Docs</a> ·
+        <a data-href="contactEmail" href="mailto:hello@example.com">hello@example.com</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

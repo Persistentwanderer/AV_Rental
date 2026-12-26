@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: trial-landing-config
+data:
+  config.json: |
+    {
+      "demoEmail": "trial@example.invalid",
+      "demoPassword": "",
+      "resetIntervalHours": 6,
+      "resetScheduleLabel": "Every 6 hours (00:00, 06:00, 12:00, 18:00 UTC)",
+      "loginUrl": "/login",
+      "websiteUrl": "",
+      "statusNotice": ""
+    }
