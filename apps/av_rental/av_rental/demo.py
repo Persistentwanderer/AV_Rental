@@ -16,6 +16,7 @@ from av_rental.api import (
     issue_gear_list,
     partial_return,
     record_damage,
+    refresh_logistics,
 )
 from av_rental.festival import (
     COMPANY_ABBR,
@@ -51,6 +52,8 @@ def run():
             "Festival demo failed: " + "; ".join(check["name"] for check in failed),
             frappe.ValidationError,
         )
+    _ensure_gear_house_extras(master, project, gear_ids, line_ids)
+    refresh_logistics(project)
     frappe.db.commit()
     return payload
 
@@ -63,7 +66,16 @@ def _ensure_master():
     customer = _ensure_customer()
     item_group = _ensure_item_group()
     for spec in LINES:
-        _ensure_item(spec["item_code"], spec["item_name"], item_group)
+        _ensure_item(
+            spec["item_code"],
+            spec["item_name"],
+            item_group,
+            daily_rate=spec.get("daily_rate", 0.0),
+            unit_weight_kg=spec.get("unit_weight_kg", 0.0),
+            replacement_value=spec.get("replacement_value", 0.0),
+        )
+    _ensure_item("CLAMP-MEGA", "Trigger Clamp", item_group, daily_rate=2.0, unit_weight_kg=0.4, replacement_value=24.0)
+    _ensure_item("SAFETY-BOND", "Safety Bond 1m", item_group, daily_rate=1.0, unit_weight_kg=0.15, replacement_value=8.0)
     return {"company": company, "warehouse": warehouse, "customer": customer}
 
 
@@ -204,7 +216,7 @@ def _ensure_item_group():
     return doc.name
 
 
-def _ensure_item(item_code, item_name, item_group):
+def _ensure_item(item_code, item_name, item_group, daily_rate=0.0, unit_weight_kg=0.0, replacement_value=0.0):
     if frappe.db.exists("Item", item_code):
         return item_code
     payload = {
@@ -220,9 +232,132 @@ def _ensure_item(item_code, item_name, item_group):
         payload["is_sales_item"] = 1
     if meta.has_field("include_item_in_manufacturing"):
         payload["include_item_in_manufacturing"] = 0
+    if meta.has_field("standard_rate") and daily_rate:
+        payload["standard_rate"] = daily_rate
+    if meta.has_field("valuation_rate") and replacement_value:
+        payload["valuation_rate"] = replacement_value
+    if meta.has_field("weight_per_unit") and unit_weight_kg:
+        payload["weight_per_unit"] = unit_weight_kg
     doc = frappe.get_doc(payload)
     doc.insert(ignore_permissions=True)
     return doc.name
+
+
+def _ensure_gear_house_extras(master, project, gear_ids, line_ids):
+    """Seed a sample Gear Kit, quarantine Maintenance Ticket, and Sub Hire Order."""
+    if frappe.db.exists("DocType", "Gear Kit") and not frappe.db.exists("Gear Kit", "KIT-WASH-4WAY"):
+        frappe.get_doc(
+            {
+                "doctype": "Gear Kit",
+                "kit_code": "KIT-WASH-4WAY",
+                "kit_name": "4-Way Moving Wash Flightcase",
+                "category": "Lighting",
+                "default_daily_rate": 180.0,
+                "description": "Four Aura washes packed with trigger clamps and safety bonds.",
+                "items": [
+                    {
+                        "item_code": "WASH-AURA",
+                        "qty": 4,
+                        "is_primary": 1,
+                        "daily_rate": 45.0,
+                        "unit_weight_kg": 11.2,
+                        "unit_power_watts": 350.0,
+                    },
+                    {
+                        "item_code": "CLAMP-MEGA",
+                        "qty": 8,
+                        "is_primary": 0,
+                        "daily_rate": 2.0,
+                        "unit_weight_kg": 0.4,
+                    },
+                    {
+                        "item_code": "SAFETY-BOND",
+                        "qty": 4,
+                        "is_primary": 0,
+                        "daily_rate": 1.0,
+                        "unit_weight_kg": 0.15,
+                    },
+                ],
+            }
+        ).insert(ignore_permissions=True)
+
+    if frappe.db.exists("DocType", "Gear Maintenance Ticket") and not frappe.db.exists(
+        "Gear Maintenance Ticket", {"rental_project": project, "item_code": "WASH-AURA"}
+    ):
+        damage_event = frappe.db.get_value(
+            "Rental Event",
+            {"rental_project": project, "event_type": "Damage"},
+            "name",
+        )
+        ticket = frappe.get_doc(
+            {
+                "doctype": "Gear Maintenance Ticket",
+                "item_code": "WASH-AURA",
+                "qty": 1,
+                "warehouse": master["warehouse"],
+                "rental_project": project,
+                "rental_event": damage_event,
+                "severity": "Major",
+                "quarantined": 1,
+                "status": "Open",
+                "repair_cost": 320.0,
+                "billable_to_customer": 1,
+                "issue_description": "Cracked lens and bent yoke returned from Truck A / FOH.",
+            }
+        ).insert(ignore_permissions=True)
+        if damage_event:
+            frappe.db.set_value(
+                "Rental Event", damage_event, "maintenance_ticket", ticket.name, update_modified=False
+            )
+
+    if frappe.db.exists("DocType", "Sub Hire Order") and not frappe.db.exists(
+        "Sub Hire Order", {"rental_project": project, "item_code": "WASH-AURA"}
+    ):
+        supplier = _ensure_supplier()
+        frappe.get_doc(
+            {
+                "doctype": "Sub Hire Order",
+                "supplier": supplier,
+                "company": master["company"],
+                "rental_project": project,
+                "gear_list": gear_ids.get("FOH"),
+                "rental_line": line_ids.get(("FOH", "WASH-AURA")),
+                "item_code": "WASH-AURA",
+                "qty": 2,
+                "needed_from": PLANNED_OUT,
+                "needed_until": PLANNED_IN,
+                "supplier_rate": 30.0,
+                "status": "Confirmed",
+                "notes": "Cross-rental spare washes covering festival peak demand.",
+            }
+        ).insert(ignore_permissions=True)
+
+
+def _ensure_supplier():
+    supplier_name = "Emerald Cross-Hire Ltd"
+    if frappe.db.exists("Supplier", supplier_name):
+        return supplier_name
+    if not frappe.db.exists("Supplier Group", "All Supplier Groups"):
+        frappe.get_doc(
+            {"doctype": "Supplier Group", "supplier_group_name": "All Supplier Groups", "is_group": 1}
+        ).insert(ignore_permissions=True)
+    if not frappe.db.exists("Supplier Group", "AV Partners"):
+        frappe.get_doc(
+            {
+                "doctype": "Supplier Group",
+                "supplier_group_name": "AV Partners",
+                "parent_supplier_group": "All Supplier Groups",
+                "is_group": 0,
+            }
+        ).insert(ignore_permissions=True)
+    return frappe.get_doc(
+        {
+            "doctype": "Supplier",
+            "supplier_name": supplier_name,
+            "supplier_group": "AV Partners",
+            "supplier_type": "Company",
+        }
+    ).insert(ignore_permissions=True).name
 
 
 def _ensure_structure(master):
@@ -258,6 +393,7 @@ def _ensure_structure(master):
                     "rental_project": project,
                     "parent_gear_list": parent,
                     "is_group": spec["is_group"],
+                    "list_type": spec.get("list_type", "Room / Zone"),
                     "planned_out": PLANNED_OUT,
                     "planned_in": PLANNED_IN,
                     "warehouse": master["warehouse"],
@@ -284,6 +420,10 @@ def _ensure_structure(master):
                     "warehouse": master["warehouse"],
                     "planned_out": PLANNED_OUT,
                     "planned_in": PLANNED_IN,
+                    "daily_rate": spec.get("daily_rate", 0.0),
+                    "unit_weight_kg": spec.get("unit_weight_kg", 0.0),
+                    "unit_power_watts": spec.get("unit_power_watts", 0.0),
+                    "replacement_value": spec.get("replacement_value", 0.0),
                 }
             ).insert(ignore_permissions=True).name
         line_ids[(spec["list_name"], spec["item_code"])] = name

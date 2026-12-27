@@ -24,13 +24,18 @@ The spike's own notes, probe logs, and the empty `framework-core` mount are in [
 
 ERPNext already has Customer, Company, Item, Warehouse, UOM, and a place to record serial numbers. The hire-specific behaviour is a small app:
 
-| DocType | What it holds |
+| DocType / Report | What it holds |
 |---|---|
-| **Rental Project** | Customer, dates, status. The job's identity. |
-| **Gear List** | A named tree node. Parent is optional. |
-| **Rental Line** | Item and quantity, with a planned out/in that stays the baseline. |
-| **Rental Event** | Append-only Issue, Partial Return, Extend, or Damage: qty, when, why, who. |
-| **Effective On Hire** | Read-only report. Still out, given the plan plus the events. |
+| **Rental Project** | Customer, venue/production schedule, pricing profile, buffers, ERPNext links (`Quotation`, `Sales Invoice`), and rollups. |
+| **Gear List** | Named tree node (`Show`, `Truck`, `Room / Zone`, `Department`, `Case / Rack`) with `prep_status`, weight, and power rollups. |
+| **Rental Line** | Item, qty, optional `parent_rental_line` accessory link, consumables, rates, weight/power, and baseline out/in. |
+| **Rental Event** | Append-only `Issue`, `Partial Return`, `Extend`, `Damage`, `Missing`, or `Found` with serial numbers and optional repair ticket link. |
+| **Gear Kit** | Reusable package/flightcase template that expands onto any `Gear List`. |
+| **Sub Hire Order** | Partner cross-rental covering shortages; links to ERPNext `Purchase Order`. |
+| **Gear Maintenance Ticket** | Workshop repair & quarantine ticket subtracting damaged units from available fleet. |
+| **Effective On Hire** | Read-only report: still out, damaged, missing, line total, and effective expected return. |
+| **Equipment Availability** | Sweep-line fleet availability & shortage report across overlapping hires, buffers, quarantines, and sub-hires. |
+| **Warehouse Pull Sheet** | Pick list with to-pull qty, stock on hand, serials, weight (kg), and power (W). |
 
 An extension does not edit `planned_in`. It adds an Extend event. The effective return date is the latest extension, otherwise the planned date. Damage is an incident; it does not take gear off hire. On-hire quantity is issued minus partial returns.
 

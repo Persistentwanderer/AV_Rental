@@ -11,14 +11,26 @@
   "naming_series",
   "gear_list",
   "rental_project",
+  "parent_rental_line",
+  "kit_source",
   "section_break_item",
   "item_code",
   "item_name",
   "qty",
   "uom",
+  "is_consumable",
   "column_break_item",
   "warehouse",
   "serial_no",
+  "unit_weight_kg",
+  "unit_power_watts",
+  "section_break_pricing",
+  "daily_rate",
+  "charge_days",
+  "discount_pct",
+  "column_break_pricing",
+  "line_total",
+  "replacement_value",
   "section_break_plan",
   "planned_out",
   "planned_in",
@@ -58,6 +70,21 @@
    "search_index": 1
   },
   {
+   "description": "Optional parent line when this line is an included accessory (e.g. clamp or power cable under a fixture).",
+   "fieldname": "parent_rental_line",
+   "fieldtype": "Link",
+   "label": "Parent Rental Line",
+   "options": "Rental Line",
+   "search_index": 1
+  },
+  {
+   "fieldname": "kit_source",
+   "fieldtype": "Link",
+   "label": "Kit Source",
+   "options": "Gear Kit",
+   "read_only": 1
+  },
+  {
    "fieldname": "section_break_item",
    "fieldtype": "Section Break",
    "label": "Gear"
@@ -95,6 +122,13 @@
    "options": "UOM"
   },
   {
+   "default": "0",
+   "description": "Consumables (gaffer tape, haze fluid, batteries) are billed once and not expected back.",
+   "fieldname": "is_consumable",
+   "fieldtype": "Check",
+   "label": "Is Consumable"
+  },
+  {
    "fieldname": "column_break_item",
    "fieldtype": "Column Break"
   },
@@ -105,10 +139,71 @@
    "options": "Warehouse"
   },
   {
-   "description": "Optional ERPNext serial numbers, one per line. This MVP does not post them to the stock ledger.",
+   "description": "Optional ERPNext serial numbers, one per line.",
    "fieldname": "serial_no",
    "fieldtype": "Small Text",
    "label": "Serial Nos"
+  },
+  {
+   "default": "0",
+   "fieldname": "unit_weight_kg",
+   "fieldtype": "Float",
+   "label": "Unit Weight (kg)",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "unit_power_watts",
+   "fieldtype": "Float",
+   "label": "Unit Power (W)",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "section_break_pricing",
+   "fieldtype": "Section Break",
+   "label": "Pricing"
+  },
+  {
+   "default": "0",
+   "fieldname": "daily_rate",
+   "fieldtype": "Currency",
+   "label": "Daily Rate",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "description": "Leave 0 to auto-compute from the project's pricing profile.",
+   "fieldname": "charge_days",
+   "fieldtype": "Float",
+   "label": "Charge Days",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "discount_pct",
+   "fieldtype": "Percent",
+   "label": "Discount %"
+  },
+  {
+   "fieldname": "column_break_pricing",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "line_total",
+   "fieldtype": "Currency",
+   "label": "Line Total",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "replacement_value",
+   "fieldtype": "Currency",
+   "label": "Unit Replacement Value",
+   "non_negative": 1
   },
   {
    "fieldname": "section_break_plan",
@@ -138,7 +233,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-06 08:00:00.000000",
+ "modified": "2026-12-27 08:30:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "Rental Line",

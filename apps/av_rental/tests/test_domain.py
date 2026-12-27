@@ -163,6 +163,134 @@ class FestivalStoryTest(unittest.TestCase):
         with self.assertRaises(domain.DomainError):
             domain.subtree_names(lists, "missing")
 
+    def test_missing_and_found_events_guard_returnable_qty(self):
+        line = {
+            "name": "line-mf",
+            "gear_list": "list",
+            "rental_project": "p",
+            "qty": 6,
+            "planned_in": PLANNED_IN,
+            "planned_out": PLANNED_OUT,
+        }
+        base = {"reason": "Site check", "actor": "sam", "event_timestamp": "2026-11-12 12:00:00"}
+        events = [domain.validate_event(line, [], {**base, "event_type": "Issue", "qty": 6})]
+        events.append(
+            domain.validate_event(
+                line,
+                events,
+                {**base, "event_type": "Missing", "qty": 2, "serial_numbers": "SN-101\nSN-102"},
+            )
+        )
+        self.assertEqual(domain.unresolved_missing_qty(events), 2)
+        self.assertEqual(domain.returnable_qty(events), 4)
+        self.assertEqual(events[-1]["serial_numbers"], "SN-101\nSN-102")
+        with self.assertRaises(domain.DomainError):
+            domain.validate_event(line, events, {**base, "event_type": "Partial Return", "qty": 5})
+        with self.assertRaises(domain.DomainError):
+            domain.validate_event(line, events, {**base, "event_type": "Found", "qty": 3})
+        events.append(domain.validate_event(line, events, {**base, "event_type": "Found", "qty": 1}))
+        self.assertEqual(domain.unresolved_missing_qty(events), 1)
+        self.assertEqual(domain.returnable_qty(events), 5)
+
+    def test_consumable_lines_do_not_block_returned_status(self):
+        lists = [{"name": "foh", "list_name": "FOH", "parent_gear_list": None, "list_status": "Planned"}]
+        lines = [
+            {
+                "name": "wash",
+                "gear_list": "foh",
+                "rental_project": "p",
+                "item_code": "WASH",
+                "qty": 4,
+                "is_consumable": 0,
+                "planned_out": PLANNED_OUT,
+                "planned_in": PLANNED_IN,
+            },
+            {
+                "name": "tape",
+                "gear_list": "foh",
+                "rental_project": "p",
+                "item_code": "GAFF",
+                "qty": 10,
+                "is_consumable": 1,
+                "planned_out": PLANNED_OUT,
+                "planned_in": PLANNED_IN,
+            },
+        ]
+        base = {"reason": "Show", "actor": "sam", "event_timestamp": "2026-11-12 12:00:00"}
+        events = [
+            domain.validate_event(lines[0], [], {**base, "event_type": "Issue", "qty": 4}),
+            domain.validate_event(lines[1], [], {**base, "event_type": "Issue", "qty": 10}),
+        ]
+        with self.assertRaises(domain.DomainError):
+            domain.validate_event(lines[1], events, {**base, "event_type": "Partial Return", "qty": 1})
+        events.append(domain.validate_event(lines[0], events, {**base, "event_type": "Partial Return", "qty": 4}))
+        self.assertEqual(domain.fulfilment_status(lines, events), domain.STATUS_RETURNED)
+
+    def test_rollup_logistics_and_pull_sheet(self):
+        lists = [
+            {"name": "show", "list_name": "Show", "parent_gear_list": None, "list_type": "Show"},
+            {"name": "truck-a", "list_name": "Truck A", "parent_gear_list": "show", "list_type": "Truck", "prep_status": "In Prep"},
+        ]
+        lines = [
+            {
+                "name": "l1",
+                "gear_list": "truck-a",
+                "rental_project": "p",
+                "item_code": "WASH",
+                "item_name": "Wash Fixture",
+                "qty": 4,
+                "unit_weight_kg": 10.0,
+                "unit_power_watts": 460.0,
+                "planned_out": PLANNED_OUT,
+                "planned_in": PLANNED_IN,
+            },
+            {
+                "name": "l2",
+                "gear_list": "truck-a",
+                "rental_project": "p",
+                "item_code": "CAB",
+                "item_name": "Cable",
+                "qty": 4,
+                "unit_weight_kg": 2.0,
+                "unit_power_watts": 0.0,
+                "planned_out": PLANNED_OUT,
+                "planned_in": PLANNED_IN,
+            },
+        ]
+        rollup = domain.rollup_logistics(lists, lines, root="truck-a")
+        self.assertEqual(rollup["total_weight_kg"], 48.0)
+        self.assertEqual(rollup["total_power_watts"], 1840.0)
+        self.assertEqual(rollup["estimated_amps_230v"], 8.0)
+
+        events = [
+            {
+                "rental_line": "l2",
+                "event_type": "Issue",
+                "qty": 4,
+            }
+        ]
+        rows = domain.pull_sheet_rows(lists, lines, events, stock_by_item={"WASH": 10}, outstanding_only=True)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["item_code"], "WASH")
+        self.assertEqual(rows[0]["to_pull_qty"], 4.0)
+        self.assertEqual(rows[0]["warehouse_stock_qty"], 10.0)
+
+    def test_expand_kit_filters_optional_and_scales_qty(self):
+        kit_items = [
+            {"item_code": "WASH", "qty": 4, "is_primary": 1, "daily_rate": 45.0},
+            {"item_code": "CLAMP", "qty": 8, "is_primary": 0, "daily_rate": 2.0},
+            {"item_code": "RAINCOVER", "qty": 4, "is_optional": 1, "daily_rate": 5.0},
+        ]
+        gl = {"name": "foh", "rental_project": "p", "warehouse": "Main", "planned_out": PLANNED_OUT, "planned_in": PLANNED_IN}
+        required_only = domain.expand_kit(kit_items, 2, gl, include_optional=False)
+        self.assertEqual(len(required_only), 2)
+        self.assertEqual(required_only[0]["qty"], 8.0)
+        self.assertEqual(required_only[1]["qty"], 16.0)
+        with_opt = domain.expand_kit(kit_items, 1, gl, include_optional=True)
+        self.assertEqual(len(with_opt), 3)
+        with self.assertRaises(domain.DomainError):
+            domain.expand_kit(kit_items, 0, gl)
+
 
 if __name__ == "__main__":
     unittest.main()

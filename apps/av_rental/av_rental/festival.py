@@ -28,22 +28,22 @@ DAMAGE_REASON = (
 EXTEND_REASON = "Promoter kept Truck A for an extra load-out day"
 
 LISTS = (
-    {"list_name": "Show", "parent": None, "is_group": 1},
-    {"list_name": "Truck A", "parent": "Show", "is_group": 1},
-    {"list_name": "FOH", "parent": "Truck A", "is_group": 0},
-    {"list_name": "Stage Left", "parent": "Truck A", "is_group": 0},
-    {"list_name": "Truck B", "parent": "Show", "is_group": 1},
-    {"list_name": "Stage Right", "parent": "Truck B", "is_group": 0},
+    {"list_name": "Show", "parent": None, "is_group": 1, "list_type": "Show"},
+    {"list_name": "Truck A", "parent": "Show", "is_group": 1, "list_type": "Truck"},
+    {"list_name": "FOH", "parent": "Truck A", "is_group": 0, "list_type": "Room / Zone"},
+    {"list_name": "Stage Left", "parent": "Truck A", "is_group": 0, "list_type": "Room / Zone"},
+    {"list_name": "Truck B", "parent": "Show", "is_group": 1, "list_type": "Truck"},
+    {"list_name": "Stage Right", "parent": "Truck B", "is_group": 0, "list_type": "Room / Zone"},
 )
 
 LINES = (
-    {"list_name": "FOH", "item_code": "WASH-AURA", "item_name": "Moving Head Wash", "qty": 8},
-    {"list_name": "FOH", "item_code": "CONSOLE-GMA", "item_name": "Lighting Console", "qty": 1},
-    {"list_name": "Stage Left", "item_code": "SPOT-ROGUE", "item_name": "Moving Head Spot", "qty": 6},
-    {"list_name": "Stage Left", "item_code": "DIM-12", "item_name": "12-channel Dimmer Rack", "qty": 2},
-    {"list_name": "Stage Right", "item_code": "TUBE-LED", "item_name": "Wireless LED Tube", "qty": 24},
-    {"list_name": "Stage Right", "item_code": "SOCA-25", "item_name": "Socapex 12-way 25m", "qty": 4},
-    {"list_name": "Stage Right", "item_code": "HAZER-TOUR", "item_name": "Touring Hazer", "qty": 1},
+    {"list_name": "FOH", "item_code": "WASH-AURA", "item_name": "Moving Head Wash", "qty": 8, "daily_rate": 45.0, "unit_weight_kg": 11.2, "unit_power_watts": 350.0, "replacement_value": 1850.0},
+    {"list_name": "FOH", "item_code": "CONSOLE-GMA", "item_name": "Lighting Console", "qty": 1, "daily_rate": 450.0, "unit_weight_kg": 44.0, "unit_power_watts": 300.0, "replacement_value": 28000.0},
+    {"list_name": "Stage Left", "item_code": "SPOT-ROGUE", "item_name": "Moving Head Spot", "qty": 6, "daily_rate": 60.0, "unit_weight_kg": 21.5, "unit_power_watts": 650.0, "replacement_value": 3200.0},
+    {"list_name": "Stage Left", "item_code": "DIM-12", "item_name": "12-channel Dimmer Rack", "qty": 2, "daily_rate": 85.0, "unit_weight_kg": 58.0, "unit_power_watts": 100.0, "replacement_value": 4500.0},
+    {"list_name": "Stage Right", "item_code": "TUBE-LED", "item_name": "Wireless LED Tube", "qty": 24, "daily_rate": 18.0, "unit_weight_kg": 2.4, "unit_power_watts": 72.0, "replacement_value": 690.0},
+    {"list_name": "Stage Right", "item_code": "SOCA-25", "item_name": "Socapex 12-way 25m", "qty": 4, "daily_rate": 14.0, "unit_weight_kg": 16.0, "unit_power_watts": 0.0, "replacement_value": 340.0},
+    {"list_name": "Stage Right", "item_code": "HAZER-TOUR", "item_name": "Touring Hazer", "qty": 1, "daily_rate": 75.0, "unit_weight_kg": 24.0, "unit_power_watts": 1500.0, "replacement_value": 2400.0},
 )
 
 TRUCK_A_LISTS = frozenset({"Truck A", "FOH", "Stage Left"})

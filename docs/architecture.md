@@ -33,11 +33,34 @@ flowchart TD
 
 | DocType | Role |
 |---|---|
-| Rental Project | Stable job identity: customer, company, planned start/end, an explicit project status. |
-| Gear List | Named tree node. `parent_gear_list` is optional, so a job can be one flat list or a list of lists (Show / Truck A / FOH). |
-| Rental Line | Item, planned qty, warehouse, optional serial numbers, and the line's own planned out/in. Reuses ERPNext Item, UOM, and Warehouse. |
-| Rental Event | Append-only Issue, Partial Return, Extend, or Damage. Stores qty, timestamp, reason, actor, and a batch id when several lines were changed together. |
-| Effective On Hire | Not stored. Script report plus `av_rental.api.effective_on_hire`. |
+| Rental Project | Stable job identity: customer, company, venue/production schedule, `pricing_profile`, prep/turnaround buffers, read-only logistics/hire rollups, and links to ERPNext `Quotation` / `Sales Invoice`. |
+| Gear List | Named tree node (`Show`, `Truck`, `Room / Zone`, `Department`, `Case / Rack`) with `prep_status`, `vehicle_ref`, and weight/power rollups. `parent_gear_list` is optional. |
+| Rental Line | Item, planned qty, `parent_rental_line` (for nested accessories), `kit_source`, `is_consumable`, warehouse, serials, weight/power, pricing (`daily_rate`, `charge_days`, `discount_pct`, `line_total`, `replacement_value`), and planned out/in. |
+| Rental Event | Append-only `Issue`, `Partial Return`, `Extend`, `Damage`, `Missing`, or `Found`: qty, timestamp, reason, actor, serial numbers, optional linked `Gear Maintenance Ticket`, and batch id. |
+| Gear Kit / Gear Kit Item | Reusable flightcase/package template that explodes onto a `Gear List` with accessories attached via `parent_rental_line`. |
+| Sub Hire Order | Cross-rental order from an ERPNext `Supplier` covering shortages. `Confirmed` and `Received` orders add supply to availability; bridges to draft `Purchase Order`. |
+| Gear Maintenance Ticket | Workshop repair & quarantine ticket. Open quarantined tickets subtract from available fleet; billable repair costs flow into `Sales Invoice` creation. |
+| Effective On Hire | Read-only Script Report (`av_rental.api.effective_on_hire`) showing issued, returned, damaged, missing, on-hire, line total, and effective expected return. |
+| Equipment Availability | Read-only Script Report (`av_rental.availability`) using a sweep-line across overlapping hires, buffers, extensions, quarantines, and confirmed sub-hires. |
+| Warehouse Pull Sheet | Read-only Script Report (`av_rental.api.warehouse_pull_sheet`) with pick quantities, warehouse `Bin` stock, serials, weight (kg), and power (W). |
+
+## Pure-Python engines (zero Frappe imports)
+
+- `av_rental/domain.py`: event validation (`Issue`, `Partial Return`, `Extend`, `Damage`, `Missing`, `Found`), consumable handling, subtree scoping, logistics rollups (weight, power, 230V amps), kit expansion, and pull sheets.
+- `av_rental/pricing.py`: `3-Day Week`, `Linear Daily`, and `Weekend Single` rate factors, consumable flat billing, extension surcharges, missing replacement charges, and billable repair rollups.
+- `av_rental/availability.py`: sweep-line peak concurrent demand across overlapping intervals with prep/turnaround buffers, extensions, quarantined tickets, and confirmed sub-hires.
+
+## Roles & ERPNext bridges
+
+`install.py` provisions `Rental Manager`, `Warehouse Technician`, and `Service Technician` alongside `Stock User` and `Sales User`. No role is granted `write` or `delete` on `Rental Event`.
+
+Whitelisted bridges in `av_rental.api` create draft ERPNext documents without modifying upstream ERPNext code:
+- `create_quotation_from_project` → draft `Quotation`
+- `create_sales_invoice_from_project` → draft `Sales Invoice` (hire + extensions + billable repairs)
+- `create_purchase_order_from_sub_hire` → draft `Purchase Order`
+- `create_stock_transfer_for_gear_list` → draft `Stock Entry` (`Material Transfer`)
+
+Read-only rollup updates (`refresh_logistics`) use `update_modified=False` so baseline `modified` timestamps on untouched `Rental Project` and `Gear List` documents remain unchanged.
 
 Planned dates and planned qty are the baseline. Once a line, list, or project has events, those planned fields are locked. An extension stores `extended_until` on the event. The effective expected return is the latest extension, otherwise the planned return.
 

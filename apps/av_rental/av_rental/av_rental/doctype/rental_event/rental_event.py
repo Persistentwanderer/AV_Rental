@@ -22,7 +22,16 @@ class RentalEvent(Document):
         line = frappe.db.get_value(
             "Rental Line",
             self.rental_line,
-            ["name", "gear_list", "rental_project", "item_code", "qty", "planned_out", "planned_in"],
+            [
+                "name",
+                "gear_list",
+                "rental_project",
+                "item_code",
+                "qty",
+                "planned_out",
+                "planned_in",
+                "is_consumable",
+            ],
             as_dict=True,
         )
         if not line:
@@ -45,6 +54,7 @@ class RentalEvent(Document):
                     "extended_until": self.extended_until,
                     "batch_id": self.batch_id,
                     "scope": self.scope,
+                    "serial_numbers": self.serial_numbers,
                 },
             )
         except domain.DomainError as exc:
@@ -53,6 +63,7 @@ class RentalEvent(Document):
         self.rental_project = normalised["rental_project"]
         self.qty = normalised["qty"]
         self.extended_until = normalised["extended_until"]
+        self.serial_numbers = normalised["serial_numbers"]
         when = ""
         if normalised["extended_until"]:
             when = " until " + normalised["extended_until"].strftime("%Y-%m-%d %H:%M")

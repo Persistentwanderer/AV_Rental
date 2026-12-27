@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>AV Rental</b></span><br>Nested gear lists. Issue, return, extend, and damage are events.\", \"col\": 12}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Project\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear List\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Line\", \"col\": 3}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Event\", \"col\": 3}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Effective On Hire\", \"col\": 3}}]",
+ "content": "[{\"id\": \"hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>AV Rental Desk</b></span><br>Nested gear lists, fleet availability, pull sheets, sub-hires, maintenance quarantine, and append-only hire events.\", \"col\": 12}}, {\"id\": \"h_ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h6\\\"><b>Desk &amp; Projects</b></span>\", \"col\": 12}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Project\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear List\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Line\", \"col\": 3}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Event\", \"col\": 3}}, {\"id\": \"h_wh\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h6\\\"><b>Warehouse &amp; Kits</b></span>\", \"col\": 12}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear Kit\", \"col\": 3}}, {\"id\": \"s6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Warehouse Pull Sheet\", \"col\": 3}}, {\"id\": \"s7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Effective On Hire\", \"col\": 3}}, {\"id\": \"h_fleet\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h6\\\"><b>Availability, Sub-Hire &amp; Workshop</b></span>\", \"col\": 12}}, {\"id\": \"s8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Equipment Availability\", \"col\": 4}}, {\"id\": \"s9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sub Hire Order\", \"col\": 4}}, {\"id\": \"s10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear Maintenance Ticket\", \"col\": 4}}]",
  "creation": "2026-11-06 08:00:00.000000",
  "custom_blocks": [],
  "doctype": "Workspace",
@@ -10,7 +10,7 @@
  "is_hidden": 0,
  "label": "AV Rental",
  "links": [],
- "modified": "2026-11-06 08:00:00.000000",
+ "modified": "2026-12-27 08:30:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "AV Rental",
@@ -47,9 +47,37 @@
    "type": "DocType"
   },
   {
+   "doc_view": "List",
+   "label": "Gear Kit",
+   "link_to": "Gear Kit",
+   "type": "DocType"
+  },
+  {
+   "label": "Warehouse Pull Sheet",
+   "link_to": "Warehouse Pull Sheet",
+   "type": "Report"
+  },
+  {
    "label": "Effective On Hire",
    "link_to": "Effective On Hire",
    "type": "Report"
+  },
+  {
+   "label": "Equipment Availability",
+   "link_to": "Equipment Availability",
+   "type": "Report"
+  },
+  {
+   "doc_view": "List",
+   "label": "Sub Hire Order",
+   "link_to": "Sub Hire Order",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Gear Maintenance Ticket",
+   "link_to": "Gear Maintenance Ticket",
+   "type": "DocType"
   }
  ],
  "standard": 1,

@@ -4,7 +4,7 @@
  "allow_rename": 0,
  "autoname": "naming_series:",
  "creation": "2026-11-06 08:00:00.000000",
- "description": "Stable hire identity. Issue, return, extend, and damage are Rental Events; they do not rewrite this plan.",
+ "description": "Stable hire identity with venue schedule, pricing profile, buffers, and ERPNext links. Issue, return, extend, damage, missing, and found are Rental Events; they do not rewrite this plan.",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -14,11 +14,32 @@
   "column_break_identity",
   "customer",
   "company",
+  "currency",
   "section_break_plan",
   "planned_start",
   "planned_end",
   "column_break_plan",
   "warehouse",
+  "pricing_profile",
+  "prep_buffer_hours",
+  "turnaround_hours",
+  "section_break_venue",
+  "venue_name",
+  "venue_address",
+  "site_contact",
+  "site_phone",
+  "column_break_schedule",
+  "load_in",
+  "show_start",
+  "show_end",
+  "load_out",
+  "section_break_commercial",
+  "quotation",
+  "sales_invoice",
+  "column_break_rollups",
+  "total_weight_kg",
+  "total_power_watts",
+  "estimated_hire_total",
   "section_break_notes",
   "notes"
  ],
@@ -47,7 +68,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Project Status",
-   "options": "Draft\nConfirmed\nClosed\nCancelled",
+   "options": "Draft\nConfirmed\nIn Progress\nClosed\nCancelled",
    "reqd": 1
   },
   {
@@ -72,9 +93,16 @@
    "reqd": 1
   },
   {
+   "fetch_from": "company.default_currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
    "fieldname": "section_break_plan",
    "fieldtype": "Section Break",
-   "label": "Planned Window"
+   "label": "Planned Window & Rules"
   },
   {
    "fieldname": "planned_start",
@@ -101,6 +129,126 @@
    "options": "Warehouse"
   },
   {
+   "default": "3-Day Week",
+   "fieldname": "pricing_profile",
+   "fieldtype": "Select",
+   "label": "Pricing Profile",
+   "options": "3-Day Week\nLinear Daily\nWeekend Single"
+  },
+  {
+   "default": "0",
+   "description": "Hours reserved before Planned Start for warehouse prep and truck loading.",
+   "fieldname": "prep_buffer_hours",
+   "fieldtype": "Float",
+   "label": "Prep Buffer (Hours)",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "description": "Hours reserved after effective return for check-in, testing, and turnaround.",
+   "fieldname": "turnaround_hours",
+   "fieldtype": "Float",
+   "label": "Turnaround Buffer (Hours)",
+   "non_negative": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_venue",
+   "fieldtype": "Section Break",
+   "label": "Venue & Production Schedule"
+  },
+  {
+   "fieldname": "venue_name",
+   "fieldtype": "Data",
+   "label": "Venue Name"
+  },
+  {
+   "fieldname": "venue_address",
+   "fieldtype": "Small Text",
+   "label": "Venue Address"
+  },
+  {
+   "fieldname": "site_contact",
+   "fieldtype": "Data",
+   "label": "Site Contact"
+  },
+  {
+   "fieldname": "site_phone",
+   "fieldtype": "Data",
+   "label": "Site Phone"
+  },
+  {
+   "fieldname": "column_break_schedule",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "load_in",
+   "fieldtype": "Datetime",
+   "label": "Load In"
+  },
+  {
+   "fieldname": "show_start",
+   "fieldtype": "Datetime",
+   "label": "Show Start"
+  },
+  {
+   "fieldname": "show_end",
+   "fieldtype": "Datetime",
+   "label": "Show End"
+  },
+  {
+   "fieldname": "load_out",
+   "fieldtype": "Datetime",
+   "label": "Load Out"
+  },
+  {
+   "fieldname": "section_break_commercial",
+   "fieldtype": "Section Break",
+   "label": "Commercial & Logistics Rollups"
+  },
+  {
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "label": "Quotation",
+   "options": "Quotation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_rollups",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_weight_kg",
+   "fieldtype": "Float",
+   "label": "Total Weight (kg)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_power_watts",
+   "fieldtype": "Float",
+   "label": "Total Power (W)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "estimated_hire_total",
+   "fieldtype": "Currency",
+   "label": "Estimated Hire Total",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
    "fieldname": "section_break_notes",
    "fieldtype": "Section Break"
   },
@@ -111,7 +259,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-06 08:00:00.000000",
+ "modified": "2026-12-27 08:30:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "Rental Project",
@@ -131,7 +279,7 @@
    "write": 1
   }
  ],
- "search_fields": "project_title,customer,project_status",
+ "search_fields": "project_title,customer,project_status,venue_name",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],

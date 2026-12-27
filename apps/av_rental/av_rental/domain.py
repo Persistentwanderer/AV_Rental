@@ -1,7 +1,8 @@
 """Hire maths for nested gear lists.
 
 No Frappe imports. Planned quantities and planned windows are inputs. Issue,
-partial return, extend, and damage are events. Effective on-hire is derived.
+partial return, extend, damage, missing, and found are events. Effective
+on-hire, logistics rollups, and warehouse pull sheets are derived.
 """
 
 from __future__ import annotations
@@ -13,7 +14,16 @@ EVENT_ISSUE = "Issue"
 EVENT_RETURN = "Partial Return"
 EVENT_EXTEND = "Extend"
 EVENT_DAMAGE = "Damage"
-EVENT_TYPES = (EVENT_ISSUE, EVENT_RETURN, EVENT_EXTEND, EVENT_DAMAGE)
+EVENT_MISSING = "Missing"
+EVENT_FOUND = "Found"
+EVENT_TYPES = (
+    EVENT_ISSUE,
+    EVENT_RETURN,
+    EVENT_EXTEND,
+    EVENT_DAMAGE,
+    EVENT_MISSING,
+    EVENT_FOUND,
+)
 
 STATUS_PLANNED = "Planned"
 STATUS_ISSUED = "Issued"
@@ -94,8 +104,25 @@ def damaged_qty(events) -> float:
     return sum_type(events, EVENT_DAMAGE)
 
 
+def missing_qty(events) -> float:
+    return sum_type(events, EVENT_MISSING)
+
+
+def found_qty(events) -> float:
+    return sum_type(events, EVENT_FOUND)
+
+
+def unresolved_missing_qty(events) -> float:
+    return max(0.0, qty(missing_qty(events) - found_qty(events)))
+
+
 def on_hire_qty(events) -> float:
     return qty(issued_qty(events) - returned_qty(events))
+
+
+def returnable_qty(events) -> float:
+    """Qty currently out on site that can still be returned or extended."""
+    return max(0.0, qty(on_hire_qty(events) - unresolved_missing_qty(events)))
 
 
 def effective_expected_in(line, events):
@@ -135,8 +162,11 @@ def validate_event(line, prior_events, new_event) -> dict:
     issued = issued_qty(line_events)
     returned = returned_qty(line_events)
     damaged = damaged_qty(line_events)
+    unresolved_missing = unresolved_missing_qty(line_events)
     planned = qty(line["qty"])
     on_hire = qty(issued - returned)
+    available_on_site = max(0.0, qty(on_hire - unresolved_missing))
+    is_consumable = bool(line.get("is_consumable"))
     extended_until = None
 
     if event_type == EVENT_ISSUE:
@@ -146,9 +176,12 @@ def validate_event(line, prior_events, new_event) -> dict:
                 f"planned {planned:g}, already issued {issued:g}"
             )
     elif event_type == EVENT_RETURN:
-        if qty(amount - on_hire) > 0:
+        if is_consumable:
+            raise DomainError(f"Cannot return consumable line {line['name']}")
+        if qty(amount - available_on_site) > 0:
             raise DomainError(
-                f"Cannot return {amount:g} of {line['name']}; on hire {on_hire:g}"
+                f"Cannot return {amount:g} of {line['name']}; "
+                f"returnable on hire {available_on_site:g}"
             )
     elif event_type == EVENT_DAMAGE:
         # Damage is an incident against issued gear. It does not take gear off hire.
@@ -156,12 +189,29 @@ def validate_event(line, prior_events, new_event) -> dict:
             raise DomainError(
                 f"Cannot record damage of {amount:g} on {line['name']}; only {issued:g} issued"
             )
-    elif event_type == EVENT_EXTEND:
-        if on_hire <= 0:
-            raise DomainError(f"{line['name']} has nothing on hire to extend")
-        if qty(amount - on_hire) > 0:
+    elif event_type == EVENT_MISSING:
+        if is_consumable:
+            raise DomainError(f"Cannot mark consumable line {line['name']} as missing")
+        if qty(amount - available_on_site) > 0:
             raise DomainError(
-                f"Cannot extend {amount:g} of {line['name']}; on hire {on_hire:g}"
+                f"Cannot mark {amount:g} missing on {line['name']}; "
+                f"only {available_on_site:g} unaccounted on hire"
+            )
+    elif event_type == EVENT_FOUND:
+        if qty(amount - unresolved_missing) > 0:
+            raise DomainError(
+                f"Cannot mark {amount:g} found on {line['name']}; "
+                f"only {unresolved_missing:g} currently missing"
+            )
+    elif event_type == EVENT_EXTEND:
+        if is_consumable:
+            raise DomainError(f"Cannot extend consumable line {line['name']}")
+        if available_on_site <= 0:
+            raise DomainError(f"{line['name']} has nothing on hire to extend")
+        if qty(amount - available_on_site) > 0:
+            raise DomainError(
+                f"Cannot extend {amount:g} of {line['name']}; "
+                f"returnable on hire {available_on_site:g}"
             )
         extended_until = parse_dt(new_event.get("extended_until"))
         if extended_until is None:
@@ -169,6 +219,8 @@ def validate_event(line, prior_events, new_event) -> dict:
         current = effective_expected_in(line, line_events)
         if current is not None and extended_until <= current:
             raise DomainError("extended_until must be later than the current expected return")
+
+    serial_numbers = (new_event.get("serial_numbers") or "").strip() or None
 
     return {
         "rental_line": line["name"],
@@ -182,29 +234,43 @@ def validate_event(line, prior_events, new_event) -> dict:
         "extended_until": extended_until,
         "batch_id": new_event.get("batch_id"),
         "scope": new_event.get("scope") or "Line",
+        "serial_numbers": serial_numbers,
     }
 
 
 def fulfilment_status(lines, events) -> str:
-    """Derived list status from the lines passed in (usually a subtree)."""
-    issued = 0.0
-    returned = 0.0
+    """Derived list status from the lines passed in (usually a subtree).
+
+    Consumables issued out are not expected back, so once all reusable items
+    have returned, the list reaches Returned.
+    """
+    total_issued = 0.0
+    reusable_issued = 0.0
+    reusable_returned = 0.0
     events_by_line: dict[str, list] = defaultdict(list)
     for event in events:
         if event.get("rental_line"):
             events_by_line[event["rental_line"]].append(event)
     for line in lines:
         line_events = events_by_line.get(line["name"], [])
-        issued += issued_qty(line_events)
-        returned += returned_qty(line_events)
-    issued = qty(issued)
-    returned = qty(returned)
-    on_hire = qty(issued - returned)
-    if issued <= 0:
+        line_issued = issued_qty(line_events)
+        total_issued += line_issued
+        if line.get("is_consumable"):
+            continue
+        reusable_issued += line_issued
+        reusable_returned += returned_qty(line_events)
+    total_issued = qty(total_issued)
+    reusable_issued = qty(reusable_issued)
+    reusable_returned = qty(reusable_returned)
+    if total_issued <= 0:
         return STATUS_PLANNED
-    if on_hire <= 0:
+    if reusable_issued <= 0:
+        # Only consumables were issued; nothing waits to come back.
         return STATUS_RETURNED
-    if returned > 0:
+    reusable_on_hire = qty(reusable_issued - reusable_returned)
+    if reusable_on_hire <= 0:
+        return STATUS_RETURNED
+    if reusable_returned > 0:
         return STATUS_PARTIAL
     return STATUS_ISSUED
 
@@ -238,6 +304,71 @@ def list_path(name: str, lists_by_name: dict) -> str:
     return " / ".join(reversed(parts))
 
 
+def rollup_logistics(gear_lists, lines, root: str | None = None) -> dict:
+    """Aggregate weight (kg), power (W), estimated 230V amps, and unit counts."""
+    if root is not None:
+        allowed = set(subtree_names(gear_lists, root))
+        scoped_lines = [line for line in lines if line["gear_list"] in allowed]
+    else:
+        scoped_lines = list(lines)
+
+    total_weight = 0.0
+    total_power = 0.0
+    total_units = 0.0
+    for line in scoped_lines:
+        amount = qty(line.get("qty"))
+        total_units += amount
+        total_weight += amount * float(line.get("unit_weight_kg") or 0)
+        total_power += amount * float(line.get("unit_power_watts") or 0)
+
+    total_weight = round(total_weight, 2)
+    total_power = round(total_power, 2)
+    return {
+        "line_count": len(scoped_lines),
+        "total_units": qty(total_units),
+        "total_weight_kg": total_weight,
+        "total_power_watts": total_power,
+        "estimated_amps_230v": round(total_power / 230.0, 2) if total_power > 0 else 0.0,
+    }
+
+
+def expand_kit(kit_items, multiplier: float, gear_list_meta: dict, include_optional: bool = False) -> list[dict]:
+    """Expand a Gear Kit into Rental Line payloads for one Gear List."""
+    scale = qty(multiplier)
+    if scale <= 0:
+        raise DomainError("Kit multiplier must be positive")
+    if not kit_items:
+        raise DomainError("Gear kit has no items")
+    payloads: list[dict] = []
+    for item in kit_items:
+        if item.get("is_optional") and not include_optional:
+            continue
+        item_qty = qty(item.get("qty"))
+        if item_qty <= 0:
+            raise DomainError(f"Kit item {item.get('item_code')} qty must be positive")
+        payloads.append(
+            {
+                "gear_list": gear_list_meta["name"],
+                "rental_project": gear_list_meta["rental_project"],
+                "item_code": item["item_code"],
+                "item_name": item.get("item_name"),
+                "qty": qty(item_qty * scale),
+                "warehouse": gear_list_meta.get("warehouse"),
+                "planned_out": gear_list_meta.get("planned_out"),
+                "planned_in": gear_list_meta.get("planned_in"),
+                "is_primary": bool(item.get("is_primary")),
+                "is_consumable": bool(item.get("is_consumable")),
+                "daily_rate": float(item.get("daily_rate") or 0),
+                "unit_weight_kg": float(item.get("unit_weight_kg") or 0),
+                "unit_power_watts": float(item.get("unit_power_watts") or 0),
+                "description": item.get("notes") or "",
+            }
+        )
+    if not payloads:
+        raise DomainError("No non-optional items found in gear kit")
+    return payloads
+
+
 def effective_rows(gear_lists, lines, events) -> list[dict]:
     """Read-only on-hire rows. One row per rental line."""
     events_by_line: dict[str, list] = defaultdict(list)
@@ -260,13 +391,19 @@ def effective_rows(gear_lists, lines, events) -> list[dict]:
                 "parent_gear_list": parent,
                 "parent_list_name": (parent_row or {}).get("list_name"),
                 "rental_line": line["name"],
+                "parent_rental_line": line.get("parent_rental_line"),
                 "item_code": line.get("item_code"),
                 "item_name": line.get("item_name"),
+                "is_consumable": int(bool(line.get("is_consumable"))),
                 "planned_qty": qty(line["qty"]),
                 "issued_qty": issued_qty(line_events),
                 "returned_qty": returned_qty(line_events),
                 "damaged_qty": damaged_qty(line_events),
+                "missing_qty": unresolved_missing_qty(line_events),
                 "on_hire_qty": on_hire_qty(line_events),
+                "unit_weight_kg": float(line.get("unit_weight_kg") or 0),
+                "unit_power_watts": float(line.get("unit_power_watts") or 0),
+                "line_total": round(float(line.get("line_total") or 0), 2),
                 "planned_out": parse_dt(line.get("planned_out")),
                 "planned_in": parse_dt(line.get("planned_in")),
                 "effective_expected_in": effective_expected_in(line, line_events),
@@ -274,4 +411,58 @@ def effective_rows(gear_lists, lines, events) -> list[dict]:
             }
         )
     rows.sort(key=lambda row: (row["list_path"], row.get("item_code") or ""))
+    return rows
+
+
+def pull_sheet_rows(
+    gear_lists,
+    lines,
+    events,
+    stock_by_item: dict[str, float] | None = None,
+    outstanding_only: bool = False,
+) -> list[dict]:
+    """Warehouse pick list rows sorted by list path and item code."""
+    stock_map = stock_by_item or {}
+    events_by_line: dict[str, list] = defaultdict(list)
+    for event in events:
+        if event.get("rental_line"):
+            events_by_line[event["rental_line"]].append(event)
+    lists_by_name = {row["name"]: row for row in gear_lists}
+    rows = []
+    for line in lines:
+        line_events = events_by_line.get(line["name"], [])
+        planned = qty(line.get("qty"))
+        issued = issued_qty(line_events)
+        to_pull = max(0.0, qty(planned - issued))
+        if outstanding_only and to_pull <= 0:
+            continue
+        gear = lists_by_name.get(line["gear_list"], {})
+        item_code = line.get("item_code") or ""
+        unit_weight = float(line.get("unit_weight_kg") or 0)
+        unit_power = float(line.get("unit_power_watts") or 0)
+        rows.append(
+            {
+                "list_path": list_path(line["gear_list"], lists_by_name),
+                "gear_list": line["gear_list"],
+                "gear_list_name": gear.get("list_name") or line["gear_list"],
+                "list_type": gear.get("list_type") or "",
+                "prep_status": gear.get("prep_status") or "",
+                "vehicle_ref": gear.get("vehicle_ref") or "",
+                "rental_line": line["name"],
+                "parent_rental_line": line.get("parent_rental_line"),
+                "item_code": item_code,
+                "item_name": line.get("item_name"),
+                "is_consumable": int(bool(line.get("is_consumable"))),
+                "planned_qty": planned,
+                "issued_qty": issued,
+                "to_pull_qty": to_pull,
+                "warehouse": line.get("warehouse") or gear.get("warehouse") or "",
+                "warehouse_stock_qty": qty(stock_map.get(item_code, 0.0)),
+                "serial_no": (line.get("serial_no") or "").strip(),
+                "total_weight_kg": round(planned * unit_weight, 2),
+                "total_power_watts": round(planned * unit_power, 2),
+                "planned_out": parse_dt(line.get("planned_out")),
+            }
+        )
+    rows.sort(key=lambda row: (row["list_path"], row.get("parent_rental_line") or "", row["item_code"]))
     return rows
