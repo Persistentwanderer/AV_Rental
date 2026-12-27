@@ -43,7 +43,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Category",
-   "options": "Lighting\nAudio\nVideo\nPower & Distro\nRigging\nStaging\nComms"
+   "options": "Camera\nDrones\nGrip\nLighting\nAudio\nVideo\nPower & Distro\nRigging\nStaging\nComms\nCatering\nLocation"
   },
   {
    "fieldname": "column_break_meta",

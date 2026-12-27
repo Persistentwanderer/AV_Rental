@@ -1,0 +1,660 @@
+1st AC,1. Kameraassistent (1st AC)
+1st Held,1. Option
+1st Hold,1. Option
+2nd Hold,2. Option
+3-Day Week,3-Tage-Woche
+ATA Carnet / Customs Manifest,Carnet ATA / Zollmanifest
+ATA Carnet Manifest,Carnet-ATA-Manifest
+ATA Carnet — {0},Carnet ATA — {0}
+AV Rental Barcode,AV-Rental-Barcode
+AV Rental Classification,AV-Rental-Klassifizierung
+Accounts Payable,Kreditorenbuchhaltung
+Action completed,Aktion abgeschlossen
+Active,Aktiv
+Active (Confirmed / In Progress),Aktiv (Bestätigt / In Arbeit)
+Active Holds,Aktive Optionen
+Active Rental Holds,Aktive Mietoptionen
+Add,Hinzufügen
+Add Gear Kit,Ausrüstungskit hinzufügen
+Add at least one Supported Gear Item Type first.,Fügen Sie zuerst mindestens einen unterstützten Ausrüstungstyp hinzu.
+Add at least one equipment item first.,Fügen Sie zuerst mindestens einen Ausrüstungsartikel hinzu.
+After Holds,Nach Optionen
+All Projects,Alle Projekte
+All Team Projects,Alle Teamprojekte
+"All compliance, insurance, deposit, payload, and safety checks passed.","Alle Compliance-, Versicherungs-, Kautions-, Nutzlast- und Sicherheitsprüfungen bestanden."
+Assemble Frankenstein Kit,Frankenstein-Kit zusammenbauen
+Assembled Frankenstein unit {0},Frankenstein-Einheit {0} zusammengebaut
+Assigned Person,Zugewiesene Person
+Assigned Projects,Zugewiesene Projekte
+Assigned Workshop Tech,Zugewiesener Werkstatttechniker
+Atmospherics & FX,Atmosphäre & FX
+Atomize Sub-Components,Unterkomponenten atomisieren
+"Atomized: {0} created, {1} linked","Atomisiert: {0} erstellt, {1} verknüpft"
+Audio,Audio
+Avail / Owned,Verfügbar / Bestand
+Avail After Holds,Verfügbar nach Optionen
+Available,Verfügbar
+Avg Utilization %,Ø Auslastung %
+Awaiting Parts,Wartet auf Ersatzteile
+BLOCK:,SPERRE:
+Barcode Labels — {0},Barcode-Etiketten — {0}
+Batch,Stapel
+Batch Reason,Stapelgrund
+Billable to Customer,Dem Kunden berechenbar
+Billable to customer,Dem Kunden berechenbar
+Block Dispatch on Compliance Fail,Versand bei Compliance-Verstoß sperren
+Book Temporary Hold — {0},Temporäre Option buchen — {0}
+Brand,Marke
+Buy-More Candidates,Kaufkandidaten
+COI Coverage Limit,COI-Deckungslimit
+COI Expiry Date,COI-Ablaufdatum
+COI Insurer,COI-Versicherer
+COI Policy Number,COI-Policennummer
+COI:,COI:
+Camera,Kamera
+Camera Bodies,Kameragehäuse
+Camera Control & FIZ,Kamerasteuerung & FIZ
+Camera Media & Power,Kameramedien & Strom
+Camera QR / Barcode Scan,Kamera-QR-/Barcode-Scan
+Camera Rigging & Cages,Kamera-Rigging & Cages
+Camera Support & Movement,Kamerasupport & Bewegung
+Camera scanner unavailable in this browser; use the USB/manual scan input.,Kamerascanner in diesem Browser nicht verfügbar; nutzen Sie USB-Scanner oder manuelle Eingabe.
+Cancelled,Storniert
+Case / Rack,Case / Rack
+Category,Kategorie
+Catering,Catering
+Catering & Craft Services,Catering & Set-Verpflegung
+Challenge & Conversion,Challenge & Umwandlung
+Challenge 1st Hold,1. Option anfechten
+Challenge Hold,Option anfechten
+Challenge Window (Hours),Challenge-Frist (Stunden)
+Challenged,Angefochten
+Challenged At,Angefochten am
+Challenged By,Angefochten von
+Challenger Customer,Anfechtender Kunde
+Charge Days,Abrechnungstage
+Check Availability & Conflicts,Verfügbarkeit & Konflikte prüfen
+Check in remaining returnable gear on this list and its children,Verbleibende rückgabepflichtige Ausrüstung dieser Liste und Unterlisten einchecken
+Choose a Rental Project,Mietprojekt auswählen
+Choose both From and To datetimes,Start- und Endzeitpunkt auswählen
+Cinema Lenses,Kinoobjektive
+Client Contact,Kundenkontakt
+Client Contacts (Per Project),Kundenkontakte (pro Projekt)
+Client PO,Kundenbestellnr.
+Client PO / Ref,Kunden-PO / Ref.
+Client PO / Reference #,Kunden-PO / Referenz-Nr.
+Closed,Geschlossen
+Collected Cash,Eingenommen
+Color Temp / T-Stop / ISO,Farbtemp. / T-Blende / ISO
+Commercial,Kommerziell
+Commercial & Logistics Rollups,Kommerzielle & Logistik-Summen
+Commercial Defaults,Kommerzielle Standardwerte
+Commit Scan Batch,Scan-Stapel buchen
+Committed,Gebucht
+Committed {0} scanned item(s),{0} gescannte(r) Artikel gebucht
+Comms,Kommunikation
+Companion Item Type,Zugehöriger Artikeltyp
+Companions,Begleitzubehör
+Company,Unternehmen
+Compliance,Compliance
+Compliance & Safety Check,Compliance- & Sicherheitsprüfung
+Compliance Check Failed,Compliance-Prüfung fehlgeschlagen
+Compliance Check Passed,Compliance-Prüfung bestanden
+Component Barcode,Komponenten-Barcode
+Component Role,Komponentenrolle
+Component Role Code,Komponenten-Rollencode
+Component Serial,Komponenten-Seriennr.
+Components,Komponenten
+Components returned to home units,Komponenten an Stammeinheiten zurückgegeben
+Composite Sub-Assembly Unit,Zusammengesetzte Einheit
+Condition,Zustand
+Condition / Handoff Notes,Zustands- / Übergabenotizen
+Confirm,Bestätigen
+Confirmed,Bestätigt
+Confirmed Rental Project {0},Mietprojekt {0} bestätigt
+Conflict Check — Recommendation: {0},Konfliktprüfung — Empfehlung: {0}
+Consumable,Verbrauchsmaterial
+Consumable by Default,Standardmäßig Verbrauchsmaterial
+Consumables,Verbrauchsmaterial
+Contact,Kontakt
+Contact Name,Kontaktname
+Contact Phone,Telefonnummer
+Convert,Umwandeln
+Convert Hold to Confirmed Booking,Option in bestätigte Buchung umwandeln
+Convert to Rental Project,In Mietprojekt umwandeln
+Converted,Umgewandelt
+Converted Project,Umgewandeltes Projekt
+Converted Rental Project,Umgewandeltes Mietprojekt
+Costs,Kosten
+Country,Land
+Create,Erstellen
+Create ERPNext Item,ERPNext-Artikel erstellen
+Create Gear Kit,Ausrüstungskit erstellen
+Create Hold,Option erstellen
+Create Item from {0} Template,Artikel aus Vorlage {0} erstellen
+Create Material Transfer,Umlagerung erstellen
+Create Purchase Order,Bestellung erstellen
+Create Quotation,Angebot erstellen
+Create Sales Invoice,Ausgangsrechnung erstellen
+Create Stock Transfer,Bestandstransfer erstellen
+Created Item {0},Artikel {0} erstellt
+Critical,Kritisch
+Currency,Währung
+Currency:,Währung:
+Current,Aktuell
+Custom Item Code (optional),Eigener Artikelcode (optional)
+Customer,Kunde
+Customer:,Kunde:
+DIT,DIT
+"DIT, Timecode & Comms","DIT, Timecode & Intercom"
+Daily Rate,Tagessatz
+Damage,Schaden
+Damage Waiver (%),Schadensverzicht (%)
+Damaged,Beschädigt
+Days Overdue,Tage überfällig
+Declared Value,Deklarierter Wert
+Default Daily Rate,Standard-Tagessatz
+Default Item Group,Standard-Artikelgruppe
+Default Mount,Standard-Anschluss
+Default Power (W),Standard-Leistung (W)
+Default Replacement Value,Standard-Wiederbeschaffungswert
+Default Weight (kg),Standard-Gewicht (kg)
+Department,Abteilung
+Department / Category,Abteilung / Kategorie
+Deposit Status,Kautionsstatus
+Deposit:,Kaution:
+Description,Beschreibung
+Dimensions (cm),Abmessungen (cm)
+Director of Photography,Kameramann / DoP
+Discount %,Rabatt %
+Dispatch outstanding gear on this list and its children,Offene Ausrüstung dieser Liste und Unterlisten ausgeben
+Donor / Quarantined,Spender / Quarantäne
+Donor(s),Spender
+Draft,Entwurf
+Draft PO {0} created,Bestellentwurf {0} erstellt
+Draft Quotation {0} created,Angebotsentwurf {0} erstellt
+Draft Sales Invoice {0} created,Rechnungsentwurf {0} erstellt
+Drone Airworthiness,Drohnen-Lufttüchtigkeit
+Drones,Drohnen
+Drones & Aerial Systems,Drohnen & Luftbildsysteme
+Due Soon,Bald fällig
+Effective Expected In,Effektive Rückgabe
+Effective On Hire,Effektiv vermietet
+Effective on hire,Effektiv vermietet
+Email,E-Mail
+Equipment Availability,Ausrüstungsverfügbarkeit
+Est. Hire Total,Gesch. Mietbetrag
+Estimated Cost,Geschätzte Kosten
+Estimated Hire Total,Geschätzte Mietsumme
+Estimated Repair Cost,Geschätzte Reparaturkosten
+Event Type,Ereignistyp
+Expected Return,Erwartete Rückgabe
+Expected Revenue,Erwarteter Umsatz
+Expired,Abgelaufen
+Expires At,Läuft ab am
+Extend,Verlängern
+Extend Expiry,Ablauf verlängern
+Extend Hold Expiry,Optionsablauf verlängern
+Extend gear list,Ausrüstungsliste verlängern
+Extend line,Position verlängern
+Extend list,Liste verlängern
+Extended Until,Verlängert bis
+Extended until,Verlängert bis
+Failed,Fehlgeschlagen
+Faulty,Defekt
+Find Frankenstein Candidates,Frankenstein-Kandidaten suchen
+Find Substitutes (Same Type),Ersatzartikel suchen (gleicher Typ)
+Fleet Utilization & ROI,Flottenauslastung & ROI
+Fleet Utilization and ROI,Flottenauslastung und ROI
+Fleet Value,Flottenwert
+Fleet availability,Flottenverfügbarkeit
+Found,Wiedergefunden
+Frankenstein Kit,Frankenstein-Kit
+Frankenstein Kit Provenance,Frankenstein-Kit-Herkunft
+Frankenstein Note,Frankenstein-Notiz
+Frankenstein Provenance,Frankenstein-Herkunft
+Frankenstein Rescue Found ({0} recoverable unit(s)),Frankenstein-Rettung gefunden ({0} Einheit(en) nutzbar)
+From,Von
+From Date,Startdatum
+Gaffer,Oberbeleuchter / Gaffer
+Gear,Ausrüstung
+Gear Brand Supported Type,Unterstützter Markentyp
+Gear Brand Template,Markenvorlage
+Gear Category,Ausrüstungskategorie
+Gear Item Type,Ausrüstungstyp
+Gear Kit,Ausrüstungskit
+Gear Kit Item,Kit-Artikel
+Gear Kit {0} ready,Ausrüstungskit {0} bereit
+Gear List,Ausrüstungsliste
+Gear Maintenance Ticket,Wartungsticket
+Gear Product Assembly,Produktbaugruppe
+Gear Product Companion,Produktzubehör
+Gear Product Reference,Produktreferenz
+Gear lists,Ausrüstungslisten
+General QC,Allgemeine QS
+Grip,Grip / Bühne
+Grip & Support,Grip & Support
+Handoff Signed At,Übergabe signiert am
+Handoff Signed By,Übergabe signiert von
+Hard Avail,Fest verfügbar
+Held,Gehalten
+Held (1st Hold),Gehalten (1. Option)
+Held (1st Holds),Gehalten (1. Optionen)
+Held Equipment,Reserviertes Equipment
+Hire,Miete
+Hire Revenue,Mietumsatz
+Hire Window & Expiry,Mietzeitraum & Ablauf
+Hire event recorded,Mietereignis erfasst
+Hired Unit-Days,Vermietete Einheitstage
+Hold,Option
+Hold Duration (Hours),Optionsdauer (Stunden)
+Hold End,Optionsende
+Hold Priority,Optionspriorität
+Hold Start,Optionsstart
+Hold Title,Optionstitel
+Home Unit,Stammeinheit
+Host Unit,Zieleinheit
+Hours Left,Verbleibende Stunden
+In Prep,In Vorbereitung
+In Progress,In Arbeit
+In Repair,In Reparatur
+In Stock,Auf Lager
+Include 1st Holds,1. Optionen einbeziehen
+Include Draft Projects,Entwurfsprojekte einbeziehen
+Include optional items,Optionale Artikel einbeziehen
+Included Gear & Accessories,Enthaltene Ausrüstung & Zubehör
+Incomplete,Unvollständig
+Initial Gear List Name,Name der Startliste
+Inspection Interval (Days),Prüfintervall (Tage)
+Inspection Passed,Prüfung bestanden
+Inspection Status,Prüfstatus
+Inspection Type,Prüfart
+Inspector Notes,Prüfernotizen
+"Insurance, Compliance & Deposit","Versicherung, Compliance & Kaution"
+Internal Component Item,Interner Komponentenartikel
+Internal Composite Sub-Assembly (Hidden on Gear Lists),Interne Unterbaugruppe (in Listen ausgeblendet)
+Internal Sub-Component (Hidden from Sales),Interne Unterkomponente (nicht verkaufbar)
+Internal Sub-Components,Interne Unterkomponenten
+Internal Sub-Components (Hidden on Gear Lists unless Frankenstein),Interne Unterkomponenten (ausgeblendet außer Frankenstein)
+Invoiced,Fakturiert
+Is Composite Sub-Assembly Unit,Ist zusammengesetzte Einheit
+Is Consumable,Ist Verbrauchsmaterial
+Is Frankenstein Kit,Ist Frankenstein-Kit
+Is Group,Ist Gruppe
+Issue,Ausgabe
+Issue Challenge,Anfechtung auslösen
+Issue Description,Problembeschreibung
+Issue Type,Problemtyp
+Issue gear list,Ausrüstungsliste ausgeben
+Issue outstanding,Offenes ausgeben
+Issued,Ausgegeben
+Item,Artikel
+Item Name,Artikelname
+Items,Artikel
+Items in Shortage,Artikel mit Engpass
+Key Grip,Oberbühnenmeister / Key Grip
+Key Specs Summary,Kurzspezifikationen
+Kit Code,Kit-Code
+Kit Name,Kit-Name
+Kit Qty,Kit-Menge
+Kit Source,Quell-Kit
+Last 30 Days,Letzte 30 Tage
+Last 90 Days,Letzte 90 Tage
+Last Inspection Date,Letzte Prüfung
+Lens Collimation,Objektiv-Kollimation
+Lighting,Beleuchtung
+Lighting Control & Modifiers,Lichtsteuerung & Lichtformer
+Line,Position
+Line Count,Anzahl Positionen
+Line Producer,Produktionsleiter / Line Producer
+Line Total,Positionsbetrag
+Linear Daily,Linear täglich
+Linked ERPNext Item,Verknüpfter ERPNext-Artikel
+Linked Item {0},Verknüpfter Artikel {0}
+List Barcode,Listen-Barcode
+List Name,Listenname
+List Path,Listenpfad
+List Status,Listenstatus
+List Type,Listentyp
+Load In,Einladen / Aufbau
+Load Out,Ausladen / Abbau
+Loaded,Verladen
+Location,Location
+Location & Production Support,Location- & Produktionssupport
+Maintenance Ticket,Wartungsticket
+Major,Schwerwiegend
+Manual / Support URL,Handbuch- / Support-URL
+Manufacturer Part No (MPN),Herstellernummer (MPN)
+Manufacturer Photo Source URL,Quelle Herstellerfoto-URL
+Mark Missing Gear as Found,Fehlende Ausrüstung als gefunden markieren
+Mark Resolved & Release Quarantine,Als gelöst markieren & Quarantäne aufheben
+Matte Boxes & Filtration,Matte Boxes & Filter
+Max Height (cm),Max. Höhe (cm)
+Max Payload (kg),Max. Traglast (kg)
+Max Vehicle / Case Payload (kg),Max. Fahrzeug-/Case-Nutzlast (kg)
+Minor,Gering
+Missing,Fehlend
+Missing & Overdue Gear,Fehlende & überfällige Ausrüstung
+Missing Only,Nur fehlende
+Missing Qty,Fehlmenge
+Missing Units Only,Nur fehlende Einheiten
+Missing and Overdue Gear,Fehlende und überfällige Ausrüstung
+Model Name,Modellname
+Mount / Spigot Standard,Anschluss- / Zapfenstandard
+My Assigned Projects,Meine zugewiesenen Projekte
+My Cashflows,Meine Cashflows
+My Projects,Meine Projekte
+Name,Name
+Needed From,Benötigt ab
+Needed Until,Benötigt bis
+Net Cashflow,Netto-Cashflow
+Net Fleet,Netto-Flotte
+New Expiry Datetime,Neues Ablaufdatum/-zeit
+Next Due In (Days),Nächste Prüfung in (Tagen)
+Next Inspection Due,Nächste Prüfung fällig
+No Frankenstein Recovery Available,Keine Frankenstein-Rettung verfügbar
+No scans recorded yet.,Noch keine Scans erfasst.
+No substitute items found with Gear Item Type {0}.,Keine Ersatzartikel vom Typ {0} gefunden.
+Not Required,Nicht erforderlich
+Notes,Notizen
+Official Product / Spec URL,Offizielle Produkt- / Datenblatt-URL
+Official Spec URL,Offizielle Spezifikations-URL
+On Hire,Vermietet
+On Hire Qty,Vermietete Menge
+Open,Offen
+Open ERPNext Item,ERPNext-Artikel öffnen
+Open Rental Project,Mietprojekt öffnen
+Open Repair Tickets,Offene Reparaturtickets
+Open Spec Sheet,Datenblatt öffnen
+Open Tickets,Offene Tickets
+Open Workshop Tickets,Offene Werkstatt-Tickets
+Open quarantine maintenance ticket,Quarantäne-Wartungsticket öffnen
+Operational,Einsatzbereit
+Optional,Optional
+Origin,Herkunft
+Other,Sonstiges
+Outstanding to Pull Only,Nur noch zu kommissionieren
+Overdue,Überfällig
+Overdue Lines,Überfällige Positionen
+Overdue Only,Nur überfällige
+Overlapping 1st Holds,Überlappende 1. Optionen
+Overlapping Projects,Überlappende Projekte
+Overweight Warning,Übergewichtswarnung
+Owned Fleet,Eigene Flotte
+Owned Qty,Bestandsmenge
+PAT Electrical,Elektroprüfung (DGUV/PAT)
+Package,Paket
+Parent Gear List,Übergeordnete Liste
+Parent List,Übergeordnete Liste
+Parent Product Reference,Übergeordnete Produktreferenz
+Parent Rental Line,Übergeordnete Mietposition
+Partial,Teilweise
+Partial Return,Teilrückgabe
+Partial return,Teilrückgabe
+Partially Returned,Teilweise zurückgegeben
+Payback (mo),Amortisation (Mon.)
+Payload Checks:,Nutzlastprüfungen:
+Peak At,Spitze am
+Peak Committed,Spitzenauslastung
+Pending,Ausstehend
+Phone,Telefon
+Photo Status,Fotostatus
+Place Temporary Hold,Temporäre Option buchen
+Planned,Geplant
+Planned End,Geplantes Ende
+Planned End To,Geplantes Ende bis
+Planned In,Geplante Rückgabe
+Planned Out,Geplante Ausgabe
+Planned Qty,Geplante Menge
+Planned Start,Geplanter Start
+Planned Start From,Geplanter Start ab
+Planned Window,Geplanter Zeitraum
+Planned Window & Rules,Geplanter Zeitraum & Regeln
+Popup blocked — allow popups to print barcode labels.,"Popup blockiert — Popups erlauben, um Barcode-Etiketten zu drucken."
+Popup blocked — allow popups to print the ATA Carnet manifest.,"Popup blockiert — Popups erlauben, um das Carnet-ATA-Manifest zu drucken."
+Power & Distribution,Strom & Verteilung
+Power & Distro,Strom / Distro
+Power (W),Leistung (W)
+Power Draw (W),Leistungsaufnahme (W)
+Prep Buffer (Hours),Vorbereitungspuffer (Std.)
+Prep Status,Vorbereitungsstatus
+Prepped,Vorbereitet
+Pressure Vessel,Druckbehälter
+Pricing,Preisgestaltung
+Pricing Profile,Preisprofil
+Primary,Primär
+Primary Category,Hauptkategorie
+Primary Client Contact,Hauptkontakt Kunde
+Primary Client Email,Haupt-E-Mail Kunde
+Primary Client Phone,Haupttelefon Kunde
+Print Barcode Labels,Barcode-Etiketten drucken
+Print Labels,Etiketten drucken
+Print Manifest,Manifest drucken
+Print Unit & Component Barcodes,Einheiten- & Komponenten-Barcodes drucken
+Priority,Priorität
+Producer,Produzent
+Product Code (SKU),Produktcode (SKU)
+Product Name,Produktname
+Product Photo,Produktfoto
+Product Reference,Produktreferenz
+Production / Job Ref,Produktions- / Auftragsref.
+Production Contact,Produktionskontakt
+Production Coordinator,Produktionskoordinator
+Production Manager,Produktionsleiter
+Production Role,Produktionsrolle
+Project,Projekt
+Project Cashflow,Projekt-Cashflow
+Project Client Contact,Projekt-Kundenkontakt
+Project Client Contacts,Projekt-Kundenkontakte
+Project Management by Person,Projektverwaltung nach Person
+Project Status,Projektstatus
+Project Title,Projekttitel
+Project:,Projekt:
+Projected Margin,Geplante Marge
+Projects,Projekte
+Projects w/ Missing or Overdue,Projekte mit Fehl-/Verzug
+Pull sheet,Packliste
+Purchase Order,Bestellung
+Qty,Menge
+Qty Found,Gefundene Menge
+Quantity,Menge
+Quarantined,In Quarantäne
+Quarantined/incomplete units ({0}) do not form a complete set of critical components.,Quarantäne-/unvollständige Einheiten ({0}) ergeben keinen vollständigen Satz kritischer Komponenten.
+Quick Mark Found,Schnell als gefunden markieren
+Quick Views,Schnellansichten
+Quotation,Angebot
+ROI %,ROI %
+Rate,Preis
+Ready,Einsatzbereit
+Reason,Grund
+Receivables Due,Offene Forderungen
+Received,Erhalten
+Recommendation,Empfehlung
+Recommended / Required Companions,Empfohlenes / benötigtes Zubehör
+Record Found,Wiedergefunden erfassen
+Record Handoff Sign-Off,Übergabesignatur erfassen
+Record Safety Inspection,Sicherheitsprüfung erfassen
+Record Safety Inspection / PAT Test,Sicherheitsprüfung / PAT erfassen
+Record damage,Schaden erfassen
+Record found,Wiedergefunden erfassen
+Record missing,Fehlend erfassen
+Recorded Found event,Ereignis „Wiedergefunden“ erfasst
+Recovery Notes,Fundnotizen
+Ref,Ref.
+Refresh totals,Summen aktualisieren
+Refunded,Erstattet
+Release,Freigeben
+Release Hold,Option freigeben
+Release Hold Back to Fleet,Option in Flotte freigeben
+Release Reason,Freigabegrund
+Released,Freigegeben
+Rental Event,Mietereignis
+Rental Hold,Mietoption
+Rental Hold Item,Mietoptions-Artikel
+Rental Hold {0} placed,Mietoption {0} erstellt
+Rental Line,Mietposition
+Rental Project,Mietprojekt
+Rental Unit,Mieteinheit
+Rental Unit Component,Einheitenkomponente
+Repair Cost,Reparaturkosten
+Replacement Value,Wiederbeschaffungswert
+Replacement Value at Risk,Gefährdeter Wiederbeschaffungswert
+Replacement at Risk,Gefährdeter Wert
+Reported On,Gemeldet am
+Reports,Berichte
+Req,Anf.
+Requested,Angefragt
+Required,Erforderlich
+Resolution Notes,Lösungsnotizen
+Resolved,Gelöst
+Resolved On,Gelöst am
+Restore to Home Units,An Stammeinheiten zurückführen
+Retired,Ausgemustert
+Return all borrowed sub-components on {0} back to their home units?,Alle ausgeliehenen Unterkomponenten von {0} an ihre Stammeinheiten zurückgeben?
+Return gear list,Ausrüstungsliste zurückgeben
+Return remaining,Rest zurückgeben
+Returned,Zurückgegeben
+Returned to Supplier,An Lieferant zurückgegeben
+Rigging,Rigging
+Role Code,Rollencode
+Role Filter,Rollenfilter
+Room / Zone,Raum / Zone
+SKU,SKU
+SKU Prefix,SKU-Präfix
+Safety Inspection / PAT & Calibration,Sicherheitsprüfung / PAT & Kalibrierung
+Safety Inspection {0},Sicherheitsprüfung {0}
+Safety inspection recorded,Sicherheitsprüfung erfasst
+Sales / Account Manager,Vertrieb / Kundenbetreuer
+Sales / Account Mgr,Vertrieb / Account Mgr
+Sales Invoice,Ausgangsrechnung
+Salesperson,Vertriebsmitarbeiter
+Save,Speichern
+Scan Action,Scan-Aktion
+Scan Barcode / Serial / Item (USB Scanner or Enter),Barcode / Serie / Artikel scannen (USB oder Enter)
+Scan Checkout / Check-In,Scan Ausgabe / Rückgabe
+Scan Checkout / Check-In — {0},Scan Ausgabe / Rückgabe — {0}
+Scan at least one item before committing.,Scannen Sie mindestens einen Artikel vor dem Buchen.
+Scan failed,Scan fehlgeschlagen
+Scanned {0},Gescannt: {0}
+Scanner batch on {0},Scanner-Stapel auf {0}
+Scope,Umfang
+Security Deposit Received,Erhaltene Kaution
+Security Deposit Required,Erforderliche Kaution
+Sensor / Output / Key Metric,Sensor / Output / Kennzahl
+Serial / Component,Serie / Komponente
+Serial No,Seriennummer
+Serial No(s),Seriennummer(n)
+Serial Nos,Seriennummern
+Serial Nos (optional),Seriennummern (optional)
+Serial Numbers,Seriennummern
+Serialized,Serialisiert
+Serials,Seriennr.
+Series,Nummernkreis
+Severity,Schweregrad
+Shortage,Engpass
+Shortages Only,Nur Engpässe
+Show,Show / Veranstaltung
+Show All,Alle anzeigen
+Show End,Show-Ende
+Show Start,Show-Start
+Sign Off,Abzeichnen
+Signed By (Driver / Client / Tech),Signiert von (Fahrer / Kunde / Techniker)
+Site Contact,Ansprechpartner vor Ort
+Site Phone,Telefon vor Ort
+Sound Mixer,Tonmeister
+Source & Dates,Quelle & Daten
+Specific Product Ref (optional),Spezifische Produktref. (optional)
+Staging,Bühnenbau / Staging
+Status,Status
+Status / Frankenstein,Status / Frankenstein
+Sub Hire Order,Zumietauftrag
+Sub-Hire + Repairs,Zumiete + Reparaturen
+Sub-Hire Cost,Zumietkosten
+Sub-Hire Spend,Zumietausgaben
+Sub-Hire Supply,Zumiet-Zugang
+Sub-Hired Gear,Zugemietete Ausrüstung
+Sub-Hires,Zumieten
+Subcategory,Unterkategorie
+Subject,Betreff
+Substitutes for {0},Ersatzartikel für {0}
+Supplier,Lieferant
+Supplier Daily Rate,Lieferanten-Tagessatz
+Supported Gear Item Types,Unterstützte Ausrüstungstypen
+Supported Types,Unterstützte Typen
+TODO - Missing Manufacturer Photo,OFFEN - Herstellerfoto fehlt
+Target Warehouse,Ziellager
+Team Ownership & Project Client References,Teamverantwortung & Kundenreferenzen
+Team Workload,Teamauslastung
+Technical Specifications,Technische Daten
+Title,Titel
+To,Bis
+To Date,Enddatum
+To Pull,Zu kommissionieren
+Total Hire Revenue,Gesamter Mietumsatz
+Total Owned Fleet,Gesamte Eigenflotte
+Total Power (W),Gesamtleistung (W)
+Total Weight (kg),Gesamtgewicht (kg)
+Totals:,Summen:
+Truck,LKW / Truck
+Turnaround Buffer (Hours),Turnaround-Puffer (Std.)
+Type,Typ
+Type Code,Typcode
+Type Name,Typname
+Typical Daily Rate,Typischer Tagessatz
+Typical Models,Typische Modelle
+Typical Power (W),Typische Leistung (W)
+Typical Replacement Value,Typischer Wiederbeschaffungswert
+Typical Weight (kg),Typisches Gewicht (kg)
+UOM,Einheit
+Unassigned,Nicht zugewiesen
+Underutilized,Unterausgelastet
+Unit Barcode,Einheiten-Barcode
+Unit Barcodes — {0},Einheiten-Barcodes — {0}
+Unit Code,Einheitencode
+Unit Inspections:,Einheitenprüfungen:
+Unit Power (W),Leistung / Einheit (W)
+Unit Replacement Value,Wiederbeschaffung / Einheit
+Unit Weight (kg),Gewicht / Einheit (kg)
+Units Still Missing,Noch fehlende Einheiten
+Unpaid,Unbezahlt
+Unscheduled,Nicht geplant
+Update Expiry,Ablauf aktualisieren
+Utilization %,Auslastung %
+Vehicle / Flightcase Ref,Fahrzeug- / Case-Ref.
+Vehicle / Ref,Fahrzeug / Ref.
+Venue & Production Schedule,Veranstaltungsort & Zeitplan
+Venue / Studio,Location / Studio
+Venue Address,Adresse des Ortes
+Venue Name,Name des Ortes
+Venue:,Ort:
+Verdict,Ergebnis
+Verified Manufacturer Photo,Geprüftes Herstellerfoto
+Video,Video
+Video & Monitoring,Video & Monitoring
+View Brand Items,Markenartikel anzeigen
+View Brand Templates,Markenvorlagen anzeigen
+View Matching Items,Passende Artikel anzeigen
+View Product References,Produktreferenzen anzeigen
+View Same-Type Products,Produkte gleichen Typs anzeigen
+Viewfinders & Eyepieces,Sucher & Okulare
+Voltage / Power Input,Spannung / Stromeingang
+WARN:,WARNUNG:
+Warehouse,Lager
+Warehouse / Prep Lead,Lager- / Vorbereitungsleiter
+Warehouse Lead,Lagerleiter
+Warehouse Pull Sheet,Lager-Packliste
+Warehouse pull sheet,Packliste
+Website,Webseite
+Weekend Single,Wochenendtarif
+Weight (kg),Gewicht (kg)
+"Weight, power, and hire totals updated","Gewichts-, Leistungs- und Mietsummen aktualisiert"
+What changed,Änderung
+When,Wann
+Who,Wer
+Window:,Zeitraum:
+Works with USB/Bluetooth keyboard-wedge scanners or click Camera Scan below.,Funktioniert mit USB-/Bluetooth-Scannern oder Kamera-Scan unten.
+Workshop / Service Tech,Werkstatt- / Servicetechniker
+Workshop Tech,Werkstatttechniker
+Written Off,Abgeschrieben
+"e.g. LS 600d Pro, 087NW Wind-Up, Titan Tube FP1","z. B. LS 600d Pro, 087NW Wind-Up, Titan Tube FP1"
+"{0} lines, {1} units, {2} kg, {3} {4}","{0} Positionen, {1} Einheiten, {2} kg, {3} {4}"

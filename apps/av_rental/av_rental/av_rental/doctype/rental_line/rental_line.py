@@ -33,22 +33,53 @@ class RentalLine(Document):
         if not self.warehouse:
             self.warehouse = gear.warehouse
         if self.item_code:
-            item = frappe.db.get_value(
-                "Item",
-                self.item_code,
-                ["item_name", "stock_uom", "standard_rate", "valuation_rate", "weight_per_unit"],
-                as_dict=True,
-            )
+            item_meta = frappe.get_meta("Item")
+            item_fields = ["item_name", "stock_uom", "standard_rate", "valuation_rate", "weight_per_unit", "brand"]
+            if item_meta.has_field("av_gear_item_type"):
+                item_fields.append("av_gear_item_type")
+            if item_meta.has_field("av_power_watts"):
+                item_fields.append("av_power_watts")
+            item = frappe.db.get_value("Item", self.item_code, item_fields, as_dict=True)
             if item:
                 self.item_name = item.item_name
                 if not self.uom:
                     self.uom = item.stock_uom
+                if not self.brand and item.get("brand"):
+                    self.brand = item.brand
+                if not self.gear_item_type and item.get("av_gear_item_type"):
+                    self.gear_item_type = item.av_gear_item_type
+                if not self.unit_power_watts and item.get("av_power_watts"):
+                    self.unit_power_watts = item.av_power_watts
                 if not self.daily_rate and item.standard_rate:
                     self.daily_rate = item.standard_rate
                 if not self.replacement_value and item.valuation_rate:
                     self.replacement_value = item.valuation_rate
                 if not self.unit_weight_kg and item.weight_per_unit:
                     self.unit_weight_kg = item.weight_per_unit
+        if self.gear_item_type and frappe.db.exists("Gear Item Type", self.gear_item_type):
+            type_doc = frappe.db.get_value(
+                "Gear Item Type",
+                self.gear_item_type,
+                [
+                    "is_consumable",
+                    "typical_daily_rate",
+                    "typical_weight_kg",
+                    "typical_power_watts",
+                    "typical_replacement_value",
+                ],
+                as_dict=True,
+            )
+            if type_doc:
+                if not self.is_consumable and type_doc.is_consumable:
+                    self.is_consumable = 1
+                if not self.daily_rate and type_doc.typical_daily_rate:
+                    self.daily_rate = type_doc.typical_daily_rate
+                if not self.unit_weight_kg and type_doc.typical_weight_kg:
+                    self.unit_weight_kg = type_doc.typical_weight_kg
+                if not self.unit_power_watts and type_doc.typical_power_watts:
+                    self.unit_power_watts = type_doc.typical_power_watts
+                if not self.replacement_value and type_doc.typical_replacement_value:
+                    self.replacement_value = type_doc.typical_replacement_value
         if domain.qty(self.qty) <= 0:
             frappe.throw("Qty must be positive")
         start = domain.parse_dt(self.planned_out) if self.planned_out else None

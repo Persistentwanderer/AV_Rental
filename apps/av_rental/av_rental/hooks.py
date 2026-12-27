@@ -14,6 +14,21 @@ required_apps = ["erpnext"]
 after_install = "av_rental.install.after_install"
 after_migrate = "av_rental.install.after_migrate"
 
+scheduler_events = {
+    "hourly": [
+        "av_rental.api.expire_stale_holds",
+    ]
+}
+
+doc_events = {
+    "Item": {
+        "before_save": "av_rental.barcode_hooks.ensure_item_barcode",
+    },
+    "Serial No": {
+        "before_save": "av_rental.barcode_hooks.ensure_serial_barcode",
+    },
+}
+
 add_to_apps_screen = [
     {
         "name": "av_rental",

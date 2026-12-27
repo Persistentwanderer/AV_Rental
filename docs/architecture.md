@@ -34,21 +34,35 @@ flowchart TD
 | DocType | Role |
 |---|---|
 | Rental Project | Stable job identity: customer, company, venue/production schedule, `pricing_profile`, prep/turnaround buffers, read-only logistics/hire rollups, and links to ERPNext `Quotation` / `Sales Invoice`. |
+| Rental Hold / Rental Hold Item | Temporary booking hold (pencil): `1st Hold` / `2nd Hold`, `expires_at` (auto-expired hourly by `av_rental.api.expire_stale_holds`), challenge window tracking (`challenged_by`, `challenged_at`, `challenge_hours`), conflict assessment, and one-click conversion to a confirmed `Rental Project` + `Gear List` + `Rental Line`s. |
 | Gear List | Named tree node (`Show`, `Truck`, `Room / Zone`, `Department`, `Case / Rack`) with `prep_status`, `vehicle_ref`, and weight/power rollups. `parent_gear_list` is optional. |
 | Rental Line | Item, planned qty, `parent_rental_line` (for nested accessories), `kit_source`, `is_consumable`, warehouse, serials, weight/power, pricing (`daily_rate`, `charge_days`, `discount_pct`, `line_total`, `replacement_value`), and planned out/in. |
 | Rental Event | Append-only `Issue`, `Partial Return`, `Extend`, `Damage`, `Missing`, or `Found`: qty, timestamp, reason, actor, serial numbers, optional linked `Gear Maintenance Ticket`, and batch id. |
 | Gear Kit / Gear Kit Item | Reusable flightcase/package template that explodes onto a `Gear List` with accessories attached via `parent_rental_line`. |
+| Gear Item Type | Canonical taxonomy reference across 20 departments (154 types: Camera Bodies, Cinema Lenses, Camera Rigging & Cages, Viewfinders & Eyepieces, Support & Movement, FIZ, Filtration, Media/Power, DIT/Timecode/Comms, Drones & Aerial Systems, Video, Lighting, Modifiers, Grip, Power, Audio, FX, Catering & Craft Services, Location & Production Support, Consumables). |
+| Gear Brand Template / Gear Brand Supported Type | Maps 97 ERPNext `Brand` records to supported `Gear Item Type` entries with SKU prefixes, typical models, and default specs. |
+| Gear Product Reference / Gear Product Companion | 164 standardised product SKUs with MPNs, official spec/manual URLs, technical specs, recommended/required companions, genuine manufacturer photos (`image` + `photo_status` + `photo_source_url`), 1:1 ERPNext `Item` linking, and one-click **Place Temporary Hold** booking (`create_hold_from_product_reference`). Missing photos are tracked in [missing-product-photos-todo.md](./missing-product-photos-todo.md). |
 | Sub Hire Order | Cross-rental order from an ERPNext `Supplier` covering shortages. `Confirmed` and `Received` orders add supply to availability; bridges to draft `Purchase Order`. |
 | Gear Maintenance Ticket | Workshop repair & quarantine ticket. Open quarantined tickets subtract from available fleet; billable repair costs flow into `Sales Invoice` creation. |
 | Effective On Hire | Read-only Script Report (`av_rental.api.effective_on_hire`) showing issued, returned, damaged, missing, on-hire, line total, and effective expected return. |
-| Equipment Availability | Read-only Script Report (`av_rental.availability`) using a sweep-line across overlapping hires, buffers, extensions, quarantines, and confirmed sub-hires. |
+| Active Rental Holds | Read-only Script Report showing open/all temporary holds, hours remaining, priority, challenge details, and converted project links. |
+| Equipment Availability | Read-only Script Report (`av_rental.availability`) using a sweep-line across overlapping hires, blocking `1st Hold`s, buffers, extensions, quarantines, and confirmed sub-hires. |
 | Warehouse Pull Sheet | Read-only Script Report (`av_rental.api.warehouse_pull_sheet`) with pick quantities, warehouse `Bin` stock, serials, weight (kg), and power (W). |
 
 ## Pure-Python engines (zero Frappe imports)
 
 - `av_rental/domain.py`: event validation (`Issue`, `Partial Return`, `Extend`, `Damage`, `Missing`, `Found`), consumable handling, subtree scoping, logistics rollups (weight, power, 230V amps), kit expansion, and pull sheets.
 - `av_rental/pricing.py`: `3-Day Week`, `Linear Daily`, and `Weekend Single` rate factors, consumable flat billing, extension surcharges, missing replacement charges, and billable repair rollups.
-- `av_rental/availability.py`: sweep-line peak concurrent demand across overlapping intervals with prep/turnaround buffers, extensions, quarantined tickets, and confirmed sub-hires.
+- `av_rental/availability.py`: sweep-line peak concurrent demand across overlapping intervals with prep/turnaround buffers, extensions, quarantined tickets, confirmed sub-hires, and non-expired `1st Hold`s.
+- `av_rental/holds.py`: temporary hold blocking/expiry rules, challenge tightening (`min(existing, now + challenge_hours)`), and conflict assessment (`1st Hold`, `2nd Hold` + challengeable list, or `Shortage`).
+- `av_rental/assemblies.py`: hidden composite sub-component health evaluation, Frankenstein candidate detection, swap/assembly transfer plans, and restoration to `home_unit`. See [composite-items-and-frankenstein-strategy.md](./composite-items-and-frankenstein-strategy.md).
+- `av_rental/barcodes.py`: deterministic Mod-36 checksum barcodes (`AVR-ITM`, `AVR-SER`, `AVR-CMP`, `AVR-LST`), scanner input parsing, and ISO/IEC 15417 Code 128B SVG label rendering.
+- `av_rental/compliance.py`: COI & Loss & Damage Waiver, security deposit gating, vehicle payload limits, PAT/safety inspection evaluations, and ATA Carnet manifest generation.
+- `av_rental/utilization.py`: fleet utilization %, prorated hire revenue, ROI %, payback months, and buy-vs-sub-hire recommendations.
+- Feature benchmark & roadmap: [rental-software-feature-roadmap.md](./rental-software-feature-roadmap.md).
+- Safety & security testing protocol: [security-and-safety-testing-protocol.md](./security-and-safety-testing-protocol.md) (`./scripts/verify-security.sh`).
+- Interface localization (EN / FR / ES / DE): [localization-guide.md](./localization-guide.md) (`python3 scripts/sync-translations.py --audit`).
+- Project process & verbatim requirements log: [project-development-log.md](./project-development-log.md).
 
 ## Roles & ERPNext bridges
 

@@ -21,6 +21,14 @@ class RentalProject(Document):
             frappe.throw("Load out must be after load in")
         if not self.pricing_profile:
             self.pricing_profile = "3-Day Week"
+        contacts = self.get("client_contacts") or []
+        if contacts and not self.primary_client_contact:
+            primary = next((row for row in contacts if row.is_primary), contacts[0])
+            self.primary_client_contact = primary.contact_name
+            if not self.primary_client_email and primary.email:
+                self.primary_client_email = primary.email
+            if not self.primary_client_phone and primary.phone:
+                self.primary_client_phone = primary.phone
         lock_baseline(self)
 
     def on_trash(self):

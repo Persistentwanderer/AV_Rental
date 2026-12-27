@@ -71,6 +71,76 @@ class AppMetadataTest(unittest.TestCase):
             elif shortcut["type"] == "Report":
                 self.assertIn(target, reports)
 
+    def test_product_reference_photo_fields_and_hold_scheduler(self):
+        prod_ref = json.loads(
+            (MODULE_ROOT / "doctype" / "gear_product_reference" / "gear_product_reference.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(prod_ref.get("image_field"), "image")
+        fieldnames = {f["fieldname"] for f in prod_ref["fields"]}
+        self.assertTrue({"image", "photo_status", "photo_source_url"}.issubset(fieldnames))
+
+        hooks_src = (APP_ROOT / "hooks.py").read_text(encoding="utf-8")
+        self.assertIn("scheduler_events", hooks_src)
+        self.assertIn("av_rental.api.expire_stale_holds", hooks_src)
+        self.assertIn("ensure_item_barcode", hooks_src)
+        self.assertIn("ensure_serial_barcode", hooks_src)
+
+        gear_list = json.loads(
+            (MODULE_ROOT / "doctype" / "gear_list" / "gear_list.json").read_text(encoding="utf-8")
+        )
+        gl_fields = {f["fieldname"]: f for f in gear_list["fields"]}
+        self.assertIn("list_barcode", gl_fields)
+        self.assertIn("Package", gl_fields["list_type"]["options"])
+
+        rental_line = json.loads(
+            (MODULE_ROOT / "doctype" / "rental_line" / "rental_line.json").read_text(encoding="utf-8")
+        )
+        rl_fields = {f["fieldname"] for f in rental_line["fields"]}
+        self.assertIn("assigned_frankenstein_note", rl_fields)
+
+    def test_project_ownership_client_refs_and_process_log(self):
+        rp = json.loads(
+            (MODULE_ROOT / "doctype" / "rental_project" / "rental_project.json").read_text(encoding="utf-8")
+        )
+        rp_fields = {f["fieldname"]: f for f in rp["fields"]}
+        for required in (
+            "account_manager",
+            "warehouse_lead",
+            "workshop_technician",
+            "client_po_number",
+            "production_reference",
+            "primary_client_contact",
+            "primary_client_email",
+            "primary_client_phone",
+            "client_contacts",
+        ):
+            self.assertIn(required, rp_fields)
+        self.assertEqual(rp_fields["client_contacts"]["options"], "Project Client Contact")
+
+        rh = json.loads(
+            (MODULE_ROOT / "doctype" / "rental_hold" / "rental_hold.json").read_text(encoding="utf-8")
+        )
+        rh_fields = {f["fieldname"]: f for f in rh["fields"]}
+        self.assertEqual(rh_fields["pricing_profile"]["options"], rp_fields["pricing_profile"]["options"])
+        self.assertIn("account_manager", rh_fields)
+        self.assertIn("client_po_number", rh_fields)
+
+        gmt = json.loads(
+            (MODULE_ROOT / "doctype" / "gear_maintenance_ticket" / "gear_maintenance_ticket.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertIn("assigned_technician", {f["fieldname"] for f in gmt["fields"]})
+
+        log_path = APP_ROOT.parents[2] / "docs" / "project-development-log.md"
+        self.assertTrue(log_path.exists())
+        log_text = log_path.read_text(encoding="utf-8")
+        self.assertIn("TODO — Justification needed", log_text)
+        for num in range(1, 16):
+            self.assertIn(f"## {num}. ", log_text)
+
 
 if __name__ == "__main__":
     unittest.main()

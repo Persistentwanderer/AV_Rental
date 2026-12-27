@@ -1,0 +1,306 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "field:product_code",
+ "creation": "2026-12-27 10:15:00.000000",
+ "description": "Standardised rental-house product catalogue entry linking SKU, MPN, Brand, Gear Item Type, technical specs, official spec URLs, companions, and a 1:1 ERPNext Item.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "image_field": "image",
+ "field_order": [
+  "product_code",
+  "product_name",
+  "brand",
+  "item_type",
+  "category",
+  "column_break_identity",
+  "image",
+  "photo_status",
+  "photo_source_url",
+  "manufacturer_part_no",
+  "default_item_group",
+  "linked_item",
+  "product_url",
+  "manual_url",
+  "section_break_specs",
+  "mount_standard",
+  "weight_kg",
+  "power_watts",
+  "voltage_input",
+  "dimensions_cm",
+  "column_break_specs",
+  "sensor_or_output",
+  "max_payload_kg",
+  "max_height_cm",
+  "color_temp_range",
+  "section_break_key_specs",
+  "key_specs",
+  "section_break_commercial",
+  "daily_rate",
+  "replacement_value",
+  "is_consumable",
+  "section_break_companions",
+  "companions",
+  "section_break_assembly",
+  "is_composite_unit",
+  "assembly_components"
+ ],
+ "fields": [
+  {
+   "fieldname": "product_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Product Code (SKU)",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "product_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Product Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Brand",
+   "options": "Brand",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Gear Item Type",
+   "options": "Gear Item Type",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item_type.category",
+   "fieldname": "category",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Category",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_identity",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Product Photo"
+  },
+  {
+   "default": "TODO - Missing Manufacturer Photo",
+   "fieldname": "photo_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Photo Status",
+   "options": "Verified Manufacturer Photo\nTODO - Missing Manufacturer Photo"
+  },
+  {
+   "fieldname": "photo_source_url",
+   "fieldtype": "Data",
+   "label": "Manufacturer Photo Source URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "manufacturer_part_no",
+   "fieldtype": "Data",
+   "label": "Manufacturer Part No (MPN)"
+  },
+  {
+   "fieldname": "default_item_group",
+   "fieldtype": "Link",
+   "label": "Default Item Group",
+   "options": "Item Group"
+  },
+  {
+   "fieldname": "linked_item",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Linked ERPNext Item",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "product_url",
+   "fieldtype": "Data",
+   "label": "Official Product / Spec URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "manual_url",
+   "fieldtype": "Data",
+   "label": "Manual / Support URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "section_break_specs",
+   "fieldtype": "Section Break",
+   "label": "Technical Specifications"
+  },
+  {
+   "fieldname": "mount_standard",
+   "fieldtype": "Data",
+   "label": "Mount / Spigot Standard"
+  },
+  {
+   "default": "0",
+   "fieldname": "weight_kg",
+   "fieldtype": "Float",
+   "label": "Weight (kg)",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "power_watts",
+   "fieldtype": "Float",
+   "label": "Power Draw (W)",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "voltage_input",
+   "fieldtype": "Data",
+   "label": "Voltage / Power Input"
+  },
+  {
+   "fieldname": "dimensions_cm",
+   "fieldtype": "Data",
+   "label": "Dimensions (cm)"
+  },
+  {
+   "fieldname": "column_break_specs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sensor_or_output",
+   "fieldtype": "Data",
+   "label": "Sensor / Output / Key Metric"
+  },
+  {
+   "default": "0",
+   "fieldname": "max_payload_kg",
+   "fieldtype": "Float",
+   "label": "Max Payload (kg)",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "max_height_cm",
+   "fieldtype": "Float",
+   "label": "Max Height (cm)",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "color_temp_range",
+   "fieldtype": "Data",
+   "label": "Color Temp / T-Stop / ISO"
+  },
+  {
+   "fieldname": "section_break_key_specs",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "key_specs",
+   "fieldtype": "Small Text",
+   "label": "Key Specs Summary"
+  },
+  {
+   "fieldname": "section_break_commercial",
+   "fieldtype": "Section Break",
+   "label": "Commercial Defaults"
+  },
+  {
+   "default": "0",
+   "fieldname": "daily_rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Default Daily Rate",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "replacement_value",
+   "fieldtype": "Currency",
+   "label": "Replacement Value",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_consumable",
+   "fieldtype": "Check",
+   "label": "Is Consumable"
+  },
+  {
+   "fieldname": "section_break_companions",
+   "fieldtype": "Section Break",
+   "label": "Recommended / Required Companions"
+  },
+  {
+   "fieldname": "companions",
+   "fieldtype": "Table",
+   "label": "Companions",
+   "options": "Gear Product Companion"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_assembly",
+   "fieldtype": "Section Break",
+   "label": "Internal Composite Sub-Assembly (Hidden on Gear Lists)"
+  },
+  {
+   "default": "0",
+   "description": "Tick for multi-part items (e.g. LED panel + driver/PSU + dimmer + cable) tracked per serialized Rental Unit for Frankenstein kit recovery.",
+   "fieldname": "is_composite_unit",
+   "fieldtype": "Check",
+   "label": "Is Composite Sub-Assembly Unit"
+  },
+  {
+   "depends_on": "eval:doc.is_composite_unit",
+   "fieldname": "assembly_components",
+   "fieldtype": "Table",
+   "label": "Internal Sub-Components",
+   "options": "Gear Product Assembly"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-27 10:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Gear Product Reference",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "product_code,product_name,brand,item_type,manufacturer_part_no,category",
+ "sort_field": "category",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "product_name",
+ "track_changes": 1
+}

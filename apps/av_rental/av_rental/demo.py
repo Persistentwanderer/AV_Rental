@@ -17,6 +17,7 @@ from av_rental.api import (
     partial_return,
     record_damage,
     refresh_logistics,
+    seed_reference_catalog,
 )
 from av_rental.festival import (
     COMPANY_ABBR,
@@ -61,11 +62,23 @@ def run():
 def _ensure_master():
     _ensure_warehouse_types()
     _ensure_uom()
+    if frappe.db.exists("DocType", "Gear Item Type") and frappe.db.exists("DocType", "Gear Brand Template"):
+        seed_reference_catalog()
     company = _ensure_company()
     warehouse = _ensure_warehouse(company)
     customer = _ensure_customer()
     item_group = _ensure_item_group()
+    item_tags = {
+        "WASH-AURA": ("LT-MOVING-WASH", "Robe"),
+        "CONSOLE-GMA": ("LC-CONSOLE", "MA Lighting"),
+        "SPOT-ROGUE": ("LT-MOVING-SPOT", "Robe"),
+        "DIM-12": ("PW-DIMMER", None),
+        "TUBE-LED": ("LT-TUBE-LONG", "Astera"),
+        "SOCA-25": ("PW-SOCA", None),
+        "HAZER-TOUR": ("FX-HAZER", None),
+    }
     for spec in LINES:
+        item_type, brand = item_tags.get(spec["item_code"], (None, None))
         _ensure_item(
             spec["item_code"],
             spec["item_name"],
@@ -73,9 +86,29 @@ def _ensure_master():
             daily_rate=spec.get("daily_rate", 0.0),
             unit_weight_kg=spec.get("unit_weight_kg", 0.0),
             replacement_value=spec.get("replacement_value", 0.0),
+            gear_item_type=item_type,
+            brand=brand,
+            power_watts=spec.get("unit_power_watts", 0.0),
         )
-    _ensure_item("CLAMP-MEGA", "Trigger Clamp", item_group, daily_rate=2.0, unit_weight_kg=0.4, replacement_value=24.0)
-    _ensure_item("SAFETY-BOND", "Safety Bond 1m", item_group, daily_rate=1.0, unit_weight_kg=0.15, replacement_value=8.0)
+    _ensure_item(
+        "CLAMP-MEGA",
+        "Trigger Clamp",
+        item_group,
+        daily_rate=2.0,
+        unit_weight_kg=0.4,
+        replacement_value=24.0,
+        gear_item_type="GR-CLAMP-TRUSS",
+        brand="Avenger",
+    )
+    _ensure_item(
+        "SAFETY-BOND",
+        "Safety Bond 1m",
+        item_group,
+        daily_rate=1.0,
+        unit_weight_kg=0.15,
+        replacement_value=8.0,
+        gear_item_type="GR-CLAMP-TRUSS",
+    )
     return {"company": company, "warehouse": warehouse, "customer": customer}
 
 
@@ -216,7 +249,17 @@ def _ensure_item_group():
     return doc.name
 
 
-def _ensure_item(item_code, item_name, item_group, daily_rate=0.0, unit_weight_kg=0.0, replacement_value=0.0):
+def _ensure_item(
+    item_code,
+    item_name,
+    item_group,
+    daily_rate=0.0,
+    unit_weight_kg=0.0,
+    replacement_value=0.0,
+    gear_item_type=None,
+    brand=None,
+    power_watts=0.0,
+):
     if frappe.db.exists("Item", item_code):
         return item_code
     payload = {
@@ -238,6 +281,12 @@ def _ensure_item(item_code, item_name, item_group, daily_rate=0.0, unit_weight_k
         payload["valuation_rate"] = replacement_value
     if meta.has_field("weight_per_unit") and unit_weight_kg:
         payload["weight_per_unit"] = unit_weight_kg
+    if brand and meta.has_field("brand") and frappe.db.exists("Brand", brand):
+        payload["brand"] = brand
+    if gear_item_type and meta.has_field("av_gear_item_type") and frappe.db.exists("Gear Item Type", gear_item_type):
+        payload["av_gear_item_type"] = gear_item_type
+    if power_watts and meta.has_field("av_power_watts"):
+        payload["av_power_watts"] = power_watts
     doc = frappe.get_doc(payload)
     doc.insert(ignore_permissions=True)
     return doc.name
@@ -332,6 +381,85 @@ def _ensure_gear_house_extras(master, project, gear_ids, line_ids):
             }
         ).insert(ignore_permissions=True)
 
+    # Seed a sample temporary 1st Hold on a separate future date window so
+    # Harbour Lights Festival checks remain completely untouched.
+    if frappe.db.exists("DocType", "Rental Hold") and not frappe.db.exists(
+        "Rental Hold", {"hold_title": "Commercial Studio Shoot (Sample 1st Hold)"}
+    ):
+        from frappe.utils import add_days, add_to_date, now_datetime
+
+        now_dt = now_datetime()
+        frappe.get_doc(
+            {
+                "doctype": "Rental Hold",
+                "hold_title": "Commercial Studio Shoot (Sample 1st Hold)",
+                "customer": master["customer"],
+                "company": master["company"],
+                "hold_priority": "1st Hold",
+                "status": "Active",
+                "warehouse": master["warehouse"],
+                "pricing_profile": "3-Day Week",
+                "hold_start": add_days(now_dt, 14),
+                "hold_end": add_days(now_dt, 17),
+                "expires_at": add_to_date(now_dt, hours=48),
+                "venue_name": "Stage 2",
+                "notes": "Sample pencil hold demonstrating temporary booking, challenge, and conversion.",
+                "items": [
+                    {
+                        "item_code": "WASH-AURA",
+                        "qty": 4,
+                        "gear_item_type": "LT-MOVING-WASH",
+                        "daily_rate": 45.0,
+                    },
+                    {
+                        "item_code": "TUBE-LED",
+                        "qty": 6,
+                        "gear_item_type": "LT-TUBE-LONG",
+                        "daily_rate": 32.0,
+                    },
+                ],
+            }
+        ).insert(ignore_permissions=True)
+
+    # Seed two sample serialized SkyPanel S60-C Rental Units illustrating composite
+    # sub-component tracking & Frankenstein kit recovery (Unit 1 dead PSU, Unit 2 dead Head).
+    if frappe.db.exists("DocType", "Rental Unit") and frappe.db.exists("Gear Product Reference", "LT-ARRI-S60C"):
+        from av_rental.api import create_item_from_product_reference
+
+        s60_item = create_item_from_product_reference("LT-ARRI-S60C")["item_code"]
+        if not frappe.db.exists("Rental Unit", "S60C-01"):
+            u1 = frappe.get_doc(
+                {
+                    "doctype": "Rental Unit",
+                    "unit_code": "S60C-01",
+                    "item_code": s60_item,
+                    "serial_no": "S60C-01",
+                    "warehouse": master["warehouse"],
+                    "notes": "Demo unit with faulty PSU — pair with S60C-02 to assemble a Frankenstein kit.",
+                }
+            )
+            u1.insert(ignore_permissions=True)
+            for row in u1.components:
+                if row.role_code == "PSU":
+                    row.condition = "Faulty"
+            u1.save(ignore_permissions=True)
+        if not frappe.db.exists("Rental Unit", "S60C-02"):
+            u2 = frappe.get_doc(
+                {
+                    "doctype": "Rental Unit",
+                    "unit_code": "S60C-02",
+                    "item_code": s60_item,
+                    "serial_no": "S60C-02",
+                    "warehouse": master["warehouse"],
+                    "notes": "Demo unit with faulty LED panel head — working PSU can rescue S60C-01.",
+                }
+            )
+            u2.insert(ignore_permissions=True)
+            for row in u2.components:
+                if row.role_code == "HEAD":
+                    row.condition = "Faulty"
+            u2.save(ignore_permissions=True)
+
 
 def _ensure_supplier():
     supplier_name = "Emerald Cross-Hire Ltd"
@@ -373,6 +501,30 @@ def _ensure_structure(master):
                 "planned_start": PLANNED_OUT,
                 "planned_end": PLANNED_IN,
                 "warehouse": master["warehouse"],
+                "account_manager": "Administrator",
+                "warehouse_lead": "Administrator",
+                "workshop_technician": "Administrator",
+                "client_po_number": "HLF-2026-PO-042",
+                "production_reference": "HARBOUR-26",
+                "primary_client_contact": "Maeve Gallagher",
+                "primary_client_email": "maeve@harbourlights.example",
+                "primary_client_phone": "+353 87 555 0142",
+                "client_contacts": [
+                    {
+                        "contact_name": "Maeve Gallagher",
+                        "production_role": "Production Manager",
+                        "email": "maeve@harbourlights.example",
+                        "phone": "+353 87 555 0142",
+                        "is_primary": 1,
+                    },
+                    {
+                        "contact_name": "Ciaran Doyle",
+                        "production_role": "Site Contact",
+                        "email": "site@harbourlights.example",
+                        "phone": "+353 87 555 0199",
+                        "is_primary": 0,
+                    },
+                ],
                 "notes": "Lighting dry hire. Two trucks, nested lists, one shared project.",
             }
         ).insert(ignore_permissions=True).name

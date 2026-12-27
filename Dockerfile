@@ -12,4 +12,7 @@ COPY --chown=frappe:frappe apps/av_rental /home/frappe/frappe-bench/apps/av_rent
 # Editable install registers the app with the bench virtualenv.
 # sites/apps.txt is rewritten on boot by the configurator (`ls apps`).
 RUN /home/frappe/frappe-bench/env/bin/pip install --no-cache-dir --no-deps \
-    -e /home/frappe/frappe-bench/apps/av_rental
+    -e /home/frappe/frappe-bench/apps/av_rental \
+    && mkdir -p /home/frappe/frappe-bench/sites/assets \
+    && ln -sfn /home/frappe/frappe-bench/apps/av_rental/av_rental/public \
+       /home/frappe/frappe-bench/sites/assets/av_rental

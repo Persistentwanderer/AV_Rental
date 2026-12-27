@@ -1,7 +1,7 @@
 import frappe
 from frappe.model.document import Document
 
-from av_rental import domain
+from av_rental import barcodes, domain
 from av_rental.guards import lock_baseline, reject_delete_with_events
 
 
@@ -13,7 +13,15 @@ class GearList(Document):
             frappe.throw("Planned in must be after planned out")
         self._parent_in_same_project()
         self._unique_name()
+        if self.name and not self.list_barcode:
+            self.list_barcode = barcodes.generate_list_barcode(self.name)
         lock_baseline(self)
+
+    def after_insert(self):
+        if self.name and not self.list_barcode:
+            code = barcodes.generate_list_barcode(self.name)
+            self.list_barcode = code
+            frappe.db.set_value("Gear List", self.name, "list_barcode", code, update_modified=False)
 
     def on_trash(self):
         if frappe.db.exists("Gear List", {"parent_gear_list": self.name}):

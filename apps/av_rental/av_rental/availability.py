@@ -99,8 +99,15 @@ def availability_rows(
     window_start,
     window_end,
     shortages_only: bool = False,
+    holds=None,
+    as_of=None,
 ) -> list[dict]:
-    """Build per-item availability & shortage rows for [window_start, window_end)."""
+    """Build per-item availability & shortage rows for [window_start, window_end).
+
+    When `holds` is provided (iterable of Rental Hold headers or flattened hold
+    intervals), blocking 1st Holds are swept alongside confirmed bookings so
+    non-overlapping bookings and holds are never double-counted.
+    """
     w_start = domain.parse_dt(window_start)
     w_end = domain.parse_dt(window_end)
     if w_start is None or w_end is None or w_end <= w_start:
@@ -111,6 +118,14 @@ def availability_rows(
         item_code = booking.get("item_code")
         if item_code:
             bookings_by_item[item_code].append(booking)
+
+    holds_by_item: dict[str, list] = defaultdict(list)
+    if holds is not None:
+        from av_rental import holds as holds_mod
+
+        ref_dt = domain.parse_dt(as_of) if as_of is not None else w_start
+        for h_entry in holds_mod.hold_bookings(holds, ref_dt):
+            holds_by_item[h_entry["item_code"]].append(h_entry)
 
     subhire_by_item: dict[str, float] = defaultdict(float)
     for subhire in subhires:
@@ -131,11 +146,32 @@ def availability_rows(
         quarantined = domain.qty(quarantined_by_item.get(code, 0))
         net_fleet = max(0.0, domain.qty(owned - quarantined))
         subhire_qty = domain.qty(subhire_by_item.get(code, 0))
-        demand = peak_demand_in_window(bookings_by_item.get(code, []), w_start, w_end)
+        item_bookings = bookings_by_item.get(code, [])
+        item_holds = holds_by_item.get(code, [])
+        demand = peak_demand_in_window(item_bookings, w_start, w_end)
         committed = demand["peak_qty"]
         total_supply = domain.qty(net_fleet + subhire_qty)
         available = domain.qty(total_supply - committed)
         shortage = max(0.0, domain.qty(committed - total_supply))
+
+        hold_demand = peak_demand_in_window(item_holds, w_start, w_end) if item_holds else {"peak_qty": 0.0}
+        held_qty = hold_demand["peak_qty"]
+        if item_holds:
+            combined_demand = peak_demand_in_window(item_bookings + item_holds, w_start, w_end)
+            peak_combined = combined_demand["peak_qty"]
+            active_hold_labels = sorted(
+                {
+                    h["hold_label"]
+                    for h in item_holds
+                    if h.get("hold_label") and _overlaps(h["start"], h["end"], w_start, w_end)
+                }
+            )
+        else:
+            peak_combined = committed
+            active_hold_labels = []
+        available_after_holds = domain.qty(total_supply - peak_combined)
+        shortage_incl_holds = max(0.0, domain.qty(peak_combined - total_supply))
+
         if shortages_only and shortage <= 0:
             continue
         rows.append(
@@ -149,9 +185,13 @@ def availability_rows(
                 "committed_qty": committed,
                 "available_qty": available,
                 "shortage_qty": shortage,
+                "held_qty": held_qty,
+                "available_after_holds_qty": available_after_holds,
+                "shortage_incl_holds_qty": shortage_incl_holds,
+                "active_holds": ", ".join(active_hold_labels),
                 "peak_at": demand["peak_at"],
                 "conflicting_projects": ", ".join(demand["conflicting_projects"]),
             }
         )
-    rows.sort(key=lambda row: (-row["shortage_qty"], row["item_code"]))
+    rows.sort(key=lambda row: (-row["shortage_qty"], -row["shortage_incl_holds_qty"], row["item_code"]))
     return rows

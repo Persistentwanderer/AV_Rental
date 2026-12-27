@@ -41,6 +41,8 @@ services:
     command:
       - >
         ls -1 apps > sites/apps.txt;
+        mkdir -p sites/assets;
+        ln -sfn /home/frappe/frappe-bench/apps/av_rental/av_rental/public sites/assets/av_rental;
         bench set-config -g db_host $$DB_HOST;
         bench set-config -gp db_port $$DB_PORT;
         bench set-config -g redis_cache "redis://$$REDIS_CACHE";

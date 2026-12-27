@@ -21,6 +21,10 @@
   "planned_in",
   "warehouse",
   "vehicle_ref",
+  "max_payload_kg",
+  "handoff_signed_by",
+  "handoff_signed_at",
+  "list_barcode",
   "total_weight_kg",
   "total_power_watts",
   "section_break_notes",
@@ -69,7 +73,7 @@
    "fieldtype": "Select",
    "in_standard_filter": 1,
    "label": "List Type",
-   "options": "Show\nTruck\nRoom / Zone\nDepartment\nCase / Rack"
+   "options": "Show\nTruck\nRoom / Zone\nDepartment\nCase / Rack\nPackage"
   },
   {
    "default": "0",
@@ -127,6 +131,32 @@
    "fieldname": "vehicle_ref",
    "fieldtype": "Data",
    "label": "Vehicle / Flightcase Ref"
+  },
+  {
+   "default": "0",
+   "description": "Optional max payload capacity in kg; dispatch warns or blocks if subtree weight exceeds this limit.",
+   "fieldname": "max_payload_kg",
+   "fieldtype": "Float",
+   "label": "Max Vehicle / Case Payload (kg)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "handoff_signed_by",
+   "fieldtype": "Data",
+   "label": "Handoff Signed By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "handoff_signed_at",
+   "fieldtype": "Datetime",
+   "label": "Handoff Signed At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "list_barcode",
+   "fieldtype": "Data",
+   "label": "List Barcode",
+   "read_only": 1
   },
   {
    "default": "0",

@@ -1,0 +1,99 @@
+{
+ "actions": [],
+ "creation": "2026-12-27 17:40:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "role_code",
+  "component_role",
+  "component_item_code",
+  "component_serial_no",
+  "component_barcode",
+  "home_unit",
+  "condition",
+  "is_critical",
+  "maintenance_ticket",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "role_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Role Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "component_role",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Component Role",
+   "reqd": 1
+  },
+  {
+   "fieldname": "component_item_code",
+   "fieldtype": "Link",
+   "label": "Internal Component Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "component_serial_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Component Serial",
+   "reqd": 1
+  },
+  {
+   "fieldname": "component_barcode",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Component Barcode",
+   "read_only": 1
+  },
+  {
+   "fieldname": "home_unit",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Home Unit",
+   "options": "Rental Unit"
+  },
+  {
+   "default": "Operational",
+   "fieldname": "condition",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Condition",
+   "options": "Operational\nFaulty\nMissing\nIn Repair",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "is_critical",
+   "fieldtype": "Check",
+   "label": "Critical"
+  },
+  {
+   "fieldname": "maintenance_ticket",
+   "fieldtype": "Link",
+   "label": "Maintenance Ticket",
+   "options": "Gear Maintenance Ticket"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Data",
+   "label": "Notes"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-27 17:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Rental Unit Component",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

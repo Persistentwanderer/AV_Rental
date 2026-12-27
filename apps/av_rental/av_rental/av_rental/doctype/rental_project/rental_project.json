@@ -15,6 +15,18 @@
   "customer",
   "company",
   "currency",
+  "section_break_team",
+  "account_manager",
+  "warehouse_lead",
+  "workshop_technician",
+  "column_break_client_ref",
+  "client_po_number",
+  "production_reference",
+  "primary_client_contact",
+  "primary_client_email",
+  "primary_client_phone",
+  "section_break_client_contacts",
+  "client_contacts",
   "section_break_plan",
   "planned_start",
   "planned_end",
@@ -40,6 +52,17 @@
   "total_weight_kg",
   "total_power_watts",
   "estimated_hire_total",
+  "section_break_compliance",
+  "coi_policy_number",
+  "coi_insurer",
+  "coi_coverage_limit",
+  "coi_expiry_date",
+  "column_break_compliance",
+  "damage_waiver_pct",
+  "security_deposit_required",
+  "security_deposit_received",
+  "deposit_status",
+  "block_dispatch_on_compliance_fail",
   "section_break_notes",
   "notes"
  ],
@@ -98,6 +121,82 @@
    "fieldtype": "Link",
    "label": "Currency",
    "options": "Currency"
+  },
+  {
+   "fieldname": "section_break_team",
+   "fieldtype": "Section Break",
+   "label": "Team Ownership & Project Client References"
+  },
+  {
+   "fieldname": "account_manager",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Sales / Account Manager",
+   "options": "User",
+   "search_index": 1
+  },
+  {
+   "fieldname": "warehouse_lead",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Warehouse / Prep Lead",
+   "options": "User"
+  },
+  {
+   "fieldname": "workshop_technician",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Workshop / Service Tech",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_client_ref",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Project-specific client PO or billing reference (changes per project).",
+   "fieldname": "client_po_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Client PO / Reference #"
+  },
+  {
+   "description": "Production job/episode/shoot reference code.",
+   "fieldname": "production_reference",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Production / Job Ref"
+  },
+  {
+   "fieldname": "primary_client_contact",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Primary Client Contact"
+  },
+  {
+   "fieldname": "primary_client_email",
+   "fieldtype": "Data",
+   "label": "Primary Client Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "primary_client_phone",
+   "fieldtype": "Data",
+   "label": "Primary Client Phone"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_client_contacts",
+   "fieldtype": "Section Break",
+   "label": "Project Client Contacts"
+  },
+  {
+   "fieldname": "client_contacts",
+   "fieldtype": "Table",
+   "label": "Client Contacts (Per Project)",
+   "options": "Project Client Contact"
   },
   {
    "fieldname": "section_break_plan",
@@ -249,6 +348,73 @@
    "read_only": 1
   },
   {
+   "collapsible": 1,
+   "fieldname": "section_break_compliance",
+   "fieldtype": "Section Break",
+   "label": "Insurance, Compliance & Deposit"
+  },
+  {
+   "fieldname": "coi_policy_number",
+   "fieldtype": "Data",
+   "label": "COI Policy Number"
+  },
+  {
+   "fieldname": "coi_insurer",
+   "fieldtype": "Data",
+   "label": "COI Insurer"
+  },
+  {
+   "fieldname": "coi_coverage_limit",
+   "fieldtype": "Currency",
+   "label": "COI Coverage Limit",
+   "options": "currency"
+  },
+  {
+   "fieldname": "coi_expiry_date",
+   "fieldtype": "Date",
+   "label": "COI Expiry Date"
+  },
+  {
+   "fieldname": "column_break_compliance",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Optional Loss & Damage Waiver fee (%) of baseline hire.",
+   "fieldname": "damage_waiver_pct",
+   "fieldtype": "Percent",
+   "label": "Damage Waiver (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "security_deposit_required",
+   "fieldtype": "Currency",
+   "label": "Security Deposit Required",
+   "options": "currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "security_deposit_received",
+   "fieldtype": "Currency",
+   "label": "Security Deposit Received",
+   "options": "currency"
+  },
+  {
+   "default": "Not Required",
+   "fieldname": "deposit_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Deposit Status",
+   "options": "Not Required\nUnpaid\nPartial\nHeld\nRefunded"
+  },
+  {
+   "default": "0",
+   "description": "If ticked, issuing gear is blocked whenever COI, deposit, vehicle payload, or unit safety inspections fail.",
+   "fieldname": "block_dispatch_on_compliance_fail",
+   "fieldtype": "Check",
+   "label": "Block Dispatch on Compliance Fail"
+  },
+  {
    "fieldname": "section_break_notes",
    "fieldtype": "Section Break"
   },
@@ -279,7 +445,7 @@
    "write": 1
   }
  ],
- "search_fields": "project_title,customer,project_status,venue_name",
+ "search_fields": "project_title,customer,project_status,venue_name,account_manager,client_po_number,production_reference,primary_client_contact",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],

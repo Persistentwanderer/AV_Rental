@@ -21,6 +21,7 @@
   "section_break_source",
   "rental_project",
   "rental_event",
+  "assigned_technician",
   "reported_on",
   "resolved_on",
   "column_break_cost",
@@ -127,6 +128,14 @@
    "label": "Rental Event",
    "options": "Rental Event",
    "read_only": 1
+  },
+  {
+   "fieldname": "assigned_technician",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Assigned Workshop Tech",
+   "options": "User"
   },
   {
    "default": "Now",

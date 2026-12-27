@@ -26,8 +26,47 @@ frappe.ui.form.on("Rental Line", {
 			group
 		);
 		frm.add_custom_button(__("Extend"), () => extend_action(frm), group);
+		frm.add_custom_button(__("Find Substitutes (Same Type)"), () => find_substitutes(frm), group);
 	},
 });
+
+function find_substitutes(frm) {
+	frappe.call({
+		method: "av_rental.api.find_substitutes_for_line",
+		args: { rental_line: frm.doc.name },
+		freeze: true,
+		callback(res) {
+			if (res.exc || !res.message) {
+				return;
+			}
+			const rows = res.message.substitutes || [];
+			if (!rows.length) {
+				frappe.msgprint(
+					__("No substitute items found with Gear Item Type {0}.", [res.message.gear_item_type])
+				);
+				return;
+			}
+			const body = rows
+				.map(
+					(r) =>
+						`<tr><td>${frappe.utils.escape_html(r.item_code)}</td>` +
+						`<td>${frappe.utils.escape_html(r.item_name || "")}</td>` +
+						`<td>${frappe.utils.escape_html(r.brand || "")}</td>` +
+						`<td>${r.daily_rate}</td>` +
+						`<td><b>${r.available_qty}</b> / ${r.owned_qty}</td></tr>`
+				)
+				.join("");
+			frappe.msgprint({
+				title: __("Substitutes for {0}", [res.message.gear_item_type]),
+				message:
+					`<table class="table table-bordered table-condensed">` +
+					`<thead><tr><th>${__("Item")}</th><th>${__("Name")}</th><th>${__("Brand")}</th><th>${__("Rate")}</th><th>${__("Avail / Owned")}</th></tr></thead>` +
+					`<tbody>${body}</tbody></table>`,
+				wide: true,
+			});
+		},
+	});
+}
 
 function qty_action(frm, title, method, is_damage) {
 	const fields = [
