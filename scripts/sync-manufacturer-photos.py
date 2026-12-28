@@ -77,6 +77,38 @@ BLOCK_TERMS = (
     "warranty",
     "newsletter",
     "footer",
+    "vlcsnap",
+    "footage",
+    "og_image",
+    "opengraph",
+    "default-sharing",
+    "social_preview",
+    "social-preview",
+    "video-loop",
+    "behind-the-scenes",
+    "shooting-fast-cars",
+    "picture-shooting",
+    "wildlife-patagonia",
+    "tech-talk",
+    "key-visual",
+    "on-set",
+    "banderole",
+    "signup",
+    "android_setup",
+    "app_512",
+    "night_sky",
+    "rectangle-",
+    "collections/diffusion",
+    "lifestyle",
+    "rain.jpg",
+    "tunnels-",
+    "hero-bg",
+    "press-release",
+    "webinar",
+    "event-banner",
+    "teaser-video",
+    "/fb-",
+    "fb-astro",
 )
 CHALLENGE_TERMS = (
     "cf-browser-verification",
@@ -220,6 +252,68 @@ def is_safe_public_url(url: str, resolve_dns: bool = False) -> bool:
     return True
 
 
+def detect_image_dimensions(data: bytes) -> tuple[int, int] | None:
+    """Pure-Python JPEG/PNG/WebP header dimension extractor (zero Pillow dependency)."""
+    if len(data) < 24:
+        return None
+    # PNG: width/height uint32 big-endian at bytes 16..24
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        w = int.from_bytes(data[16:20], "big")
+        h = int.from_bytes(data[20:24], "big")
+        return (w, h) if w > 0 and h > 0 else None
+    # JPEG: scan SOF markers (0xC0..0xCF excluding 0xC4, 0xC8, 0xCC)
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        n = len(data)
+        while i + 9 < n:
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            marker = data[i + 1]
+            i += 2
+            if marker in (0xD8, 0xD9, 0x01) or (0xD0 <= marker <= 0xD7):
+                continue
+            if i + 2 > n:
+                break
+            seg_len = int.from_bytes(data[i : i + 2], "big")
+            if seg_len < 2:
+                break
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                if i + 7 <= n:
+                    h = int.from_bytes(data[i + 3 : i + 5], "big")
+                    w = int.from_bytes(data[i + 5 : i + 7], "big")
+                    return (w, h) if w > 0 and h > 0 else None
+                break
+            i += seg_len
+        return None
+    # WebP (VP8 / VP8L / VP8X)
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP" and len(data) >= 30:
+        chunk = data[12:16]
+        if chunk == b"VP8X":
+            w = 1 + int.from_bytes(data[24:27], "little")
+            h = 1 + int.from_bytes(data[27:30], "little")
+            return (w, h) if w > 0 and h > 0 else None
+        if chunk == b"VP8 " and len(data) >= 30:
+            w = int.from_bytes(data[26:28], "little") & 0x3FFF
+            h = int.from_bytes(data[28:30], "little") & 0x3FFF
+            return (w, h) if w > 0 and h > 0 else None
+        if chunk == b"VP8L" and len(data) >= 25:
+            b0, b1, b2, b3 = data[21], data[22], data[23], data[24]
+            w = 1 + (((b1 & 0x3F) << 8) | b0)
+            h = 1 + (((b3 & 0x0F) << 10) | (b2 << 2) | ((b1 & 0xC0) >> 6))
+            return (w, h) if w > 0 and h > 0 else None
+    return None
+
+
+def _is_suspect_source_url(url: str) -> bool:
+    low = (url or "").lower()
+    if not low:
+        return True
+    if any(term in low for term in BLOCK_TERMS):
+        return True
+    return False
+
+
 def _is_candidate_image_url(url: str) -> bool:
     low = (url or "").lower()
     if not low.startswith(("https://", "http://")):
@@ -335,16 +429,18 @@ def _extract_hero_img_candidates(page_html: str, base_url: str, product: dict | 
         score = 0
         if 'itemprop="image"' in low_tag or "itemprop='image'" in low_tag:
             score += 90
-        if any(k in cls for k in ("product", "hero", "gallery", "featured", "main-image", "primary")):
+        if any(k in cls for k in ("product", "hero", "gallery", "featured", "main-image", "primary", "packshot", "cutout")):
             score += 30
-        if any(k in low_url for k in ("product", "products", "media", "catalog", "hero")):
-            score += 15
+        if any(k in low_url for k in ("product", "products", "media", "catalog", "packshot", "cutout", "studio")):
+            score += 20
+        if any(k in low_url for k in ("banner", "slider", "footage", "background", "bg-", "teaser", "video")):
+            score -= 40
         for tok in tokens:
             if tok in low_url:
                 score += 25
             if tok in alt:
                 score += 20
-        if score >= 45:
+        if score >= 40:
             results.append((score, full))
 
     results.sort(key=lambda item: item[0], reverse=True)
@@ -365,6 +461,10 @@ def _extract_candidate_images(page_html: str, base_url: str, product: dict | Non
         if sanitized not in seen:
             seen.add(sanitized)
             ordered.append(sanitized)
+
+    # 0. Explicit manufacturer studio image override (if provided on product dict)
+    if product and product.get("preferred_image_url"):
+        _add(str(product["preferred_image_url"]))
 
     # 1. JSON-LD Product image
     for match in re.finditer(
@@ -395,7 +495,11 @@ def _extract_candidate_images(page_html: str, base_url: str, product: dict | Non
                     if isinstance(item, str):
                         _add(item)
 
-    # 2. Open Graph / Twitter meta tags
+    # 2. High-scoring product/studio <img> / <link rel="image_src"> (preferred over social cards!)
+    for hero_url in _extract_hero_img_candidates(page_html, base_url, product):
+        _add(hero_url)
+
+    # 3. Open Graph / Twitter meta tags ONLY as last fallback (strictly filtered by BLOCK_TERMS)
     meta_patterns = (
         r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\']([^"\']+)["\']',
         r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image(?::secure_url)?["\']',
@@ -405,10 +509,6 @@ def _extract_candidate_images(page_html: str, base_url: str, product: dict | Non
     for pattern in meta_patterns:
         for match in re.finditer(pattern, page_html, re.IGNORECASE):
             _add(match.group(1))
-
-    # 3. Fallback HTML product hero <img> / <link rel="image_src">
-    for hero_url in _extract_hero_img_candidates(page_html, base_url, product):
-        _add(hero_url)
 
     return ordered
 
@@ -464,6 +564,15 @@ def _validate_and_save(code: str, page_url: str, img_url: str, img_ctype: str, i
     if not ext:
         return None, "invalid raster magic bytes"
 
+    dims = detect_image_dimensions(img_bytes)
+    if dims:
+        w, h = dims
+        if max(w, h) < 220:
+            return None, f"image dimensions too small ({w}x{h})"
+        aspect = w / h if h else 999.0
+        if aspect > 3.2 or aspect < 0.25:
+            return None, f"extreme banner aspect ratio ({w}x{h})"
+
     PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
     for old_ext in catalog_products.ALLOWED_RASTER_EXTS:
         old_path = PUBLIC_DIR / f"{code}{old_ext}"
@@ -509,6 +618,20 @@ def _fetch_one(product: dict) -> tuple[str, dict | None, str]:
     low_head = page_text[:15000].lower()
     if any(term in low_head for term in CHALLENGE_TERMS):
         return code, None, "challenge/bot-gate skipped"
+
+    if product.get("preferred_image_url"):
+        pref = _sanitize_url(str(product["preferred_image_url"]))
+        if _is_candidate_image_url(pref):
+            try:
+                img_status, img_ctype, img_bytes = _http_get(
+                    pref, "image/webp,image/png,image/jpeg,image/*;q=0.8,*/*;q=0.5", max_bytes=MAX_BYTES
+                )
+                if img_status == 200:
+                    entry, reason = _validate_and_save(code, page_url, pref, img_ctype, img_bytes)
+                    if entry:
+                        return code, entry, reason
+            except Exception:
+                pass
 
     candidates = _extract_candidate_images(page_text, page_url, product=product)
     if not candidates:
@@ -622,11 +745,39 @@ def write_todo_markdown(manifest: dict[str, dict], reasons: dict[str, str] | Non
     TODO_PATH.write_text("\n".join(lines), encoding="utf-8")
 
 
+def prune_suspect_photos(manifest: dict[str, dict]) -> tuple[dict[str, dict], list[str]]:
+    """Remove manifest entries & files with non-descriptive URLs or duplicate photo_source_url."""
+    cleaned: dict[str, dict] = {}
+    removed: list[str] = []
+    seen_urls: dict[str, str] = {}
+    for code, entry in sorted(manifest.items()):
+        src = (entry.get("photo_source_url") or "").strip()
+        bad_reason = ""
+        if _is_suspect_source_url(src):
+            bad_reason = "suspect/non-product URL"
+        elif src in seen_urls:
+            bad_reason = f"duplicate of {seen_urls[src]}"
+        elif code == "EVF-AG-MARKVB" and src == entry.get("photo_page_url"):
+            bad_reason = "direct page url check ok"
+            bad_reason = ""
+        if bad_reason:
+            removed.append(f"{code} ({bad_reason})")
+            for ext in catalog_products.ALLOWED_RASTER_EXTS:
+                p = PUBLIC_DIR / f"{code}{ext}"
+                if p.exists():
+                    p.unlink()
+            continue
+        seen_urls[src] = code
+        cleaned[code] = entry
+    return cleaned, removed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--audit", action="store_true", help="Audit local raster photos only (default).")
     mode.add_argument("--fetch", action="store_true", help="Politely fetch missing official manufacturer photos.")
+    parser.add_argument("--prune-suspect", action="store_true", help="Remove lifestyle, video-still, social-preview, and duplicate photos before auditing/fetching.")
     parser.add_argument("--limit", type=int, default=0, help="Optional max number of SKUs to fetch.")
     parser.add_argument("--workers", type=int, default=6, help="Concurrent fetch workers (default 6).")
     args = parser.parse_args()
@@ -634,8 +785,14 @@ def main() -> int:
     existing = catalog_products.load_photo_manifest(MANIFEST_PATH)
     manifest = audit_local_photos(existing)
     reasons: dict[str, str] = {}
+    if args.prune_suspect:
+        manifest, removed = prune_suspect_photos(manifest)
+        print(f"Pruned {len(removed)} suspect/duplicate photo(s):")
+        for r in removed:
+            print(f"  [PRUNE] {r}")
 
     if args.fetch:
+        used_urls = {e.get("photo_source_url", "") for e in manifest.values() if e.get("photo_source_url")}
         pending = [p for p in catalog_products.GEAR_PRODUCTS if p["product_code"] not in manifest]
         if args.limit > 0:
             pending = pending[: args.limit]
@@ -643,6 +800,16 @@ def main() -> int:
         with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
             for code, entry, status in pool.map(_fetch_one, pending):
                 if entry:
+                    src = entry.get("photo_source_url", "")
+                    if src and src in used_urls:
+                        for ext in catalog_products.ALLOWED_RASTER_EXTS:
+                            p = PUBLIC_DIR / f"{code}{ext}"
+                            if p.exists():
+                                p.unlink()
+                        reasons[code] = "duplicate photo URL rejected"
+                        print(f"  [DUP]  {code}: rejected duplicate source URL")
+                        continue
+                    used_urls.add(src)
                     manifest[code] = entry
                     print(f"  [OK]   {code} -> {entry['image']} ({entry['file_bytes']} bytes)")
                 else:

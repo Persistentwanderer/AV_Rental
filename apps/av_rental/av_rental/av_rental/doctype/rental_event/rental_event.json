@@ -24,6 +24,7 @@
   "gear_list",
   "rental_line",
   "serial_numbers",
+  "seal_number",
   "section_break_reason",
   "reason",
   "notes"
@@ -153,6 +154,12 @@
    "fieldname": "serial_numbers",
    "fieldtype": "Small Text",
    "label": "Serial Numbers"
+  },
+  {
+   "description": "Optional tamper-evident seal number checked on dispatch or return.",
+   "fieldname": "seal_number",
+   "fieldtype": "Data",
+   "label": "Tamper Seal Number"
   },
   {
    "fieldname": "section_break_reason",

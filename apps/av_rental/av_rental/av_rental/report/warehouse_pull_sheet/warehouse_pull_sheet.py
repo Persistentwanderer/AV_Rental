@@ -13,5 +13,6 @@ def execute(filters=None):
         project,
         gear_list=filters.get("gear_list") or None,
         outstanding_only=int(bool(filters.get("outstanding_only"))),
+        source_filter=filters.get("source_filter") or "All",
     )
     return payload["columns"], payload["rows"]

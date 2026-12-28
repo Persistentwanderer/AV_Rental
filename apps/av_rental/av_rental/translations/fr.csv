@@ -658,3 +658,322 @@ Workshop Tech,Tech atelier
 Written Off,Passé en perte
 "e.g. LS 600d Pro, 087NW Wind-Up, Titan Tube FP1","ex. LS 600d Pro, 087NW Wind-Up, Titan Tube FP1"
 "{0} lines, {1} units, {2} kg, {3} {4}","{0} lignes, {1} unités, {2} kg, {3} {4}"
+AV Rental Settings,Paramètres AV Rental
+AV Rental Turnaround Rule,Règle de délai retour
+Activity,Activité
+Actor,Acteur
+Address,Adresse
+Alert Webhook URL,URL Webhook d'alerte
+Assigned Crew / Driver Ref,Réf. équipe / chauffeur
+At Supplier Bench,Chez le fournisseur (atelier)
+Authorized,Autorisé
+Auto-Quarantined,Mis en quarantaine auto
+Bench QC Item,Point de contrôle atelier
+Bench QC Record,Fiche QC atelier
+Bench QC Result,Résultat QC atelier
+Bench QC Template,Modèle QC atelier
+COI Certificate File (Private),Attestation d'assurance (privé)
+Call Time,Heure d'appel
+Captured,Capturé
+Carrier,Transporteur
+Case Count,Nombre de caisses
+Cases Received,Caisses reçues
+Certifications,Certifications
+Check Prompt,Point à vérifier
+Checked In,Réceptionné
+Checklist Items,Éléments de check-list
+Checkpoints,Étapes de suivi
+City,Ville
+Client Transit,Transit client
+Code,Code
+Company Display Name,Nom d'affichage société
+Completed,Terminé
+Compliance Passed,Conformité validée
+Courier Carrier,Transporteur express
+Courier Cutoff Hour (0-23),Heure limite coursier (0-23)
+Courier ETA,ETA coursier
+Courier Shipping,Envoi coursier
+Courier Tracking No,N° de suivi coursier
+Courier Transit Hours,Délai transit coursier (h)
+Credit Limit,Plafond de crédit
+Crew Pickup,Enlèvement équipe
+Crew Ref / ID,Réf. / ID équipe
+Critical (Auto-Quarantine on Fail),Critique (quarantaine si échec)
+Day Rate,Tarif jour
+Declined,Refusé
+Default Turnaround Hours,Délai préparation par défaut (h)
+Delivered,Livré
+Destination City,Ville de destination
+Details,Détails
+Direction,Sens
+Display Label,Libellé affiché
+Distance (km),Distance (km)
+Dock Bay,Quai
+Dock Load Minutes,Temps chargement quai (min)
+Driver Ref,Réf. chauffeur
+Dropoff Receipt,Reçu de retour
+Effective Available From,Disponible effectif dès
+Effective Available Until,Disponible effectif jusqu'à
+Enable Stripe Pre-Auth Deposit Holds,Activer pré-autorisations Stripe
+End At,Fin
+Estimated Delivery,Livraison estimée
+Evidence Photo (Private),Photo justificative (privé)
+Exception / Delayed,Incident / retard
+External Intent ID,ID d'intention externe
+Fulfillment Mode,Mode d'acheminement
+Gmail Sync Status,Statut sync Gmail
+Gmail Thread ID,ID fil Gmail
+Google Maps URL,Lien Google Maps
+Hand-Off Sign-Off,Signature de remise
+Has Service Swap,Échange atelier actif
+Hold Amount,Montant caution
+In Transit,En transit
+Inbound,Entrant
+Integrations,Intégrations
+Label Created,Étiquette créée
+Latitude,Latitude
+Load-In Time,Heure de chargement
+Logistics Blocked,Logistique bloquée
+Logistics Status Note,Note statut logistique
+Longitude,Longitude
+Note,Note
+Onboarding Completed,Configuration terminée
+Open Partner in Maps,Ouvrir partenaire dans Maps
+Open Receivables,Créances en cours
+Open in Google Maps,Ouvrir dans Google Maps
+Optimize Pickup Route,Optimiser l'itinéraire
+Out for Delivery,En cours de livraison
+Outbound,Sortant
+Owned Fleet Qty,Quantité détenue
+Partner / Service Center,Partenaire / centre SAV
+Partner Name,Nom du partenaire
+Partner Rental House,Loueur partenaire
+Partner Sub-Rental Logistics,Logistique sous-location
+Passed,Réussi
+Paused,En pause
+Penciled,Optionné
+Pending Bench QC,En attente QC atelier
+Picked Up,Enlevé
+Pickup Close Time,Fermeture enlèvement
+Pickup Open Time,Ouverture enlèvement
+Pickup Window End,Fin créneau enlèvement
+Pickup Window Start,Début créneau enlèvement
+Pre-Dispatch,Pré-expédition
+Preset,Préréglage
+Primary Warehouse,Dépôt principal
+Provider,Fournisseur
+QC Template,Modèle QC
+RMA Number,N° RMA
+Received At,Reçu le
+Received Back,Récupéré
+Received By,Reçu par
+References,Références
+Rental Call Sheet,Feuille de service
+Rental Call Sheet Slot,Créneau feuille de service
+Rental Crew Assignment,Affectation équipe
+Rental Deposit Hold,Empreinte caution
+Rental Dropoff Receipt,Reçu de retour quai
+Rental Pickup Pass,Pass d'enlèvement
+Rental Shipment,Expédition location
+Rental Shipment Event,Étape d'expédition
+Results,Résultats
+Return Bench QC,QC retour atelier
+Return In Transit,Retour en transit
+Return Turnaround Hours Override,Délai retour spécifique (h)
+Role,Rôle
+Safety Brief,Consignes sécurité
+Schedule,Programme
+Service Swap Provenance,Traçabilité échange atelier
+Service-Swap Unit,Unité échange atelier
+Shipment Type,Type d'expédition
+Shoot Date,Date de tournage
+Signature SVG,Signature SVG
+Signed At,Signé le
+Signed By,Signé par
+Specialties,Spécialités
+Stage,Étape
+Start At,Début
+Stock Starter Preset,Charger un kit de départ
+Stocked in Workshop,En stock atelier
+Stocked {0} SKU(s) in workshop.,{0} référence(s) ajoutée(s) à l'atelier.
+Sub-Rental Pickup Route,Itinéraire enlèvement sous-location
+Supplier Service / RMA,SAV fournisseur / RMA
+Supports Courier Shipping,Livraison coursier possible
+Template Name,Nom du modèle
+Time,Heure
+Timestamp,Horodatage
+"Total {0} km ({1} min trip). <a href=""{2}"" target=""_blank"" rel=""noopener"">Open Route in Google Maps</a>","Total {0} km ({1} min). <a href=""{2}"" target=""_blank"" rel=""noopener"">Ouvrir dans Google Maps</a>"
+Tracking Number,N° de suivi
+Tracking URL,Lien de suivi
+Transit Events,Événements de transit
+Turnaround Buffer Rules,Règles de délai retour
+Turnaround Hours,Délai (heures)
+UHF RFID EPC Tag,Tag RFID UHF EPC
+Vehicle Ref,Réf. véhicule
+Venue,Lieu
+Weather Note,Météo
+Workshop Onboarding & Turnaround,Configuration atelier & délai retour
+Workshop Onboarding Preset,Préréglage de démarrage atelier
+Wrap Time,Heure de fin
+dry-run,simulation
+stripe,Stripe
+"6-Hour Availability Strip","Frise de disponibilité 6 heures"
+"6-Hour Availability Timeline","Chronologie de disponibilité 6 heures"
+"Account Manager","Responsable de compte"
+"Action","Action"
+"Add Extra Gear (Warehouse)","Ajouter du matériel supplémentaire (Entrepôt)"
+"Add all suggested companion items?","Ajouter tous les articles associés suggérés ?"
+"Added in Warehouse","Ajouté en entrepôt"
+"All companion items are already covered on this gear list.","Tous les articles associés sont déjà couverts dans cette liste."
+"Allowed Next Statuses","Statuts suivants autorisés"
+"Amount","Montant"
+"Apply","Appliquer"
+"Apply / Verify Tamper Seal","Poser / Vérifier le scellé inviolable"
+"Apply Invoice Moment Template","Appliquer le modèle d'échéances de facturation"
+"Auto-Issue Immediately","Sortir automatiquement immédiatement"
+"Broken","Rompu"
+"Catalog Item","Article du catalogue"
+"Catalog Item (optional)","Article du catalogue (optionnel)"
+"Category / Type / Item Rules","Règles par catégorie / type / article"
+"Color","Couleur"
+"Combined Total","Total combiné"
+"Comment / Section","Commentaire / Section"
+"Configure Online Quote","Configurer le devis en ligne"
+"Contract Status","Statut du contrat"
+"Contract Terms","Conditions du contrat"
+"Create Partial / Milestone Invoice","Créer une facture partielle / d'échéance"
+"Custom Date","Date personnalisée"
+"Day #","Jour n°"
+"Day Multipliers","Multiplicateurs journaliers"
+"Deduct previous invoices","Déduire les factures précédentes"
+"Default Contract Terms","Conditions contractuelles par défaut"
+"Default Discount %","Remise par défaut %"
+"Default Quote Expiry (Days)","Expiration du devis par défaut (jours)"
+"Description / Name","Description / Nom"
+"Discount Group","Groupe de remise"
+"Discount Group Name","Nom du groupe de remise"
+"Display Order","Ordre d'affichage"
+"End","Fin"
+"Estimate","Estimation"
+"Estimated Total","Total estimé"
+"Extra Day Increment","Incrément jour supplémentaire"
+"Factor Group","Groupe de coefficients"
+"Factor Group Name","Nom du groupe de coefficients"
+"Final Invoice (deduct all prior)","Facture finale (déduire les précédentes)"
+"Invoice Moment Template","Modèle d'échéances de facturation"
+"Invoice Moments","Échéances de facturation"
+"Invoice Moments & Partial Billing","Échéances et facturation partielle"
+"Invoice moments applied","Échéances de facturation appliquées"
+"Invoiced Total","Total facturé"
+"Is Default","Par défaut"
+"Is Usage Period","Est une période d'utilisation"
+"Item Type","Type d'article"
+"Line Type","Type de ligne"
+"Linked Gear List","Liste de matériel liée"
+"Linked Schedule Name","Nom du planning lié"
+"Linked Time Schedules","Plannings horaires liés"
+"Locked System Status","Statut système verrouillé"
+"Milestone Label","Libellé de l'échéance"
+"Milestone Steps","Étapes d'échéance"
+"Multiplier","Multiplicateur"
+"Next Amount","Montant suivant"
+"Next Moment","Échéance suivante"
+"No reusable items planned.","Aucun article réutilisable planifié."
+"No subprojects linked.","Aucun sous-projet lié."
+"Not Sent","Non envoyé"
+"On Confirmation","À la confirmation"
+"On Return","Au retour"
+"Online Quote","Devis en ligne"
+"Online Quote & Contract Defaults","Paramètres par défaut des devis et contrats en ligne"
+"Online Quote & Digital Contract","Devis en ligne et contrat numérique"
+"Online Quote Ready","Devis en ligne prêt"
+"Open Warehouse Day Board","Ouvrir le tableau journalier d'entrepôt"
+"Paid","Payé"
+"Parent Project","Projet parent"
+"Parent Rental Project","Projet de location parent"
+"Pending Moments","Échéances en attente"
+"Percentage","Pourcentage"
+"Percentage (leave blank for Final)","Pourcentage (laisser vide pour la finale)"
+"Period Type","Type de période"
+"Planned & Usage Window","Fenêtre planifiée et d'utilisation"
+"Planning","Planification"
+"Popup blocked — allow popups to print the contract.","Fenêtre contextuelle bloquée — autorisez-les pour imprimer le contrat."
+"Portal URL","URL du portail"
+"Pre-Load Out","Avant chargement"
+"Prep","Préparation"
+"Prepare","Préparer"
+"Prepare Online Quote","Préparer le devis en ligne"
+"Print Contract / Certificate","Imprimer le contrat / certificat"
+"Prompt Deposit on Online Quotes","Demander l'acompte sur les devis en ligne"
+"Prompt Deposit on Quote","Demander l'acompte sur le devis"
+"Quote Expires At","Expiration du devis le"
+"Quote Expiry (Days)","Expiration du devis (jours)"
+"Quote Token","Jeton du devis"
+"Rental Discount Group","Groupe de remise location"
+"Rental Discount Rule","Règle de remise location"
+"Rental Factor Day","Jour de coefficient location"
+"Rental Factor Group","Groupe de coefficients location"
+"Rental Invoice Moment Step","Étape d'échéance de facturation"
+"Rental Invoice Moment Template","Modèle d'échéances de facturation"
+"Rental Project Invoice Moment","Échéance de facturation du projet"
+"Rental Project Schedule","Planning du projet de location"
+"Reorder Warehouse Statuses","Réorganiser les statuts d'entrepôt"
+"Require E-Signature for Quotes","Exiger une signature électronique pour les devis"
+"Return","Retour"
+"Return Prep","Préparation retour"
+"Return to Another Warehouse","Retourner vers un autre entrepôt"
+"Returned and created Stock Entry {0}","Retourné et écriture de stock {0} créée"
+"Returned to {0}","Retourné vers {0}"
+"Schedule Name","Nom du planning"
+"Scheduled Date","Date prévue"
+"Scope Type","Type de portée"
+"Seal Number","Numéro de scellé"
+"Seal Status","Statut du scellé"
+"Seal Verified At","Scellé vérifié le"
+"Seal Verified By","Scellé vérifié par"
+"Seal updated: {0}","Scellé mis à jour : {0}"
+"Sealed","Scellé"
+"Sent","Envoyé"
+"Show Line Prices","Afficher les prix des lignes"
+"Show Line Prices on Quote","Afficher les prix des lignes sur le devis"
+"Signature SHA-256 Hash","Empreinte SHA-256 de la signature"
+"Signed","Signé"
+"Signed By Email","Signé par (e-mail)"
+"Signed By Name","Signé par (nom)"
+"Smart Suggestions","Suggestions intelligentes"
+"Source Filter","Filtre de source"
+"Start","Début"
+"Status Name","Nom du statut"
+"Sub-Rented Item","Article sous-loué"
+"Submit","Soumettre"
+"Subproject","Sous-projet"
+"Subprojects — {0}","Sous-projets — {0}"
+"Suggestion","Suggestion"
+"Tamper Seal Broken","Scellé inviolable rompu"
+"Tamper Seal Number","Numéro de scellé inviolable"
+"Tamper-Evident Seal Tracking","Suivi des scellés inviolables"
+"Temporary / Uncatalogued Item","Article temporaire / hors catalogue"
+"Temporary Equipment","Matériel temporaire"
+"Time Schedules","Plannings horaires"
+"To Be Invoiced","À facturer"
+"Trigger Stage","Étape de déclenchement"
+"Uninvoiced Balance","Solde non facturé"
+"Unsealed","Non scellé"
+"Usage","Utilisation"
+"Usage End","Fin d'utilisation"
+"Usage Start","Début d'utilisation"
+"Verified","Vérifié"
+"View Subprojects","Voir les sous-projets"
+"Warehouse Day Board","Tableau journalier d'entrepôt"
+"Warehouse Day Board Statuses","Statuts du tableau journalier d'entrepôt"
+"Warehouse Prep Status","Statut de préparation entrepôt"
+"Warehouse Prep Statuses","Statuts de préparation entrepôt"
+"Warehouse Statuses JSON","JSON des statuts d'entrepôt"
+"Warehouse statuses saved","Statuts d'entrepôt enregistrés"
+"blue","bleu"
+"gray","gris"
+"green","vert"
+"orange","orange"
+"purple","violet"
+"red","rouge"
+"yellow","jaune"

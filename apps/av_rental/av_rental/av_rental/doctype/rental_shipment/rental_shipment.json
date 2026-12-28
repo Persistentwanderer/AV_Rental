@@ -1,0 +1,214 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-27 23:35:00.000000",
+ "description": "Courier shipment tracker for client transit packages and supplier after-sales service (RMA).",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "shipment_type",
+  "direction",
+  "status",
+  "cb_carrier",
+  "carrier",
+  "tracking_number",
+  "tracking_url",
+  "estimated_delivery",
+  "sb_refs",
+  "rental_project",
+  "gear_list",
+  "rental_unit",
+  "maintenance_ticket",
+  "rma_number",
+  "partner_label",
+  "destination_city",
+  "gmail_thread_id",
+  "gmail_sync_status",
+  "sb_events",
+  "events"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "SHP-.YYYY.-",
+   "default": "SHP-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shipment_type",
+   "fieldtype": "Select",
+   "label": "Shipment Type",
+   "options": "Client Transit\nSupplier Service / RMA",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "label": "Direction",
+   "options": "Outbound\nInbound",
+   "default": "Outbound",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Label Created\nIn Transit\nOut for Delivery\nDelivered\nAt Supplier Bench\nReturn In Transit\nReceived Back\nException / Delayed",
+   "default": "Label Created",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb_carrier",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "carrier",
+   "fieldtype": "Data",
+   "label": "Carrier",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tracking_number",
+   "fieldtype": "Data",
+   "label": "Tracking Number"
+  },
+  {
+   "fieldname": "tracking_url",
+   "fieldtype": "Data",
+   "label": "Tracking URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "estimated_delivery",
+   "fieldtype": "Date",
+   "label": "Estimated Delivery"
+  },
+  {
+   "fieldname": "sb_refs",
+   "fieldtype": "Section Break",
+   "label": "References"
+  },
+  {
+   "fieldname": "rental_project",
+   "fieldtype": "Link",
+   "label": "Rental Project",
+   "options": "Rental Project"
+  },
+  {
+   "fieldname": "gear_list",
+   "fieldtype": "Link",
+   "label": "Gear List",
+   "options": "Gear List"
+  },
+  {
+   "fieldname": "rental_unit",
+   "fieldtype": "Link",
+   "label": "Rental Unit",
+   "options": "Rental Unit"
+  },
+  {
+   "fieldname": "maintenance_ticket",
+   "fieldtype": "Link",
+   "label": "Maintenance Ticket",
+   "options": "Gear Maintenance Ticket"
+  },
+  {
+   "fieldname": "rma_number",
+   "fieldtype": "Data",
+   "label": "RMA Number"
+  },
+  {
+   "fieldname": "partner_label",
+   "fieldtype": "Data",
+   "label": "Partner / Service Center"
+  },
+  {
+   "fieldname": "destination_city",
+   "fieldtype": "Data",
+   "label": "Destination City"
+  },
+  {
+   "fieldname": "gmail_thread_id",
+   "fieldtype": "Data",
+   "label": "Gmail Thread ID"
+  },
+  {
+   "fieldname": "gmail_sync_status",
+   "fieldtype": "Select",
+   "label": "Gmail Sync Status",
+   "options": "\nActive\nPaused\nCompleted"
+  },
+  {
+   "fieldname": "sb_events",
+   "fieldtype": "Section Break",
+   "label": "Checkpoints"
+  },
+  {
+   "fieldname": "events",
+   "fieldtype": "Table",
+   "label": "Transit Events",
+   "options": "Rental Shipment Event"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-27 23:35:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Rental Shipment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Warehouse Technician",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Service Technician",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "naming_series:"
+}

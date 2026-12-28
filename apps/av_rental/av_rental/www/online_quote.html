@@ -1,0 +1,145 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div style="max-width:860px;margin:24px auto;padding:16px;">
+  {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+  {% elif quote %}
+    <h2>{{ _("Online Rental Quote") }}: {{ quote.project_title }}</h2>
+    <p class="text-muted">
+      <b>{{ _("Ref") }}:</b> {{ quote.project }} &nbsp;|&nbsp;
+      <b>{{ _("Customer") }}:</b> {{ quote.customer }} &nbsp;|&nbsp;
+      <b>{{ _("Status") }}:</b> {{ quote.contract_status }} &nbsp;|&nbsp;
+      <b>{{ _("Valid Until") }}:</b> {{ quote.quote_expires_at or "-" }}
+    </p>
+
+    <table class="table table-bordered table-sm" style="margin-top:16px;">
+      <thead>
+        <tr>
+          <th>{{ _("Group") }}</th>
+          <th>{{ _("Description") }}</th>
+          <th style="text-align:right;">{{ _("Qty") }}</th>
+          {% if quote.show_line_prices %}
+          <th style="text-align:right;">{{ _("Total") }}</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for line in quote.lines %}
+          {% if line.is_comment %}
+            <tr style="background:#f3f4f6;">
+              <td colspan="{{ 4 if quote.show_line_prices else 3 }}"><b>{{ line.item_name }}</b></td>
+            </tr>
+          {% else %}
+            <tr>
+              <td>{{ line.list_path }}</td>
+              <td>{{ line.item_name }}{% if line.is_temporary %} <span class="badge">{{ _("Temp") }}</span>{% endif %}</td>
+              <td style="text-align:right;">{{ line.qty }}</td>
+              {% if quote.show_line_prices %}
+              <td style="text-align:right;">{{ "%.2f"|format(line.line_total or 0) }}</td>
+              {% endif %}
+            </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h4>{{ _("Grand Total") }}: {{ "%.2f"|format(quote.grand_total or 0) }} {{ quote.currency }}</h4>
+    {% if quote.prompt_deposit and quote.security_deposit_required > 0 %}
+      <p><b>{{ _("Security Deposit Required") }}:</b> {{ "%.2f"|format(quote.security_deposit_required) }} {{ quote.currency }}</p>
+    {% endif %}
+
+    {% if quote.terms %}
+      <div style="margin:14px 0;padding:10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-size:13px;">
+        <b>{{ _("Terms & Conditions") }}</b><br>
+        {{ quote.terms }}
+      </div>
+    {% endif %}
+
+    {% if quote.contract_status == "Signed" %}
+      <div class="alert alert-success">
+        <b>{{ _("Signed") }}</b> {{ _("by") }} {{ quote.signed_by_name }} ({{ quote.signed_by_email }})
+        — {{ quote.signed_at }}<br>
+        <small>SHA-256: <code>{{ quote.signature_hash }}</code></small>
+      </div>
+    {% else %}
+      <div style="margin-top:20px;border:1px solid #d1d5db;border-radius:8px;padding:16px;">
+        <h4>{{ _("Digital Acceptance & Signature") }}</h4>
+        <div class="row">
+          <div class="col-md-6">
+            <label>{{ _("Full Name") }}</label>
+            <input id="av-signer-name" class="form-control" type="text" required>
+          </div>
+          <div class="col-md-6">
+            <label>{{ _("Email") }}</label>
+            <input id="av-signer-email" class="form-control" type="email" required>
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <label>{{ _("Draw Signature") }}</label><br>
+          <canvas id="av-sig-canvas" width="420" height="140" style="border:1px solid #9ca3af;border-radius:4px;background:#fff;touch-action:none;"></canvas><br>
+          <button id="av-sig-clear" class="btn btn-sm btn-secondary" type="button" style="margin-top:6px;">{{ _("Clear") }}</button>
+        </div>
+        <div style="margin-top:12px;">
+          <label><input id="av-accept-terms" type="checkbox"> {{ _("I accept the rental terms and conditions.") }}</label>
+        </div>
+        <button id="av-sig-submit" class="btn btn-primary" type="button" style="margin-top:10px;">{{ _("Sign & Accept Quote") }}</button>
+        <div id="av-sig-msg" style="margin-top:10px;"></div>
+      </div>
+
+      <script>
+      (function () {
+        const canvas = document.getElementById("av-sig-canvas");
+        const ctx = canvas.getContext("2d");
+        const strokes = [];
+        let active = null;
+        function pos(evt) {
+          const rect = canvas.getBoundingClientRect();
+          const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+          const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+          return [Math.round((clientX - rect.left) * 100) / 100, Math.round((clientY - rect.top) * 100) / 100];
+        }
+        canvas.addEventListener("pointerdown", (e) => {
+          active = [pos(e)];
+          strokes.push(active);
+          ctx.beginPath();
+          ctx.moveTo(active[0][0], active[0][1]);
+        });
+        canvas.addEventListener("pointermove", (e) => {
+          if (!active) return;
+          const p = pos(e);
+          active.push(p);
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = "round";
+          ctx.lineTo(p[0], p[1]);
+          ctx.stroke();
+        });
+        window.addEventListener("pointerup", () => { active = null; });
+        document.getElementById("av-sig-clear").addEventListener("click", () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          strokes.length = 0;
+        });
+        document.getElementById("av-sig-submit").addEventListener("click", () => {
+          const msg = document.getElementById("av-sig-msg");
+          frappe.call({
+            method: "av_rental.api.sign_online_quote",
+            args: {
+              rental_project: {{ quote.project | tojson }},
+              signer_name: document.getElementById("av-signer-name").value,
+              signer_email: document.getElementById("av-signer-email").value,
+              signature_strokes: strokes,
+              accepted_terms: document.getElementById("av-accept-terms").checked ? 1 : 0,
+            },
+            callback(r) {
+              if (!r.exc && r.message) {
+                msg.textContent = "Signed! SHA-256: " + r.message.signature_hash;
+                setTimeout(() => window.location.reload(), 800);
+              }
+            },
+          });
+        });
+      })();
+      </script>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

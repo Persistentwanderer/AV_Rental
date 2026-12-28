@@ -97,11 +97,10 @@
   {
    "default": "Pending",
    "fieldname": "prep_status",
-   "fieldtype": "Select",
+   "fieldtype": "Data",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "Prep Status",
-   "options": "Pending\nIn Prep\nPrepped\nLoaded"
+   "label": "Prep Status"
   },
   {
    "fieldname": "column_break_tree",

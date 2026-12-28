@@ -17,6 +17,31 @@ SCRIPTS = (
     ("Gear Item Type", "gear_item_type.js", "AV Rental Gear Item Type"),
     ("Gear Brand Template", "gear_brand_template.js", "AV Rental Gear Brand Template"),
     ("Gear Product Reference", "gear_product_reference.js", "AV Rental Gear Product Reference"),
+    ("Partner Rental House", "partner_rental_house.js", "AV Rental Partner Rental House"),
+    ("AV Rental Settings", "av_rental_settings.js", "AV Rental Settings"),
+)
+
+WAREHOUSE_CUSTOM_FIELDS = (
+    {
+        "fieldname": "av_address",
+        "fieldtype": "Data",
+        "label": "AV Warehouse Address",
+        "insert_after": "company",
+    },
+    {
+        "fieldname": "av_latitude",
+        "fieldtype": "Float",
+        "label": "AV Latitude",
+        "precision": "6",
+        "insert_after": "av_address",
+    },
+    {
+        "fieldname": "av_longitude",
+        "fieldtype": "Float",
+        "label": "AV Longitude",
+        "precision": "6",
+        "insert_after": "av_latitude",
+    },
 )
 
 ITEM_CUSTOM_FIELDS = (
@@ -114,10 +139,21 @@ SERIAL_CUSTOM_FIELDS = (
     },
 )
 
+CUSTOMER_CUSTOM_FIELDS = (
+    {
+        "fieldname": "av_discount_group",
+        "fieldtype": "Link",
+        "label": "AV Rental Discount Group",
+        "options": "Rental Discount Group",
+        "insert_after": "customer_group",
+    },
+)
+
 CUSTOM_ROLES = (
     "Rental Manager",
     "Warehouse Technician",
     "Service Technician",
+    "Availability Viewer",
 )
 
 # Never grant write or delete on Rental Event to any role (append-only trail).
@@ -135,6 +171,19 @@ ROLE_MATRIX = {
         "Gear Brand Template": ("read", "write", "create", "delete", "report", "export", "print"),
         "Gear Product Reference": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Unit": ("read", "write", "create", "delete", "report", "export", "print"),
+        "AV Rental Settings": ("read", "write", "print"),
+        "Partner Rental House": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Rental Pickup Pass": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Rental Dropoff Receipt": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Rental Shipment": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Bench QC Template": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Bench QC Record": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Rental Crew Assignment": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Rental Call Sheet": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Rental Deposit Hold": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Rental Factor Group": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Rental Discount Group": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Rental Invoice Moment Template": ("read", "write", "create", "delete", "report", "export", "print"),
     },
     "Warehouse Technician": {
         "Rental Project": ("read", "report", "print"),
@@ -149,6 +198,9 @@ ROLE_MATRIX = {
         "Gear Brand Template": ("read", "report"),
         "Gear Product Reference": ("read", "report"),
         "Rental Unit": ("read", "write", "report", "export", "print"),
+        "Rental Factor Group": ("read",),
+        "Rental Discount Group": ("read",),
+        "Rental Invoice Moment Template": ("read",),
     },
     "Service Technician": {
         "Rental Project": ("read",),
@@ -191,6 +243,9 @@ ROLE_MATRIX = {
         "Gear Brand Template": ("read", "report"),
         "Gear Product Reference": ("read", "report"),
         "Rental Unit": ("read", "report"),
+        "Rental Factor Group": ("read", "report"),
+        "Rental Discount Group": ("read", "report"),
+        "Rental Invoice Moment Template": ("read", "report"),
     },
 }
 
@@ -199,16 +254,112 @@ def after_install():
     ensure_roles()
     ensure_item_custom_fields()
     ensure_serial_custom_fields()
+    ensure_warehouse_custom_fields()
+    ensure_customer_custom_fields()
     ensure_client_scripts()
     ensure_permissions()
+    seed_defaults()
 
 
 def after_migrate():
     ensure_roles()
     ensure_item_custom_fields()
     ensure_serial_custom_fields()
+    ensure_warehouse_custom_fields()
+    ensure_customer_custom_fields()
     ensure_client_scripts()
     ensure_permissions()
+    seed_defaults()
+
+
+def ensure_customer_custom_fields():
+    """Add Rental Discount Group link to ERPNext Customer without forking ERPNext."""
+    if not frappe.db.exists("DocType", "Custom Field") or not frappe.db.exists("DocType", "Customer"):
+        return
+    for spec in CUSTOMER_CUSTOM_FIELDS:
+        name = f"Customer-{spec['fieldname']}"
+        if frappe.db.exists("Custom Field", name):
+            continue
+        frappe.get_doc({"doctype": "Custom Field", "dt": "Customer", **spec}).insert(ignore_permissions=True)
+
+
+def ensure_warehouse_custom_fields():
+    """Add geolocation fields to ERPNext Warehouse for Google Maps & sub-rental routing."""
+    if not frappe.db.exists("DocType", "Custom Field") or not frappe.db.exists("DocType", "Warehouse"):
+        return
+    for spec in WAREHOUSE_CUSTOM_FIELDS:
+        name = f"Warehouse-{spec['fieldname']}"
+        if frappe.db.exists("Custom Field", name):
+            continue
+        frappe.get_doc({"doctype": "Custom Field", "dt": "Warehouse", **spec}).insert(ignore_permissions=True)
+
+
+def seed_defaults():
+    """Idempotently seed AV Rental Settings defaults, partner houses, and Bench QC templates."""
+    if frappe.db.exists("DocType", "AV Rental Settings"):
+        s = frappe.get_single("AV Rental Settings")
+        if not s.default_turnaround_hours:
+            s.default_turnaround_hours = 24
+            s.append("turnaround_rules", {"scope_type": "Category", "category": "Power & Distribution", "turnaround_hours": 48})
+            s.append("turnaround_rules", {"scope_type": "Category", "category": "Lighting", "turnaround_hours": 24})
+            s.append("turnaround_rules", {"scope_type": "Category", "category": "Grip & Support", "turnaround_hours": 24})
+            s.save(ignore_permissions=True)
+        if not s.get("warehouse_statuses"):
+            from av_rental import warehouse
+
+            for st in warehouse.default_warehouse_statuses():
+                s.append("warehouse_statuses", st)
+            s.save(ignore_permissions=True)
+    if frappe.db.exists("DocType", "Rental Factor Group"):
+        from av_rental import pricing
+
+        for fg_name, fg_spec in pricing.DEFAULT_FACTOR_CURVES.items():
+            if frappe.db.exists("Rental Factor Group", fg_name):
+                continue
+            doc = frappe.get_doc(
+                {
+                    "doctype": "Rental Factor Group",
+                    "factor_group_name": fg_name,
+                    "is_default": 1 if fg_name == pricing.PROFILE_3_DAY_WEEK else 0,
+                    "extra_day_increment": fg_spec["extra_day_increment"],
+                    "day_factors": [
+                        {"day_number": d, "multiplier": m}
+                        for d, m in sorted(fg_spec["curve"].items())
+                    ],
+                }
+            )
+            doc.insert(ignore_permissions=True)
+    if frappe.db.exists("DocType", "Rental Invoice Moment Template"):
+        for tpl in (
+            {
+                "template_name": "50% Booking / 50% Return",
+                "description": "Standard 50% deposit on confirmation and 50% balance on return.",
+                "steps": [
+                    {"milestone_label": "Booking Deposit", "trigger_stage": "On Confirmation", "percentage": 50},
+                    {"milestone_label": "Final Balance", "trigger_stage": "On Return", "percentage": 50},
+                ],
+            },
+            {
+                "template_name": "30% Deposit / 40% Load-In / 30% Final",
+                "description": "Multi-stage production milestone billing preset.",
+                "steps": [
+                    {"milestone_label": "Booking Deposit", "trigger_stage": "On Confirmation", "percentage": 30},
+                    {"milestone_label": "Pre-Load Out", "trigger_stage": "Pre-Load Out", "percentage": 40},
+                    {"milestone_label": "Final Settlement", "trigger_stage": "On Return", "percentage": 30},
+                ],
+            },
+        ):
+            if not frappe.db.exists("Rental Invoice Moment Template", tpl["template_name"]):
+                frappe.get_doc({"doctype": "Rental Invoice Moment Template", **tpl}).insert(ignore_permissions=True)
+    if frappe.db.exists("DocType", "Partner Rental House"):
+        for ph in (
+            {"partner_name": "Nord Cine Lighting (Saint-Denis)", "city": "Saint-Denis, FR", "address": "48 Avenue du Président Wilson, 93210 Saint-Denis, France", "latitude": 48.9098, "longitude": 2.3522, "dock_load_minutes": 20, "courier_transit_hours": 14, "courier_cutoff_hour": 16, "specialties": "ARRI LED, HMI, Lamps, Grip"},
+            {"partner_name": "Lumière Est Rental (Pantin)", "city": "Pantin, FR", "address": "90 Avenue Jean Lolive, 93500 Pantin, France", "latitude": 48.8942, "longitude": 2.4090, "dock_load_minutes": 25, "courier_transit_hours": 18, "courier_cutoff_hour": 15, "specialties": "Moving Lights, Consoles, Socapex"},
+            {"partner_name": "Atelier Optique (Bagnolet)", "city": "Bagnolet, FR", "address": "14 Rue Sadi Carnot, 93170 Bagnolet, France", "latitude": 48.8692, "longitude": 2.4184, "dock_load_minutes": 15, "courier_transit_hours": 12, "courier_cutoff_hour": 16, "specialties": "Cinema Lenses, ALEXA/VENICE Bodies, FIZ"},
+            {"partner_name": "Son Pro Hub (Gennevilliers)", "city": "Gennevilliers, FR", "address": "6 Avenue Louis Roche, 92230 Gennevilliers, France", "latitude": 48.9324, "longitude": 2.2995, "dock_load_minutes": 20, "courier_transit_hours": 20, "courier_cutoff_hour": 14, "specialties": "Wireless RF, Mixers, PA, Intercom"},
+        ):
+            if not frappe.db.exists("Partner Rental House", ph["partner_name"]):
+                frappe.get_doc({"doctype": "Partner Rental House", **ph}).insert(ignore_permissions=True)
 
 
 def ensure_item_custom_fields():

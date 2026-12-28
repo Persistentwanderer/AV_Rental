@@ -142,6 +142,119 @@ frappe.ui.form.on("Gear List", {
 			warehouse
 		);
 		frm.add_custom_button(
+			__("Smart Suggestions"),
+			() => {
+				frappe.call({
+					method: "av_rental.api.get_smart_suggestions",
+					args: { gear_list: frm.doc.name },
+					freeze: true,
+					callback(res) {
+						if (res.exc || !res.message) return;
+						const list = res.message.suggestions || [];
+						if (!list.length) {
+							frappe.msgprint(__("All companion items are already covered on this gear list."));
+							return;
+						}
+						const esc = frappe.utils.escape_html;
+						const rows = list.map((s) => `<tr><td>${esc(s.companion_item_name || s.companion_type)}</td><td>${esc(s.companion_type)}</td><td>${s.suggested_qty}</td><td>${s.is_required ? __("Required") : __("Optional")}</td></tr>`).join("");
+						frappe.confirm(
+							`<table class="table table-bordered table-condensed"><thead><tr><th>${__("Suggestion")}</th><th>${__("Type")}</th><th>${__("Qty")}</th><th>${__("Priority")}</th></tr></thead><tbody>${rows}</tbody></table><p>${__("Add all suggested companion items?")}</p>`,
+							() => {
+								hire_call(frm, "av_rental.api.apply_smart_suggestions", {
+									gear_list: frm.doc.name,
+									suggestions: list,
+								});
+							}
+						);
+					},
+				});
+			},
+			warehouse
+		);
+		frm.add_custom_button(
+			__("Add Extra Gear (Warehouse)"),
+			() => {
+				frappe.prompt(
+					[
+						{ fieldname: "item_code", fieldtype: "Link", options: "Item", label: __("Catalog Item (optional)") },
+						{ fieldname: "is_temporary", fieldtype: "Check", label: __("Temporary / Uncatalogued Item"), default: 0 },
+						{ fieldname: "item_name", fieldtype: "Data", label: __("Description / Name") },
+						{ fieldname: "qty", fieldtype: "Float", label: __("Qty"), default: 1, reqd: 1 },
+						{ fieldname: "daily_rate", fieldtype: "Currency", label: __("Daily Rate"), default: 0 },
+						{ fieldname: "auto_issue", fieldtype: "Check", label: __("Auto-Issue Immediately"), default: 1 },
+						{ fieldname: "reason", fieldtype: "Small Text", label: __("Reason"), reqd: 1 },
+					],
+					(values) => {
+						hire_call(frm, "av_rental.api.add_extra_warehouse_equipment", {
+							gear_list: frm.doc.name,
+							item_code: values.item_code || null,
+							qty: values.qty,
+							reason: values.reason,
+							auto_issue: values.auto_issue ? 1 : 0,
+							is_temporary: values.is_temporary ? 1 : 0,
+							item_name: values.item_name || null,
+							daily_rate: values.daily_rate || 0,
+						});
+					},
+					__("Add Extra Gear (Warehouse)"),
+					__("Add")
+				);
+			},
+			warehouse
+		);
+		frm.add_custom_button(
+			__("Return to Another Warehouse"),
+			() => {
+				frappe.prompt(
+					[
+						{
+							fieldname: "rental_line",
+							fieldtype: "Link",
+							options: "Rental Line",
+							label: __("Rental Line"),
+							reqd: 1,
+							get_query() {
+								return {
+									query: "av_rental.api.rental_line_link_query",
+									filters: { gear_list: frm.doc.name },
+								};
+							},
+						},
+						{ fieldname: "qty", fieldtype: "Float", label: __("Qty"), default: 1, reqd: 1 },
+						{ fieldname: "target_warehouse", fieldtype: "Link", options: "Warehouse", label: __("Target Warehouse"), reqd: 1 },
+						{ fieldname: "reason", fieldtype: "Small Text", label: __("Reason"), reqd: 1 },
+					],
+					(values) => {
+						frappe.call({
+							method: "av_rental.api.return_to_alternate_warehouse",
+							args: {
+								gear_list: frm.doc.name,
+								lines: [{ rental_line: values.rental_line, qty: values.qty }],
+								target_warehouse: values.target_warehouse,
+								reason: values.reason,
+							},
+							freeze: true,
+							callback(res) {
+								if (!res.exc && res.message) {
+									const se = res.message.stock_entry;
+									frappe.show_alert({
+										message: se
+											? __("Returned and created Stock Entry {0}", [se])
+											: __("Returned to {0}", [values.target_warehouse]),
+										indicator: "green",
+									});
+									frm.reload_doc();
+								}
+							},
+						});
+					},
+					__("Return to Another Warehouse"),
+					__("Return")
+				);
+			},
+			warehouse
+		);
+		frm.add_custom_button(
 			__("Pull sheet"),
 			() => {
 				frappe.set_route("query-report", "Warehouse Pull Sheet", {

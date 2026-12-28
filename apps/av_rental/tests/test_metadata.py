@@ -64,12 +64,18 @@ class AppMetadataTest(unittest.TestCase):
             json.loads(p.read_text(encoding="utf-8"))["name"]
             for p in (MODULE_ROOT / "report").rglob("*.json")
         }
+        pages = {
+            json.loads(p.read_text(encoding="utf-8"))["name"]
+            for p in (MODULE_ROOT / "page").rglob("*.json")
+        }
         for shortcut in ws["shortcuts"]:
             target = shortcut["link_to"]
             if shortcut["type"] == "DocType":
                 self.assertIn(target, doctypes)
             elif shortcut["type"] == "Report":
                 self.assertIn(target, reports)
+            elif shortcut["type"] == "Page":
+                self.assertIn(target, pages)
 
     def test_product_reference_photo_fields_and_hold_scheduler(self):
         prod_ref = json.loads(

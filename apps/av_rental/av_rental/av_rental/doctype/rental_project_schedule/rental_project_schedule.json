@@ -1,0 +1,77 @@
+{
+ "actions": [],
+ "creation": "2026-12-28 00:15:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "schedule_name",
+  "period_type",
+  "start_datetime",
+  "end_datetime",
+  "is_usage_period",
+  "linked_gear_list",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "schedule_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Schedule Name",
+   "reqd": 1
+  },
+  {
+   "default": "Usage",
+   "fieldname": "period_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Period Type",
+   "options": "Prep\nLoad In\nUsage\nLoad Out\nReturn Prep",
+   "reqd": 1
+  },
+  {
+   "fieldname": "start_datetime",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Start",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_datetime",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "End",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_usage_period",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Usage Period"
+  },
+  {
+   "fieldname": "linked_gear_list",
+   "fieldtype": "Link",
+   "label": "Linked Gear List",
+   "options": "Gear List"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Data",
+   "label": "Notes"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-28 00:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Rental Project Schedule",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "idx",
+ "sort_order": "ASC",
+ "states": []
+}

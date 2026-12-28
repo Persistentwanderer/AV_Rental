@@ -28,22 +28,26 @@ Comparison of features across leading AV, cinema, lighting, and equipment rental
 | **3. Analytics & Fleet ROI** | Cross-project missing & overdue tracker with client POs/contacts | Flex, Cheqroom | **Implemented** | `Missing and Overdue Gear` Script Report |
 | **3. Analytics & Fleet ROI** | Per-person workload (Sales / Warehouse / Workshop) | Rentman, Current RMS | **Implemented** | `Project Management by Person` Script Report |
 | **4. Deposits & Credit** | Security deposit / retainer tracking & dispatch block | Booqable, Point of Rental | **Implemented (Core)** | `security_deposit_required/received`, `deposit_status`, `evaluate_deposit` |
-| **4. Deposits & Credit** | Automated credit limit enforcement & Stripe/pre-auth card holds | Booqable, Point of Rental | **Planned** | Integrate with ERPNext `Customer.credit_limits` + payment gateway |
+| **4. Deposits & Credit** | Customer credit limit enforcement & delegated pre-auth card holds | Booqable, Point of Rental | **Implemented (Core)** | `compliance.EvaluateCredit`, `credit_limit`/`open_receivables`, plus zero-PCI Stripe manual-capture `deposit_holds` (`option2-go`, migration `004`) |
 | **5. QC & Chain of Custody** | Handoff sign-off name & timestamp on `Gear List` | Cheqroom, Current RMS | **Implemented (Core)** | `handoff_signed_by`, `handoff_signed_at`, `record_handoff_signoff` |
-| **5. QC & Chain of Custody** | Structured per-item-type pre-dispatch / return QC checklists & photo evidence attachments | Cheqroom, Point of Rental | **Planned** | Reusable checklist templates per `Gear Item Type` |
-| **5. QC & Chain of Custody** | Drawn e-signature pad (canvas) + PDF dispatch/return note | Rentman, Booqable | **Planned** | Requires customer/driver tablet UI & PDF print format |
-| **6. Multi-Warehouse & Logistics** | Inter-branch stock transfer balancing & regional fleet pools | Flex, Point of Rental | **Planned** | Build on ERPNext `Stock Entry` (`Material Transfer`) |
+| **5. QC & Chain of Custody** | Structured per-item-type pre-dispatch / return QC checklists & photo evidence | Cheqroom, Point of Rental | **Implemented (Core)** | `qc_templates`, `qc_records`, auto-quarantine/ticket on fail, and magic-byte-verified external photo storage (`evidence_refs`, zero DB blobs) (`option2-go`) |
+| **5. QC & Chain of Custody** | Drawn e-signature pad (canvas) + archival PDF dispatch/quote/carnet/call-sheet notes | Rentman, Booqable | **Implemented (Core)** | Touch `SignaturePad`, `printDocs.ts`, and pure-Go archival PDF 1.4 generator (`pdfdoc`, SHA-256 `X-Document-SHA256`) (`option2-go`) |
+| **6. Multi-Warehouse & Logistics** | Inter-branch stock transfer balancing & regional fleet pools | Flex, Point of Rental | **Implemented (Core)** | `depots` & `stock_transfers` (`/api/v1/depots`, `/api/v1/transfers`), atomic depot stock movement on `Received` (`option2-go`) |
 | **6. Multi-Warehouse & Logistics** | Truck pack optimization, 3D load diagrams & transport routing | Rentman, Locasyst | **Planned** | Out of initial dry-hire scope |
-| **7. Crew & Production** | Crew scheduling, certifications, call sheets, day rates & travel sheets | Rentman, Current RMS | **Planned** | Can extend ERPNext `Employee` / `Project` if scope expands |
-| **7. Crew & Production** | Late-return & overdue automatic email/SMS alerts | Booqable, Current RMS | **Planned** | Daily scheduler job + Frappe `Notification` |
-| **8. Client Portal & API** | Client self-service quote approval, COI upload & online checkout | Booqable, Current RMS, Cheqroom | **Planned** | Public-facing Frappe Portal with strict tenant/customer isolation |
-| **8. Client Portal & API** | Sub-hire RFQ emails & partner availability sharing | Rentman, Flex | **Planned** | Build on `Sub Hire Order` + ERPNext `Request for Quotation` |
-| **8. Client Portal & API** | RFID bulk-scan gate integration | Point of Rental, Flex | **Planned** | Hardware-dependent; complements existing Code128/QR engine |
+| **7. Crew & Production** | Zero-PII crew & driver scheduling, overlap conflicts, certifications & call sheets | Rentman, Current RMS | **Implemented (Core)** | `crew_assignments` (`certifications`) + `call_sheets` + Call Sheet PDF export (`option2-go`) |
+| **7. Crew & Production** | Late-return, COI expiry, PAT due, expiring hold & pending QC alerts + outbound dispatch | Booqable, Current RMS | **Implemented (Core)** | Live `/api/v1/alerts`, `POST /api/v1/alerts/dispatch`, signed webhook `notify.Dispatcher` & `notifications_outbox` (`option2-go`) |
+| **8. Client Portal & API** | Client self-service quote approval, COI document upload, RFQ Wish List & PA passes | Booqable, Current RMS, Cheqroom | **Implemented (Core)** | Phase 4 `/rfq` (forced `2nd Hold`), `/portal/{token}`, and direct COI PDF/image upload (`option2-go`) |
+| **8. Client Portal & API** | Sub-hire lifecycle tracking, shortage-to-sub-hire & outbound RFQ dispatch | Rentman, Flex | **Implemented (Core)** | `/api/v1/projects/{id}/availability`, `PATCH /api/v1/sub-hires/{id}`, `POST /api/v1/sub-hires/{id}/rfq` (`option2-go`) |
+| **8. Client Portal & API** | Reusable Gear Kits explosion & serialized unit creation/component toggle | Rentman, Flex, ERPNext | **Implemented (Core)** | `gear_kits` (`/api/v1/kits`), `add-kit`, `POST /api/v1/units`, `PATCH /api/v1/units/{id}/components`, batch `/api/v1/barcodes/labels` (`option2-go`) |
+| **8. Client Portal & API** | RFID bulk-scan gate bridge | Point of Rental, Flex | **Implemented (Core)** | EPC `rfid_tag` fields on units/components + `POST /api/v1/scan/rfid-gate` burst deduplication, quarantine/Frankenstein flags & idempotent bulk events (`option2-go`) |
 
-## Recommended Next Implementation Order
+## Remaining Out-of-Scope / Future Work
 
-1. **Automated Overdue & COI Expiry Notifications** (daily Frappe scheduler + email digests).
-2. **Per-Item-Type QC Checklists & Photo Evidence** on checkout/check-in (e.g., lens glass check, battery cycle count, drone prop check).
-3. **Customer Credit Limit Gate** hooking into ERPNext's native `Customer.credit_limits` inside `compliance.assess_project_compliance`.
-4. **Printable PDF Dispatch / Return Notes & ATA Carnet Print Format** (Frappe Jinja Print Formats).
-5. **Multi-Branch Warehouse Availability Matrix** for cross-depot balancing.
+1. **Full Rentman 259-Feature Parity Backlog** — unpacked from `rental-house-package.zip` into [docs/rentman-reference/](rentman-reference/README.md) and tracked 1-to-1 in **[docs/rentman-parity-todo.md](rentman-parity-todo.md)**:
+   - **60** implemented in `apps/av_rental` + **96** native in **ERPNext v16 / Frappe Core** = **156 / 259 (60.2%) covered today**.
+   - **15** partial (engine/DocType exists, needs Desk UI wiring).
+   - **32 P0** (Warehouse Day Board, Subprojects, Planning vs Usage Periods, Factor/Discount Groups, Invoice Moments/Partial/Deduct Invoicing, Online Quotes & Digital Signing, Smart Suggestions, Temp Items, Comment Lines, Seals).
+   - **28 P1** (Shortage Resolution Workbench, Inspection Queue & Bulk Inspection, Lost Equipment, Repair Documents, Usability During Repair, Fleet Vehicles & Timeline, Project Templates/Types/Important Days, Customer RFQ Webshop Intake).
+   - **28 P2** (Revenue by Rental/Subrental/Project Type Reports, E-Invoicing Factur-X/Peppol, External Accounting Connectors, Zebra/RFID Hardware Bridge, AI Spec Fill-In).
+2. **Physical RFID Reader Vendor Middleware** (connect hardware antenna reader HTTP webhooks to `av_rental.api.rfid_gate_scan`).
+3. **Production Provider Credentials** (configure webhook URLs, Stripe pre-auth keys, and private file storage).

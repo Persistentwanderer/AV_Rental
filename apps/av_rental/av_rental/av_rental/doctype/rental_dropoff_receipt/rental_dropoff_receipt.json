@@ -1,0 +1,135 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-27 23:35:00.000000",
+ "description": "Provisional dock return receipt pending unit-level bench QC.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "rental_project",
+  "gear_list",
+  "dock_bay",
+  "cases_received",
+  "status",
+  "driver_ref",
+  "received_by",
+  "received_at",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "DROP-.YYYY.-",
+   "default": "DROP-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rental_project",
+   "fieldtype": "Link",
+   "label": "Rental Project",
+   "options": "Rental Project",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gear_list",
+   "fieldtype": "Link",
+   "label": "Gear List",
+   "options": "Gear List"
+  },
+  {
+   "fieldname": "dock_bay",
+   "fieldtype": "Data",
+   "label": "Dock Bay",
+   "default": "Bay 1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cases_received",
+   "fieldtype": "Int",
+   "label": "Cases Received",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending Bench QC\nChecked In",
+   "default": "Pending Bench QC",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "driver_ref",
+   "fieldtype": "Data",
+   "label": "Driver Ref"
+  },
+  {
+   "fieldname": "received_by",
+   "fieldtype": "Data",
+   "label": "Received By"
+  },
+  {
+   "fieldname": "received_at",
+   "fieldtype": "Datetime",
+   "label": "Received At"
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Note"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-27 23:35:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Rental Dropoff Receipt",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Warehouse Technician",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Service Technician",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "naming_series:"
+}

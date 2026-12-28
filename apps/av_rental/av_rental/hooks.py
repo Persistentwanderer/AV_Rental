@@ -29,6 +29,11 @@ doc_events = {
     },
 }
 
+permission_query_conditions = {
+    "Gear Product Reference": "av_rental.permissions.gear_product_reference_query",
+    "Rental Project": "av_rental.permissions.rental_project_query",
+}
+
 add_to_apps_screen = [
     {
         "name": "av_rental",

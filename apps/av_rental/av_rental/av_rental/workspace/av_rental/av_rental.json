@@ -133,6 +133,94 @@
    "label": "Gear Maintenance Ticket",
    "link_to": "Gear Maintenance Ticket",
    "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "AV Rental Settings",
+   "link_to": "AV Rental Settings",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Partner Rental House",
+   "link_to": "Partner Rental House",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Rental Pickup Pass",
+   "link_to": "Rental Pickup Pass",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Rental Dropoff Receipt",
+   "link_to": "Rental Dropoff Receipt",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Rental Shipment",
+   "link_to": "Rental Shipment",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Bench QC Template",
+   "link_to": "Bench QC Template",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Bench QC Record",
+   "link_to": "Bench QC Record",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Rental Crew Assignment",
+   "link_to": "Rental Crew Assignment",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Rental Call Sheet",
+   "link_to": "Rental Call Sheet",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Rental Deposit Hold",
+   "link_to": "Rental Deposit Hold",
+   "type": "DocType"
+  },
+  {
+   "label": "Warehouse Day Board",
+   "link_to": "warehouse-day-board",
+   "type": "Page"
+  },
+  {
+   "label": "To Be Invoiced",
+   "link_to": "To Be Invoiced",
+   "type": "Report"
+  },
+  {
+   "doc_view": "List",
+   "label": "Rental Factor Group",
+   "link_to": "Rental Factor Group",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Rental Discount Group",
+   "link_to": "Rental Discount Group",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Rental Invoice Moment Template",
+   "link_to": "Rental Invoice Moment Template",
+   "type": "DocType"
   }
  ],
  "standard": 1,

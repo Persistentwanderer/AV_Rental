@@ -5,7 +5,7 @@ frappe.ui.form.on("Rental Unit", {
 		}
 		if (frm.doc.is_frankenstein) {
 			frm.dashboard.set_headline_alert(
-				`<b>${__("Frankenstein Kit")}:</b> ${frappe.utils.escape_html(frm.doc.frankenstein_summary || "")}`,
+				`<b>${__("Service-Swap Unit")}:</b> ${frappe.utils.escape_html(frm.doc.frankenstein_summary || "")}`,
 				"orange"
 			);
 		}
@@ -15,6 +15,56 @@ frappe.ui.form.on("Rental Unit", {
 				"red"
 			);
 		}
+		if (frm.doc.seal_status === "Broken") {
+			frm.dashboard.set_headline_alert(
+				`<b>${__("Tamper Seal Broken")}:</b> ${frappe.utils.escape_html(frm.doc.seal_number || "")}`,
+				"red"
+			);
+		}
+
+		frm.add_custom_button(__("Apply / Verify Tamper Seal"), () => {
+			frappe.prompt(
+				[
+					{
+						fieldname: "action",
+						fieldtype: "Select",
+						label: __("Action"),
+						options: "seal\nverify\nbreak\nclear",
+						default: frm.doc.seal_number ? "verify" : "seal",
+						reqd: 1,
+					},
+					{
+						fieldname: "seal_number",
+						fieldtype: "Data",
+						label: __("Seal Number"),
+						default: frm.doc.seal_number || "",
+					},
+				],
+				(values) => {
+					const method = values.action === "verify" ? "av_rental.api.verify_unit_seal" : "av_rental.api.update_unit_seal";
+					const args = values.action === "verify"
+						? { rental_unit: frm.doc.name, presented_seal: values.seal_number || "" }
+						: { rental_unit: frm.doc.name, seal_number: values.seal_number || "", action: values.action };
+					frappe.call({
+						method,
+						args,
+						freeze: true,
+						callback(res) {
+							if (!res.exc && res.message) {
+								const tampered = Boolean(res.message.tampered);
+								frappe.show_alert({
+									message: res.message.message || __("Seal updated: {0}", [res.message.seal_status || ""]),
+									indicator: tampered ? "red" : "green",
+								});
+								frm.reload_doc();
+							}
+						},
+					});
+				},
+				__("Tamper-Evident Seal Tracking"),
+				__("Submit")
+			);
+		});
 
 		frm.add_custom_button(__("Record Safety Inspection"), () => {
 			frappe.prompt(

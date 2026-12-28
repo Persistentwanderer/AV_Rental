@@ -11,6 +11,7 @@
   "naming_series",
   "project_title",
   "project_status",
+  "parent_rental_project",
   "column_break_identity",
   "customer",
   "company",
@@ -33,8 +34,13 @@
   "column_break_plan",
   "warehouse",
   "pricing_profile",
+  "factor_group",
+  "discount_group",
+  "invoice_moment_template",
   "prep_buffer_hours",
   "turnaround_hours",
+  "section_break_schedules",
+  "time_schedules",
   "section_break_venue",
   "venue_name",
   "venue_address",
@@ -52,6 +58,21 @@
   "total_weight_kg",
   "total_power_watts",
   "estimated_hire_total",
+  "section_break_invoice_moments",
+  "invoice_moments",
+  "section_break_online_quote",
+  "contract_status",
+  "quote_token",
+  "quote_expires_at",
+  "quote_require_deposit",
+  "quote_show_line_prices",
+  "column_break_quote_sig",
+  "signed_by_name",
+  "signed_by_email",
+  "signed_at",
+  "signature_hash",
+  "contract_terms",
+  "signature_svg",
   "section_break_compliance",
   "coi_policy_number",
   "coi_insurer",
@@ -64,7 +85,10 @@
   "deposit_status",
   "block_dispatch_on_compliance_fail",
   "section_break_notes",
-  "notes"
+  "notes",
+  "credit_limit",
+  "open_receivables",
+  "coi_document"
  ],
  "fields": [
   {
@@ -93,6 +117,15 @@
    "label": "Project Status",
    "options": "Draft\nConfirmed\nIn Progress\nClosed\nCancelled",
    "reqd": 1
+  },
+  {
+   "description": "Optional parent project when this record is a subproject (e.g. a stage, day, or branch).",
+   "fieldname": "parent_rental_project",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Parent Rental Project",
+   "options": "Rental Project",
+   "search_index": 1
   },
   {
    "fieldname": "column_break_identity",
@@ -235,6 +268,24 @@
    "options": "3-Day Week\nLinear Daily\nWeekend Single"
   },
   {
+   "fieldname": "factor_group",
+   "fieldtype": "Link",
+   "label": "Factor Group",
+   "options": "Rental Factor Group"
+  },
+  {
+   "fieldname": "discount_group",
+   "fieldtype": "Link",
+   "label": "Discount Group",
+   "options": "Rental Discount Group"
+  },
+  {
+   "fieldname": "invoice_moment_template",
+   "fieldtype": "Link",
+   "label": "Invoice Moment Template",
+   "options": "Rental Invoice Moment Template"
+  },
+  {
    "default": "0",
    "description": "Hours reserved before Planned Start for warehouse prep and truck loading.",
    "fieldname": "prep_buffer_hours",
@@ -249,6 +300,18 @@
    "fieldtype": "Float",
    "label": "Turnaround Buffer (Hours)",
    "non_negative": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_schedules",
+   "fieldtype": "Section Break",
+   "label": "Linked Time Schedules"
+  },
+  {
+   "fieldname": "time_schedules",
+   "fieldtype": "Table",
+   "label": "Time Schedules",
+   "options": "Rental Project Schedule"
   },
   {
    "collapsible": 1,
@@ -349,6 +412,95 @@
   },
   {
    "collapsible": 1,
+   "fieldname": "section_break_invoice_moments",
+   "fieldtype": "Section Break",
+   "label": "Invoice Moments & Partial Billing"
+  },
+  {
+   "fieldname": "invoice_moments",
+   "fieldtype": "Table",
+   "label": "Invoice Moments",
+   "options": "Rental Project Invoice Moment"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_online_quote",
+   "fieldtype": "Section Break",
+   "label": "Online Quote & Digital Contract"
+  },
+  {
+   "default": "Not Sent",
+   "fieldname": "contract_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Contract Status",
+   "options": "Not Sent\nSent\nSigned\nExpired\nDeclined"
+  },
+  {
+   "fieldname": "quote_token",
+   "fieldtype": "Data",
+   "label": "Quote Token",
+   "read_only": 1
+  },
+  {
+   "fieldname": "quote_expires_at",
+   "fieldtype": "Datetime",
+   "label": "Quote Expires At"
+  },
+  {
+   "default": "1",
+   "fieldname": "quote_require_deposit",
+   "fieldtype": "Check",
+   "label": "Prompt Deposit on Quote"
+  },
+  {
+   "default": "1",
+   "fieldname": "quote_show_line_prices",
+   "fieldtype": "Check",
+   "label": "Show Line Prices on Quote"
+  },
+  {
+   "fieldname": "column_break_quote_sig",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "signed_by_name",
+   "fieldtype": "Data",
+   "label": "Signed By Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_by_email",
+   "fieldtype": "Data",
+   "label": "Signed By Email",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_at",
+   "fieldtype": "Datetime",
+   "label": "Signed At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signature_hash",
+   "fieldtype": "Data",
+   "label": "Signature SHA-256 Hash",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contract_terms",
+   "fieldtype": "Small Text",
+   "label": "Contract Terms"
+  },
+  {
+   "fieldname": "signature_svg",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Signature SVG",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
    "fieldname": "section_break_compliance",
    "fieldtype": "Section Break",
    "label": "Insurance, Compliance & Deposit"
@@ -422,6 +574,23 @@
    "fieldname": "notes",
    "fieldtype": "Small Text",
    "label": "Notes"
+  },
+  {
+   "fieldname": "credit_limit",
+   "fieldtype": "Currency",
+   "label": "Credit Limit",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "open_receivables",
+   "fieldtype": "Currency",
+   "label": "Open Receivables",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "coi_document",
+   "fieldtype": "Attach",
+   "label": "COI Certificate File (Private)"
   }
  ],
  "links": [],

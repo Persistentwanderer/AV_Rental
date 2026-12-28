@@ -13,7 +13,20 @@ from collections import defaultdict
 import frappe
 from frappe.utils import now_datetime, nowdate
 
-from av_rental import assemblies, availability, barcodes, catalog, catalog_products, compliance, domain, holds, pricing, utilization
+from av_rental import (
+    assemblies,
+    availability,
+    barcodes,
+    catalog,
+    catalog_products,
+    compliance,
+    domain,
+    holds,
+    pricing,
+    quotes,
+    utilization,
+    warehouse,
+)
 
 EVENT_COLUMNS = [
     "name",
@@ -37,15 +50,20 @@ LINE_COLUMNS = [
     "gear_list",
     "rental_project",
     "parent_rental_line",
+    "line_type",
     "kit_source",
     "item_code",
     "item_name",
+    "gear_item_type",
     "qty",
     "uom",
     "warehouse",
     "serial_no",
     "assigned_frankenstein_note",
     "is_consumable",
+    "is_subrented",
+    "sub_hire_order",
+    "added_in_warehouse",
     "unit_weight_kg",
     "unit_power_watts",
     "daily_rate",
@@ -53,8 +71,11 @@ LINE_COLUMNS = [
     "discount_pct",
     "line_total",
     "replacement_value",
+    "schedule_name",
     "planned_out",
     "planned_in",
+    "usage_start",
+    "usage_end",
 ]
 
 LIST_COLUMNS = [
@@ -239,8 +260,13 @@ def effective_on_hire(rental_project: str, gear_list: str | None = None):
 
 
 @frappe.whitelist()
-def warehouse_pull_sheet(rental_project: str, gear_list: str | None = None, outstanding_only: int = 0):
-    """Warehouse pick list with stock levels, serial numbers, weight, and power."""
+def warehouse_pull_sheet(
+    rental_project: str,
+    gear_list: str | None = None,
+    outstanding_only: int = 0,
+    source_filter: str = "All",
+):
+    """Warehouse pick list with stock levels, serial numbers, weight, power, and subrent filter."""
     gear_lists, lines, events = _snapshot(rental_project)
     if gear_list:
         allowed = set(domain.subtree_names(gear_lists, gear_list))
@@ -254,9 +280,12 @@ def warehouse_pull_sheet(rental_project: str, gear_list: str | None = None, outs
         events,
         stock_by_item=stock_map,
         outstanding_only=bool(int(outstanding_only or 0)),
+        source_filter=source_filter or "All",
     ):
         public = dict(row)
         public["planned_out"] = _stamp_public(public.get("planned_out"))
+        public["usage_start"] = _stamp_public(public.get("usage_start"))
+        public["usage_end"] = _stamp_public(public.get("usage_end"))
         line_match = next((l for l in lines if l["name"] == row.get("rental_line")), None)
         public["assigned_frankenstein_note"] = (
             (line_match.get("assigned_frankenstein_note") or "") if line_match else ""
@@ -574,10 +603,26 @@ def refresh_logistics(rental_project: str, gear_lists_filter: list[str] | None =
 def project_financial_summary(rental_project: str):
     """Compute baseline hire, extensions, billable repairs, and missing replacement charges."""
     _gear_lists, lines, events = _snapshot(rental_project)
-    profile = (
-        frappe.db.get_value("Rental Project", rental_project, "pricing_profile")
-        or pricing.PROFILE_3_DAY_WEEK
-    )
+    proj = frappe.db.get_value(
+        "Rental Project",
+        rental_project,
+        ["pricing_profile", "factor_group"],
+        as_dict=True,
+    ) or {}
+    profile = proj.get("pricing_profile") or pricing.PROFILE_3_DAY_WEEK
+    day_curve = None
+    extra_inc = 0.5
+    fg_name = proj.get("factor_group")
+    if fg_name and frappe.db.exists("DocType", "Rental Factor Group") and frappe.db.exists("Rental Factor Group", fg_name):
+        extra_val = frappe.db.get_value("Rental Factor Group", fg_name, "extra_day_increment")
+        extra_inc = float(extra_val if extra_val is not None else 0.5)
+        rows = frappe.get_all(
+            "Rental Factor Day",
+            filters={"parent": fg_name, "parenttype": "Rental Factor Group"},
+            fields=["day_number", "multiplier"],
+            order_by="day_number asc",
+        )
+        day_curve = rows or None
     tickets = (
         frappe.get_all(
             "Gear Maintenance Ticket",
@@ -587,7 +632,14 @@ def project_financial_summary(rental_project: str):
         if frappe.db.exists("DocType", "Gear Maintenance Ticket")
         else []
     )
-    return pricing.project_financials(lines, events, tickets, profile=profile)
+    return pricing.project_financials(
+        lines,
+        events,
+        tickets,
+        profile=profile,
+        day_curve=day_curve,
+        extra_day_increment=extra_inc,
+    )
 
 
 def _insert_events(planned: list[dict]) -> list[str]:
@@ -963,6 +1015,8 @@ def create_quotation_from_project(rental_project: str):
     lists_by_name = {gl["name"]: gl for gl in gear_lists}
     items = []
     for line in sorted(lines, key=lambda l: (domain.list_path(l["gear_list"], lists_by_name), l.get("item_code") or "")):
+        if domain.is_comment_line(line) or not line.get("item_code"):
+            continue
         path = domain.list_path(line["gear_list"], lists_by_name)
         charge_days = float(line.get("charge_days") or 1)
         rate = round(float(line.get("daily_rate") or 0) * charge_days, 2)
@@ -1006,6 +1060,8 @@ def create_sales_invoice_from_project(
     summary = project_financial_summary(rental_project)
     items = []
     for row in summary["baseline_rows"]:
+        if not row.get("item_code"):
+            continue
         rate = round(row["daily_rate"] * row["charge_days"], 2)
         items.append(
             {
@@ -3082,3 +3138,1115 @@ def fleet_utilization_rows(
     if recommendation:
         rows = [r for r in rows if r["recommendation"] == recommendation]
     return rows
+
+
+# ---------------------------------------------------------------------------
+# v2 Ported Features: Workshop Onboarding & Turnaround, Admin-Only Library,
+# Department Grouping, Partner Sub-Rentals & Route Planning, QC, RFID & RMA
+# ---------------------------------------------------------------------------
+
+def _load_turnaround_settings() -> dict:
+    if not frappe.db.exists("DocType", "AV Rental Settings"):
+        return {"default_turnaround_hours": 0, "category_turnaround_hours": {}, "sku_turnaround_hours": {}}
+    doc = frappe.get_single("AV Rental Settings")
+    cat_map: dict[str, int] = {}
+    sku_map: dict[str, int] = {}
+    for row in doc.get("turnaround_rules") or []:
+        hrs = max(0, int(row.turnaround_hours or 0))
+        if row.scope_type == "Item" and row.item_code:
+            sku_map[row.item_code] = hrs
+        elif row.scope_type == "Category" and row.category:
+            cat_map[row.category] = hrs
+    return {
+        "onboarding_completed": bool(doc.onboarding_completed),
+        "company_display_name": doc.company_display_name or "",
+        "primary_warehouse": doc.primary_warehouse or "",
+        "default_turnaround_hours": max(0, int(doc.default_turnaround_hours or 0)),
+        "category_turnaround_hours": cat_map,
+        "sku_turnaround_hours": sku_map,
+    }
+
+
+@frappe.whitelist()
+def get_workshop_settings():
+    """Return workshop onboarding state and return-to-shelf turnaround rules."""
+    _require_roles("System Manager", "Rental Manager", "Warehouse Technician", "Service Technician", "Sales User")
+    return _load_turnaround_settings()
+
+
+@frappe.whitelist()
+def apply_workshop_preset(preset: str):
+    """Stock a curated starter set of Master Library SKUs into the workshop (Admin / Rental Manager only)."""
+    _require_roles("System Manager", "Rental Manager")
+    presets = {
+        "camera_house": (
+            ("CAM-ARRI-ALEXA35", 2), ("CAM-SONY-VENICE2-8K", 2), ("CAM-SONY-FX6", 4),
+            ("LNS-COOKE-S4I-SET6", 2), ("LNS-ZEISS-SUPREME-SET6", 1), ("SUP-OCON-2575D", 3),
+            ("FIZ-ARRI-HI5", 2), ("VD-SHD-CINE13", 3), ("VD-TER-BOLT6-XT1500", 2),
+        ),
+        "lighting_grip": (
+            ("LT-ARRI-S60C", 8), ("LT-ARRI-M40", 4), ("LT-APU-LS1200DPRO", 6),
+            ("LT-AST-TITAN-FP1", 24), ("LT-OSR-HMI4000", 6), ("LT-OSR-HPL750", 20),
+            ("LT-USH-HPL575", 20), ("GR-KPO-CSTAND40", 24), ("PW-IGD-ONEMAX", 4), ("PW-LEX-SOCA30M", 12),
+        ),
+        "full_production": (
+            ("CAM-ARRI-ALEXA35", 2), ("CAM-SONY-FX6", 4), ("LNS-COOKE-S4I-SET6", 2),
+            ("LT-ARRI-S60C", 8), ("LT-AST-TITAN-FP1", 24), ("LT-OSR-HMI4000", 6),
+            ("PW-IGD-ONEMAX", 4), ("AU-SD-833", 2), ("AU-SHU-ULXD4Q", 2), ("DRN-DJI-MAVIC3PCINE", 2),
+        ),
+    }
+    if preset not in presets:
+        frappe.throw(f"Unknown preset: {preset}")
+    count = 0
+    for code, qty in presets[preset]:
+        if frappe.db.exists("Gear Product Reference", code):
+            frappe.db.set_value(
+                "Gear Product Reference",
+                code,
+                {"stocked_in_workshop": 1, "owned_fleet_qty": qty},
+            )
+            count += 1
+    return {"preset": preset, "stocked_count": count}
+
+
+@frappe.whitelist()
+def set_workshop_sku_stock(product_code: str, owned_qty: float, turnaround_hours: int | None = None):
+    """Toggle a Master Library SKU in/out of the workshop fleet (Admin / Rental Manager only)."""
+    _require_roles("System Manager", "Rental Manager")
+    qty = max(0.0, float(owned_qty or 0))
+    updates = {"stocked_in_workshop": 1 if qty > 0 else 0, "owned_fleet_qty": qty}
+    if turnaround_hours is not None:
+        updates["turnaround_hours_override"] = max(0, int(turnaround_hours))
+    frappe.db.set_value("Gear Product Reference", product_code, updates)
+    return {"product_code": product_code, **updates}
+
+
+@frappe.whitelist()
+def department_catalog(scope: str = "workshop", department: str | None = None, query: str | None = None):
+    """Return gear catalog grouped by Department. Master Library requires Admin/Rental Manager."""
+    from av_rental import departments
+
+    if scope == "library":
+        _require_roles("System Manager", "Rental Manager")
+        filters = {}
+    else:
+        _require_perm("Item", "read")
+        filters = {"stocked_in_workshop": 1}
+
+    rows = frappe.get_all(
+        "Gear Product Reference",
+        filters=filters,
+        fields=[
+            "product_code", "product_name", "brand", "category", "daily_rate",
+            "image", "photo_status", "is_composite_unit",
+            "stocked_in_workshop", "owned_fleet_qty", "turnaround_hours_override",
+        ],
+    )
+    settings = _load_turnaround_settings()
+    q_low = (query or "").strip().lower()
+    enriched = []
+    for r in rows:
+        if q_low and q_low not in f"{r.product_code} {r.product_name} {r.brand} {r.category}".lower():
+            continue
+        dept = departments.department_for_category(r.category)
+        if department and dept["id"] != department:
+            continue
+        r["department"] = dept["label"]
+        r["turnaround_hours"] = (
+            int(r.turnaround_hours_override)
+            if r.turnaround_hours_override
+            else availability.turnaround_hours_for(settings, r.product_code, r.category or "")
+        )
+        enriched.append(r)
+    return {
+        "scope": scope,
+        "total": len(enriched),
+        "departments": departments.group_by_department(enriched, key_fn=lambda x: x.get("category")),
+    }
+
+
+def _primary_origin_warehouse(warehouse: str | None = None) -> dict:
+    if warehouse and frappe.db.exists("Warehouse", warehouse):
+        wh = frappe.db.get_value("Warehouse", warehouse, ["name", "av_address", "av_latitude", "av_longitude"], as_dict=True)
+        if wh:
+            return {
+                "id": wh.name,
+                "name": wh.name,
+                "address": wh.av_address or "",
+                "lat": float(wh.av_latitude or 48.9182),
+                "lng": float(wh.av_longitude or 2.3578),
+            }
+    return {"id": "DEP-MAIN", "name": "Main Warehouse", "address": "Paris, FR", "lat": 48.9182, "lng": 2.3578}
+
+
+@frappe.whitelist()
+def list_partner_houses(warehouse: str | None = None):
+    """List external partner rental houses with road distance, drive time, and Google Maps URLs."""
+    from av_rental import routing
+
+    _require_perm("Partner Rental House", "read")
+    origin = _primary_origin_warehouse(warehouse)
+    partners = frappe.get_all(
+        "Partner Rental House",
+        fields=[
+            "name", "partner_name", "city", "address", "latitude", "longitude",
+            "pickup_open_time", "pickup_close_time", "dock_load_minutes",
+            "supports_courier", "courier_transit_hours", "courier_cutoff_hour", "specialties",
+        ],
+    )
+    out = []
+    tot_dist = 0.0
+    for p in partners:
+        d = routing.road_distance_km(origin["lat"], origin["lng"], float(p.latitude or 0), float(p.longitude or 0))
+        drv = routing.estimate_drive_minutes(d)
+        load = int(p.dock_load_minutes or 20)
+        tot_dist += d
+        out.append({
+            **p,
+            "distance_km": d,
+            "drive_minutes": drv,
+            "round_trip_minutes": drv * 2 + load,
+            "maps_url": routing.google_maps_place_url(p.address or "", float(p.latitude or 0), float(p.longitude or 0)),
+        })
+    out.sort(key=lambda x: x["distance_km"])
+    avg = round(tot_dist / len(out), 1) if out else 0.0
+    return {"origin": origin, "average_distance_km": avg, "partner_houses": out}
+
+
+@frappe.whitelist()
+def plan_sub_hire_route(sub_hire_names=None, warehouse: str | None = None, departure_time: str | None = None, assigned_crew_ref: str | None = None):
+    """Optimize a multi-stop van pickup loop for sub-rentals and check crew schedule conflicts."""
+    from av_rental import routing
+
+    _require_roles("System Manager", "Rental Manager", "Warehouse Technician", "Sales User")
+    if isinstance(sub_hire_names, str):
+        sub_hire_names = frappe.parse_json(sub_hire_names)
+    filters = {"status": ["in", ["Requested", "Confirmed", "Received"]]}
+    if sub_hire_names:
+        filters["name"] = ["in", list(sub_hire_names)]
+    orders = frappe.get_all(
+        "Sub Hire Order",
+        filters=filters,
+        fields=["name", "item_code", "qty", "partner_rental_house", "fulfillment_mode"],
+    )
+    origin = _primary_origin_warehouse(warehouse)
+    stops = []
+    for sh in orders:
+        if not sh.partner_rental_house:
+            continue
+        if not sub_hire_names and sh.fulfillment_mode == "Courier Shipping":
+            continue
+        ph = frappe.db.get_value(
+            "Partner Rental House",
+            sh.partner_rental_house,
+            ["name", "partner_name", "address", "latitude", "longitude", "dock_load_minutes"],
+            as_dict=True,
+        )
+        if ph:
+            stops.append({
+                "id": ph.name, "name": ph.partner_name, "address": ph.address,
+                "lat": float(ph.latitude or 0), "lng": float(ph.longitude or 0),
+                "dock_load_minutes": int(ph.dock_load_minutes or 20),
+            })
+    dep = domain.parse_dt(departure_time) if departure_time else None
+    plan = routing.optimize_route(origin, stops, dep)
+    busy = []
+    if frappe.db.exists("DocType", "Rental Crew Assignment"):
+        for c in frappe.get_all(
+            "Rental Crew Assignment",
+            filters={"status": ["!=", "Declined"]},
+            fields=["external_crew_ref", "role", "rental_project", "start_at", "end_at"],
+        ):
+            busy.append({
+                "crew_ref": c.external_crew_ref,
+                "start": domain.parse_dt(c.start_at),
+                "end": domain.parse_dt(c.end_at),
+                "label": f"{c.role} ({c.rental_project})",
+            })
+    candidates = [assigned_crew_ref] if assigned_crew_ref else sorted({b["crew_ref"] for b in busy if b.get("crew_ref")}) or ["CREW-DRV-001"]
+    crew_check = routing.find_crew_pickup_slot(
+        candidates,
+        [b for b in busy if b["start"] and b["end"]],
+        int(plan["total_trip_minutes"]),
+        domain.parse_dt(plan["return_to_depot_at"]),
+        preferred_start=domain.parse_dt(plan["departure_time"]),
+    )
+    return {"route_plan": plan, "crew_check": crew_check}
+
+
+@frappe.whitelist()
+def analyze_rma_email_api(subject: str, body: str, sender_email: str = ""):
+    """Zero-PII analysis of a supplier RMA email matching unit/component serial numbers."""
+    from av_rental import rmamail
+
+    _require_roles("System Manager", "Rental Manager", "Service Technician", "Warehouse Technician")
+    units = [u.name for u in frappe.get_all("Rental Unit", fields=["name"])]
+    return rmamail.analyze_email(subject, body, sender_email, known_units=units)
+
+
+@frappe.whitelist()
+def rfid_gate_scan(tags, mode: str = "Audit"):
+    """Deduplicate a UHF EPC RFID gate burst and resolve matching serialized Rental Units."""
+    _require_roles("System Manager", "Rental Manager", "Warehouse Technician", "Service Technician")
+    if isinstance(tags, str):
+        tags = frappe.parse_json(tags)
+    unique_tags = list(dict.fromkeys(t.strip().upper() for t in (tags or []) if t and t.strip()))
+    matched, unknown = [], []
+    for tag in unique_tags:
+        unit = frappe.db.get_value(
+            "Rental Unit",
+            {"rfid_tag": tag},
+            ["name", "item_code", "status", "is_frankenstein", "frankenstein_summary"],
+            as_dict=True,
+        )
+        if unit:
+            matched.append({"tag": tag, **unit})
+        else:
+            unknown.append(tag)
+    return {"mode": mode, "total_unique": len(unique_tags), "matched": matched, "unknown": unknown}
+
+
+@frappe.whitelist()
+def submit_bench_qc(template: str, rental_unit: str, results, notes: str = "", open_ticket_on_fail: int = 1):
+    """Submit a Bench QC checklist record and auto-quarantine unit on critical failure."""
+    _require_roles("System Manager", "Rental Manager", "Warehouse Technician", "Service Technician")
+    if isinstance(results, str):
+        results = frappe.parse_json(results)
+    tpl = frappe.get_doc("Bench QC Template", template)
+    failed_critical = [r for r in (results or []) if r.get("critical") and not r.get("passed")]
+    passed = len(failed_critical) == 0
+    rec = frappe.get_doc({
+        "doctype": "Bench QC Record",
+        "template": tpl.name,
+        "stage": tpl.stage,
+        "rental_unit": rental_unit,
+        "passed": 1 if passed else 0,
+        "auto_quarantined": 1 if not passed else 0,
+        "notes": notes,
+        "results": [
+            {
+                "code": r.get("code"),
+                "label": r.get("label"),
+                "critical": 1 if r.get("critical") else 0,
+                "passed": 1 if r.get("passed") else 0,
+                "note": r.get("note") or "",
+            }
+            for r in (results or [])
+        ],
+    })
+    rec.insert()
+    if not passed:
+        frappe.db.set_value("Rental Unit", rental_unit, "status", "Donor / Quarantined")
+        if open_ticket_on_fail:
+            item_code = frappe.db.get_value("Rental Unit", rental_unit, "item_code")
+            tk = frappe.get_doc({
+                "doctype": "Gear Maintenance Ticket",
+                "item_code": item_code,
+                "rental_unit": rental_unit,
+                "status": "Open",
+                "issue_description": f"Bench QC failed ({', '.join(r.get('code', '') for r in failed_critical)})",
+            })
+            tk.insert()
+            frappe.db.set_value("Bench QC Record", rec.name, "maintenance_ticket", tk.name)
+    return {"name": rec.name, "passed": passed, "auto_quarantined": not passed}
+
+
+@frappe.whitelist()
+def get_operational_alerts():
+    """Return proactive operational alerts respecting the caller's role."""
+    _require_roles("System Manager", "Rental Manager", "Warehouse Technician", "Service Technician")
+    alerts = []
+    for u in frappe.get_all("Rental Unit", filters={"status": "Donor / Quarantined"}, fields=["name", "item_code", "inspection_status"]):
+        alerts.append({
+            "severity": "critical",
+            "category": "quarantined_unit",
+            "title": f"Unit {u.name} quarantined",
+            "detail": f"{u.item_code} — inspection: {u.inspection_status or 'Check bench'}",
+        })
+    for dr in frappe.get_all("Rental Dropoff Receipt", filters={"status": "Pending Bench QC"}, fields=["name", "dock_bay", "cases_received"]):
+        alerts.append({
+            "severity": "info",
+            "category": "pending_qc",
+            "title": f"Pending Bench QC at {dr.dock_bay}",
+            "detail": f"{dr.name} ({dr.cases_received} case(s))",
+        })
+    return {"count": len(alerts), "alerts": alerts}
+
+
+def _load_warehouse_statuses() -> list[dict]:
+    if not frappe.db.exists("DocType", "AV Rental Settings"):
+        return warehouse.default_warehouse_statuses()
+    rows = frappe.get_all(
+        "Warehouse Prep Status",
+        filters={"parent": "AV Rental Settings", "parenttype": "AV Rental Settings"},
+        fields=["status_name", "display_order", "color", "is_locked", "allowed_next_statuses"],
+        order_by="display_order asc",
+    )
+    return warehouse.validate_warehouse_statuses(rows or None)
+
+
+@frappe.whitelist()
+def get_subprojects(rental_project: str):
+    """Return parent project link and all descendant subprojects."""
+    _require_perm("Rental Project", "read", rental_project)
+    all_projects = frappe.get_all(
+        "Rental Project",
+        fields=["name", "project_title", "parent_rental_project", "project_status", "planned_start", "planned_end", "estimated_hire_total"],
+    )
+    try:
+        tree_names = domain.subproject_tree(all_projects, rental_project)
+    except domain.DomainError as exc:
+        _raise_domain(exc)
+    by_name = {p["name"]: p for p in all_projects}
+    current = by_name.get(rental_project, {})
+    children = [by_name[n] for n in tree_names if n != rental_project]
+    return {
+        "project": rental_project,
+        "parent_rental_project": current.get("parent_rental_project") or "",
+        "subprojects": children,
+        "combined_estimated_total": round(sum(float(by_name[n].get("estimated_hire_total") or 0) for n in tree_names), 2),
+    }
+
+
+@frappe.whitelist()
+def get_smart_suggestions(gear_list: str):
+    """Suggest missing companion items based on Gear Product Companion rules."""
+    project = _project_of_list(gear_list)
+    _require_perm("Rental Project", "read", project)
+    lines = frappe.get_all(
+        "Rental Line",
+        filters={"gear_list": gear_list},
+        fields=["name", "item_code", "item_name", "gear_item_type", "qty", "line_type"],
+    )
+    item_codes = sorted({l["item_code"] for l in lines if l.get("item_code") and not domain.is_comment_line(l)})
+    if not item_codes:
+        return {"gear_list": gear_list, "suggestions": []}
+
+    item_meta = frappe.get_all(
+        "Item",
+        filters={"name": ["in", item_codes]},
+        fields=["name", "av_product_reference"],
+    )
+    prod_by_item = {r["name"]: r.get("av_product_reference") for r in item_meta if r.get("av_product_reference")}
+    prod_codes = sorted(set(prod_by_item.values()))
+    if not prod_codes:
+        return {"gear_list": gear_list, "suggestions": []}
+
+    comp_rows = frappe.get_all(
+        "Gear Product Companion",
+        filters={"parent": ["in", prod_codes], "parenttype": "Gear Product Reference"},
+        fields=["parent", "companion_type", "companion_product", "qty", "is_required", "notes"],
+    )
+    comp_prods = sorted({r["companion_product"] for r in comp_rows if r.get("companion_product")})
+    item_by_prod = {}
+    if comp_prods:
+        linked_items = frappe.get_all(
+            "Item",
+            filters={"av_product_reference": ["in", comp_prods]},
+            fields=["name", "item_name", "av_product_reference"],
+        )
+        for li in linked_items:
+            item_by_prod[li["av_product_reference"]] = li
+
+    by_prod: dict[str, list[dict]] = defaultdict(list)
+    for r in comp_rows:
+        cp = r.get("companion_product") or ""
+        li = item_by_prod.get(cp) or {}
+        by_prod[r["parent"]].append(
+            {
+                "companion_type": r.get("companion_type") or "",
+                "companion_product": cp,
+                "companion_item_code": li.get("name") or "",
+                "companion_item_name": li.get("item_name") or cp or r.get("companion_type") or "",
+                "qty": r.get("qty") or 1,
+                "is_required": r.get("is_required") or 0,
+                "notes": r.get("notes") or "",
+            }
+        )
+
+    companions_by_item = {ic: by_prod.get(pc, []) for ic, pc in prod_by_item.items()}
+    return {
+        "gear_list": gear_list,
+        "suggestions": domain.suggest_companions(lines, companions_by_item),
+    }
+
+
+@frappe.whitelist()
+def apply_smart_suggestions(gear_list: str, suggestions):
+    """Add selected companion suggestions as Rental Lines on a Gear List."""
+    project = _project_of_list(gear_list)
+    _require_perm("Rental Project", "write", project)
+    _require_perm("Rental Line", "create")
+    gl = frappe.get_doc("Gear List", gear_list)
+    items = _as_list(suggestions)
+    created = []
+    for entry in items:
+        if isinstance(entry, str):
+            entry = frappe.parse_json(entry)
+        q = domain.qty(entry.get("suggested_qty") or entry.get("qty") or 0)
+        if q <= 0:
+            continue
+        item_code = (entry.get("companion_item_code") or entry.get("item_code") or "").strip()
+        line_doc = frappe.get_doc(
+            {
+                "doctype": "Rental Line",
+                "gear_list": gl.name,
+                "rental_project": gl.rental_project,
+                "line_type": domain.LINE_TYPE_CATALOG if item_code else domain.LINE_TYPE_TEMP,
+                "item_code": item_code or None,
+                "item_name": entry.get("companion_item_name") or entry.get("companion_type") or item_code,
+                "gear_item_type": entry.get("companion_type") or None,
+                "qty": q,
+                "warehouse": gl.warehouse,
+                "planned_out": gl.planned_out,
+                "planned_in": gl.planned_in,
+                "description": entry.get("notes") or "Smart suggestion companion",
+            }
+        )
+        line_doc.insert()
+        created.append(line_doc.name)
+    refresh_logistics(gl.rental_project, [gl.name])
+    return {"gear_list": gear_list, "created_lines": created}
+
+
+@frappe.whitelist()
+def project_six_hour_timeline(rental_project: str, include_drafts: int = 0):
+    """Sub-day (6-hour) availability strip for items planned on a Rental Project."""
+    _require_perm("Rental Project", "read", rental_project)
+    proj = frappe.get_doc("Rental Project", rental_project)
+    _gls, lines, _evs = _snapshot(rental_project)
+    item_codes = sorted({l["item_code"] for l in lines if l.get("item_code") and not domain.is_comment_line(l) and not domain.is_temporary_line(l) and not l.get("is_consumable")})
+    if not item_codes:
+        return {"slots": [], "rows": []}
+    ctx = _availability_context(
+        window_start=proj.planned_start,
+        window_end=proj.planned_end,
+        item_codes=item_codes,
+        warehouse=proj.warehouse,
+        include_drafts=bool(int(include_drafts or 0)),
+    )
+    items = [
+        {"item_code": code, "item_name": ctx["item_names"].get(code) or code}
+        for code in item_codes
+    ]
+    tl = availability.six_hour_availability_timeline(
+        items,
+        ctx["owned_by_item"],
+        ctx["bookings"],
+        ctx["subhires"],
+        ctx["quarantined_by_item"],
+        proj.planned_start,
+        proj.planned_end,
+        holds=ctx["holds"],
+        as_of=now_datetime(),
+    )
+    return tl
+
+
+@frappe.whitelist()
+def update_unit_seal(rental_unit: str, seal_number: str, action: str = "seal"):
+    """Apply, break, or clear a tamper-evident seal on a Rental Unit."""
+    _require_perm("Rental Unit", "write", rental_unit)
+    unit = frappe.get_doc("Rental Unit", rental_unit)
+    clean_seal = (seal_number or "").strip().upper()
+    act = (action or "seal").strip().lower()
+    if act == "clear":
+        unit.seal_number = ""
+        unit.seal_status = compliance.SEAL_UNSEALED
+        unit.seal_verified_at = None
+        unit.seal_verified_by = None
+    elif act == "break":
+        unit.seal_number = clean_seal or unit.seal_number
+        unit.seal_status = compliance.SEAL_BROKEN
+        unit.seal_verified_at = now_datetime()
+        unit.seal_verified_by = frappe.session.user
+    else:
+        if not clean_seal:
+            frappe.throw("Seal number is required")
+        unit.seal_number = clean_seal
+        unit.seal_status = compliance.SEAL_SEALED
+        unit.seal_verified_at = now_datetime()
+        unit.seal_verified_by = frappe.session.user
+    unit.save()
+    return {
+        "rental_unit": unit.name,
+        "seal_number": unit.seal_number,
+        "seal_status": unit.seal_status,
+    }
+
+
+@frappe.whitelist()
+def verify_unit_seal(rental_unit: str, presented_seal: str):
+    """Verify tamper-evident seal on return/dispatch; marks unit Broken on mismatch."""
+    _require_perm("Rental Unit", "write", rental_unit)
+    unit = frappe.get_doc("Rental Unit", rental_unit)
+    result = compliance.evaluate_seal(unit.as_dict(), presented_seal=presented_seal)
+    unit.seal_status = result["status"]
+    unit.seal_verified_at = now_datetime()
+    unit.seal_verified_by = frappe.session.user
+    unit.save()
+    return result
+
+
+@frappe.whitelist()
+def get_warehouse_day_board(target_date: str | None = None, wh_filter: str | None = None):
+    """Return daily Warehouse Day Board (Kanban columns, transports timeline, cross-docking)."""
+    _require_perm("Gear List", "read")
+    t_date = target_date or nowdate()
+    gl_filters = {}
+    if wh_filter:
+        gl_filters["warehouse"] = wh_filter
+    gear_lists = frappe.get_all("Gear List", filters=gl_filters, fields=LIST_COLUMNS)
+    gl_names = [g["name"] for g in gear_lists]
+    lines = (
+        frappe.get_all("Rental Line", filters={"gear_list": ["in", gl_names]}, fields=LINE_COLUMNS)
+        if gl_names
+        else []
+    )
+    events = (
+        frappe.get_all("Rental Event", filters={"gear_list": ["in", gl_names]}, fields=EVENT_COLUMNS)
+        if gl_names
+        else []
+    )
+    sub_hires = (
+        frappe.get_all(
+            "Sub Hire Order",
+            fields=["name", "item_code", "qty", "status", "fulfillment_mode", "vehicle_ref", "pickup_window_start", "needed_from", "rental_project"],
+        )
+        if frappe.db.exists("DocType", "Sub Hire Order")
+        else []
+    )
+    shipments = (
+        frappe.get_all(
+            "Rental Shipment",
+            fields=["name", "carrier", "tracking_number", "status", "modified"],
+        )
+        if frappe.db.exists("DocType", "Rental Shipment")
+        else []
+    )
+    statuses_cfg = _load_warehouse_statuses()
+    settings = _load_turnaround_settings()
+    turn_map = {
+        l["item_code"]: availability.turnaround_hours_for(settings, l["item_code"])
+        for l in lines
+        if l.get("item_code")
+    }
+    return warehouse.build_day_board(
+        t_date,
+        gear_lists,
+        lines,
+        events,
+        sub_hires=sub_hires,
+        shipments=shipments,
+        statuses_config=statuses_cfg,
+        turnaround_hours_by_item=turn_map,
+    )
+
+
+@frappe.whitelist()
+def move_gear_list_status(gear_list: str, next_status: str):
+    """Move a Gear List card to a target warehouse prep status on the Day Board."""
+    _require_perm("Gear List", "write", gear_list)
+    gl = frappe.get_doc("Gear List", gear_list)
+    statuses_cfg = _load_warehouse_statuses()
+    try:
+        warehouse.validate_prep_transition(gl.prep_status or "Pending", next_status, statuses_cfg)
+    except domain.DomainError as exc:
+        _raise_domain(exc)
+    gl.prep_status = next_status
+    gl.save()
+    return {"gear_list": gl.name, "prep_status": gl.prep_status}
+
+
+@frappe.whitelist()
+def save_warehouse_statuses(statuses):
+    """Save reordered/custom Warehouse Day Board statuses (locked statuses protected)."""
+    _require_roles({"System Manager", "Rental Manager"}, "Only Rental Managers can configure warehouse statuses")
+    parsed = _as_list(statuses)
+    try:
+        normalized = warehouse.validate_warehouse_statuses(parsed)
+    except domain.DomainError as exc:
+        _raise_domain(exc)
+    doc = frappe.get_single("AV Rental Settings")
+    doc.set("warehouse_statuses", [])
+    for row in normalized:
+        doc.append("warehouse_statuses", row)
+    doc.save()
+    return {"statuses": normalized}
+
+
+@frappe.whitelist()
+def scan_return_on_board(code: str, target_warehouse: str | None = None, condition: str = "Good", notes: str = ""):
+    """Instant scan-to-return flow with drop-off triage and optional alternate warehouse routing."""
+    _require_event_create()
+    resolved = resolve_scan(code)
+    if not resolved.get("ok"):
+        return resolved
+    line_info = resolved.get("line") or {}
+    line_name = line_info.get("rental_line")
+    if not line_name:
+        return {"ok": False, "error": "No matching active rental line found for scanned code"}
+    gear_list = line_info.get("gear_list") or frappe.db.get_value("Rental Line", line_name, "gear_list")
+    reason = f"Day board scan return ({condition})"
+    if notes:
+        reason = f"{reason}: {notes}"
+    specs = [{"rental_line": line_name, "qty": 1}]
+    if target_warehouse:
+        res = return_to_alternate_warehouse(
+            gear_list,
+            specs,
+            target_warehouse,
+            reason,
+            serial_numbers=resolved.get("serial_no") or None,
+        )
+    else:
+        res = partial_return(
+            specs,
+            reason,
+            gear_list=gear_list,
+            serial_numbers=resolved.get("serial_no") or None,
+        )
+    ticket_name = None
+    if condition and condition.lower() in ("damaged", "faulty", "broken"):
+        dmg = record_damage(
+            specs,
+            reason,
+            gear_list=gear_list,
+            serial_numbers=resolved.get("serial_no") or None,
+            create_maintenance_ticket=1,
+            severity="Major",
+        )
+        ticket_name = (dmg.get("maintenance_tickets") or [None])[0]
+    return {
+        "ok": True,
+        "gear_list": gear_list,
+        "rental_line": line_name,
+        "item_code": resolved.get("item_code"),
+        "serial_no": resolved.get("serial_no"),
+        "condition": condition,
+        "maintenance_ticket": ticket_name,
+        "result": res,
+    }
+
+
+@frappe.whitelist()
+def add_extra_warehouse_equipment(
+    gear_list: str,
+    item_code: str | None = None,
+    qty: float = 1,
+    reason: str = "",
+    auto_issue: int = 1,
+    is_temporary: int = 0,
+    item_name: str | None = None,
+    daily_rate: float = 0,
+):
+    """Allow warehouse tech to add unscheduled extra gear during packing."""
+    _require_perm("Gear List", "write", gear_list)
+    _require_perm("Rental Line", "create")
+    gl = frappe.get_doc("Gear List", gear_list)
+    amount = domain.qty(qty)
+    if amount <= 0:
+        frappe.throw("Qty must be positive")
+    temp = bool(int(is_temporary or 0)) or not (item_code or "").strip()
+    line_doc = frappe.get_doc(
+        {
+            "doctype": "Rental Line",
+            "gear_list": gl.name,
+            "rental_project": gl.rental_project,
+            "line_type": domain.LINE_TYPE_TEMP if temp else domain.LINE_TYPE_CATALOG,
+            "item_code": None if temp else item_code,
+            "item_name": item_name or item_code or "Extra Warehouse Item",
+            "qty": amount,
+            "daily_rate": float(daily_rate or 0),
+            "warehouse": gl.warehouse,
+            "planned_out": gl.planned_out,
+            "planned_in": gl.planned_in,
+            "added_in_warehouse": 1,
+            "description": reason or "Added in warehouse during packing",
+        }
+    )
+    line_doc.insert()
+    issued = None
+    if int(auto_issue or 0):
+        issued = issue_lines(
+            [{"rental_line": line_doc.name, "qty": amount}],
+            reason or "Extra gear added & issued in warehouse",
+            gear_list=gl.name,
+        )
+    refresh_logistics(gl.rental_project, [gl.name])
+    return {"rental_line": line_doc.name, "issued": issued}
+
+
+@frappe.whitelist()
+def return_to_alternate_warehouse(
+    gear_list: str,
+    lines,
+    target_warehouse: str,
+    reason: str,
+    serial_numbers: str | None = None,
+):
+    """Record Partial Return and auto-create draft Stock Entry (Material Transfer) to alternate warehouse."""
+    _require_event_create()
+    _require_perm("Gear List", "read", gear_list)
+    _require_perm("Stock Entry", "create")
+    gl = frappe.get_doc("Gear List", gear_list)
+    specs = _specs_from_lines(lines)
+    gl_lines = frappe.get_all(
+        "Rental Line",
+        filters={"gear_list": ["in", domain.subtree_names(frappe.get_all("Gear List", filters={"rental_project": gl.rental_project}, fields=["name", "parent_gear_list"]), gl.name)]},
+        fields=LINE_COLUMNS,
+    )
+    lines_by_name = {l["name"]: l for l in gl_lines}
+    try:
+        plan = warehouse.plan_alternate_warehouse_return(gl.as_dict(), lines_by_name, specs, target_warehouse)
+    except domain.DomainError as exc:
+        _raise_domain(exc)
+
+    ret_res = partial_return(
+        plan["return_specs"],
+        reason,
+        gear_list=gear_list,
+        serial_numbers=serial_numbers,
+    )
+    stock_entry_name = None
+    if plan["transfer_items"]:
+        se_items = [
+            {
+                "item_code": t["item_code"],
+                "qty": t["qty"],
+                "s_warehouse": t["s_warehouse"],
+                "t_warehouse": t["t_warehouse"],
+            }
+            for t in plan["transfer_items"]
+        ]
+        se = frappe.get_doc(
+            {
+                "doctype": "Stock Entry",
+                "stock_entry_type": "Material Transfer",
+                "company": frappe.db.get_value("Rental Project", gl.rental_project, "company"),
+                "items": se_items,
+            }
+        )
+        se.insert()
+        stock_entry_name = se.name
+    return {
+        "return_result": ret_res,
+        "target_warehouse": plan["target_warehouse"],
+        "stock_entry": stock_entry_name,
+    }
+
+
+def _quote_config_for(proj) -> dict:
+    s = frappe.get_single("AV Rental Settings") if frappe.db.exists("DocType", "AV Rental Settings") else None
+    return {
+        "expiry_days": int(getattr(s, "default_quote_expiry_days", 14) or 14) if s else 14,
+        "require_signature": bool(getattr(s, "quote_require_signature", 1)) if s else True,
+        "prompt_deposit": bool(proj.get("quote_require_deposit") if proj.get("quote_require_deposit") is not None else (getattr(s, "quote_prompt_deposit", 1) if s else 1)),
+        "show_line_prices": bool(proj.get("quote_show_line_prices") if proj.get("quote_show_line_prices") is not None else 1),
+        "default_contract_terms": (getattr(s, "default_contract_terms", "") or "") if s else "",
+    }
+
+
+@frappe.whitelist()
+def prepare_online_quote(
+    rental_project: str,
+    expiry_days: int | None = None,
+    require_deposit: int | None = None,
+    show_line_prices: int | None = None,
+):
+    """Generate/refresh customer-facing online quote token, expiry, and configuration."""
+    _require_perm("Rental Project", "write", rental_project)
+    proj = frappe.get_doc("Rental Project", rental_project)
+    cfg = _quote_config_for(proj)
+    days = int(expiry_days) if expiry_days is not None else cfg["expiry_days"]
+    if not proj.quote_token:
+        proj.quote_token = quotes.generate_quote_token()
+    from datetime import timedelta
+
+    proj.quote_expires_at = now_datetime() + timedelta(days=max(1, days))
+    if require_deposit is not None:
+        proj.quote_require_deposit = 1 if int(require_deposit) else 0
+    if show_line_prices is not None:
+        proj.quote_show_line_prices = 1 if int(show_line_prices) else 0
+    if proj.contract_status in ("Not Sent", "Expired", None, ""):
+        proj.contract_status = "Sent"
+    if not proj.contract_terms and cfg.get("default_contract_terms"):
+        proj.contract_terms = cfg["default_contract_terms"]
+    proj.save()
+    return {
+        "rental_project": proj.name,
+        "quote_token": proj.quote_token,
+        "quote_expires_at": str(proj.quote_expires_at),
+        "contract_status": proj.contract_status,
+        "portal_url": f"/online_quote?project={proj.name}&token={proj.quote_token}",
+    }
+
+
+@frappe.whitelist()
+def get_online_quote(rental_project: str | None = None, quote_token: str | None = None):
+    """Fetch quote payload for authenticated review/signing."""
+    target = rental_project
+    if not target and quote_token:
+        target = frappe.db.get_value("Rental Project", {"quote_token": quote_token}, "name")
+    if not target:
+        frappe.throw("Rental Project not found")
+    _require_perm("Rental Project", "read", target)
+    proj = frappe.get_doc("Rental Project", target)
+    if quote_token and proj.quote_token and quote_token != proj.quote_token:
+        frappe.throw("Invalid quote token", frappe.PermissionError)
+    gear_lists, lines, _events = _snapshot(target)
+    financials = project_financial_summary(target)
+    cfg = _quote_config_for(proj)
+    return quotes.build_quote_payload(proj.as_dict(), gear_lists, lines, financials, config=cfg)
+
+
+@frappe.whitelist()
+def sign_online_quote(
+    rental_project: str,
+    signer_name: str,
+    signer_email: str,
+    signature_strokes,
+    accepted_terms: int = 1,
+):
+    """Capture canvas e-signature and SHA-256 timestamped acceptance on a Rental Project."""
+    _require_perm("Rental Project", "write", rental_project)
+    proj = frappe.get_doc("Rental Project", rental_project)
+    gear_lists, lines, _events = _snapshot(rental_project)
+    financials = project_financial_summary(rental_project)
+    cfg = _quote_config_for(proj)
+    payload = quotes.build_quote_payload(proj.as_dict(), gear_lists, lines, financials, config=cfg)
+    try:
+        cert = quotes.evaluate_quote_acceptance(
+            proj.as_dict(),
+            payload,
+            now_datetime(),
+            signer_name=signer_name,
+            signer_email=signer_email,
+            signature_strokes=signature_strokes,
+            accepted_terms=bool(int(accepted_terms or 0)),
+        )
+    except domain.DomainError as exc:
+        _raise_domain(exc)
+    proj.contract_status = cert["contract_status"]
+    proj.signed_by_name = cert["signed_by_name"]
+    proj.signed_by_email = cert["signed_by_email"]
+    proj.signed_at = cert["signed_at"]
+    proj.signature_hash = cert["signature_hash"]
+    proj.signature_svg = cert["signature_svg"]
+    proj.save()
+    return cert
+
+
+@frappe.whitelist()
+def render_project_contract(rental_project: str):
+    """Return HTML-escaped printable Rental Contract & E-Signature Certificate."""
+    _require_perm("Rental Project", "read", rental_project)
+    proj = frappe.get_doc("Rental Project", rental_project)
+    gear_lists, lines, _events = _snapshot(rental_project)
+    financials = project_financial_summary(rental_project)
+    cfg = _quote_config_for(proj)
+    payload = quotes.build_quote_payload(proj.as_dict(), gear_lists, lines, financials, config=cfg)
+    return {
+        "rental_project": proj.name,
+        "contract_status": proj.contract_status,
+        "html": quotes.render_contract_html(proj.as_dict(), payload),
+    }
+
+
+@frappe.whitelist()
+def apply_invoice_moment_template(rental_project: str, template_name: str):
+    """Populate invoice moment milestones on a Rental Project from a reusable template."""
+    _require_perm("Rental Project", "write", rental_project)
+    proj = frappe.get_doc("Rental Project", rental_project)
+    tpl = frappe.get_doc("Rental Invoice Moment Template", template_name)
+    financials = project_financial_summary(rental_project)
+    raw_moments = [
+        {"milestone_label": s.milestone_label, "percentage": s.percentage, "status": "Pending"}
+        for s in (tpl.steps or [])
+    ]
+    try:
+        computed = pricing.compute_invoice_moments(financials.get("grand_total") or 0, raw_moments)
+    except domain.DomainError as exc:
+        _raise_domain(exc)
+    proj.invoice_moment_template = tpl.name
+    proj.set("invoice_moments", [])
+    for m in computed:
+        proj.append(
+            "invoice_moments",
+            {
+                "milestone_label": m["milestone_label"],
+                "percentage": m["percentage"],
+                "amount": m["amount"],
+                "status": "Pending",
+            },
+        )
+    proj.save()
+    return {"rental_project": proj.name, "moments": computed}
+
+
+@frappe.whitelist()
+def create_partial_sales_invoice(
+    rental_project: str,
+    moment_row_name: str | None = None,
+    percentage: float | None = None,
+    amount: float | None = None,
+    deduct_previous: int = 1,
+    is_final: int = 0,
+):
+    """Create a partial, milestone, or final Sales Invoice deducting prior invoices."""
+    _require_perm("Rental Project", "write", rental_project)
+    _require_perm("Sales Invoice", "create")
+    proj = frappe.get_doc("Rental Project", rental_project)
+    summary = project_financial_summary(rental_project)
+    grand_total = float(summary.get("grand_total") or 0)
+
+    prior_invoices = frappe.get_all(
+        "Sales Invoice",
+        filters={"customer": proj.customer, "docstatus": ["<", 2]},
+        fields=["name", "grand_total"],
+    )
+    linked_names = {proj.sales_invoice} if proj.sales_invoice else set()
+    for m in proj.get("invoice_moments") or []:
+        if m.sales_invoice:
+            linked_names.add(m.sales_invoice)
+    previous_total = sum(
+        float(inv["grand_total"] or 0)
+        for inv in prior_invoices
+        if inv["name"] in linked_names
+    )
+
+    label = ""
+    target_moment = None
+    if moment_row_name:
+        target_moment = next((m for m in (proj.get("invoice_moments") or []) if m.name == moment_row_name), None)
+        if not target_moment:
+            frappe.throw("Invoice moment row not found")
+        percentage = float(target_moment.percentage)
+        label = target_moment.milestone_label
+
+    try:
+        plan = pricing.build_partial_invoice_plan(
+            grand_total=grand_total,
+            previous_invoiced_total=previous_total,
+            percentage=float(percentage) if percentage not in (None, "") else None,
+            amount=float(amount) if amount not in (None, "") else None,
+            deduct_previous=bool(int(deduct_previous or 0)),
+            is_final=bool(int(is_final or 0)),
+            label=label,
+        )
+    except domain.DomainError as exc:
+        _raise_domain(exc)
+
+    fallback_item = next(
+        (r["item_code"] for r in summary.get("baseline_rows") or [] if r.get("item_code")),
+        None,
+    )
+    if not fallback_item:
+        frappe.throw("Add at least one Catalog Item line before creating a partial invoice")
+
+    inv_items = [
+        {
+            "item_code": fallback_item,
+            "description": f"{plan['label']} — {proj.project_title} ({proj.name})",
+            "qty": 1,
+            "rate": plan["gross_billable"],
+        }
+    ]
+    if plan["deduction_amount"] > 0:
+        inv_items.append(
+            {
+                "item_code": fallback_item,
+                "description": f"Deduction of previous invoices ({', '.join(sorted(linked_names))})",
+                "qty": 1,
+                "rate": -plan["deduction_amount"],
+            }
+        )
+    invoice = frappe.get_doc(
+        {
+            "doctype": "Sales Invoice",
+            "customer": proj.customer,
+            "company": proj.company,
+            "currency": proj.currency,
+            "posting_date": nowdate(),
+            "items": inv_items,
+        }
+    )
+    invoice.insert()
+    if target_moment:
+        target_moment.sales_invoice = invoice.name
+        target_moment.status = "Invoiced"
+        target_moment.amount = plan["net_billable"]
+        proj.save()
+    elif not proj.sales_invoice:
+        frappe.db.set_value("Rental Project", rental_project, "sales_invoice", invoice.name, update_modified=False)
+    return {"sales_invoice": invoice.name, "plan": plan}
+
+
+@frappe.whitelist()
+def pending_invoice_queue(
+    customer: str | None = None,
+    account_manager: str | None = None,
+    include_drafts: int = 0,
+):
+    """Return billable projects with uninvoiced balance or pending invoice moments."""
+    _require_finance_read()
+    filters = {}
+    if customer:
+        filters["customer"] = customer
+    if account_manager:
+        filters["account_manager"] = account_manager
+    if not int(include_drafts or 0):
+        filters["project_status"] = ["in", ["Confirmed", "In Progress", "Closed"]]
+    projects = frappe.get_all(
+        "Rental Project",
+        filters=filters,
+        fields=[
+            "name",
+            "project_title",
+            "customer",
+            "project_status",
+            "planned_end",
+            "estimated_hire_total",
+            "sales_invoice",
+            "account_manager",
+            "client_po_number",
+        ],
+    )
+    if not projects:
+        return {"rows": []}
+    proj_names = [p["name"] for p in projects]
+    moments = (
+        frappe.get_all(
+            "Rental Project Invoice Moment",
+            filters={"parent": ["in", proj_names], "parenttype": "Rental Project"},
+            fields=["parent", "milestone_label", "percentage", "amount", "status", "sales_invoice"],
+        )
+        if frappe.db.exists("DocType", "Rental Project Invoice Moment")
+        else []
+    )
+    moments_by_proj: dict[str, list[dict]] = defaultdict(list)
+    inv_names_by_proj: dict[str, set[str]] = defaultdict(set)
+    for p in projects:
+        if p.get("sales_invoice"):
+            inv_names_by_proj[p["name"]].add(p["sales_invoice"])
+    for m in moments:
+        moments_by_proj[m["parent"]].append(m)
+        if m.get("sales_invoice"):
+            inv_names_by_proj[m["parent"]].add(m["sales_invoice"])
+    all_inv_names = sorted({n for s in inv_names_by_proj.values() for n in s})
+    inv_totals = {}
+    if all_inv_names:
+        for row in frappe.get_all(
+            "Sales Invoice",
+            filters={"name": ["in", all_inv_names], "docstatus": ["<", 2]},
+            fields=["name", "grand_total"],
+        ):
+            inv_totals[row["name"]] = float(row["grand_total"] or 0)
+    invoiced_by_proj = {
+        pn: round(sum(inv_totals.get(n, 0.0) for n in names), 2)
+        for pn, names in inv_names_by_proj.items()
+    }
+    rows = pricing.pending_invoice_rows(projects, invoiced_by_proj, moments_by_project=moments_by_proj)
+    return {"rows": rows}
+
+

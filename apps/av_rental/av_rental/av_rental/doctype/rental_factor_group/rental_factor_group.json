@@ -1,0 +1,76 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "field:factor_group_name",
+ "creation": "2026-12-28 00:15:00.000000",
+ "description": "Configurable multi-day rental pricing factor group with editable day-by-day multiplier curve.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "factor_group_name",
+  "is_default",
+  "extra_day_increment",
+  "description",
+  "day_factors"
+ ],
+ "fields": [
+  {
+   "fieldname": "factor_group_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Factor Group Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_default",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Default"
+  },
+  {
+   "default": "0.5",
+   "description": "Multiplier increment per day beyond the highest configured day row.",
+   "fieldname": "extra_day_increment",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Extra Day Increment",
+   "non_negative": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "day_factors",
+   "fieldtype": "Table",
+   "label": "Day Multipliers",
+   "options": "Rental Factor Day"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-28 00:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Rental Factor Group",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

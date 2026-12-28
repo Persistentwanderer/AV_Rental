@@ -26,12 +26,37 @@ class RentalLine(Document):
             parent_list = frappe.db.get_value("Rental Line", self.parent_rental_line, "gear_list")
             if parent_list and parent_list != self.gear_list:
                 frappe.throw("Parent rental line must belong to the same gear list")
+        if not self.line_type:
+            self.line_type = domain.LINE_TYPE_CATALOG
+        if self.sub_hire_order:
+            self.is_subrented = 1
+
         if not self.planned_out:
             self.planned_out = gear.planned_out
         if not self.planned_in:
             self.planned_in = gear.planned_in
         if not self.warehouse:
             self.warehouse = gear.warehouse
+
+        self._apply_linked_schedule()
+
+        if self.line_type == domain.LINE_TYPE_COMMENT:
+            self.qty = 0
+            self.daily_rate = 0
+            self.charge_days = 0
+            self.discount_pct = 0
+            self.line_total = 0
+            self.unit_weight_kg = 0
+            self.unit_power_watts = 0
+            if not (self.item_name or self.description):
+                frappe.throw("Comment / Section line requires Item Name or Description")
+            return
+
+        if self.line_type == domain.LINE_TYPE_CATALOG and not self.item_code:
+            frappe.throw("Item is required for Catalog Item lines")
+        if self.line_type == domain.LINE_TYPE_TEMP and not (self.item_name or self.description):
+            frappe.throw("Temporary Equipment requires a name or description")
+
         if self.item_code:
             item_meta = frappe.get_meta("Item")
             item_fields = ["item_name", "stock_uom", "standard_rate", "valuation_rate", "weight_per_unit", "brand"]
@@ -86,24 +111,110 @@ class RentalLine(Document):
         end = domain.parse_dt(self.planned_in) if self.planned_in else None
         if start and end and end <= start:
             frappe.throw("Planned in must be after planned out")
+        u_start_dt = domain.parse_dt(self.usage_start) if self.usage_start else None
+        u_end_dt = domain.parse_dt(self.usage_end) if self.usage_end else None
+        if u_start_dt and u_end_dt and u_end_dt <= u_start_dt:
+            frappe.throw("Usage end must be after usage start")
 
-        profile = (
-            frappe.db.get_value("Rental Project", self.rental_project, "pricing_profile")
-            or pricing.PROFILE_3_DAY_WEEK
+        proj_meta = frappe.db.get_value(
+            "Rental Project",
+            self.rental_project,
+            ["pricing_profile", "factor_group", "discount_group"],
+            as_dict=True,
+        ) or {}
+        profile = proj_meta.get("pricing_profile") or pricing.PROFILE_3_DAY_WEEK
+        day_curve, extra_inc = self._load_factor_curve(proj_meta.get("factor_group"))
+        if not float(self.discount_pct or 0) and proj_meta.get("discount_group"):
+            dg_doc = self._load_discount_group(proj_meta.get("discount_group"))
+            category = ""
+            if self.gear_item_type and frappe.db.exists("Gear Item Type", self.gear_item_type):
+                category = frappe.db.get_value("Gear Item Type", self.gear_item_type, "category") or ""
+            self.discount_pct = pricing.resolve_discount_pct(
+                dg_doc,
+                item_code=self.item_code or "",
+                gear_item_type=self.gear_item_type or "",
+                category=category,
+                explicit_discount_pct=self.discount_pct,
+            )
+
+        bill_start, bill_end = domain.usage_window(
+            {
+                "planned_out": self.planned_out,
+                "planned_in": self.planned_in,
+                "usage_start": self.usage_start,
+                "usage_end": self.usage_end,
+            }
         )
         charge = pricing.line_charge(
             self.qty,
             self.daily_rate,
-            self.planned_out,
-            self.planned_in,
+            bill_start or self.planned_out,
+            bill_end or self.planned_in,
             discount_pct=self.discount_pct or 0.0,
             profile=profile,
             is_consumable=bool(self.is_consumable),
             charge_days_override=self.charge_days or None,
+            day_curve=day_curve,
+            extra_day_increment=extra_inc,
         )
         self.charge_days = charge["charge_days"]
         self.line_total = charge["net_total"]
         lock_baseline(self)
+
+    def _apply_linked_schedule(self):
+        if not self.schedule_name or not self.rental_project:
+            return
+        if not frappe.db.exists("DocType", "Rental Project Schedule"):
+            return
+        sched = frappe.db.get_value(
+            "Rental Project Schedule",
+            {
+                "parent": self.rental_project,
+                "parenttype": "Rental Project",
+                "schedule_name": self.schedule_name,
+            },
+            ["start_datetime", "end_datetime", "is_usage_period"],
+            as_dict=True,
+        )
+        if not sched:
+            return
+        if sched.is_usage_period:
+            if not self.usage_start:
+                self.usage_start = sched.start_datetime
+            if not self.usage_end:
+                self.usage_end = sched.end_datetime
+        else:
+            if not self.planned_out:
+                self.planned_out = sched.start_datetime
+            if not self.planned_in:
+                self.planned_in = sched.end_datetime
+
+    def _load_factor_curve(self, factor_group_name: str | None):
+        if not factor_group_name or not frappe.db.exists("DocType", "Rental Factor Group"):
+            return None, 0.5
+        if not frappe.db.exists("Rental Factor Group", factor_group_name):
+            return None, 0.5
+        extra = frappe.db.get_value("Rental Factor Group", factor_group_name, "extra_day_increment")
+        rows = frappe.get_all(
+            "Rental Factor Day",
+            filters={"parent": factor_group_name, "parenttype": "Rental Factor Group"},
+            fields=["day_number", "multiplier"],
+            order_by="day_number asc",
+        )
+        return (rows or None), float(extra if extra is not None else 0.5)
+
+    def _load_discount_group(self, group_name: str | None) -> dict | None:
+        if not group_name or not frappe.db.exists("DocType", "Rental Discount Group"):
+            return None
+        if not frappe.db.exists("Rental Discount Group", group_name):
+            return None
+        default_pct = frappe.db.get_value("Rental Discount Group", group_name, "default_discount_pct") or 0
+        rules = frappe.get_all(
+            "Rental Discount Rule",
+            filters={"parent": group_name, "parenttype": "Rental Discount Group"},
+            fields=["scope_type", "gear_category", "gear_item_type", "item_code", "discount_pct"],
+        )
+        return {"default_discount_pct": float(default_pct), "rules": rules}
 
     def on_trash(self):
         reject_delete_with_events(self, "this rental line")

@@ -1,0 +1,40 @@
+.av-day-board-columns {
+	display: flex;
+	gap: 12px;
+	overflow-x: auto;
+	padding-bottom: 12px;
+}
+.av-day-board-col {
+	min-width: 240px;
+	flex: 1;
+	background: var(--subtle-bg, #f8fafc);
+	border: 1px solid var(--border-color, #e2e8f0);
+	border-radius: 8px;
+	padding: 10px;
+}
+.av-day-board-card {
+	background: var(--card-bg, #fff);
+	border: 1px solid var(--border-color, #e2e8f0);
+	border-radius: 6px;
+	padding: 8px 10px;
+	margin-top: 8px;
+	font-size: 12px;
+}
+.av-day-board-card-title {
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+.av-cross-dock-tight {
+	background: #fef2f2;
+	border-left: 3px solid #dc2626;
+	padding: 6px 10px;
+	margin-bottom: 6px;
+	border-radius: 4px;
+}
+.av-cross-dock-ok {
+	background: #f0fdf4;
+	border-left: 3px solid #16a34a;
+	padding: 6px 10px;
+	margin-bottom: 6px;
+	border-radius: 4px;
+}

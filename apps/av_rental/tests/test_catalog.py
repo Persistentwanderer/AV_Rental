@@ -150,7 +150,18 @@ class CatalogTest(unittest.TestCase):
         ):
             self.assertIn(dept, catalog.CATEGORIES)
             self.assertGreaterEqual(len(catalog_products.products_by_category(dept)), 5)
-        self.assertGreaterEqual(len(catalog_products.GEAR_PRODUCTS), 160)
+        self.assertGreaterEqual(len(catalog_products.GEAR_PRODUCTS), 459)
+        pmap_all = catalog_products.product_map()
+        for lamp_code in ("LT-OSR-HMI18000", "LT-OSR-HMI4000", "LT-OSR-HPL750", "LT-USH-UMI4000", "LT-USH-HPL575"):
+            self.assertIn(lamp_code, pmap_all, f"Missing expected lamp SKU: {lamp_code}")
+        from collections import Counter
+        brand_counts = Counter(p["brand"] for p in catalog_products.GEAR_PRODUCTS)
+        for tpl in catalog.GEAR_BRAND_TEMPLATES:
+            self.assertGreaterEqual(
+                brand_counts.get(tpl["brand"], 0),
+                3,
+                f"Brand {tpl['brand']} must have at least 3 SKUs",
+            )
 
         pmap = catalog_products.product_map()
         for code in (
@@ -215,6 +226,40 @@ class CatalogTest(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             catalog.build_item_payload(arri, pnl_row, "   ")
+
+    def test_manifest_has_no_suspect_or_duplicate_photo_urls(self):
+        manifest = catalog_products.load_photo_manifest()
+        suspect_terms = (
+            "vlcsnap",
+            "footage",
+            "og_image",
+            "opengraph",
+            "default-sharing",
+            "social_preview",
+            "video-loop",
+            "behind-the-scenes",
+            "shooting-fast-cars",
+            "picture-shooting",
+            "wildlife-patagonia",
+            "tech-talk",
+            "key-visual",
+            "on-set",
+            "banderole",
+            "android_setup",
+            "50-signup-rain",
+            "v4_night_sky",
+            "tunnels-1",
+            "collections/diffusion",
+        )
+        seen_urls: dict[str, str] = {}
+        for code, meta in sorted(manifest.items()):
+            src = (meta.get("photo_source_url") or "").strip()
+            low = src.lower()
+            for term in suspect_terms:
+                self.assertNotIn(term, low, f"{code} uses suspect non-product photo URL: {src}")
+            if src:
+                self.assertNotIn(src, seen_urls, f"{code} duplicates photo URL of {seen_urls.get(src)}: {src}")
+                seen_urls[src] = code
 
 
 if __name__ == "__main__":

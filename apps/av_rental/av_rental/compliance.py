@@ -28,6 +28,81 @@ DEPOSIT_HELD = "Held"
 DEPOSIT_NOT_REQUIRED = "Not Required"
 DEPOSIT_REFUNDED = "Refunded"
 
+SEAL_UNSEALED = "Unsealed"
+SEAL_SEALED = "Sealed"
+SEAL_BROKEN = "Broken"
+SEAL_VERIFIED = "Verified"
+SEAL_STATUSES = (SEAL_UNSEALED, SEAL_SEALED, SEAL_BROKEN, SEAL_VERIFIED)
+
+
+def evaluate_seal(unit: dict, presented_seal: str | None = None) -> dict:
+    """Validate tamper-evident seal integrity on a Rental Unit during dispatch/return."""
+    unit_code = unit.get("unit_code") or unit.get("name") or ""
+    expected = (unit.get("seal_number") or "").strip().upper()
+    current_status = (unit.get("seal_status") or SEAL_UNSEALED).strip()
+    presented = (presented_seal or "").strip().upper() if presented_seal is not None else ""
+
+    if not expected:
+        if presented:
+            return {
+                "unit_code": unit_code,
+                "seal_number": presented,
+                "status": SEAL_SEALED,
+                "blocking": False,
+                "tampered": False,
+                "message": f"Seal {presented} recorded on unit {unit_code}",
+            }
+        return {
+            "unit_code": unit_code,
+            "seal_number": "",
+            "status": SEAL_UNSEALED,
+            "blocking": False,
+            "tampered": False,
+            "message": f"Unit {unit_code} has no tamper seal applied",
+        }
+
+    if current_status == SEAL_BROKEN and not presented:
+        return {
+            "unit_code": unit_code,
+            "seal_number": expected,
+            "status": SEAL_BROKEN,
+            "blocking": True,
+            "tampered": True,
+            "message": f"Unit {unit_code} tamper seal {expected} is marked BROKEN",
+        }
+
+    if presented_seal is not None:
+        if presented == expected:
+            return {
+                "unit_code": unit_code,
+                "seal_number": expected,
+                "status": SEAL_VERIFIED,
+                "blocking": False,
+                "tampered": False,
+                "message": f"Tamper seal {expected} verified intact on {unit_code}",
+            }
+        return {
+            "unit_code": unit_code,
+            "seal_number": expected,
+            "presented_seal": presented,
+            "status": SEAL_BROKEN,
+            "blocking": True,
+            "tampered": True,
+            "message": (
+                f"TAMPER ALERT on {unit_code}: expected seal {expected}, "
+                f"got {presented or 'MISSING'}"
+            ),
+        }
+
+    return {
+        "unit_code": unit_code,
+        "seal_number": expected,
+        "status": current_status or SEAL_SEALED,
+        "blocking": current_status == SEAL_BROKEN,
+        "tampered": current_status == SEAL_BROKEN,
+        "message": f"Unit {unit_code} seal {expected} status: {current_status or SEAL_SEALED}",
+    }
+
 
 def _to_date(value) -> date | None:
     if value is None or value == "":
@@ -222,6 +297,44 @@ def evaluate_deposit(project: dict) -> dict:
         "shortfall": shortfall,
         "blocking": True,
         "message": f"Security deposit {status.lower()}: {received:.2f} / {required:.2f} (shortfall {shortfall:.2f})",
+    }
+
+
+def evaluate_credit(project: dict) -> dict:
+    """Credit Limit Gate: blocks when credit_limit > 0 and open_receivables + estimate > limit."""
+    limit = _non_negative(project.get("credit_limit"), "credit_limit")
+    open_rec = _non_negative(project.get("open_receivables"), "open_receivables")
+    est = _non_negative(project.get("estimated_hire_total"), "estimated_hire_total")
+    exposure = round(open_rec + est, 2)
+    if limit <= 0:
+        return {
+            "status": "Not Enforced",
+            "credit_limit": 0.0,
+            "open_receivables": open_rec,
+            "projected_exposure": exposure,
+            "excess": 0.0,
+            "blocking": False,
+            "message": "No credit limit configured",
+        }
+    excess = round(max(0.0, exposure - limit), 2)
+    if excess > 0:
+        return {
+            "status": "Exceeded",
+            "credit_limit": limit,
+            "open_receivables": open_rec,
+            "projected_exposure": exposure,
+            "excess": excess,
+            "blocking": True,
+            "message": f"Credit limit exceeded: {exposure:.2f} / {limit:.2f} (over by {excess:.2f})",
+        }
+    return {
+        "status": "OK",
+        "credit_limit": limit,
+        "open_receivables": open_rec,
+        "projected_exposure": exposure,
+        "excess": 0.0,
+        "blocking": False,
+        "message": f"Within credit limit ({exposure:.2f} / {limit:.2f})",
     }
 
 

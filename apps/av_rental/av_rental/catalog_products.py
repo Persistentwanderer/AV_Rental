@@ -11,6 +11,8 @@ import re
 from pathlib import Path
 
 from av_rental import catalog
+from av_rental.catalog_products_brands import BRAND_EXPANSION_COMPOSITES, BRAND_EXPANSION_PRODUCTS
+from av_rental.catalog_products_extra import EXTRA_COMPOSITE_ASSEMBLIES, EXTRA_GEAR_PRODUCTS
 
 SKU_RE = re.compile(r"^[A-Z0-9][A-Z0-9-]*$")
 PHOTO_STATUS_VERIFIED = "Verified Manufacturer Photo"
@@ -4903,6 +4905,10 @@ COMPOSITE_ASSEMBLIES: dict[str, tuple[dict, ...]] = {
         {"role_code": "POLE", "component_role": "Telescoping Garment Pole", "qty": 1, "is_critical": 1, "is_serialized": 0, "notes": "Hanger pole"},
     ),
 }
+
+GEAR_PRODUCTS = GEAR_PRODUCTS + EXTRA_GEAR_PRODUCTS + BRAND_EXPANSION_PRODUCTS
+COMPOSITE_ASSEMBLIES.update(EXTRA_COMPOSITE_ASSEMBLIES)
+COMPOSITE_ASSEMBLIES.update(BRAND_EXPANSION_COMPOSITES)
 
 
 def assembly_template(product_code: str) -> list[dict]:

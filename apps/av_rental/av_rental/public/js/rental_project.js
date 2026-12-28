@@ -164,5 +164,168 @@ frappe.ui.form.on("Rental Project", {
 				},
 			});
 		}, commercial);
+		frm.add_custom_button(__("Apply Invoice Moment Template"), () => {
+			frappe.prompt(
+				[
+					{
+						fieldname: "template_name",
+						fieldtype: "Link",
+						options: "Rental Invoice Moment Template",
+						label: __("Invoice Moment Template"),
+						reqd: 1,
+					},
+				],
+				(values) => {
+					frappe.call({
+						method: "av_rental.api.apply_invoice_moment_template",
+						args: { rental_project: frm.doc.name, template_name: values.template_name },
+						freeze: true,
+						callback(res) {
+							if (!res.exc) {
+								frappe.show_alert({ message: __("Invoice moments applied"), indicator: "green" });
+								frm.reload_doc();
+							}
+						},
+					});
+				},
+				__("Apply Invoice Moment Template"),
+				__("Apply")
+			);
+		}, commercial);
+		frm.add_custom_button(__("Create Partial / Milestone Invoice"), () => {
+			frappe.prompt(
+				[
+					{ fieldname: "percentage", fieldtype: "Percent", label: __("Percentage (leave blank for Final)"), default: 50 },
+					{ fieldname: "deduct_previous", fieldtype: "Check", label: __("Deduct previous invoices"), default: 1 },
+					{ fieldname: "is_final", fieldtype: "Check", label: __("Final Invoice (deduct all prior)"), default: 0 },
+				],
+				(values) => {
+					frappe.call({
+						method: "av_rental.api.create_partial_sales_invoice",
+						args: {
+							rental_project: frm.doc.name,
+							percentage: values.is_final ? null : values.percentage,
+							deduct_previous: values.deduct_previous ? 1 : 0,
+							is_final: values.is_final ? 1 : 0,
+						},
+						freeze: true,
+						callback(res) {
+							if (!res.exc && res.message && res.message.sales_invoice) {
+								frappe.show_alert({ message: __("Draft Sales Invoice {0} created", [res.message.sales_invoice]), indicator: "green" });
+								frappe.set_route("Form", "Sales Invoice", res.message.sales_invoice);
+							}
+						},
+					});
+				},
+				__("Create Partial / Milestone Invoice"),
+				__("Create")
+			);
+		}, commercial);
+
+		const planning_grp = __("Planning");
+		frm.add_custom_button(__("View Subprojects"), () => {
+			frappe.call({
+				method: "av_rental.api.get_subprojects",
+				args: { rental_project: frm.doc.name },
+				freeze: true,
+				callback(res) {
+					if (res.exc || !res.message) return;
+					const esc = frappe.utils.escape_html;
+					const subs = res.message.subprojects || [];
+					const rows = subs.map((s) => `<tr><td>${esc(s.name)}</td><td>${esc(s.project_title || "")}</td><td>${esc(s.project_status || "")}</td><td style="text-align:right;">${s.estimated_hire_total || 0}</td></tr>`).join("");
+					const parentLine = res.message.parent_rental_project
+						? `<p><b>${__("Parent Project")}:</b> ${esc(res.message.parent_rental_project)}</p>`
+						: "";
+					frappe.msgprint({
+						title: __("Subprojects — {0}", [frm.doc.name]),
+						wide: true,
+						message: parentLine +
+							`<p><b>${__("Combined Total")}:</b> ${res.message.combined_estimated_total || 0}</p>` +
+							(rows
+								? `<table class="table table-bordered table-condensed"><thead><tr><th>${__("Project")}</th><th>${__("Title")}</th><th>${__("Status")}</th><th>${__("Estimate")}</th></tr></thead><tbody>${rows}</tbody></table>`
+								: `<p class="text-muted">${__("No subprojects linked.")}</p>`),
+					});
+				},
+			});
+		}, planning_grp);
+		frm.add_custom_button(__("6-Hour Availability Timeline"), () => {
+			frappe.call({
+				method: "av_rental.api.project_six_hour_timeline",
+				args: { rental_project: frm.doc.name },
+				freeze: true,
+				callback(res) {
+					if (res.exc || !res.message) return;
+					const esc = frappe.utils.escape_html;
+					const slots = (res.message.slots || []).slice(0, 16);
+					const head = slots.map((s) => `<th style="font-size:10px;white-space:nowrap;">${esc(s.label.slice(5))}</th>`).join("");
+					const body = (res.message.rows || []).map((r) => {
+						const cells = (r.cells || []).slice(0, 16).map((c) => {
+							const bg = c.status === "shortage" ? "#fecaca" : c.status === "held" ? "#fef08a" : c.status === "tight" ? "#fed7aa" : "#dcfce7";
+							return `<td style="background:${bg};text-align:center;font-size:11px;">${c.available_qty}</td>`;
+						}).join("");
+						return `<tr><td><b>${esc(r.item_code)}</b></td><td>${r.net_fleet_qty}</td>${cells}</tr>`;
+					}).join("");
+					frappe.msgprint({
+						title: __("6-Hour Availability Strip"),
+						wide: true,
+						message: `<div style="overflow-x:auto;"><table class="table table-bordered table-condensed"><thead><tr><th>${__("Item")}</th><th>${__("Net Fleet")}</th>${head}</tr></thead><tbody>${body || `<tr><td colspan="18">${__("No reusable items planned.")}</td></tr>`}</tbody></table></div>`,
+					});
+				},
+			});
+		}, planning_grp);
+
+		const quote_grp = __("Online Quote");
+		frm.add_custom_button(__("Prepare Online Quote"), () => {
+			frappe.prompt(
+				[
+					{ fieldname: "expiry_days", fieldtype: "Int", label: __("Quote Expiry (Days)"), default: 14, reqd: 1 },
+					{ fieldname: "require_deposit", fieldtype: "Check", label: __("Prompt Deposit on Quote"), default: frm.doc.quote_require_deposit ? 1 : 0 },
+					{ fieldname: "show_line_prices", fieldtype: "Check", label: __("Show Line Prices"), default: frm.doc.quote_show_line_prices ? 1 : 0 },
+				],
+				(values) => {
+					frappe.call({
+						method: "av_rental.api.prepare_online_quote",
+						args: {
+							rental_project: frm.doc.name,
+							expiry_days: values.expiry_days,
+							require_deposit: values.require_deposit ? 1 : 0,
+							show_line_prices: values.show_line_prices ? 1 : 0,
+						},
+						freeze: true,
+						callback(res) {
+							if (!res.exc && res.message) {
+								const esc = frappe.utils.escape_html;
+								frappe.msgprint({
+									title: __("Online Quote Ready"),
+									indicator: "green",
+									message: `<p><b>${__("Portal URL")}:</b> <a href="${esc(res.message.portal_url)}" target="_blank">${esc(res.message.portal_url)}</a></p><p><b>${__("Expires At")}:</b> ${esc(res.message.quote_expires_at)}</p>`,
+								});
+								frm.reload_doc();
+							}
+						},
+					});
+				},
+				__("Configure Online Quote"),
+				__("Prepare")
+			);
+		}, quote_grp);
+		frm.add_custom_button(__("Print Contract / Certificate"), () => {
+			frappe.call({
+				method: "av_rental.api.render_project_contract",
+				args: { rental_project: frm.doc.name },
+				freeze: true,
+				callback(res) {
+					if (res.exc || !res.message) return;
+					const esc = frappe.utils.escape_html;
+					const win = window.open("", "_blank", "width=1000,height=780");
+					if (!win) {
+						frappe.msgprint(__("Popup blocked — allow popups to print the contract."));
+						return;
+					}
+					win.document.write(res.message.html || esc("No contract HTML"));
+					win.document.close();
+				},
+			});
+		}, quote_grp);
 	},
 });

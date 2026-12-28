@@ -12,7 +12,11 @@
   "gear_list",
   "rental_project",
   "parent_rental_line",
+  "line_type",
   "kit_source",
+  "added_in_warehouse",
+  "is_subrented",
+  "sub_hire_order",
   "section_break_item",
   "item_code",
   "item_name",
@@ -35,8 +39,11 @@
   "line_total",
   "replacement_value",
   "section_break_plan",
+  "schedule_name",
   "planned_out",
   "planned_in",
+  "usage_start",
+  "usage_end",
   "section_break_notes",
   "description"
  ],
@@ -81,6 +88,16 @@
    "search_index": 1
   },
   {
+   "default": "Catalog Item",
+   "fieldname": "line_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Line Type",
+   "options": "Catalog Item\nTemporary Equipment\nComment / Section",
+   "reqd": 1
+  },
+  {
    "fieldname": "kit_source",
    "fieldtype": "Link",
    "label": "Kit Source",
@@ -88,25 +105,45 @@
    "read_only": 1
   },
   {
+   "default": "0",
+   "fieldname": "added_in_warehouse",
+   "fieldtype": "Check",
+   "label": "Added in Warehouse",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_subrented",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Sub-Rented Item"
+  },
+  {
+   "depends_on": "eval:doc.is_subrented",
+   "fieldname": "sub_hire_order",
+   "fieldtype": "Link",
+   "label": "Sub Hire Order",
+   "options": "Sub Hire Order"
+  },
+  {
    "fieldname": "section_break_item",
    "fieldtype": "Section Break",
    "label": "Gear"
   },
   {
+   "depends_on": "eval:doc.line_type==\"Catalog Item\"",
    "fieldname": "item_code",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Item",
-   "options": "Item",
-   "reqd": 1
+   "options": "Item"
   },
   {
    "fetch_from": "item_code.item_name",
    "fieldname": "item_name",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Item Name",
-   "read_only": 1
+   "label": "Item Name"
   },
   {
    "fieldname": "gear_item_type",
@@ -130,8 +167,7 @@
    "in_list_view": 1,
    "label": "Planned Qty",
    "non_negative": 1,
-   "precision": "2",
-   "reqd": 1
+   "precision": "2"
   },
   {
    "fetch_from": "item_code.stock_uom",
@@ -235,7 +271,13 @@
   {
    "fieldname": "section_break_plan",
    "fieldtype": "Section Break",
-   "label": "Planned Window"
+   "label": "Planned & Usage Window"
+  },
+  {
+   "description": "Optional name matching a row in the project's Linked Time Schedules.",
+   "fieldname": "schedule_name",
+   "fieldtype": "Data",
+   "label": "Linked Schedule Name"
   },
   {
    "fieldname": "planned_out",
@@ -248,6 +290,18 @@
    "fieldtype": "Datetime",
    "label": "Planned In",
    "reqd": 1
+  },
+  {
+   "description": "Optional billing/usage start (separate from warehouse prep/planned out).",
+   "fieldname": "usage_start",
+   "fieldtype": "Datetime",
+   "label": "Usage Start"
+  },
+  {
+   "description": "Optional billing/usage end (separate from return-prep/planned in).",
+   "fieldname": "usage_end",
+   "fieldtype": "Datetime",
+   "label": "Usage End"
   },
   {
    "fieldname": "section_break_notes",

@@ -1,0 +1,174 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-27 23:35:00.000000",
+ "description": "Crew, driver, and technician scheduling with certifications and overlap checks.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "rental_project",
+  "gear_list",
+  "role",
+  "external_crew_ref",
+  "crew_label",
+  "certifications",
+  "vehicle_ref",
+  "cb_time",
+  "start_at",
+  "end_at",
+  "day_rate",
+  "status",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CRW-.YYYY.-",
+   "default": "CRW-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rental_project",
+   "fieldtype": "Link",
+   "label": "Rental Project",
+   "options": "Rental Project",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gear_list",
+   "fieldtype": "Link",
+   "label": "Gear List",
+   "options": "Gear List"
+  },
+  {
+   "fieldname": "role",
+   "fieldtype": "Data",
+   "label": "Role",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "external_crew_ref",
+   "fieldtype": "Data",
+   "label": "Crew Ref / ID",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "crew_label",
+   "fieldtype": "Data",
+   "label": "Display Label"
+  },
+  {
+   "fieldname": "certifications",
+   "fieldtype": "Data",
+   "label": "Certifications",
+   "description": "Comma-separated (e.g. IPAF 3a/3b, PAT Certified)"
+  },
+  {
+   "fieldname": "vehicle_ref",
+   "fieldtype": "Data",
+   "label": "Vehicle Ref"
+  },
+  {
+   "fieldname": "cb_time",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_at",
+   "fieldtype": "Datetime",
+   "label": "Start At",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "end_at",
+   "fieldtype": "Datetime",
+   "label": "End At",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "day_rate",
+   "fieldtype": "Currency",
+   "label": "Day Rate",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Penciled\nConfirmed\nDeclined",
+   "default": "Confirmed",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-27 23:35:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Rental Crew Assignment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Rental Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Warehouse Technician",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "naming_series:"
+}

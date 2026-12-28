@@ -1,0 +1,41 @@
+{
+ "actions": [],
+ "creation": "2026-12-28 00:15:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "day_number",
+  "multiplier"
+ ],
+ "fields": [
+  {
+   "fieldname": "day_number",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Day #",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "multiplier",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Multiplier",
+   "non_negative": 1,
+   "precision": "4",
+   "reqd": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-28 00:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Rental Factor Day",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "day_number",
+ "sort_order": "ASC",
+ "states": []
+}

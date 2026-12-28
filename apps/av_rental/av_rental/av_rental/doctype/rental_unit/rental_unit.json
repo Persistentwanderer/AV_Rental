@@ -24,10 +24,17 @@
   "column_break_safety",
   "next_inspection_due",
   "inspection_status",
+  "section_break_seal",
+  "seal_number",
+  "seal_status",
+  "column_break_seal",
+  "seal_verified_at",
+  "seal_verified_by",
   "section_break_components",
   "components",
   "section_break_notes",
-  "notes"
+  "notes",
+  "rfid_tag"
  ],
  "fields": [
   {
@@ -99,13 +106,13 @@
    "fieldtype": "Check",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "Is Frankenstein Kit",
+   "label": "Has Service Swap",
    "read_only": 1
   },
   {
    "fieldname": "frankenstein_summary",
    "fieldtype": "Small Text",
-   "label": "Frankenstein Provenance",
+   "label": "Service Swap Provenance",
    "read_only": 1
   },
   {
@@ -150,6 +157,43 @@
    "read_only": 1
   },
   {
+   "collapsible": 1,
+   "fieldname": "section_break_seal",
+   "fieldtype": "Section Break",
+   "label": "Tamper-Evident Seal Tracking"
+  },
+  {
+   "fieldname": "seal_number",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Seal Number"
+  },
+  {
+   "default": "Unsealed",
+   "fieldname": "seal_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Seal Status",
+   "options": "Unsealed\nSealed\nBroken\nVerified"
+  },
+  {
+   "fieldname": "column_break_seal",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "seal_verified_at",
+   "fieldtype": "Datetime",
+   "label": "Seal Verified At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "seal_verified_by",
+   "fieldtype": "Link",
+   "label": "Seal Verified By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
    "fieldname": "section_break_components",
    "fieldtype": "Section Break",
    "label": "Internal Sub-Components (Hidden on Gear Lists unless Frankenstein)"
@@ -168,6 +212,13 @@
    "fieldname": "notes",
    "fieldtype": "Small Text",
    "label": "Notes"
+  },
+  {
+   "fieldname": "rfid_tag",
+   "fieldtype": "Data",
+   "label": "UHF RFID EPC Tag",
+   "unique": 1,
+   "in_standard_filter": 1
   }
  ],
  "links": [],

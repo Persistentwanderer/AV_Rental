@@ -27,7 +27,24 @@
   "supplier_rate",
   "estimated_cost",
   "section_break_notes",
-  "notes"
+  "notes",
+  "section_break_logistics",
+  "partner_rental_house",
+  "fulfillment_mode",
+  "assigned_crew_ref",
+  "vehicle_ref",
+  "pickup_window_start",
+  "pickup_window_end",
+  "cb_courier",
+  "courier_carrier",
+  "courier_tracking",
+  "courier_eta",
+  "effective_available_from",
+  "effective_available_until",
+  "logistics_blocked",
+  "logistics_note",
+  "distance_km",
+  "google_maps_url"
  ],
  "fields": [
   {
@@ -166,6 +183,103 @@
    "fieldname": "notes",
    "fieldtype": "Small Text",
    "label": "Notes"
+  },
+  {
+   "fieldname": "section_break_logistics",
+   "fieldtype": "Section Break",
+   "label": "Partner Sub-Rental Logistics"
+  },
+  {
+   "fieldname": "partner_rental_house",
+   "fieldtype": "Link",
+   "label": "Partner Rental House",
+   "options": "Partner Rental House",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fulfillment_mode",
+   "fieldtype": "Select",
+   "label": "Fulfillment Mode",
+   "options": "Crew Pickup\nCourier Shipping",
+   "default": "Crew Pickup",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "assigned_crew_ref",
+   "fieldtype": "Data",
+   "label": "Assigned Crew / Driver Ref"
+  },
+  {
+   "fieldname": "vehicle_ref",
+   "fieldtype": "Data",
+   "label": "Vehicle Ref"
+  },
+  {
+   "fieldname": "pickup_window_start",
+   "fieldtype": "Datetime",
+   "label": "Pickup Window Start"
+  },
+  {
+   "fieldname": "pickup_window_end",
+   "fieldtype": "Datetime",
+   "label": "Pickup Window End"
+  },
+  {
+   "fieldname": "cb_courier",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "courier_carrier",
+   "fieldtype": "Data",
+   "label": "Courier Carrier"
+  },
+  {
+   "fieldname": "courier_tracking",
+   "fieldtype": "Data",
+   "label": "Courier Tracking No"
+  },
+  {
+   "fieldname": "courier_eta",
+   "fieldtype": "Datetime",
+   "label": "Courier ETA"
+  },
+  {
+   "fieldname": "effective_available_from",
+   "fieldtype": "Datetime",
+   "label": "Effective Available From",
+   "read_only": 1
+  },
+  {
+   "fieldname": "effective_available_until",
+   "fieldtype": "Datetime",
+   "label": "Effective Available Until",
+   "read_only": 1
+  },
+  {
+   "fieldname": "logistics_blocked",
+   "fieldtype": "Check",
+   "label": "Logistics Blocked",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "logistics_note",
+   "fieldtype": "Small Text",
+   "label": "Logistics Status Note",
+   "read_only": 1
+  },
+  {
+   "fieldname": "distance_km",
+   "fieldtype": "Float",
+   "label": "Distance (km)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "google_maps_url",
+   "fieldtype": "Data",
+   "label": "Google Maps URL",
+   "options": "URL",
+   "read_only": 1
   }
  ],
  "links": [],

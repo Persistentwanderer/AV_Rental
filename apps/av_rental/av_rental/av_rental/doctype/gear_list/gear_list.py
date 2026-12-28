@@ -1,7 +1,7 @@
 import frappe
 from frappe.model.document import Document
 
-from av_rental import barcodes, domain
+from av_rental import barcodes, domain, warehouse
 from av_rental.guards import lock_baseline, reject_delete_with_events
 
 
@@ -13,9 +13,29 @@ class GearList(Document):
             frappe.throw("Planned in must be after planned out")
         self._parent_in_same_project()
         self._unique_name()
+        self._validate_prep_status()
         if self.name and not self.list_barcode:
             self.list_barcode = barcodes.generate_list_barcode(self.name)
         lock_baseline(self)
+
+    def _validate_prep_status(self):
+        if not self.prep_status:
+            self.prep_status = "Pending"
+            return
+        if not frappe.db.exists("DocType", "AV Rental Settings"):
+            return
+        cfg_rows = frappe.get_all(
+            "Warehouse Prep Status",
+            filters={"parent": "AV Rental Settings", "parenttype": "AV Rental Settings"},
+            fields=["status_name", "display_order", "color", "is_locked", "allowed_next_statuses"],
+            order_by="display_order asc",
+        )
+        prev = self.get_doc_before_save()
+        prev_status = prev.get("prep_status") if prev else ""
+        try:
+            warehouse.validate_prep_transition(prev_status, self.prep_status, cfg_rows or None)
+        except domain.DomainError as exc:
+            frappe.throw(str(exc))
 
     def after_insert(self):
         if self.name and not self.list_barcode:

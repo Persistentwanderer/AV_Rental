@@ -44,7 +44,12 @@
   "companions",
   "section_break_assembly",
   "is_composite_unit",
-  "assembly_components"
+  "assembly_components",
+  "section_break_workshop",
+  "department",
+  "stocked_in_workshop",
+  "owned_fleet_qty",
+  "turnaround_hours_override"
  ],
  "fields": [
   {
@@ -274,6 +279,37 @@
    "fieldtype": "Table",
    "label": "Internal Sub-Components",
    "options": "Gear Product Assembly"
+  },
+  {
+   "fieldname": "section_break_workshop",
+   "fieldtype": "Section Break",
+   "label": "Workshop Onboarding & Turnaround"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "label": "Department",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "stocked_in_workshop",
+   "fieldtype": "Check",
+   "label": "Stocked in Workshop",
+   "default": "0",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "owned_fleet_qty",
+   "fieldtype": "Float",
+   "label": "Owned Fleet Qty",
+   "default": "0"
+  },
+  {
+   "fieldname": "turnaround_hours_override",
+   "fieldtype": "Int",
+   "label": "Return Turnaround Hours Override",
+   "description": "Leave 0 to inherit category/company default turnaround buffer."
   }
  ],
  "links": [],
@@ -285,16 +321,24 @@
  "owner": "Administrator",
  "permissions": [
   {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
    "create": 1,
    "delete": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
    "report": 1,
-   "role": "System Manager",
-   "share": 1,
-   "write": 1
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
   }
  ],
  "search_fields": "product_code,product_name,brand,item_type,manufacturer_part_no,category",

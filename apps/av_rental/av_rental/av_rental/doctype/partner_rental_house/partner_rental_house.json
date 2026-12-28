@@ -1,0 +1,164 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-27 23:35:00.000000",
+ "description": "External partner AV rental house used for sub-rentals, distance estimates, and multi-stop pickup routing.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "partner_name",
+  "city",
+  "address",
+  "latitude",
+  "longitude",
+  "cb_ops",
+  "pickup_open_time",
+  "pickup_close_time",
+  "dock_load_minutes",
+  "supports_courier",
+  "courier_transit_hours",
+  "courier_cutoff_hour",
+  "sb_meta",
+  "specialties",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "partner_name",
+   "fieldtype": "Data",
+   "label": "Partner Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Data",
+   "label": "Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "6"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "6"
+  },
+  {
+   "fieldname": "cb_ops",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pickup_open_time",
+   "fieldtype": "Data",
+   "label": "Pickup Open Time",
+   "default": "08:00"
+  },
+  {
+   "fieldname": "pickup_close_time",
+   "fieldtype": "Data",
+   "label": "Pickup Close Time",
+   "default": "18:00"
+  },
+  {
+   "fieldname": "dock_load_minutes",
+   "fieldtype": "Int",
+   "label": "Dock Load Minutes",
+   "default": "20"
+  },
+  {
+   "fieldname": "supports_courier",
+   "fieldtype": "Check",
+   "label": "Supports Courier Shipping",
+   "default": "1"
+  },
+  {
+   "fieldname": "courier_transit_hours",
+   "fieldtype": "Int",
+   "label": "Courier Transit Hours",
+   "default": "18"
+  },
+  {
+   "fieldname": "courier_cutoff_hour",
+   "fieldtype": "Int",
+   "label": "Courier Cutoff Hour (0-23)",
+   "default": "15"
+  },
+  {
+   "fieldname": "sb_meta",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "specialties",
+   "fieldtype": "Data",
+   "label": "Specialties",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-27 23:35:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Partner Rental House",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Warehouse Technician",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:partner_name"
+}
