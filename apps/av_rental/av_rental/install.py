@@ -296,6 +296,9 @@ ROLE_MATRIX = {
         "Customer Intake": ("read", "write", "create", "report", "print"),
         "Job Enquiry": ("read", "write", "create", "report", "print"),
     },
+    "Accounts User": {
+        "Customer Intake": ("read", "report", "print"),
+    },
 }
 
 
