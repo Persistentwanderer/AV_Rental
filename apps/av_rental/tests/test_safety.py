@@ -126,6 +126,22 @@ class SafetyTests(unittest.TestCase):
         for code in manifest:
             url = catalog_products.photo_metadata(code, manifest=manifest)["photo_source_url"]
             self.assertLessEqual(len(url or ""), field.get("length", 140))
+        url_fields = {
+            f["fieldname"]: f.get("length", 140)
+            for f in json.loads(schema.read_text())["fields"]
+            if f["fieldname"] in {"product_url", "manual_url", "part_number_source_url", "rental_reference_url"}
+        }
+        spare_schema = ROOT / "av_rental/av_rental/doctype/gear_product_spare_part/gear_product_spare_part.json"
+        spare_limit = next(
+            f.get("length", 140)
+            for f in json.loads(spare_schema.read_text())["fields"]
+            if f["fieldname"] == "source_url"
+        )
+        for product in catalog_products.product_map().values():
+            for fieldname, limit in url_fields.items():
+                self.assertLessEqual(len(product.get(fieldname) or ""), limit, product["product_code"])
+            for row in product.get("spare_parts") or []:
+                self.assertLessEqual(len(row.get("source_url") or ""), spare_limit, product["product_code"])
         rows = []
         barcode_hooks.ensure_item_barcode(SimpleNamespace(item_code="TEST", append=lambda key, row: rows.append(row)))
         self.assertTrue(rows[0]["barcode"])

@@ -38,6 +38,7 @@
    "fieldname": "source_url",
    "fieldtype": "Data",
    "label": "Source URL",
+   "length": 512,
    "options": "URL"
   },
   {

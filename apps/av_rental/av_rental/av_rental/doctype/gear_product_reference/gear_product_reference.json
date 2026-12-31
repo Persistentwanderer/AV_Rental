@@ -148,6 +148,7 @@
    "fieldname": "part_number_source_url",
    "fieldtype": "Data",
    "label": "Part Number Source URL",
+   "length": 512,
    "options": "URL"
   },
   {
@@ -168,18 +169,21 @@
    "fieldname": "product_url",
    "fieldtype": "Data",
    "label": "Official Product / Spec URL",
+   "length": 512,
    "options": "URL"
   },
   {
    "fieldname": "manual_url",
    "fieldtype": "Data",
    "label": "Manual / Support URL",
+   "length": 512,
    "options": "URL"
   },
   {
    "fieldname": "rental_reference_url",
    "fieldtype": "Data",
    "label": "Rental House Reference URL",
+   "length": 512,
    "options": "URL"
   },
   {
