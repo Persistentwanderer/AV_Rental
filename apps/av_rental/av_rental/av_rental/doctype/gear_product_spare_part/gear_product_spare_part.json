@@ -11,6 +11,8 @@
   "source_url",
   "qty",
   "spare_kind",
+  "compatible_with",
+  "typical_replacement",
   "notes"
  ],
  "fields": [
@@ -56,6 +58,19 @@
    "in_list_view": 1,
    "label": "Spare Kind",
    "options": "Replacement\nConsumable\nAccessory\nCase / Foam\nCable\nPower\nMount / Clamp\nOptic / Diffusion\nLamp"
+  },
+  {
+   "fieldname": "compatible_with",
+   "fieldtype": "Data",
+   "label": "Compatible With",
+   "length": 512
+  },
+  {
+   "default": "0",
+   "fieldname": "typical_replacement",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Typical Replacement"
   },
   {
    "fieldname": "notes",

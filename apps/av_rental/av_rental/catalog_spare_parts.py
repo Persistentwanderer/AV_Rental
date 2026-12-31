@@ -16,6 +16,8 @@ def _sp(
     kind: str = "Replacement",
     notes: str = "",
     unverified: int | None = None,
+    compatible_with: str = "",
+    typical_replacement: int = 0,
 ) -> dict:
     verified = bool((mpn or "").strip()) and bool((source_url or "").strip())
     flag = 0 if verified else 1
@@ -23,6 +25,9 @@ def _sp(
         flag = int(unverified)
     if flag:
         mpn = (mpn or "").strip() if verified else ""
+    wear = int(typical_replacement or 0)
+    if kind in {"Lamp", "Consumable"}:
+        wear = 1
     return {
         "part_name": name,
         "manufacturer_part_no": (mpn or "").strip(),
@@ -30,6 +35,8 @@ def _sp(
         "source_url": (source_url or "").strip(),
         "qty": qty,
         "spare_kind": kind,
+        "compatible_with": (compatible_with or "").strip(),
+        "typical_replacement": wear,
         "notes": notes or ("part_number_unverified" if flag else ""),
     }
 
@@ -276,13 +283,30 @@ EXPLICIT_SPARES: dict[str, tuple[dict, ...]] = {
 
 
 def spare_parts_for(product: dict, category: str | None = None) -> list[dict]:
+    from av_rental.catalog_spare_parts_deep import DEEP_SPARES
     from av_rental.catalog_spare_parts_legacy import LEGACY_SPARES
 
     code = (product.get("product_code") or "").strip().upper()
-    rows = tuple(EXPLICIT_SPARES.get(code) or ()) + tuple(LEGACY_SPARES.get(code) or ())
+    rows = (
+        tuple(EXPLICIT_SPARES.get(code) or ())
+        + tuple(LEGACY_SPARES.get(code) or ())
+        + tuple(DEEP_SPARES.get(code) or ())
+    )
     if not rows:
         return []
-    return [dict(row) for row in rows]
+    seen: set[str] = set()
+    out: list[dict] = []
+    for row in rows:
+        item = dict(row)
+        key = (item.get("manufacturer_part_no") or "").strip().upper()
+        if key and key in seen:
+            continue
+        if key:
+            seen.add(key)
+        item.setdefault("compatible_with", "")
+        item.setdefault("typical_replacement", 1 if item.get("spare_kind") in {"Lamp", "Consumable"} else 0)
+        out.append(item)
+    return out
 
 
 def spare_parts_map(products: tuple[dict, ...] | list[dict]) -> dict[str, list[dict]]:
