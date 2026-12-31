@@ -1377,7 +1377,11 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                 group_name = product.get("default_item_group")
                 doc_data = {
                     "doctype": "Gear Product Reference",
-                    **{k: v for k, v in product.items() if k != "companions"},
+                    **{
+                        k: v
+                        for k, v in product.items()
+                        if k not in {"companions", "set_contents", "spare_parts", "assembly_components"}
+                    },
                     "default_item_group": (
                         group_name
                         if group_name and frappe.db.exists("Item Group", group_name)
@@ -1395,10 +1399,9 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                     if asm:
                         doc_data["assembly_components"] = [dict(a) for a in asm]
                 if prod_meta.has_field("set_contents"):
-                    contents = catalog_products.set_contents_for(code)
-                    doc_data["is_combination"] = 1 if contents else 0
-                    if contents:
-                        doc_data["set_contents"] = [dict(row) for row in contents]
+                    # Child links are written after every product exists.
+                    doc_data["is_combination"] = 0
+                    doc_data["set_contents"] = []
                 if prod_meta.has_field("spare_parts"):
                     category = catalog.item_type_map().get(product.get("item_type"), {}).get("category") or ""
                     doc_data["spare_parts"] = catalog_products.spare_parts_for(product, category)
@@ -1424,6 +1427,21 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                     res = create_item_from_product_reference(code)
                     if not res.get("existing"):
                         counts["items_created"] += 1
+
+        if prod_meta.has_field("set_contents"):
+            for product in catalog_products.GEAR_PRODUCTS:
+                code = product["product_code"]
+                contents = catalog_products.set_contents_for(code)
+                if not contents or not frappe.db.exists("Gear Product Reference", code):
+                    continue
+                doc = frappe.get_doc("Gear Product Reference", code)
+                if doc.get("set_contents"):
+                    continue
+                doc.is_combination = 1
+                doc.set("set_contents", [])
+                for row in contents:
+                    doc.append("set_contents", dict(row))
+                doc.save(ignore_permissions=True)
 
     return counts
 
