@@ -19,6 +19,8 @@
   "photo_status",
   "photo_source_url",
   "manufacturer_part_no",
+  "part_number_unverified",
+  "part_number_source_url",
   "default_item_group",
   "linked_item",
   "product_url",
@@ -45,6 +47,11 @@
   "is_consumable",
   "section_break_companions",
   "companions",
+  "section_break_set_contents",
+  "is_combination",
+  "set_contents",
+  "section_break_spare_parts",
+  "spare_parts",
   "section_break_assembly",
   "is_composite_unit",
   "assembly_components",
@@ -129,6 +136,18 @@
    "fieldname": "manufacturer_part_no",
    "fieldtype": "Data",
    "label": "Manufacturer Part No (MPN)"
+  },
+  {
+   "default": "0",
+   "fieldname": "part_number_unverified",
+   "fieldtype": "Check",
+   "label": "Part Number Unverified"
+  },
+  {
+   "fieldname": "part_number_source_url",
+   "fieldtype": "Data",
+   "label": "Part Number Source URL",
+   "options": "URL"
   },
   {
    "fieldname": "default_item_group",
@@ -285,6 +304,36 @@
    "fieldtype": "Table",
    "label": "Companions",
    "options": "Gear Product Companion"
+  },
+  {
+   "fieldname": "section_break_set_contents",
+   "fieldtype": "Section Break",
+   "label": "Default Set Contents"
+  },
+  {
+   "default": "0",
+   "description": "Tick when this SKU is a combination / kit whose default contents are listed below as catalogue items.",
+   "fieldname": "is_combination",
+   "fieldtype": "Check",
+   "label": "Is Combination / Kit"
+  },
+  {
+   "depends_on": "eval:doc.is_combination",
+   "fieldname": "set_contents",
+   "fieldtype": "Table",
+   "label": "Set Contents",
+   "options": "Gear Product Set Content"
+  },
+  {
+   "fieldname": "section_break_spare_parts",
+   "fieldtype": "Section Break",
+   "label": "Spare / Replacement Parts"
+  },
+  {
+   "fieldname": "spare_parts",
+   "fieldtype": "Table",
+   "label": "Spare Parts",
+   "options": "Gear Product Spare Part"
   },
   {
    "collapsible": 1,

@@ -18,7 +18,7 @@ class GearProductReference(Document):
             "Item", {"name": self.linked_item, "disabled": 0, "is_stock_item": 1}
         )):
             frappe.throw("Publish only active stock items with a positive online rate")
-        for url_field in ("product_url", "manual_url", "photo_source_url"):
+        for url_field in ("product_url", "manual_url", "photo_source_url", "part_number_source_url"):
             val = (self.get(url_field) or "").strip()
             if val and not (val.startswith("https://") or val.startswith("http://")):
                 frappe.throw(f"{url_field} must start with https:// or http://")
@@ -66,3 +66,15 @@ class GearProductReference(Document):
                     self.replacement_value = type_doc.typical_replacement_value
                 if not self.is_consumable and type_doc.is_consumable:
                     self.is_consumable = 1
+        if not (self.manufacturer_part_no or "").strip() and not int(self.part_number_unverified or 0):
+            frappe.throw("Manufacturer Part No is required unless Part Number Unverified is ticked")
+        for row in self.get("spare_parts") or []:
+            mpn = (row.manufacturer_part_no or "").strip()
+            unverified = int(row.part_number_unverified or 0)
+            if not mpn and not unverified:
+                frappe.throw(f"Spare part {row.part_name} needs an MPN or Part Number Unverified")
+            src = (row.source_url or "").strip()
+            if src and not (src.startswith("https://") or src.startswith("http://")):
+                frappe.throw("Spare part source_url must start with https:// or http://")
+        if int(self.is_combination or 0) and not (self.get("set_contents") or []):
+            frappe.throw("Combination / kit SKUs must list default set contents")

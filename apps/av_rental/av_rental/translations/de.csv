@@ -1175,3 +1175,26 @@ Showing {0} of {1} findings,{0} von {1} Ergebnissen
 "UBL 2.1 schema, EN 16931 and Peppol billing rules","UBL-2.1-Schema, EN 16931 und Peppol-Rechnungsregeln"
 Validation unavailable,Prüfung nicht verfügbar
 Warnings,Warnungen
+
+Accessory,Zubehör
+Cable,Kabel
+Case / Foam,Case / Schaumstoff
+Component Name,Komponentenname
+Component Product,Komponentenprodukt
+Default Set Contents,Standard-Setinhalt
+Gear Product Set Content,Produkt-Setinhalt
+Gear Product Spare Part,Produkt-Ersatzteil
+Is Combination / Kit,Ist Kombination / Kit
+Lamp,Lampe
+Mount / Clamp,Halterung / Klemme
+Optic / Diffusion,Optik / Diffusion
+Part Number Source URL,Quell-URL der Teilenummer
+Part Number Unverified,Teilenummer nicht verifiziert
+Power,Stromversorgung
+Replacement,Ersatz
+Set Contents,Setinhalt
+Source URL,Quell-URL
+Spare / Replacement Parts,Ersatzteile
+Spare Kind,Ersatzteilart
+Spare Part Name,Ersatzteilname
+Spare Parts,Ersatzteile

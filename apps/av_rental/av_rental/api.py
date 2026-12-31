@@ -1394,6 +1394,14 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                     doc_data["is_composite_unit"] = 1 if asm else 0
                     if asm:
                         doc_data["assembly_components"] = [dict(a) for a in asm]
+                if prod_meta.has_field("set_contents"):
+                    contents = catalog_products.set_contents_for(code)
+                    doc_data["is_combination"] = 1 if contents else 0
+                    if contents:
+                        doc_data["set_contents"] = [dict(row) for row in contents]
+                if prod_meta.has_field("spare_parts"):
+                    category = catalog.item_type_map().get(product.get("item_type"), {}).get("category") or ""
+                    doc_data["spare_parts"] = catalog_products.spare_parts_for(product, category)
                 frappe.get_doc(doc_data).insert(ignore_permissions=True)
                 counts["product_references_created"] += 1
             elif has_photo_fields and photo["image"]:

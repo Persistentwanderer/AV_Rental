@@ -1,11 +1,14 @@
 # AV Rental Gear Catalog Reference
 
 - **Departments:** 20
-- **Item Types:** 168
-- **Manufacturer Brands:** 126
-- **Catalog SKUs:** 459
-- **Composite Sub-Assembly SKUs:** 320
+- **Item Types:** 174
+- **Manufacturer Brands:** 130
+- **Catalog SKUs:** 569
+- **Composite Sub-Assembly SKUs:** 322
+- **Atomised combination / kit SKUs:** 20
 - **Verified Manufacturer Photos:** 132
+
+Combination SKUs now carry Rentman-style `set_contents` rows (component catalogue item + qty). Every SKU also carries `spare_parts` with manufacturer part numbers where verified, otherwise `part_number_unverified`. See [catalogue-data-model.md](./catalogue-data-model.md).
 
 > Only genuine manufacturer raster photos (`.jpg`, `.png`, `.webp`) are included. Missing photos are tracked in [missing-product-photos-todo.md](./missing-product-photos-todo.md).
 

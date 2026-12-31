@@ -150,7 +150,7 @@ class CatalogTest(unittest.TestCase):
         ):
             self.assertIn(dept, catalog.CATEGORIES)
             self.assertGreaterEqual(len(catalog_products.products_by_category(dept)), 5)
-        self.assertGreaterEqual(len(catalog_products.GEAR_PRODUCTS), 459)
+        self.assertGreaterEqual(len(catalog_products.GEAR_PRODUCTS), 569)
         pmap_all = catalog_products.product_map()
         for lamp_code in ("LT-OSR-HMI18000", "LT-OSR-HMI4000", "LT-OSR-HPL750", "LT-USH-UMI4000", "LT-USH-HPL575"):
             self.assertIn(lamp_code, pmap_all, f"Missing expected lamp SKU: {lamp_code}")
@@ -260,6 +260,42 @@ class CatalogTest(unittest.TestCase):
             if src:
                 self.assertNotIn(src, seen_urls, f"{code} duplicates photo URL of {seen_urls.get(src)}: {src}")
                 seen_urls[src] = code
+
+    def test_sets_are_atomised_and_every_sku_has_spare_parts(self):
+        pmap = catalog_products.product_map()
+        signature = pmap["LNS-ARRI-SIGP-SET6"]
+        self.assertEqual(signature["is_combination"], 1)
+        child_codes = {row["component_product"] for row in signature["set_contents"]}
+        self.assertTrue(
+            {
+                "LNS-ARRI-SIGP-18",
+                "LNS-ARRI-SIGP-25",
+                "LNS-ARRI-SIGP-35",
+                "LNS-ARRI-SIGP-47",
+                "LNS-ARRI-SIGP-75",
+                "LNS-ARRI-SIGP-125",
+            }.issubset(child_codes)
+        )
+        kit = pmap["PW-AB-DIONICXT-KIT"]
+        kit_children = {row["component_product"]: row["qty"] for row in kit["set_contents"]}
+        self.assertEqual(kit_children.get("PW-AB-XT150V"), 4)
+        self.assertEqual(kit_children.get("PW-AB-LP4VM"), 1)
+        titan = pmap["LT-AST-TITAN-KIT8"]
+        self.assertEqual(titan["set_contents"][0]["component_product"], "LT-AST-TITAN-FP1")
+        self.assertEqual(titan["set_contents"][0]["qty"], 8)
+
+        stats = catalog_products.spare_part_stats(catalog_products.GEAR_PRODUCTS)
+        self.assertEqual(stats["products_with_spares"], len(catalog_products.GEAR_PRODUCTS))
+        self.assertGreaterEqual(stats["spare_parts"], len(catalog_products.GEAR_PRODUCTS))
+        s60 = {row["manufacturer_part_no"] for row in pmap["LT-ARRI-S60C"]["spare_parts"]}
+        self.assertIn("L2.0012492", s60)
+        self.assertIn("L2.0003345", s60)
+        for prod in catalog_products.GEAR_PRODUCTS:
+            self.assertTrue(pmap[prod["product_code"]]["spare_parts"], prod["product_code"])
+            if int(prod.get("part_number_unverified") or 0):
+                self.assertFalse((prod.get("manufacturer_part_no") or "").strip())
+            else:
+                self.assertTrue((prod.get("manufacturer_part_no") or "").strip())
 
 
 if __name__ == "__main__":

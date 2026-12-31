@@ -12,7 +12,10 @@ from pathlib import Path
 
 from av_rental import catalog
 from av_rental.catalog_products_brands import BRAND_EXPANSION_COMPOSITES, BRAND_EXPANSION_PRODUCTS
+from av_rental.catalog_products_expand import EXPAND_COMPOSITE_ASSEMBLIES, EXPAND_GEAR_PRODUCTS
 from av_rental.catalog_products_extra import EXTRA_COMPOSITE_ASSEMBLIES, EXTRA_GEAR_PRODUCTS
+from av_rental.catalog_set_contents import SET_CONTENTS, set_contents_for
+from av_rental.catalog_spare_parts import spare_part_stats, spare_parts_for
 
 SKU_RE = re.compile(r"^[A-Z0-9][A-Z0-9-]*$")
 PHOTO_STATUS_VERIFIED = "Verified Manufacturer Photo"
@@ -4906,9 +4909,10 @@ COMPOSITE_ASSEMBLIES: dict[str, tuple[dict, ...]] = {
     ),
 }
 
-GEAR_PRODUCTS = GEAR_PRODUCTS + EXTRA_GEAR_PRODUCTS + BRAND_EXPANSION_PRODUCTS
+GEAR_PRODUCTS = GEAR_PRODUCTS + EXTRA_GEAR_PRODUCTS + BRAND_EXPANSION_PRODUCTS + EXPAND_GEAR_PRODUCTS
 COMPOSITE_ASSEMBLIES.update(EXTRA_COMPOSITE_ASSEMBLIES)
 COMPOSITE_ASSEMBLIES.update(BRAND_EXPANSION_COMPOSITES)
+COMPOSITE_ASSEMBLIES.update(EXPAND_COMPOSITE_ASSEMBLIES)
 
 
 def assembly_template(product_code: str) -> list[dict]:
@@ -4980,11 +4984,18 @@ def photo_metadata(product_code: str, manifest: dict[str, dict] | None = None) -
 
 def _enrich_product(entry: dict, manifest: dict[str, dict]) -> dict:
     components = assembly_template(entry["product_code"])
+    contents = set_contents_for(entry["product_code"])
+    types = catalog.item_type_map()
+    category = types.get(entry.get("item_type"), {}).get("category") or ""
     return {
         **entry,
         **photo_metadata(entry["product_code"], manifest=manifest),
         "is_composite_unit": 1 if components else 0,
         "assembly_components": components,
+        "is_combination": 1 if contents else 0,
+        "set_contents": contents,
+        "spare_parts": spare_parts_for(entry, category),
+        "part_number_unverified": int(entry.get("part_number_unverified") or 0),
     }
 
 
@@ -5079,8 +5090,15 @@ def validate_products(manifest_path: Path | None = None, public_dir: Path | None
             errors.append(f"{code}: unknown brand {entry.get('brand')!r}")
         if entry.get("item_type") not in known_types:
             errors.append(f"{code}: unknown item_type {entry.get('item_type')!r}")
-        if not (entry.get("manufacturer_part_no") or "").strip():
+        mpn = (entry.get("manufacturer_part_no") or "").strip()
+        unverified = int(entry.get("part_number_unverified") or 0)
+        if not mpn and not unverified:
             errors.append(f"{code}: missing manufacturer_part_no")
+        if mpn and unverified:
+            errors.append(f"{code}: manufacturer_part_no present but marked unverified")
+        source = (entry.get("part_number_source_url") or "").strip()
+        if source and not source.startswith("https://"):
+            errors.append(f"{code}: part_number_source_url must start with https://")
         url = entry.get("product_url") or ""
         if not url.startswith("https://"):
             errors.append(f"{code}: product_url must start with https:// (got {url!r})")
@@ -5139,4 +5157,37 @@ def validate_products(manifest_path: Path | None = None, public_dir: Path | None
                 errors.append(f"{comp_sku}/{rcode}: missing component_role")
             if float(row.get("qty") or 0) <= 0:
                 errors.append(f"{comp_sku}/{rcode}: qty must be positive")
+
+    for set_sku, rows in SET_CONTENTS.items():
+        if set_sku not in seen_codes:
+            errors.append(f"SET_CONTENTS references unknown product_code: {set_sku}")
+            continue
+        if not rows:
+            errors.append(f"SET_CONTENTS[{set_sku}] must contain at least one component")
+        for row in rows:
+            child = (row.get("component_product") or "").strip().upper()
+            if child not in seen_codes:
+                errors.append(f"{set_sku}: set content references unknown product {child}")
+            if child == set_sku:
+                errors.append(f"{set_sku}: set cannot contain itself")
+            if float(row.get("qty") or 0) <= 0:
+                errors.append(f"{set_sku}/{child}: qty must be positive")
+
+    types = catalog.item_type_map()
+    for entry in GEAR_PRODUCTS:
+        code = entry.get("product_code", "")
+        category = types.get(entry.get("item_type"), {}).get("category") or ""
+        spares = spare_parts_for(entry, category)
+        if not spares:
+            errors.append(f"{code}: missing spare parts")
+        for spare in spares:
+            spare_mpn = (spare.get("manufacturer_part_no") or "").strip()
+            spare_unverified = int(spare.get("part_number_unverified") or 0)
+            if not spare_mpn and not spare_unverified:
+                errors.append(f"{code}: spare {spare.get('part_name')!r} needs MPN or unverified flag")
+            src = (spare.get("source_url") or "").strip()
+            if spare_mpn and not src.startswith("https://"):
+                errors.append(f"{code}: verified spare {spare_mpn} needs https source_url")
+            if float(spare.get("qty") or 0) <= 0:
+                errors.append(f"{code}: spare qty must be positive")
     return errors

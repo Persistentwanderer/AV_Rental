@@ -86,6 +86,11 @@ class AppMetadataTest(unittest.TestCase):
         self.assertEqual(prod_ref.get("image_field"), "image")
         fieldnames = {f["fieldname"] for f in prod_ref["fields"]}
         self.assertTrue({"image", "photo_status", "photo_source_url"}.issubset(fieldnames))
+        self.assertTrue(
+            {"spare_parts", "set_contents", "is_combination", "part_number_unverified", "part_number_source_url"}.issubset(
+                fieldnames
+            )
+        )
 
         hooks_src = (APP_ROOT / "hooks.py").read_text(encoding="utf-8")
         self.assertIn("scheduler_events", hooks_src)
