@@ -2,13 +2,21 @@
  "actions": [],
  "allow_rename": 0,
  "creation": "2026-12-27 23:35:00.000000",
- "description": "External partner AV rental house used for sub-rentals, distance estimates, and multi-stop pickup routing.",
+ "description": "External partner AV rental house used for sub-rentals, distance estimates, and multi-stop pickup routing. Directory branches store public hire-desk contacts.",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "partner_name",
+  "supplier",
+  "branch_name",
+  "directory_status",
   "city",
+  "country",
+  "market",
   "address",
+  "street",
+  "region",
+  "postcode",
   "latitude",
   "longitude",
   "cb_ops",
@@ -18,8 +26,21 @@
   "supports_courier",
   "courier_transit_hours",
   "courier_cutoff_hour",
+  "sb_contact",
+  "website",
+  "phone",
+  "email",
+  "opening_hours",
+  "currency",
+  "languages",
   "sb_meta",
+  "categories",
+  "brands",
   "specialties",
+  "delivery_area",
+  "source_url",
+  "verified_on",
+  "unverified_fields",
   "notes"
  ],
  "fields": [
@@ -32,16 +53,69 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "branch_name",
+   "fieldtype": "Data",
+   "label": "Branch Name",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "directory_status",
+   "fieldtype": "Select",
+   "label": "Directory Status",
+   "options": "Active\nClosed\nMerged\nRebranded\nUnverified\nNot a rental house\nDemo",
+   "default": "Active",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
    "fieldname": "city",
    "fieldtype": "Data",
    "label": "City",
-   "in_list_view": 1
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Data",
+   "label": "Country",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "market",
+   "fieldtype": "Data",
+   "label": "Market",
+   "in_standard_filter": 1
   },
   {
    "fieldname": "address",
    "fieldtype": "Data",
    "label": "Address",
-   "reqd": 1
+   "reqd": 1,
+   "length": 140
+  },
+  {
+   "fieldname": "street",
+   "fieldtype": "Small Text",
+   "label": "Street"
+  },
+  {
+   "fieldname": "region",
+   "fieldtype": "Data",
+   "label": "Region"
+  },
+  {
+   "fieldname": "postcode",
+   "fieldtype": "Data",
+   "label": "Postcode"
   },
   {
    "fieldname": "latitude",
@@ -96,15 +170,88 @@
    "default": "15"
   },
   {
+   "fieldname": "sb_contact",
+   "fieldtype": "Section Break",
+   "label": "Hire Desk"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website",
+   "options": "URL",
+   "length": 512
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Hire Desk Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "opening_hours",
+   "fieldtype": "Small Text",
+   "label": "Opening Hours"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "label": "Currency"
+  },
+  {
+   "fieldname": "languages",
+   "fieldtype": "Data",
+   "label": "Languages"
+  },
+  {
    "fieldname": "sb_meta",
    "fieldtype": "Section Break",
    "label": "Details"
+  },
+  {
+   "fieldname": "categories",
+   "fieldtype": "Data",
+   "label": "Categories",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "brands",
+   "fieldtype": "Data",
+   "label": "Brands",
+   "in_standard_filter": 1
   },
   {
    "fieldname": "specialties",
    "fieldtype": "Data",
    "label": "Specialties",
    "in_list_view": 1
+  },
+  {
+   "fieldname": "delivery_area",
+   "fieldtype": "Small Text",
+   "label": "Delivery Area"
+  },
+  {
+   "fieldname": "source_url",
+   "fieldtype": "Data",
+   "label": "Source URL",
+   "options": "URL",
+   "length": 512
+  },
+  {
+   "fieldname": "verified_on",
+   "fieldtype": "Date",
+   "label": "Verified On"
+  },
+  {
+   "fieldname": "unverified_fields",
+   "fieldtype": "Small Text",
+   "label": "Unverified Fields"
   },
   {
    "fieldname": "notes",
@@ -116,7 +263,7 @@
  "istable": 0,
  "issingle": 0,
  "links": [],
- "modified": "2026-12-27 23:35:00.000000",
+ "modified": "2026-12-31 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "Partner Rental House",
@@ -157,6 +304,7 @@
    "print": 1
   }
  ],
+ "search_fields": "city,country,categories,brands,supplier",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],

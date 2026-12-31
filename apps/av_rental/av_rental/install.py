@@ -138,6 +138,17 @@ ITEM_CUSTOM_FIELDS = (
 
 )
 
+SUPPLIER_CUSTOM_FIELDS = (
+    {"fieldname": "av_rental_house_id", "fieldtype": "Data", "label": "Rental House ID", "insert_after": "supplier_name"},
+    {"fieldname": "av_directory_status", "fieldtype": "Data", "label": "Directory Status", "insert_after": "av_rental_house_id"},
+    {"fieldname": "av_categories", "fieldtype": "Data", "label": "Rental Categories", "insert_after": "av_directory_status"},
+    {"fieldname": "av_brands", "fieldtype": "Data", "label": "Rental Brands", "insert_after": "av_categories"},
+    {"fieldname": "av_website", "fieldtype": "Data", "label": "Rental House Website", "length": 512, "insert_after": "av_brands"},
+    {"fieldname": "av_source_url", "fieldtype": "Data", "label": "Directory Source URL", "length": 512, "insert_after": "av_website"},
+    {"fieldname": "av_verified_on", "fieldtype": "Date", "label": "Directory Verified On", "insert_after": "av_source_url"},
+    {"fieldname": "av_unverified_fields", "fieldtype": "Small Text", "label": "Unverified Directory Fields", "insert_after": "av_verified_on"},
+)
+
 SERIAL_CUSTOM_FIELDS = (
     {
         "fieldname": "av_barcode",
@@ -263,6 +274,7 @@ ROLE_MATRIX = {
         "Rental Factor Group": ("read", "report"),
         "Rental Discount Group": ("read", "report"),
         "Rental Invoice Moment Template": ("read", "report"),
+        "Partner Rental House": ("read", "report", "print"),
     },
 }
 
@@ -272,6 +284,7 @@ def after_install():
     ensure_item_custom_fields()
     ensure_serial_custom_fields()
     ensure_warehouse_custom_fields()
+    ensure_supplier_custom_fields()
     ensure_customer_custom_fields()
     ensure_invoice_link()
     ensure_client_scripts()
@@ -284,6 +297,7 @@ def after_migrate():
     ensure_item_custom_fields()
     ensure_serial_custom_fields()
     ensure_warehouse_custom_fields()
+    ensure_supplier_custom_fields()
     ensure_customer_custom_fields()
     ensure_invoice_link()
     ensure_client_scripts()
@@ -329,6 +343,17 @@ def ensure_customer_custom_fields():
         if frappe.db.exists("Custom Field", name):
             continue
         frappe.get_doc({"doctype": "Custom Field", "dt": "Customer", **spec}).insert(ignore_permissions=True)
+
+
+def ensure_supplier_custom_fields():
+    """Add directory fields to ERPNext Supplier without forking ERPNext."""
+    if not frappe.db.exists("DocType", "Custom Field") or not frappe.db.exists("DocType", "Supplier"):
+        return
+    for spec in SUPPLIER_CUSTOM_FIELDS:
+        name = f"Supplier-{spec['fieldname']}"
+        if frappe.db.exists("Custom Field", name):
+            continue
+        frappe.get_doc({"doctype": "Custom Field", "dt": "Supplier", **spec}).insert(ignore_permissions=True)
 
 
 def ensure_warehouse_custom_fields():
@@ -407,7 +432,13 @@ def seed_defaults():
             {"partner_name": "Son Pro Hub (Gennevilliers)", "city": "Gennevilliers, FR", "address": "6 Avenue Louis Roche, 92230 Gennevilliers, France", "latitude": 48.9324, "longitude": 2.2995, "dock_load_minutes": 20, "courier_transit_hours": 20, "courier_cutoff_hour": 14, "specialties": "Wireless RF, Mixers, PA, Intercom"},
         ):
             if not frappe.db.exists("Partner Rental House", ph["partner_name"]):
-                frappe.get_doc({"doctype": "Partner Rental House", **ph}).insert(ignore_permissions=True)
+                frappe.get_doc({"doctype": "Partner Rental House", "directory_status": "Demo", **ph}).insert(ignore_permissions=True)
+    try:
+        from av_rental.rental_houses import seed_rental_house_directory
+
+        seed_rental_house_directory()
+    except Exception:
+        frappe.log_error(title="Rental house directory seed skipped")
 
 
 def ensure_item_custom_fields():

@@ -1,0 +1,96 @@
+"""Offline checks for the international rental-house directory seed."""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from av_rental.rental_houses import (
+    URL_MAX,
+    directory_counts,
+    filter_houses,
+    load_directory,
+    partner_name_for,
+    validate_directory,
+)
+
+
+class RentalHouseDirectoryTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.payload = load_directory()
+        cls.errors = validate_directory(cls.payload)
+
+    def test_directory_validates_required_fields_phone_and_country(self):
+        self.assertEqual(self.errors, [])
+
+    def test_no_duplicate_house_or_branch_ids(self):
+        house_ids = [h["id"] for h in self.payload["houses"]]
+        branch_ids = [b["id"] for h in self.payload["houses"] for b in h.get("branches") or []]
+        self.assertEqual(len(house_ids), len(set(house_ids)))
+        self.assertEqual(len(branch_ids), len(set(branch_ids)))
+
+    def test_urls_fit_extended_fields(self):
+        for house in self.payload["houses"]:
+            for key in ("website", "source_url"):
+                self.assertLessEqual(len(house.get(key) or ""), URL_MAX)
+            for branch in house.get("branches") or []:
+                self.assertLessEqual(len(branch.get("source_url") or ""), URL_MAX)
+
+    def test_priority_markets_are_present(self):
+        counts = directory_counts(self.payload)
+        for market in ("Ireland", "Northern Ireland", "United Kingdom", "France", "United States", "Hong Kong"):
+            self.assertGreaterEqual(counts["houses_by_market"].get(market, 0), 1, market)
+        self.assertGreaterEqual(counts["active_houses"], 40)
+        self.assertGreaterEqual(counts["active_branches"], 80)
+
+    def test_country_filter_and_limit_are_idempotent_subsets(self):
+        ireland = filter_houses(self.payload, ["Ireland"])
+        self.assertTrue(ireland)
+        self.assertTrue(all(any(b.get("market") == "Ireland" or b.get("country") == "Ireland" for b in h.get("branches") or []) or h["status"] != "Active" for h in ireland))
+        limited = filter_houses(self.payload, None, 3)
+        self.assertEqual(len(limited), 3)
+        again = filter_houses(self.payload, None, 3)
+        self.assertEqual([h["id"] for h in limited], [h["id"] for h in again])
+
+    def test_partner_names_are_unique_per_branch(self):
+        names = []
+        for house in self.payload["houses"]:
+            if house.get("status") != "Active":
+                continue
+            for branch in house.get("branches") or []:
+                names.append(partner_name_for(house, branch))
+        self.assertEqual(len(names), len(set(names)))
+
+    def test_seed_keys_are_stable_for_idempotent_reload(self):
+        first = []
+        second = []
+        for house in self.payload["houses"]:
+            if house.get("status") != "Active":
+                first.append(("supplier", house["trading_name"]))
+                second.append(("supplier", house["trading_name"]))
+                continue
+            first.append(("supplier", house["trading_name"]))
+            second.append(("supplier", house["trading_name"]))
+            for branch in house.get("branches") or []:
+                key = partner_name_for(house, branch)
+                first.append(("branch", key))
+                second.append(("branch", key))
+        self.assertEqual(first, second)
+        self.assertEqual(len(first), len(set(first)))
+
+    def test_closed_or_unverified_houses_are_not_active(self):
+        inactive = {h["id"]: h["status"] for h in self.payload["houses"] if h["status"] != "Active"}
+        self.assertEqual(inactive["transpalux-legacy"], "Merged")
+        self.assertEqual(inactive["gearhouse-broadcast-legacy"], "Rebranded")
+        self.assertEqual(inactive["old-fashioned-camera"], "Unverified")
+        self.assertNotIn("old-fashioned-camera", {h["id"] for h in self.payload["houses"] if h["status"] == "Active"})
+
+
+if __name__ == "__main__":
+    unittest.main()

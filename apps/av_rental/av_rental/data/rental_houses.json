@@ -1,0 +1,4434 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-31",
+  "notes": "Public business contacts only. Blank fields were not published or could not be verified. Personal staff emails and mobiles were omitted.",
+  "houses": [
+    {
+      "id": "panavision",
+      "trading_name": "Panavision",
+      "legal_name": "Panavision",
+      "website": "https://www.panavision.com",
+      "default_currency": "USD",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Grip"
+      ],
+      "brands": [
+        "Panavision",
+        "ARRI",
+        "Panalux"
+      ],
+      "source_url": "https://www.panavision.com/global-directory",
+      "notes": "Multi-branch camera and optics rental. Lighting is hired through Panalux depots listed on the same directory. Panavision Alga is the former Paris trading name; current listing is Panavision Paris.",
+      "branches": [
+        {
+          "id": "panavision-dublin",
+          "branch_name": "Dublin",
+          "country": "Ireland",
+          "market": "Ireland",
+          "city": "Bray",
+          "street": "Ardmore Studios, Herbert Road",
+          "region": "Co. Wicklow",
+          "phone": "+353 1 286 0811",
+          "email": "dublin@panavision.ie",
+          "currency": "EUR",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "postcode",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "postcode": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panavision-belfast",
+          "branch_name": "Belfast",
+          "country": "United Kingdom",
+          "market": "Northern Ireland",
+          "city": "Belfast",
+          "street": "Unit 9, Loughside Industrial Park, Dargan Crescent",
+          "region": "Northern Ireland",
+          "postcode": "BT3 9JA",
+          "phone": "+44 28 9531 3205",
+          "email": "belfast@panavision.co.uk",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panavision-london",
+          "branch_name": "London",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "Greenford",
+          "street": "Bristol Road",
+          "region": "London",
+          "postcode": "UB6 8GD",
+          "phone": "+44 20 8839 7333",
+          "email": "london@panavision.co.uk",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panavision-manchester",
+          "branch_name": "Manchester",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "Manchester",
+          "street": "1B Space Studios, Vaughan Street",
+          "postcode": "M12 5FQ",
+          "phone": "+44 161 872 4766",
+          "email": "manchester@panavision.co.uk",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panavision-paris",
+          "branch_name": "Paris",
+          "country": "France",
+          "market": "France",
+          "city": "Aubervilliers",
+          "street": "EMGP Batiment 217, 45 Avenue Victor Hugo",
+          "postcode": "93300",
+          "phone": "+33 1 48 13 25 50",
+          "email": "infos@panavision.fr",
+          "currency": "EUR",
+          "languages": [
+            "French",
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panavision-lyon",
+          "branch_name": "Lyon",
+          "country": "France",
+          "market": "France",
+          "city": "Villeurbanne",
+          "street": "36 Rue Emile Decorps, Pole Pixel Lot 1",
+          "postcode": "69100",
+          "phone": "+33 4 78 18 43 20",
+          "email": "lyon@panavision.fr",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panavision-marseille",
+          "branch_name": "Marseille",
+          "country": "France",
+          "market": "France",
+          "city": "Marseille",
+          "street": "6 boulevard Gueidon",
+          "postcode": "13013",
+          "phone": "+33 4 91 20 37 00",
+          "email": "infos-marseille@panavision.fr",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panavision-bordeaux",
+          "branch_name": "Bordeaux",
+          "country": "France",
+          "market": "France",
+          "city": "Bordeaux",
+          "street": "11 rue Galin",
+          "postcode": "33100",
+          "phone": "+33 1 48 13 25 50",
+          "email": "infos@panavision.fr",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "notes": "Directory lists the Paris hire desk phone for this regional office.",
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panavision-brussels",
+          "branch_name": "Brussels",
+          "country": "Belgium",
+          "market": "Belgium",
+          "city": "Bruxelles",
+          "street": "Boulevard Reyers 52",
+          "postcode": "1044",
+          "phone": "+32 2 652 06 52",
+          "email": "info@panavision.be",
+          "currency": "EUR",
+          "languages": [
+            "French",
+            "Dutch",
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panavision-woodland-hills",
+          "branch_name": "Woodland Hills",
+          "country": "United States",
+          "market": "United States",
+          "city": "Woodland Hills",
+          "street": "6101 Variel Avenue",
+          "region": "CA",
+          "postcode": "91367",
+          "phone": "+1 818 316 1000",
+          "email": "info@panavision.com",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panavision-new-york",
+          "branch_name": "New York",
+          "country": "United States",
+          "market": "United States",
+          "city": "New York",
+          "street": "150 Varick Street",
+          "region": "NY",
+          "postcode": "10013",
+          "phone": "+1 212 606 0700",
+          "email": "newyork@panavision.com",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panavision-atlanta",
+          "branch_name": "Atlanta",
+          "country": "United States",
+          "market": "United States",
+          "city": "Atlanta",
+          "street": "1250 Menlo Drive Northwest",
+          "region": "GA",
+          "postcode": "30318",
+          "phone": "+1 404 347 3000",
+          "email": "atlanta@panavision.com",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panavision-chicago",
+          "branch_name": "Chicago",
+          "country": "United States",
+          "market": "United States",
+          "city": "Chicago",
+          "street": "1554 West Carroll Avenue",
+          "region": "IL",
+          "postcode": "60607",
+          "phone": "+1 312 638 8475",
+          "email": "chicago@panavision.com",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panavision-sydney",
+          "branch_name": "Sydney",
+          "country": "Australia",
+          "market": "Australia",
+          "city": "Lane Cove",
+          "street": "Unit B2, 16 Mars Road",
+          "region": "NSW",
+          "postcode": "2066",
+          "phone": "+61 2 8437 5555",
+          "email": "sydney@panavision.asia",
+          "currency": "AUD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panavision-melbourne",
+          "branch_name": "Melbourne",
+          "country": "Australia",
+          "market": "Australia",
+          "city": "Port Melbourne",
+          "street": "Unit 4, 344 Lorimer Street",
+          "region": "VIC",
+          "postcode": "3207",
+          "phone": "+61 3 8532 8800",
+          "email": "melbourne@panavision.asia",
+          "currency": "AUD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "panalux",
+      "trading_name": "Panalux",
+      "legal_name": "Panalux",
+      "website": "https://www.panavision.com",
+      "default_currency": "GBP",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Lighting",
+        "Grip",
+        "Generators and Power"
+      ],
+      "brands": [
+        "Panalux",
+        "ARRI"
+      ],
+      "source_url": "https://www.panavision.com/global-directory",
+      "notes": "Panavision lighting division. Treated as its own supplier so lighting hire desks stay distinct from camera branches.",
+      "branches": [
+        {
+          "id": "panalux-belfast",
+          "branch_name": "Belfast",
+          "country": "United Kingdom",
+          "market": "Northern Ireland",
+          "city": "Belfast",
+          "street": "Unit 9, Loughside Industrial Park, Dargan Crescent",
+          "region": "Northern Ireland",
+          "postcode": "BT3 9JA",
+          "phone": "+44 28 9531 3205",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panalux-london",
+          "branch_name": "London",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "Hayes",
+          "street": "Pasadena Close",
+          "region": "London",
+          "postcode": "UB3 3NQ",
+          "phone": "+44 20 8233 7000",
+          "email": "rentals@panalux.biz",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panalux-manchester",
+          "branch_name": "Manchester",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "Bolton",
+          "street": "Manchester Road, Kearsley",
+          "postcode": "BL4 8RL",
+          "phone": "+44 1204 794 000",
+          "email": "manchester@panalux.biz",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panalux-glasgow",
+          "branch_name": "Glasgow",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "Glasgow",
+          "street": "110 Lancefield Street",
+          "postcode": "G3 8JD",
+          "phone": "+44 141 221 5175",
+          "email": "glasgow@panalux.biz",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panalux-paris",
+          "branch_name": "Paris",
+          "country": "France",
+          "market": "France",
+          "city": "Aubervilliers",
+          "street": "EMGP Batiment 217, 45 Avenue Victor Hugo",
+          "postcode": "93300",
+          "phone": "+33 1 81 81 92 12",
+          "email": "info@panalux.fr",
+          "currency": "EUR",
+          "languages": [
+            "French",
+            "English"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panalux-brussels",
+          "branch_name": "Brussels",
+          "country": "Belgium",
+          "market": "Belgium",
+          "city": "Bruxelles",
+          "street": "Boulevard Reyers 52",
+          "postcode": "1044",
+          "phone": "+32 2 652 06 52",
+          "email": "info@panalux.be",
+          "currency": "EUR",
+          "languages": [
+            "French",
+            "Dutch"
+          ],
+          "source_url": "https://www.panavision.com/global-directory",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "arri-rental",
+      "trading_name": "ARRI Rental",
+      "legal_name": "ARRI Rental",
+      "website": "https://www.arrirental.com",
+      "default_currency": "EUR",
+      "languages": [
+        "English",
+        "German"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip"
+      ],
+      "brands": [
+        "ARRI"
+      ],
+      "source_url": "https://www.arrirental.com/en/about/contact",
+      "notes": "No ARRI Rental branch is listed for Ireland, Hong Kong, or France on the official contact page. Dublin mentions on third-party fixer sites were not confirmed.",
+      "unverified_fields": [],
+      "branches": [
+        {
+          "id": "arri-rental-london-camera",
+          "branch_name": "London Camera and Grip",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "Uxbridge",
+          "street": "3 Highbridge, Oxford Road",
+          "region": "Middlesex",
+          "postcode": "UB8 1LX",
+          "phone": "+44 1895 457 100",
+          "email": "Londoncamera@arrirental.co.uk",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.arrirental.com/en/about/contact",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "arri-rental-london-lighting",
+          "branch_name": "London Lighting",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "Uxbridge",
+          "street": "2 Highbridge, Oxford Road",
+          "region": "Middlesex",
+          "postcode": "UB8 1LX",
+          "phone": "+44 1895 457 200",
+          "email": "Londonlighting@arrirental.co.uk",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.arrirental.com/en/about/contact",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "notes": "Lighting hire is listed as B2B only.",
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "arri-rental-los-angeles",
+          "branch_name": "Los Angeles",
+          "country": "United States",
+          "market": "United States",
+          "city": "Burbank",
+          "street": "801 S Main St",
+          "region": "CA",
+          "postcode": "91506",
+          "phone": "+1 747 200 4144",
+          "email": "LA@arrirental.com",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.arrirental.com/en/about/contact",
+          "opening_hours": "By appointment only; located in AbelCine",
+          "unverified_fields": [],
+          "verified_on": "2026-12-31",
+          "delivery_area": ""
+        },
+        {
+          "id": "arri-rental-new-york",
+          "branch_name": "New York",
+          "country": "United States",
+          "market": "United States",
+          "city": "Long Island City",
+          "street": "47-27 36th Street",
+          "region": "NY",
+          "postcode": "11101",
+          "phone": "+1 212 757 0906",
+          "email": "NYcamera@arrirental.com",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.arrirental.com/en/about/contact",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "arri-rental-berlin",
+          "branch_name": "Berlin",
+          "country": "Germany",
+          "market": "Germany",
+          "city": "Berlin",
+          "street": "Gaussstrasse 17",
+          "postcode": "10589",
+          "phone": "+49 30 346 800 0",
+          "email": "Berlin@arrirental.de",
+          "currency": "EUR",
+          "languages": [
+            "German",
+            "English"
+          ],
+          "source_url": "https://www.arrirental.com/en/about/contact",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "arri-rental-munich",
+          "branch_name": "Munich",
+          "country": "Germany",
+          "market": "Germany",
+          "city": "Ismaning",
+          "street": "Munchener Strasse 101",
+          "postcode": "85737",
+          "phone": "+49 89 3809 1240",
+          "email": "Munich@arrirental.de",
+          "currency": "EUR",
+          "languages": [
+            "German",
+            "English"
+          ],
+          "source_url": "https://www.arrirental.com/en/about/contact",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "arri-rental-cologne",
+          "branch_name": "Cologne",
+          "country": "Germany",
+          "market": "Germany",
+          "city": "Cologne",
+          "street": "Heinrich-Pesch-Strasse 7",
+          "postcode": "50739",
+          "phone": "+49 221 9499 1470",
+          "email": "Cologne@arrirental.de",
+          "currency": "EUR",
+          "languages": [
+            "German",
+            "English"
+          ],
+          "source_url": "https://www.arrirental.com/en/about/contact",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "film-equipment-hire",
+      "trading_name": "Film Equipment Hire Ireland",
+      "legal_name": "Film Equipment Hire Ireland",
+      "website": "https://filmequipmenthire.com",
+      "default_currency": "EUR",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip",
+        "Sound",
+        "Generators and Power"
+      ],
+      "brands": [],
+      "delivery_area": "Ireland",
+      "source_url": "https://filmequipmenthire.com/",
+      "branches": [
+        {
+          "id": "feh-donabate",
+          "branch_name": "Donabate",
+          "country": "Ireland",
+          "market": "Ireland",
+          "city": "Donabate",
+          "street": "11 Redleaf Business Park, Turvey Avenue",
+          "region": "Co. Dublin",
+          "postcode": "K36 K589",
+          "phone": "+353 1 807 5759",
+          "email": "info@filmequipmenthire.com",
+          "currency": "EUR",
+          "languages": [
+            "English"
+          ],
+          "delivery_area": "Ireland",
+          "source_url": "https://filmequipmenthire.com/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active"
+    },
+    {
+      "id": "24-7-drama",
+      "trading_name": "24-7 Drama",
+      "legal_name": "24-7 Drama",
+      "website": "https://www.24-7drama.com",
+      "default_currency": "EUR",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses"
+      ],
+      "brands": [
+        "ARRI",
+        "Sony",
+        "ZEISS",
+        "Leitz",
+        "Angenieux",
+        "Hawk"
+      ],
+      "source_url": "https://www.24-7drama.com/ireland",
+      "notes": "Vantage lists 24-7 Drama as the Hawk partner for London and Ireland.",
+      "branches": [
+        {
+          "id": "24-7-drama-bray",
+          "branch_name": "Ireland Bray",
+          "country": "Ireland",
+          "market": "Ireland",
+          "city": "Bray",
+          "street": "Unit C, Killarney Road Business Park, Killarney Road",
+          "region": "Co. Wicklow",
+          "postcode": "A98 DX71",
+          "phone": "+353 1 276 5502",
+          "email": "info@24-7drama.com",
+          "opening_hours": "Mon-Fri 08:00-18:30; Sat-Sun by appointment",
+          "currency": "EUR",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.24-7drama.com/ireland",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "delivery_area": ""
+        },
+        {
+          "id": "24-7-drama-london",
+          "branch_name": "London Acton",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "London",
+          "street": "Unit 14, Grapht Works Industrial Estate, Victoria Road, Acton",
+          "postcode": "W3 6UU",
+          "phone": "+44 20 8752 3190",
+          "email": "info@24-7drama.com",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.vantagefilm.com/en/contacts",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "teach-solais",
+      "trading_name": "Teach Solais",
+      "legal_name": "MBS Equipment Ireland T/A Teach Solais",
+      "website": "https://teachsolais.com",
+      "default_currency": "EUR",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Lighting",
+        "Grip",
+        "Generators and Power"
+      ],
+      "brands": [
+        "ARRI",
+        "MBS"
+      ],
+      "delivery_area": "Ireland and Northern Ireland",
+      "source_url": "https://teachsolais.com/contact",
+      "notes": "Trading name of MBS Equipment Ireland. Also listed on mbseco.eu as the Republic of Ireland depot.",
+      "branches": [
+        {
+          "id": "teach-solais-kilcoole",
+          "branch_name": "Kilcoole",
+          "country": "Ireland",
+          "market": "Ireland",
+          "city": "Kilcoole",
+          "street": "Unit 3 Woodstock Business Park, Newcastle Road",
+          "region": "Co. Wicklow",
+          "postcode": "A63 D702",
+          "phone": "+353 1 286 5923",
+          "email": "info@teachsolais.com",
+          "currency": "EUR",
+          "languages": [
+            "English"
+          ],
+          "delivery_area": "Ireland and Northern Ireland",
+          "source_url": "https://teachsolais.com/contact",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": ""
+        },
+        {
+          "id": "teach-solais-ardmore",
+          "branch_name": "Ardmore Studios",
+          "country": "Ireland",
+          "market": "Ireland",
+          "city": "Bray",
+          "street": "Ardmore Studios, Herbert Road",
+          "region": "Co. Wicklow",
+          "postcode": "A98 C3C6",
+          "phone": "+353 1 286 5923",
+          "email": "info@teachsolais.com",
+          "currency": "EUR",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://teachsolais.com/contact",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active"
+    },
+    {
+      "id": "cine-electric",
+      "trading_name": "Cine Electric",
+      "legal_name": "Cine Electric Ltd",
+      "website": "https://www.cine-electric.ie",
+      "default_currency": "EUR",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Lighting",
+        "Grip",
+        "Generators and Power",
+        "Event Production"
+      ],
+      "brands": [
+        "Kino Flo"
+      ],
+      "source_url": "https://www.cine-electric.ie/",
+      "branches": [
+        {
+          "id": "cine-electric-nmk",
+          "branch_name": "Newtownmountkennedy",
+          "country": "Ireland",
+          "market": "Ireland",
+          "city": "Newtownmountkennedy",
+          "street": "Unit 53 Newtown Business and Enterprise Centre",
+          "region": "Co. Wicklow",
+          "phone": "+353 1 286 8724",
+          "email": "rental@cine-electric.ie",
+          "currency": "EUR",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.cine-electric.ie/",
+          "unverified_fields": [
+            "postcode",
+            "opening_hours"
+          ],
+          "notes": "Office line published as +353 1 281 2480; rentals line is +353 1 286 8724.",
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "postcode": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "acorn-tv",
+      "trading_name": "Acorn TV",
+      "legal_name": "Acorn Film and Video",
+      "website": "https://www.acorntv.com",
+      "default_currency": "GBP",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip",
+        "Sound"
+      ],
+      "source_url": "https://www.acorntv.com/equipment/",
+      "notes": "Sunbelt Rentals Film and TV lists the same Belfast Fitzwilliam Street depot. Acorn still publishes its own hire contacts.",
+      "branches": [
+        {
+          "id": "acorn-belfast",
+          "branch_name": "Belfast",
+          "country": "United Kingdom",
+          "market": "Northern Ireland",
+          "city": "Belfast",
+          "street": "13 Fitzwilliam Street",
+          "region": "Northern Ireland",
+          "postcode": "BT9 6AW",
+          "phone": "+44 28 9024 0977",
+          "email": "info@acorntv.com",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.acorntv.com/equipment/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "ni-camera-hire",
+      "trading_name": "NI Camera Hire",
+      "legal_name": "NI Camera Hire",
+      "website": "https://www.nicamerahire.com",
+      "default_currency": "GBP",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Sound",
+        "AV",
+        "Lighting"
+      ],
+      "delivery_area": "Ireland, including Galway, Dublin and Cork",
+      "source_url": "https://www.nicamerahire.com/",
+      "branches": [
+        {
+          "id": "ni-camera-hire-belfast",
+          "branch_name": "Belfast",
+          "country": "United Kingdom",
+          "market": "Northern Ireland",
+          "city": "Belfast",
+          "street": "Botanic Avenue",
+          "region": "Northern Ireland",
+          "phone": "+44 28 9560 9525",
+          "email": "info@nicamerahire.com",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "delivery_area": "Ireland",
+          "source_url": "https://www.nicamerahire.com/",
+          "unverified_fields": [
+            "street_number",
+            "postcode",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "postcode": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": []
+    },
+    {
+      "id": "pancake-studios",
+      "trading_name": "Pancake Studios",
+      "legal_name": "Pancake Studios",
+      "website": "https://pancakestudios.co.uk",
+      "default_currency": "GBP",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip",
+        "Sound"
+      ],
+      "source_url": "https://pancakestudios.co.uk/hire-equipment/",
+      "branches": [
+        {
+          "id": "pancake-belfast",
+          "branch_name": "Belfast",
+          "country": "United Kingdom",
+          "market": "Northern Ireland",
+          "city": "Belfast",
+          "street": "107 Limestone Road",
+          "region": "Co. Antrim",
+          "postcode": "BT15 3AB",
+          "phone": "+44 28 9002 9085",
+          "email": "hello@pancakestudios.co.uk",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://pancakestudios.co.uk/hire-equipment/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "motive-peak",
+      "trading_name": "Motive Peak",
+      "legal_name": "Motive Peak",
+      "website": "https://www.motivepeak.com",
+      "default_currency": "GBP",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip",
+        "Sound"
+      ],
+      "source_url": "https://www.motivepeak.com/rental",
+      "branches": [
+        {
+          "id": "motive-peak-belfast",
+          "branch_name": "Belfast",
+          "country": "United Kingdom",
+          "market": "Northern Ireland",
+          "city": "Belfast",
+          "street": "Innovation Factory, 385 Springfield Road, Forthriver Business Park",
+          "postcode": "BT12 7DG",
+          "phone": "+44 28 9590 2880",
+          "email": "info@motivepeak.com",
+          "opening_hours": "Weekdays 09:00-17:00; custom collection outside those hours by arrangement",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.motivepeak.com/rental",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "vmi",
+      "trading_name": "VMI",
+      "legal_name": "VMI.TV Ltd",
+      "website": "https://vmi.tv",
+      "default_currency": "GBP",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip"
+      ],
+      "source_url": "https://vmi.tv/contact/",
+      "branches": [
+        {
+          "id": "vmi-acton",
+          "branch_name": "London Acton",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "London",
+          "street": "Unit 7 Grapht Works, Victoria Road, Acton",
+          "postcode": "W3 6UU",
+          "phone": "+44 20 8922 1222",
+          "email": "rentaldesk@vmi.tv",
+          "opening_hours": "Office 08:00-18:00; warehouse collect and return 07:30-18:30",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://vmi.tv/contact/",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "sunbelt-film-tv",
+      "trading_name": "Sunbelt Rentals Film and TV",
+      "legal_name": "Sunbelt Rentals Film and TV",
+      "website": "https://filmandtv.sunbeltrentals.co.uk",
+      "default_currency": "GBP",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip",
+        "Generators and Power"
+      ],
+      "brands": [
+        "ARRI",
+        "Sony",
+        "RED"
+      ],
+      "source_url": "https://filmandtv.sunbeltrentals.co.uk/contact-us",
+      "branches": [
+        {
+          "id": "sunbelt-london",
+          "branch_name": "London Wembley",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "Wembley",
+          "street": "Victory Park, East Lane",
+          "region": "London",
+          "postcode": "HA9 7PR",
+          "phone": "+44 300 373 1200",
+          "email": "filmandtv@sunbeltrentals.co.uk",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://filmandtv.sunbeltrentals.co.uk/contact-us",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "sunbelt-belfast-oakbank",
+          "branch_name": "Belfast Oakbank",
+          "country": "United Kingdom",
+          "market": "Northern Ireland",
+          "city": "Belfast",
+          "street": "Oakbank Unit 3, Channel Commercial Park",
+          "postcode": "BT3 9DU",
+          "phone": "+44 28 9590 9710",
+          "email": "filmandtv@sunbeltrentals.co.uk",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://filmandtv.sunbeltrentals.co.uk/contact-us",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "mbs-equipment",
+      "trading_name": "MBS Equipment Company",
+      "legal_name": "MBS Equipment Company",
+      "website": "https://www.mbseco.com",
+      "default_currency": "USD",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Lighting",
+        "Grip",
+        "Generators and Power"
+      ],
+      "brands": [
+        "MBS"
+      ],
+      "source_url": "https://the-mbsgroup.com/contact/",
+      "notes": "Hollywood Rentals previously traded from the Sylmar depot now published as MBS Equipment Company HQ. Ireland depots trade as Teach Solais.",
+      "branches": [
+        {
+          "id": "mbs-sylmar",
+          "branch_name": "Sylmar HQ",
+          "country": "United States",
+          "market": "United States",
+          "city": "Sylmar",
+          "street": "12800 Foothill Blvd",
+          "region": "CA",
+          "postcode": "91342",
+          "phone": "+1 844 462 7326",
+          "email": "info@mbseco.com",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://the-mbsgroup.com/contact/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "mbs-chicago",
+          "branch_name": "Chicago",
+          "country": "United States",
+          "market": "United States",
+          "city": "Chicago",
+          "street": "2801 S Western Ave, Unit 2",
+          "region": "IL",
+          "postcode": "60608",
+          "phone": "+1 312 386 6790",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://the-mbsgroup.com/services/",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "mbs-orlando",
+          "branch_name": "Orlando",
+          "country": "United States",
+          "market": "United States",
+          "city": "Orlando",
+          "street": "2616 Commerce Park Dr, Ste 100",
+          "region": "FL",
+          "postcode": "32819",
+          "phone": "+1 407 354 2555",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://the-mbsgroup.com/services/",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "mbs-uk-colnbrook",
+          "branch_name": "European HQ Colnbrook",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "Slough",
+          "street": "Lakeside Road, Colnbrook",
+          "region": "Berkshire",
+          "postcode": "SL3 0EL",
+          "phone": "+44 1753 987 888",
+          "email": "info@mbseco.uk",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://mbseco.eu/contact/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "mbs-uk-dagenham",
+          "branch_name": "East London",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "Dagenham",
+          "street": "Yew Tree Avenue",
+          "region": "London",
+          "postcode": "RM10 7FN",
+          "phone": "+44 203 921 0321",
+          "email": "info@mbseco.uk",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://mbseco.eu/contact/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "mbs-pinewood",
+          "branch_name": "Pinewood MBS Lighting",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "Iver Heath",
+          "street": "Pinewood Studios, Pinewood Road",
+          "region": "Buckinghamshire",
+          "postcode": "SL0 0NH",
+          "phone": "+44 1753 987 888",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://mbseco.eu/contact/",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "mbs-northern-ireland",
+          "branch_name": "Northern Ireland",
+          "country": "United Kingdom",
+          "market": "Northern Ireland",
+          "city": "Belfast",
+          "street": "Unit 1, 47-59 Duncrue Crescent",
+          "region": "Northern Ireland",
+          "postcode": "BT3 9BW",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://mbseco.eu/contact/",
+          "unverified_fields": [
+            "phone",
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "phone": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "mbs-germany-potsdam",
+          "branch_name": "Potsdam",
+          "country": "Germany",
+          "market": "Germany",
+          "city": "Potsdam",
+          "street": "Wetzlarer Strasse 64",
+          "postcode": "14482",
+          "phone": "+49 151 10711940",
+          "email": "info.de@mbsecoeurope.com",
+          "currency": "EUR",
+          "languages": [
+            "German",
+            "English"
+          ],
+          "source_url": "https://the-mbsgroup.com/services/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "transpa",
+      "trading_name": "TRANSPA",
+      "legal_name": "TRANSPA",
+      "website": "https://transpalux.com",
+      "default_currency": "EUR",
+      "languages": [
+        "French"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip",
+        "Generators and Power"
+      ],
+      "source_url": "https://transpalux.com/contact/",
+      "notes": "In June 2025 Transpalux, Transpacam, Transpagrip, Cininter and Cicar merged into TRANSPA. Camera, lighting and Marseille desks keep distinct hire contacts.",
+      "branches": [
+        {
+          "id": "transpa-camera-gennevilliers",
+          "branch_name": "Camera Gennevilliers",
+          "country": "France",
+          "market": "France",
+          "city": "Gennevilliers",
+          "street": "7/11 rue de l'Industrie",
+          "postcode": "92230",
+          "phone": "+33 1 47 60 18 80",
+          "email": "transpacam@transpa.com",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://www.transpacam.com/contact/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "transpa-lighting-gennevilliers",
+          "branch_name": "Lighting and Power Gennevilliers",
+          "country": "France",
+          "market": "France",
+          "city": "Gennevilliers",
+          "street": "3/5 rue de l'Industrie",
+          "postcode": "92230",
+          "phone": "+33 1 47 99 03 33",
+          "email": "transpalux@transpa.com",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://transpalux.com/contact/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "transpa-marseille",
+          "branch_name": "Marseille Camera",
+          "country": "France",
+          "market": "France",
+          "city": "Marseille",
+          "street": "12 boulevard Frederic Sauvage",
+          "postcode": "13014",
+          "phone": "+33 4 91 21 43 14",
+          "email": "transpamarseille@transpa.com",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://www.transpacam.com/contact/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "tsf",
+      "trading_name": "Groupe TSF",
+      "legal_name": "SAS Groupe TSF",
+      "website": "https://www.tsf.fr",
+      "default_currency": "EUR",
+      "languages": [
+        "French",
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip"
+      ],
+      "source_url": "https://www.tsf.fr/mentions-legales/",
+      "notes": "Film Paris Region directory lists the same Saint-Denis address and contact@tsf.fr.",
+      "branches": [
+        {
+          "id": "tsf-saint-denis",
+          "branch_name": "La Plaine Saint-Denis",
+          "country": "France",
+          "market": "France",
+          "city": "Saint-Denis",
+          "street": "30 avenue George Sand",
+          "region": "La Plaine Saint-Denis",
+          "postcode": "93210",
+          "phone": "+33 1 49 17 60 00",
+          "email": "contact@tsf.fr",
+          "currency": "EUR",
+          "languages": [
+            "French",
+            "English"
+          ],
+          "source_url": "https://www.tsf.fr/mentions-legales/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "rvz",
+      "trading_name": "RVZ",
+      "legal_name": "RVZ",
+      "website": "https://rvz-location.fr",
+      "default_currency": "EUR",
+      "languages": [
+        "French"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting"
+      ],
+      "brands": [
+        "ARRI",
+        "Sony",
+        "RED",
+        "Cooke",
+        "ZEISS",
+        "Angenieux"
+      ],
+      "source_url": "https://rvz-location.fr/contact/",
+      "branches": [
+        {
+          "id": "rvz-ivry",
+          "branch_name": "Ivry-sur-Seine",
+          "country": "France",
+          "market": "France",
+          "city": "Ivry-sur-Seine",
+          "street": "39 rue Maurice Gunsbourg",
+          "postcode": "94205",
+          "phone": "+33 1 47 46 17 00",
+          "email": "location@rvz.fr",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://rvz-location.fr/contact/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "next-shot",
+      "trading_name": "Next Shot",
+      "legal_name": "NEXTSHOT",
+      "website": "https://www.nextshot.com",
+      "default_currency": "EUR",
+      "languages": [
+        "French"
+      ],
+      "categories": [
+        "Camera",
+        "Lighting",
+        "Grip"
+      ],
+      "source_url": "https://www.nextshot.com/contacts/",
+      "notes": "Company site lists 1-3 Rte de la Revolte, Batiment B, 93200 Saint-Denis. Older legal notice still shows 20 rue Ampere.",
+      "branches": [
+        {
+          "id": "next-shot-saint-denis",
+          "branch_name": "Saint-Denis",
+          "country": "France",
+          "market": "France",
+          "city": "Saint-Denis",
+          "street": "1-3 Rte de la Revolte, Batiment B",
+          "postcode": "93200",
+          "phone": "+33 1 48 91 09 65",
+          "email": "planning@nextshot.com",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://www.nextshot.com/contacts/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "cinesyl",
+      "trading_name": "Cinesyl",
+      "legal_name": "CINESYL",
+      "website": "https://www.cinesyl.com",
+      "default_currency": "EUR",
+      "languages": [
+        "French"
+      ],
+      "categories": [
+        "Grip"
+      ],
+      "source_url": "https://www.cinesyl.com/contact/",
+      "branches": [
+        {
+          "id": "cinesyl-aubervilliers",
+          "branch_name": "Aubervilliers hire desk",
+          "country": "France",
+          "market": "France",
+          "city": "Aubervilliers",
+          "street": "155 Avenue Jean Jaures",
+          "postcode": "93300",
+          "phone": "+33 1 41 61 50 00",
+          "email": "location@cinesyl.fr",
+          "opening_hours": "Mon-Fri 08:30-12:30 and 14:00-18:00",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://www.cinesyl.com/contact/",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "vantage",
+      "trading_name": "Vantage",
+      "legal_name": "Vantage Film",
+      "website": "https://www.vantagefilm.com",
+      "default_currency": "EUR",
+      "languages": [
+        "English",
+        "German",
+        "French"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses"
+      ],
+      "brands": [
+        "Hawk",
+        "Vantage"
+      ],
+      "source_url": "https://www.vantagefilm.com/en/contacts",
+      "branches": [
+        {
+          "id": "vantage-paris",
+          "branch_name": "Paris",
+          "country": "France",
+          "market": "France",
+          "city": "Saint-Denis",
+          "street": "113-121 Avenue du President Wilson",
+          "region": "La Plaine Saint-Denis",
+          "postcode": "93210",
+          "phone": "+33 1 49 21 88 90",
+          "email": "paris@vantagefilm.com",
+          "currency": "EUR",
+          "languages": [
+            "French",
+            "English"
+          ],
+          "source_url": "https://www.vantagefilm.com/en/contacts",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "vantage-weiden",
+          "branch_name": "Weiden HQ",
+          "country": "Germany",
+          "market": "Germany",
+          "city": "Weiden",
+          "street": "Altstrasse 9",
+          "postcode": "92637",
+          "phone": "+49 961 26795",
+          "email": "bookings@vantagefilm.com",
+          "currency": "EUR",
+          "languages": [
+            "German",
+            "English"
+          ],
+          "source_url": "https://www.vantagefilm.com/en/contacts",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "vantage-berlin",
+          "branch_name": "Berlin",
+          "country": "Germany",
+          "market": "Germany",
+          "city": "Berlin",
+          "street": "Oberlandstrasse 13-14",
+          "postcode": "12099",
+          "phone": "+49 30 2887628 0",
+          "email": "berlin@vantagefilm.com",
+          "currency": "EUR",
+          "languages": [
+            "German",
+            "English"
+          ],
+          "source_url": "https://www.vantagefilm.com/en/contacts",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "vantage-brussels",
+          "branch_name": "Brussels",
+          "country": "Belgium",
+          "market": "Belgium",
+          "city": "Brussels",
+          "phone": "+32 460 956 916",
+          "email": "brussels@vantagefilm.com",
+          "opening_hours": "Visits by appointment only",
+          "currency": "EUR",
+          "languages": [
+            "French",
+            "Dutch",
+            "English"
+          ],
+          "source_url": "https://www.vantagefilm.com/en/contacts",
+          "unverified_fields": [
+            "street",
+            "postcode"
+          ],
+          "verified_on": "2026-12-31",
+          "postcode": "",
+          "region": "",
+          "street": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "dimatec",
+      "trading_name": "Dimatec",
+      "legal_name": "DIMATEC",
+      "website": "https://www.dimatec.net",
+      "default_currency": "EUR",
+      "languages": [
+        "French"
+      ],
+      "categories": [
+        "Lighting"
+      ],
+      "brands": [
+        "Rosco",
+        "Claypaky"
+      ],
+      "source_url": "https://www.dimatec.net/contact",
+      "status": "Active",
+      "notes": "Primarily a lighting distributor and sales house. Company objects include rental, but the public site emphasises import, distribution and sales. Included so staff can see the listing; confirm hire availability before raising a sub-hire.",
+      "unverified_fields": [
+        "rental_desk"
+      ],
+      "branches": [
+        {
+          "id": "dimatec-grigny",
+          "branch_name": "Grigny",
+          "country": "France",
+          "market": "France",
+          "city": "Grigny",
+          "street": "11 rue de l'Abbe Gregoire",
+          "postcode": "91350",
+          "phone": "+33 1 69 02 10 21",
+          "email": "info@dimatec.net",
+          "opening_hours": "Mon-Fri 09:00-12:30 and 14:00-18:00",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://www.dimatec.net/contact",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "delivery_area": ""
+    },
+    {
+      "id": "dushow",
+      "trading_name": "Dushow",
+      "legal_name": "DUSHOW SAS",
+      "website": "https://www.dushow.com",
+      "default_currency": "EUR",
+      "languages": [
+        "French"
+      ],
+      "categories": [
+        "Lighting",
+        "Sound",
+        "AV",
+        "LED Screens",
+        "Staging",
+        "Rigging and Truss",
+        "Generators and Power",
+        "Event Production"
+      ],
+      "source_url": "https://www.dushow.com/",
+      "notes": "Part of Groupe Novelty. Counter hire of the Dushow inventory is advertised on the company site.",
+      "branches": [
+        {
+          "id": "dushow-paris",
+          "branch_name": "Paris Roissy",
+          "country": "France",
+          "market": "France",
+          "city": "Roissy-en-France",
+          "street": "ZAC du Moulin, 18 rue du Meunier",
+          "postcode": "95700",
+          "phone": "+33 1 34 38 25 25",
+          "email": "contact@dushow.com",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://www.dushow.com/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "dushow-marseille",
+          "branch_name": "Marseille Vitrolles",
+          "country": "France",
+          "market": "France",
+          "city": "Vitrolles",
+          "street": "ZI des Estroublans, 49 boulevard de l'Europe, Bat C1",
+          "postcode": "13127",
+          "phone": "+33 4 42 02 38 80",
+          "email": "marseille@dushow.com",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://www.dushow.com/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "dushow-nice",
+          "branch_name": "Nice Le Broc",
+          "country": "France",
+          "market": "France",
+          "city": "Le Broc",
+          "street": "5eme Avenue, 17eme Rue",
+          "postcode": "06510",
+          "phone": "+33 4 92 12 45 45",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://www.dushow.com/",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "magnum",
+      "trading_name": "Magnum",
+      "legal_name": "Magnum",
+      "website": "https://www.magnum.fr",
+      "default_currency": "EUR",
+      "languages": [
+        "French"
+      ],
+      "categories": [
+        "Lighting",
+        "Sound",
+        "AV",
+        "LED Screens",
+        "Staging",
+        "Rigging and Truss",
+        "Generators and Power",
+        "Event Production"
+      ],
+      "source_url": "https://www.magnum.fr/nos-expertises",
+      "notes": "Groupe Novelty company. Hire desk email published as location@magnum.fr.",
+      "branches": [
+        {
+          "id": "magnum-gonesse",
+          "branch_name": "Gonesse",
+          "country": "France",
+          "market": "France",
+          "city": "Gonesse",
+          "street": "99 rue de Paris",
+          "postcode": "95500",
+          "phone": "+33 1 30 11 68 00",
+          "email": "location@magnum.fr",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://www.magnum.fr/nos-expertises",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "novelty",
+      "trading_name": "Novelty",
+      "legal_name": "Novelty",
+      "website": "https://www.novelty.fr",
+      "default_currency": "EUR",
+      "languages": [
+        "French"
+      ],
+      "categories": [
+        "Lighting",
+        "Sound",
+        "AV",
+        "LED Screens",
+        "Staging",
+        "Rigging and Truss",
+        "Generators and Power",
+        "Event Production"
+      ],
+      "source_url": "https://www.novelty.fr/",
+      "notes": "Event-production hire brand of Groupe Novelty, with agencies in Paris and the French regions. A general hire-desk phone was not confirmed on the homepage during this check.",
+      "unverified_fields": [
+        "phone",
+        "email",
+        "street"
+      ],
+      "branches": [
+        {
+          "id": "novelty-paris",
+          "branch_name": "Paris",
+          "country": "France",
+          "market": "France",
+          "city": "Paris",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://www.novelty.fr/",
+          "unverified_fields": [
+            "street",
+            "postcode",
+            "phone",
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "phone": "",
+          "postcode": "",
+          "region": "",
+          "street": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "keslow-camera",
+      "trading_name": "Keslow Camera",
+      "legal_name": "Keslow Camera",
+      "website": "https://www.keslowcamera.com",
+      "default_currency": "USD",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses"
+      ],
+      "source_url": "https://www.keslowcamera.com/locations/",
+      "notes": "Official locations page lists no New York branch.",
+      "branches": [
+        {
+          "id": "keslow-los-angeles",
+          "branch_name": "Los Angeles",
+          "country": "United States",
+          "market": "United States",
+          "city": "Culver City",
+          "street": "5900 Blackwelder St",
+          "region": "CA",
+          "postcode": "90232",
+          "phone": "+1 310 636 4600",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.keslowcamera.com/locations/",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "keslow-chicago",
+          "branch_name": "Chicago",
+          "country": "United States",
+          "market": "United States",
+          "city": "Chicago",
+          "street": "2602 W 16th St, 2nd floor",
+          "region": "IL",
+          "postcode": "60608",
+          "phone": "+1 773 521 1301",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.keslowcamera.com/locations/",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "keslow-atlanta",
+          "branch_name": "Atlanta",
+          "country": "United States",
+          "market": "United States",
+          "city": "Atlanta",
+          "street": "554 North Avenue NW, Unit A",
+          "region": "GA",
+          "postcode": "30318",
+          "phone": "+1 470 658 5595",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.keslowcamera.com/locations/",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "otto-nemenz",
+      "trading_name": "Otto Nemenz International",
+      "legal_name": "Otto Nemenz International",
+      "website": "https://ottonemenz.com",
+      "default_currency": "USD",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses"
+      ],
+      "source_url": "https://ottonemenz.com/contact",
+      "branches": [
+        {
+          "id": "otto-nemenz-la",
+          "branch_name": "Los Angeles",
+          "country": "United States",
+          "market": "United States",
+          "city": "Culver City",
+          "street": "5700 Buckingham Pkwy",
+          "region": "CA",
+          "postcode": "90230",
+          "phone": "+1 323 469 2774",
+          "email": "info@ottonemenz.com",
+          "opening_hours": "Mon-Fri 08:00-18:30 PST",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://ottonemenz.com/contact",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "delivery_area": ""
+        },
+        {
+          "id": "otto-nemenz-atlanta",
+          "branch_name": "Atlanta",
+          "country": "United States",
+          "market": "United States",
+          "city": "Norcross",
+          "street": "6375 Regency Pkwy NW #700",
+          "region": "GA",
+          "postcode": "30071",
+          "phone": "+1 770 559 3377",
+          "email": "atlantacrew@ottonemenz.com",
+          "opening_hours": "Mon-Fri 09:00-18:30 EST",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://ottonemenz.com/contact",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "delivery_area": ""
+        },
+        {
+          "id": "otto-nemenz-ny",
+          "branch_name": "New York",
+          "country": "United States",
+          "market": "United States",
+          "city": "Brooklyn",
+          "street": "140 58th Street, Building A, Suite 5N-7",
+          "region": "NY",
+          "postcode": "11220",
+          "phone": "+1 332 355 8006",
+          "email": "brooklyn@ottonemenz.com",
+          "opening_hours": "Mon-Fri 09:00-18:00 EST",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://ottonemenz.com/contact",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "hand-held-films",
+      "trading_name": "Hand Held Films",
+      "legal_name": "Hand Held Films, Inc.",
+      "website": "https://www.handheldfilms.com",
+      "default_currency": "USD",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Grip",
+        "Lighting"
+      ],
+      "source_url": "https://www.handheldfilms.com/",
+      "branches": [
+        {
+          "id": "hand-held-nyc",
+          "branch_name": "New York",
+          "country": "United States",
+          "market": "United States",
+          "city": "New York",
+          "street": "129 W 27th St",
+          "region": "NY",
+          "postcode": "10001",
+          "phone": "+1 212 502 0900",
+          "email": "rentals@handheldfilms.com",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.handheldfilms.com/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "abelcine",
+      "trading_name": "AbelCine",
+      "legal_name": "AbelCine",
+      "website": "https://www.abelcine.com",
+      "default_currency": "USD",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses"
+      ],
+      "source_url": "https://www.abelcine.com/locations",
+      "branches": [
+        {
+          "id": "abelcine-la",
+          "branch_name": "Los Angeles",
+          "country": "United States",
+          "market": "United States",
+          "city": "Burbank",
+          "street": "801 South Main St",
+          "region": "CA",
+          "postcode": "91506",
+          "phone": "+1 888 700 4416",
+          "email": "info@abelcine.com",
+          "opening_hours": "Mon-Fri 09:00-18:00; closed weekends",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.abelcine.com/locations",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "delivery_area": ""
+        },
+        {
+          "id": "abelcine-ny",
+          "branch_name": "New York",
+          "country": "United States",
+          "market": "United States",
+          "city": "Brooklyn",
+          "street": "Industry City, 88 35th St, 4th Fl",
+          "region": "NY",
+          "postcode": "11232",
+          "phone": "+1 888 223 1599",
+          "email": "info@abelcine.com",
+          "opening_hours": "Mon-Fri 09:00-18:00; closed weekends",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.abelcine.com/locations",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "cinelease",
+      "trading_name": "Cinelease",
+      "legal_name": "Cinelease LLC",
+      "website": "https://cinelease.com",
+      "default_currency": "USD",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Lighting",
+        "Grip",
+        "Generators and Power"
+      ],
+      "source_url": "https://cinelease.com/locations/",
+      "branches": [
+        {
+          "id": "cinelease-la",
+          "branch_name": "Los Angeles HQ",
+          "country": "United States",
+          "market": "United States",
+          "city": "Los Angeles",
+          "street": "5375 W San Fernando Rd",
+          "region": "CA",
+          "postcode": "90039",
+          "phone": "+1 818 841 8282",
+          "email": "customerservice@cinelease.com",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://cinelease.com/locations/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "cinelease-atlanta",
+          "branch_name": "Atlanta Forest Park",
+          "country": "United States",
+          "market": "United States",
+          "city": "Forest Park",
+          "street": "2000 Southpoint Dr, Suite 400",
+          "region": "GA",
+          "postcode": "30297",
+          "phone": "+1 404 766 5855",
+          "email": "customerservice@cinelease.com",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://cinelease.com/locations/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "cinelease-brooklyn",
+          "branch_name": "New York Brooklyn",
+          "country": "United States",
+          "market": "United States",
+          "city": "Brooklyn",
+          "street": "1245 Grand Street",
+          "region": "NY",
+          "postcode": "11211",
+          "phone": "+1 718 784 3439",
+          "email": "customerservice@cinelease.com",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://cinelease.com/locations/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "illumination-dynamics",
+      "trading_name": "Illumination Dynamics",
+      "legal_name": "Illumination Dynamics",
+      "website": "https://www.illuminationdynamics.com",
+      "default_currency": "USD",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Lighting",
+        "Grip",
+        "Generators and Power"
+      ],
+      "brands": [
+        "ARRI"
+      ],
+      "source_url": "https://www.illuminationdynamics.com/charlotte",
+      "notes": "Wholly owned ARRI Rental subsidiary. Santa Clarita address is published on the company relocation notice.",
+      "branches": [
+        {
+          "id": "id-santa-clarita",
+          "branch_name": "Santa Clarita",
+          "country": "United States",
+          "market": "United States",
+          "city": "Santa Clarita",
+          "street": "21335 Needham Ranch Parkway",
+          "region": "CA",
+          "postcode": "91321",
+          "phone": "+1 818 686 6400",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.illuminationdynamics.com/news/2020/4/13/illumination-dynamics-relocates-to-support-company-growth",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "id-charlotte",
+          "branch_name": "Charlotte",
+          "country": "United States",
+          "market": "United States",
+          "city": "Charlotte",
+          "street": "3823 Revolution Park Drive",
+          "region": "NC",
+          "postcode": "28217",
+          "phone": "+1 704 679 9400",
+          "opening_hours": "09:00-18:00; technical support 24/7",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.illuminationdynamics.com/charlotte",
+          "unverified_fields": [
+            "email"
+          ],
+          "verified_on": "2026-12-31",
+          "email": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "prg",
+      "trading_name": "PRG",
+      "legal_name": "Production Resource Group",
+      "website": "https://www.prg.com",
+      "default_currency": "USD",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Lighting",
+        "AV",
+        "LED Screens",
+        "Sound",
+        "Rigging and Truss",
+        "Event Production",
+        "Camera"
+      ],
+      "source_url": "https://www.prg.com/en/locations",
+      "branches": [
+        {
+          "id": "prg-van-nuys",
+          "branch_name": "Los Angeles Van Nuys",
+          "country": "United States",
+          "market": "United States",
+          "city": "Van Nuys",
+          "street": "8201 Woodley Avenue, Ste A",
+          "region": "CA",
+          "postcode": "91406",
+          "phone": "+1 818 502 8900",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.prg.com/en/locations",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "prg-new-york",
+          "branch_name": "New York",
+          "country": "United States",
+          "market": "United States",
+          "city": "New York",
+          "street": "630 9th Ave, Ste 610",
+          "region": "NY",
+          "postcode": "10036",
+          "phone": "+1 212 589 5400",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.prg.com/en/locations",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "prg-new-windsor",
+          "branch_name": "New Windsor HQ",
+          "country": "United States",
+          "market": "United States",
+          "city": "New Windsor",
+          "street": "539 Temple Hill Rd",
+          "region": "NY",
+          "postcode": "12553",
+          "phone": "+1 845 567 5700",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.prg.com/en/locations",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "4wall",
+      "trading_name": "4Wall Entertainment",
+      "legal_name": "4Wall Entertainment",
+      "website": "https://www.4wall.com",
+      "default_currency": "USD",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Lighting",
+        "AV",
+        "Sound",
+        "Rigging and Truss",
+        "LED Screens",
+        "Event Production"
+      ],
+      "source_url": "https://www.4wall.com/contact",
+      "branches": [
+        {
+          "id": "4wall-las-vegas",
+          "branch_name": "Las Vegas",
+          "country": "United States",
+          "market": "United States",
+          "city": "Las Vegas",
+          "street": "3165 W Sunset Rd",
+          "region": "NV",
+          "postcode": "89118",
+          "phone": "+1 702 263 3858",
+          "opening_hours": "08:00-17:00",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.4wall.com/contact/las-vegas-nv",
+          "unverified_fields": [
+            "email"
+          ],
+          "verified_on": "2026-12-31",
+          "email": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "4wall-los-angeles",
+          "branch_name": "Los Angeles Simi Valley",
+          "country": "United States",
+          "market": "United States",
+          "city": "Simi Valley",
+          "street": "4130 E Los Angeles Ave",
+          "region": "CA",
+          "postcode": "93063",
+          "phone": "+1 818 252 7481",
+          "opening_hours": "08:00-17:00",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.4wall.com/contact/los-angeles-ca",
+          "unverified_fields": [
+            "email"
+          ],
+          "verified_on": "2026-12-31",
+          "email": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "4wall-atlanta",
+          "branch_name": "Atlanta",
+          "country": "United States",
+          "market": "United States",
+          "city": "Atlanta",
+          "street": "125 Ottley Drive",
+          "region": "GA",
+          "postcode": "30324",
+          "phone": "+1 404 872 0553",
+          "opening_hours": "09:00-18:00",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.4wall.com/contact/atlanta-ga",
+          "unverified_fields": [
+            "email"
+          ],
+          "verified_on": "2026-12-31",
+          "email": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "4wall-new-york",
+          "branch_name": "New York Moonachie",
+          "country": "United States",
+          "market": "United States",
+          "city": "Moonachie",
+          "street": "1 Carol Place",
+          "region": "NJ",
+          "postcode": "07074",
+          "phone": "+1 201 329 9878",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.4wall.com/contact",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "old-school-cameras",
+      "trading_name": "Old School Cameras",
+      "legal_name": "Old School Cameras dba Cinematic Arts and Sound",
+      "website": "https://www.oldschoolcameras.com",
+      "default_currency": "USD",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses"
+      ],
+      "source_url": "https://www.oldschoolcameras.com/location.htm",
+      "notes": "Included as a verified Los Angeles camera house. The brief's 'Old Fashioned Camera Co.' name could not be matched to a live official site.",
+      "branches": [
+        {
+          "id": "osc-hollywood",
+          "branch_name": "Hollywood",
+          "country": "United States",
+          "market": "United States",
+          "city": "Hollywood",
+          "street": "5625 Melrose Ave",
+          "region": "CA",
+          "postcode": "90038",
+          "phone": "+1 818 847 1555",
+          "email": "rentals@oldschoolcameras.com",
+          "opening_hours": "Mon-Fri 09:00-18:00; Sat 09:00-11:00; returns by appointment",
+          "currency": "USD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.oldschoolcameras.com/location.htm",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "salon-films",
+      "trading_name": "Salon Films",
+      "legal_name": "Salon Films (H.K.) Ltd",
+      "website": "https://www.salonmedia.com",
+      "default_currency": "HKD",
+      "languages": [
+        "English",
+        "Cantonese"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip"
+      ],
+      "brands": [
+        "Panavision"
+      ],
+      "source_url": "https://www.salonmedia.com/blank-8",
+      "notes": "Panavision partner for Hong Kong. Beijing and Shanghai offices are listed on the same contact page.",
+      "branches": [
+        {
+          "id": "salon-hong-kong",
+          "branch_name": "Hong Kong rental",
+          "country": "Hong Kong",
+          "market": "Hong Kong",
+          "city": "Kowloon",
+          "street": "Unit C, 4/F, Freder Centre, 68 Sung Wong Toi Road",
+          "phone": "+852 2338 0505",
+          "email": "rental@salonmedia.com",
+          "currency": "HKD",
+          "languages": [
+            "English",
+            "Cantonese"
+          ],
+          "source_url": "https://www.salonmedia.com/blank-8",
+          "unverified_fields": [
+            "opening_hours",
+            "postcode"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "postcode": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "salon-beijing",
+          "branch_name": "Beijing",
+          "country": "China",
+          "market": "China",
+          "city": "Beijing",
+          "street": "Room 0503-B, 4/F, Building 2, No. 66 Zhongguancun East Road, Haidian District",
+          "postcode": "100190",
+          "phone": "+86 10 5986 2706",
+          "email": "office@salonfilms.cn",
+          "currency": "CNY",
+          "languages": [
+            "Chinese",
+            "English"
+          ],
+          "source_url": "https://www.salonmedia.com/blank-8",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "salon-shanghai",
+          "branch_name": "Shanghai",
+          "country": "China",
+          "market": "China",
+          "city": "Shanghai",
+          "street": "Room 1520, Xietai Center, 88 Zunyi South Road, Changning District",
+          "postcode": "200336",
+          "currency": "CNY",
+          "languages": [
+            "Chinese",
+            "English"
+          ],
+          "source_url": "https://www.salonmedia.com/blank-8",
+          "unverified_fields": [
+            "phone",
+            "email",
+            "opening_hours"
+          ],
+          "notes": "Shanghai listing publishes personal staff mailboxes; those were not copied. General hire phone was not listed.",
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "phone": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "rentacamera-hk",
+      "trading_name": "Rentacamera HK",
+      "legal_name": "Rentacamera Limited",
+      "website": "https://www.rentacamera.com.hk",
+      "default_currency": "HKD",
+      "languages": [
+        "English",
+        "Cantonese"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting"
+      ],
+      "source_url": "https://www.rentacamera.com.hk/contact",
+      "branches": [
+        {
+          "id": "rentacamera-tst",
+          "branch_name": "Tsim Sha Tsui",
+          "country": "Hong Kong",
+          "market": "Hong Kong",
+          "city": "Tsim Sha Tsui",
+          "street": "8A, 8/F Valiant Commercial Building, 22-24 Prat Avenue",
+          "phone": "+852 2656 2046",
+          "email": "admin@rentacamera.com.hk",
+          "opening_hours": "Mon-Fri 11:00-19:00; Sat 11:00-17:00; Sunday by appointment",
+          "currency": "HKD",
+          "languages": [
+            "English",
+            "Cantonese"
+          ],
+          "source_url": "https://www.rentacamera.com.hk/contact",
+          "unverified_fields": [
+            "postcode"
+          ],
+          "verified_on": "2026-12-31",
+          "postcode": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "cinerent",
+      "trading_name": "Cinerent",
+      "legal_name": "Cinerent Ltd",
+      "website": "https://www.cinerent.net",
+      "default_currency": "HKD",
+      "languages": [
+        "English",
+        "Cantonese"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip",
+        "Generators and Power"
+      ],
+      "brands": [
+        "ARRI",
+        "RED",
+        "ZEISS",
+        "Cooke"
+      ],
+      "source_url": "https://fpf.ccidahk.gov.hk/en/production_directory/detail.php?id=94",
+      "notes": "Listed on the Hong Kong Film Promotion and Facilitation Section production directory. Directory names individual staff; those personal contacts were not copied.",
+      "branches": [
+        {
+          "id": "cinerent-kowloon-tong",
+          "branch_name": "Kowloon Tong",
+          "country": "Hong Kong",
+          "market": "Hong Kong",
+          "city": "Kowloon Tong",
+          "street": "7 Cumberland Road",
+          "phone": "+852 2338 7188",
+          "email": "hongkong@cinerent.net",
+          "currency": "HKD",
+          "languages": [
+            "English",
+            "Cantonese"
+          ],
+          "source_url": "https://fpf.ccidahk.gov.hk/en/production_directory/detail.php?id=94",
+          "unverified_fields": [
+            "opening_hours",
+            "postcode"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "postcode": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "hang-wan",
+      "trading_name": "One Cool Hang Wan Rental",
+      "legal_name": "One Cool Hang Wan Rental Ltd",
+      "website": "https://www.hangwan.com.hk",
+      "default_currency": "HKD",
+      "languages": [
+        "English",
+        "Cantonese"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip"
+      ],
+      "source_url": "https://fpf.ccidahk.gov.hk/en/production_directory/detail.php?id=221",
+      "notes": "Hong Kong production directory lists a staff mailbox. That personal address was not copied; general email remains unverified.",
+      "unverified_fields": [
+        "email"
+      ],
+      "branches": [
+        {
+          "id": "hang-wan-kwun-tong",
+          "branch_name": "Kwun Tong",
+          "country": "Hong Kong",
+          "market": "Hong Kong",
+          "city": "Kwun Tong",
+          "street": "2/F, World Tech Centre, 95 How Ming Street",
+          "phone": "+852 2793 9662",
+          "currency": "HKD",
+          "languages": [
+            "English",
+            "Cantonese"
+          ],
+          "source_url": "https://fpf.ccidahk.gov.hk/en/production_directory/detail.php?id=221",
+          "unverified_fields": [
+            "email",
+            "opening_hours",
+            "postcode"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "postcode": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "hk-camera-rental",
+      "trading_name": "HK Camera Rental",
+      "legal_name": "HK Camera Rental",
+      "website": "https://www.hkcamerarental.com",
+      "default_currency": "HKD",
+      "languages": [
+        "English",
+        "Cantonese"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses"
+      ],
+      "source_url": "https://www.hkcamerarental.com/contact",
+      "branches": [
+        {
+          "id": "hk-camera-rental-san-po-kong",
+          "branch_name": "San Po Kong",
+          "country": "Hong Kong",
+          "market": "Hong Kong",
+          "city": "San Po Kong",
+          "street": "Flat 1C, 1/F, Chin Fat Industrial Building, 3 Tsat Po Street",
+          "phone": "+852 3460 5348",
+          "opening_hours": "Mon-Fri 10:00-19:00; Saturday and Sunday by appointment",
+          "currency": "HKD",
+          "languages": [
+            "English",
+            "Cantonese"
+          ],
+          "source_url": "https://www.hkcamerarental.com/contact",
+          "unverified_fields": [
+            "email",
+            "postcode"
+          ],
+          "verified_on": "2026-12-31",
+          "email": "",
+          "postcode": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "epc-spain",
+      "trading_name": "EPC",
+      "legal_name": "Equipos Profesionales Cinematograficos",
+      "website": "https://www.epc.es",
+      "default_currency": "EUR",
+      "languages": [
+        "Spanish",
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Grip"
+      ],
+      "brands": [
+        "Panavision"
+      ],
+      "source_url": "https://www.epc.es/en/sobre-epc/",
+      "notes": "Exclusive Panavision representative for Spain and Portugal.",
+      "branches": [
+        {
+          "id": "epc-madrid",
+          "branch_name": "Madrid",
+          "country": "Spain",
+          "market": "Spain",
+          "city": "Pozuelo de Alarcon",
+          "street": "Calle Virgilio 1, Ciudad de la Imagen",
+          "region": "Madrid",
+          "postcode": "28223",
+          "phone": "+34 91 512 08 06",
+          "currency": "EUR",
+          "languages": [
+            "Spanish",
+            "English"
+          ],
+          "source_url": "https://www.epc.es/en/sobre-epc/",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "ovide",
+      "trading_name": "Ovide",
+      "legal_name": "Ovide",
+      "website": "https://www.ovide.com",
+      "default_currency": "EUR",
+      "languages": [
+        "Spanish",
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip"
+      ],
+      "source_url": "https://www.ovide.com/en/about-ovide/",
+      "branches": [
+        {
+          "id": "ovide-barcelona",
+          "branch_name": "Barcelona Badalona",
+          "country": "Spain",
+          "market": "Spain",
+          "city": "Badalona",
+          "street": "Eduard Maristany 396",
+          "postcode": "08918",
+          "phone": "+34 93 247 00 00",
+          "email": "ovide@ovide.com",
+          "opening_hours": "Mon-Fri 09:00-18:00; 24/7 support for clients on set",
+          "currency": "EUR",
+          "languages": [
+            "Spanish",
+            "English"
+          ],
+          "source_url": "https://www.ovide.com/en/about-ovide/",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "ovide-madrid",
+          "branch_name": "Madrid",
+          "country": "Spain",
+          "market": "Spain",
+          "city": "Boadilla del Monte",
+          "street": "Av. Prado del Espino 5",
+          "postcode": "28660",
+          "phone": "+34 91 567 04 07",
+          "email": "ovide@ovide.com",
+          "opening_hours": "Mon-Fri 09:00-18:00; 24/7 support for clients on set",
+          "currency": "EUR",
+          "languages": [
+            "Spanish",
+            "English"
+          ],
+          "source_url": "https://www.ovide.com/en/about-ovide/",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "lites",
+      "trading_name": "LITES",
+      "legal_name": "LITES",
+      "website": "https://www.lites.be",
+      "default_currency": "EUR",
+      "languages": [
+        "Dutch",
+        "French",
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip",
+        "Generators and Power"
+      ],
+      "brands": [
+        "ARRI",
+        "Kino Flo"
+      ],
+      "source_url": "https://www.lites.be/locations",
+      "branches": [
+        {
+          "id": "lites-vilvoorde-camera",
+          "branch_name": "Vilvoorde Camera",
+          "country": "Belgium",
+          "market": "Belgium",
+          "city": "Vilvoorde",
+          "street": "Fabrieksstraat 81",
+          "postcode": "1800",
+          "phone": "+32 2 254 88 00",
+          "email": "camera@lites.be",
+          "opening_hours": "08:00-18:00",
+          "currency": "EUR",
+          "languages": [
+            "Dutch",
+            "French",
+            "English"
+          ],
+          "source_url": "https://www.lites.be/locations",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "lites-vilvoorde-lighting",
+          "branch_name": "Vilvoorde Lighting",
+          "country": "Belgium",
+          "market": "Belgium",
+          "city": "Vilvoorde",
+          "street": "Mechelsesteenweg 319",
+          "postcode": "1800",
+          "phone": "+32 2 254 88 00",
+          "email": "info@lites.be",
+          "opening_hours": "08:00-18:00",
+          "currency": "EUR",
+          "languages": [
+            "Dutch",
+            "French",
+            "English"
+          ],
+          "source_url": "https://www.lites.be/locations",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "tsf-belgium",
+      "trading_name": "TSF Belgium",
+      "legal_name": "TSF Belgium",
+      "website": "https://tsf-belgique.be",
+      "default_currency": "EUR",
+      "languages": [
+        "French",
+        "Dutch",
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip",
+        "Generators and Power"
+      ],
+      "source_url": "https://groupe-tsf.com/tsf-belgium/",
+      "branches": [
+        {
+          "id": "tsf-brussels",
+          "branch_name": "Brussels",
+          "country": "Belgium",
+          "market": "Belgium",
+          "city": "Brussels",
+          "street": "Boulevard General Wahis 16EB",
+          "postcode": "1030",
+          "phone": "+32 2 514 17 44",
+          "currency": "EUR",
+          "languages": [
+            "French",
+            "Dutch"
+          ],
+          "source_url": "https://www.cinergie.be/organisation/tsf-belgique",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "notes": "Phone confirmed on Cinergie and TSF Belgium pages. A general hire email was not confirmed on the TSF Belgium page used here.",
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "tsf-liege",
+          "branch_name": "Liege Alleur",
+          "country": "Belgium",
+          "market": "Belgium",
+          "city": "Alleur",
+          "street": "Avenue de l'Energie 25",
+          "postcode": "4432",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://groupe-tsf.com/tsf-belgium/",
+          "unverified_fields": [
+            "phone",
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "phone": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "camalot",
+      "trading_name": "Camalot",
+      "legal_name": "Camalot Audiovisual Facilities B.V.",
+      "website": "https://camalot.nl",
+      "default_currency": "EUR",
+      "languages": [
+        "Dutch",
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Grip",
+        "Lighting",
+        "Sound",
+        "AV"
+      ],
+      "source_url": "https://camalot.nl/contact",
+      "notes": "Camalot, Lux and Maloney operate together as Camalux.",
+      "branches": [
+        {
+          "id": "camalot-amsterdam",
+          "branch_name": "Amsterdam",
+          "country": "Netherlands",
+          "market": "Netherlands",
+          "city": "Amsterdam",
+          "street": "Duivendrechtsekade 65",
+          "postcode": "1096 AH",
+          "phone": "+31 20 694 0004",
+          "email": "info@camalot.nl",
+          "opening_hours": "Mon-Fri 08:00-19:00; 24/7 standby",
+          "currency": "EUR",
+          "languages": [
+            "Dutch",
+            "English"
+          ],
+          "source_url": "https://camalot.nl/contact",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "panalight",
+      "trading_name": "Panalight",
+      "legal_name": "Panalight S.p.A.",
+      "website": "https://www.panalight.it",
+      "default_currency": "EUR",
+      "languages": [
+        "Italian",
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip",
+        "Generators and Power"
+      ],
+      "brands": [
+        "Panavision"
+      ],
+      "source_url": "https://www.panalight.it/en/",
+      "notes": "Exclusive Panavision agent for Italy and Malta.",
+      "branches": [
+        {
+          "id": "panalight-rome",
+          "branch_name": "Rome",
+          "country": "Italy",
+          "market": "Italy",
+          "city": "Roma",
+          "street": "Via delle Capannelle 95",
+          "postcode": "00178",
+          "phone": "+39 06 7290 0234",
+          "email": "panalight@panalight.it",
+          "currency": "EUR",
+          "languages": [
+            "Italian",
+            "English"
+          ],
+          "source_url": "https://www.panalight.it/en/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "panalight-milan",
+          "branch_name": "Milan",
+          "country": "Italy",
+          "market": "Italy",
+          "city": "Cologno Monzese",
+          "street": "Via Santa Maria 93/95",
+          "postcode": "20093",
+          "phone": "+39 02 2622 9923",
+          "email": "panalightmi@panalight.it",
+          "currency": "EUR",
+          "languages": [
+            "Italian",
+            "English"
+          ],
+          "source_url": "https://www.panalight.it/en/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "sanwa",
+      "trading_name": "Sanwa Group",
+      "legal_name": "Sanwa Cine Equipment Rental / Sanwa Pro Light",
+      "website": "https://www.sanwa-group.com",
+      "default_currency": "JPY",
+      "languages": [
+        "Japanese",
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip",
+        "Generators and Power"
+      ],
+      "brands": [
+        "Panavision",
+        "ARRI"
+      ],
+      "source_url": "https://www.sanwa-group.com/en/group/index.html",
+      "notes": "Panavision agency for Japan.",
+      "branches": [
+        {
+          "id": "sanwa-tokyo-camera",
+          "branch_name": "Tokyo Camera",
+          "country": "Japan",
+          "market": "Japan",
+          "city": "Tokyo",
+          "street": "5-5 Kojimachi, Chiyoda-ku",
+          "postcode": "102-0083",
+          "phone": "+81 3 5210 3322",
+          "currency": "JPY",
+          "languages": [
+            "Japanese",
+            "English"
+          ],
+          "source_url": "https://www.sanwa-group.com/en/group/index.html",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "sanwa-tokyo-lighting",
+          "branch_name": "Tokyo Lighting",
+          "country": "Japan",
+          "market": "Japan",
+          "city": "Tokyo",
+          "street": "5-3-8 Kamiyoga, Setagaya-ku",
+          "postcode": "158-0098",
+          "phone": "+81 3 3707 3001",
+          "email": "info@sanwa-group.com",
+          "opening_hours": "Tokyo lighting: daily 09:00-19:00",
+          "currency": "JPY",
+          "languages": [
+            "Japanese",
+            "English"
+          ],
+          "source_url": "https://www.sanwa-group.com/en/group/index.html",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "sanwa-osaka",
+          "branch_name": "Osaka",
+          "country": "Japan",
+          "market": "Japan",
+          "city": "Osaka",
+          "street": "5-3-1 Toyosaki, Kita-ku",
+          "postcode": "531-0072",
+          "phone": "+81 6 6375 3838",
+          "currency": "JPY",
+          "languages": [
+            "Japanese",
+            "English"
+          ],
+          "source_url": "https://www.sanwa-group.com/en/group/index.html",
+          "unverified_fields": [
+            "email",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "email": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "zhanru",
+      "trading_name": "Zhanru Film Equipment",
+      "legal_name": "Zhanru",
+      "website": "https://www.zhanruglobal.com",
+      "default_currency": "CNY",
+      "languages": [
+        "Chinese",
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip",
+        "Sound"
+      ],
+      "source_url": "https://www.zhanruglobal.com/en/locations/camera-rental-beijing/services/film-tv-crew-equipment-rental",
+      "branches": [
+        {
+          "id": "zhanru-beijing-gaobeidian",
+          "branch_name": "Beijing Gaobeidian",
+          "country": "China",
+          "market": "China",
+          "city": "Beijing",
+          "street": "Street-front Unit A41-2, Room 101, 1F, No. 2, Building 41, Zone 3, Gaobeidian Village, Chaoyang District",
+          "phone": "+86 135 8183 4878",
+          "email": "rental@zhanru.cn",
+          "opening_hours": "Daily 09:00-24:00",
+          "currency": "CNY",
+          "languages": [
+            "Chinese",
+            "English"
+          ],
+          "source_url": "https://www.zhanruglobal.com/en/locations/camera-rental-beijing/services/film-tv-crew-equipment-rental",
+          "unverified_fields": [
+            "postcode"
+          ],
+          "verified_on": "2026-12-31",
+          "postcode": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "zhanru-shanghai-hongqiao",
+          "branch_name": "Shanghai Hongqiao",
+          "country": "China",
+          "market": "China",
+          "city": "Shanghai",
+          "street": "Room 305, Building B, Hongqiao World Center, No. 98 Huizhuo Road, Xujing Town, Qingpu District",
+          "phone": "+86 177 2929 2126",
+          "email": "rental@zhanru.cn",
+          "opening_hours": "Daily 09:00-22:00",
+          "currency": "CNY",
+          "languages": [
+            "Chinese",
+            "English"
+          ],
+          "source_url": "https://www.zhanruglobal.com/en/locations/camera-rental-shanghai/services/film-tv-crew-equipment-rental",
+          "unverified_fields": [
+            "postcode"
+          ],
+          "verified_on": "2026-12-31",
+          "postcode": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "taipei-rent",
+      "trading_name": "Taipei Rent",
+      "legal_name": "Taipei Di Cinema Co. Ltd.",
+      "website": "https://www.taipeirent.tw",
+      "default_currency": "TWD",
+      "languages": [
+        "Chinese",
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Grip",
+        "Lighting",
+        "Generators and Power"
+      ],
+      "source_url": "https://www.taipeirent.tw/",
+      "branches": [
+        {
+          "id": "taipei-rent-xizhi",
+          "branch_name": "Xizhi",
+          "country": "Taiwan",
+          "market": "Taiwan",
+          "city": "New Taipei City",
+          "street": "1F, No. 20, Ln. 183, Zhongxing Rd, Xizhi Dist.",
+          "postcode": "221",
+          "email": "taipeirent.tw@gmail.com",
+          "currency": "TWD",
+          "languages": [
+            "Chinese",
+            "English"
+          ],
+          "source_url": "https://www.taipeirent.tw/",
+          "unverified_fields": [
+            "phone",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "phone": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "mgr",
+      "trading_name": "Merry Go Round",
+      "legal_name": "MGR",
+      "website": "https://www.mgrstore.net",
+      "default_currency": "TWD",
+      "languages": [
+        "Chinese"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Sound",
+        "Grip"
+      ],
+      "source_url": "https://www.mgrstore.net/about",
+      "branches": [
+        {
+          "id": "mgr-daan",
+          "branch_name": "Da'an",
+          "country": "Taiwan",
+          "market": "Taiwan",
+          "city": "Taipei",
+          "street": "No. 32, Ln. 279, Sec. 1 Fuxing S Rd, Da'an Dist.",
+          "phone": "+886 2 2325 8665",
+          "email": "cam@mgrstudio.net",
+          "opening_hours": "Daily 12:00-24:00",
+          "currency": "TWD",
+          "languages": [
+            "Chinese"
+          ],
+          "source_url": "https://www.mgrstore.net/about",
+          "unverified_fields": [
+            "postcode"
+          ],
+          "verified_on": "2026-12-31",
+          "postcode": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "cinegear-ae",
+      "trading_name": "CineGear AE",
+      "legal_name": "Cine Gear",
+      "website": "https://cinegearae.com",
+      "default_currency": "AED",
+      "languages": [
+        "English",
+        "Arabic"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip"
+      ],
+      "delivery_area": "Dubai, Abu Dhabi and UAE",
+      "source_url": "https://cinegearae.com/contact-us/",
+      "branches": [
+        {
+          "id": "cinegear-dip",
+          "branch_name": "Dubai Investments Park",
+          "country": "United Arab Emirates",
+          "market": "United Arab Emirates",
+          "city": "Dubai",
+          "street": "D Complex, Unit W.02, Dubai Investments Park",
+          "phone": "+971 50 529 3992",
+          "email": "e@cinegearae.com",
+          "currency": "AED",
+          "languages": [
+            "English",
+            "Arabic"
+          ],
+          "delivery_area": "UAE",
+          "source_url": "https://cinegearae.com/contact-us/",
+          "unverified_fields": [
+            "opening_hours",
+            "postcode"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "postcode": "",
+          "region": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "notes": "",
+      "status": "Active",
+      "brands": []
+    },
+    {
+      "id": "action-filmz",
+      "trading_name": "Action Filmz",
+      "legal_name": "Action Filmz Productions LLC",
+      "website": "https://www.actionfilmz.com",
+      "default_currency": "AED",
+      "languages": [
+        "English",
+        "Arabic"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Grip"
+      ],
+      "brands": [
+        "ARRI",
+        "Panavision"
+      ],
+      "source_url": "https://www.chapman-leonard.com/partners/",
+      "notes": "Chapman Leonard lists Action Filmz as the Dubai lease representative. Inventory PDF publishes the same hire phone and info@ mailbox.",
+      "branches": [
+        {
+          "id": "action-filmz-al-quoz",
+          "branch_name": "Al Quoz",
+          "country": "United Arab Emirates",
+          "market": "United Arab Emirates",
+          "city": "Dubai",
+          "street": "Al Fahad Warehouse 3C, 6C, 8C and 31A, Street 6A, Al Quoz 1",
+          "phone": "+971 4 341 6638",
+          "email": "info@actionfilmz.com",
+          "currency": "AED",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.chapman-leonard.com/partners/",
+          "unverified_fields": [
+            "opening_hours",
+            "postcode"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "postcode": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "delivery_area": ""
+    },
+    {
+      "id": "red-dot-photo",
+      "trading_name": "Red Dot Photo",
+      "legal_name": "Red Dot Holdings LLP",
+      "website": "https://www.reddotphoto.com.sg",
+      "default_currency": "SGD",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Lighting",
+        "Sound"
+      ],
+      "source_url": "https://www.reddotphoto.com.sg/pages/contact-us",
+      "notes": "Singapore camera and lighting hire counter. Not a full cinema lighting/grip house.",
+      "branches": [
+        {
+          "id": "red-dot-singapore",
+          "branch_name": "Tai Seng",
+          "country": "Singapore",
+          "market": "Singapore",
+          "city": "Singapore",
+          "street": "18 Howard Road, Novelty Bizcentre #06-08",
+          "postcode": "369585",
+          "phone": "+65 6384 3830",
+          "email": "enquiries@reddotphoto.com.sg",
+          "opening_hours": "Mon-Fri 09:00-18:00; weekends by appointment",
+          "currency": "SGD",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.reddotphoto.com.sg/pages/contact-us",
+          "verified_on": "2026-12-31",
+          "unverified_fields": [],
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "status": "Active",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "gravity-media",
+      "trading_name": "Gravity Media",
+      "legal_name": "Gravity Media",
+      "website": "https://www.gravitymedia.com",
+      "default_currency": "GBP",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses",
+        "Sound",
+        "AV",
+        "Event Production"
+      ],
+      "source_url": "https://www.gravitymedia.com/gearhouse-broadcast/",
+      "notes": "Gearhouse Broadcast rebranded as Gravity Media in October 2019. Listed so staff do not search for the old name as an active hire desk.",
+      "status": "Active",
+      "branches": [
+        {
+          "id": "gravity-watford",
+          "branch_name": "Watford",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "Watford",
+          "street": "32-34 Greenhill Crescent",
+          "postcode": "WD18 8JU",
+          "phone": "+44 20 3104 0000",
+          "email": "info.uk@gravitymedia.com",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.gravitymedia.com/en-uk/locations/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        },
+        {
+          "id": "gravity-london-white-city",
+          "branch_name": "London White City",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "London",
+          "street": "The Production Centre, White City, The Westworks, 195 Wood Lane",
+          "postcode": "W12 7FQ",
+          "phone": "+44 20 8740 5222",
+          "email": "info.uk@gravitymedia.com",
+          "currency": "GBP",
+          "languages": [
+            "English"
+          ],
+          "source_url": "https://www.gravitymedia.com/en-uk/locations/",
+          "unverified_fields": [
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "region": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "transpalux-legacy",
+      "trading_name": "Transpalux",
+      "legal_name": "Transpalux",
+      "website": "https://transpalux.com",
+      "default_currency": "EUR",
+      "languages": [
+        "French"
+      ],
+      "categories": [
+        "Lighting",
+        "Generators and Power"
+      ],
+      "source_url": "https://www.transpacam.com/",
+      "status": "Merged",
+      "notes": "Merged into TRANSPA in June 2025. Use TRANSPA lighting desk.",
+      "branches": [],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "transpacam-legacy",
+      "trading_name": "Transpacam",
+      "legal_name": "TRANSPA Camera",
+      "website": "https://www.transpacam.com",
+      "default_currency": "EUR",
+      "languages": [
+        "French"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses"
+      ],
+      "source_url": "https://www.transpacam.com/",
+      "status": "Rebranded",
+      "notes": "TRANSPA camera department. Use TRANSPA.",
+      "branches": [],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "panavision-alga-legacy",
+      "trading_name": "Panavision Alga",
+      "legal_name": "Panavision Alga",
+      "website": "https://www.panavision.com",
+      "default_currency": "EUR",
+      "languages": [
+        "French"
+      ],
+      "categories": [
+        "Camera",
+        "Lenses"
+      ],
+      "source_url": "https://www.panavision.com/global-directory",
+      "status": "Rebranded",
+      "notes": "Former Paris name. Current listing is Panavision Paris, Aubervilliers.",
+      "branches": [],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "gearhouse-broadcast-legacy",
+      "trading_name": "Gearhouse Broadcast",
+      "legal_name": "Gearhouse Broadcast",
+      "website": "https://www.gravitymedia.com",
+      "default_currency": "GBP",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera",
+        "AV"
+      ],
+      "source_url": "https://www.gravitymedia.com/gearhouse-broadcast/",
+      "status": "Rebranded",
+      "notes": "Rebranded as Gravity Media in October 2019. NEP Group is a separate company.",
+      "branches": [],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "hollywood-rentals-legacy",
+      "trading_name": "Hollywood Rentals",
+      "legal_name": "Hollywood Rentals",
+      "website": "https://www.hollywoodrentals.com",
+      "default_currency": "USD",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Lighting",
+        "Grip"
+      ],
+      "source_url": "https://the-mbsgroup.com/contact/",
+      "status": "Merged",
+      "notes": "The Sylmar address formerly published for Hollywood Rentals is now MBS Equipment Company HQ. hollywoodrentals.com currently presents MBS Group content.",
+      "branches": [],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "old-fashioned-camera",
+      "trading_name": "Old Fashioned Camera Co.",
+      "legal_name": "",
+      "website": "",
+      "default_currency": "USD",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Camera"
+      ],
+      "source_url": "",
+      "status": "Unverified",
+      "notes": "Named in the brief. No official site or directory listing was found on 2026-12-31. Not loaded as an active supplier.",
+      "unverified_fields": [
+        "website",
+        "address",
+        "phone",
+        "email"
+      ],
+      "branches": [],
+      "verified_on": "2026-12-31",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "air-lumiere",
+      "trading_name": "Air Lumiere",
+      "legal_name": "",
+      "website": "",
+      "default_currency": "EUR",
+      "languages": [
+        "French"
+      ],
+      "categories": [
+        "Lighting"
+      ],
+      "source_url": "",
+      "status": "Unverified",
+      "notes": "Named in the brief. No film-lighting rental house of this name was confirmed. Airstar is a separate balloon-lighting manufacturer and was not substituted.",
+      "unverified_fields": [
+        "website",
+        "address",
+        "phone",
+        "email"
+      ],
+      "branches": [],
+      "verified_on": "2026-12-31",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "les-films-de-larche",
+      "trading_name": "Les Films de l'Arche",
+      "legal_name": "Les Films de l'Arche",
+      "website": "https://www.lesfilmsdelarche.com",
+      "default_currency": "EUR",
+      "languages": [
+        "French"
+      ],
+      "categories": [
+        "Camera",
+        "Lighting",
+        "Sound"
+      ],
+      "source_url": "https://www.lesfilmsdelarche.com/about",
+      "status": "Not a rental house",
+      "notes": "Production company with in-house kit for its own shoots. No public dry-hire catalogue.",
+      "branches": [
+        {
+          "id": "arche-contact",
+          "branch_name": "Contact",
+          "country": "France",
+          "market": "France",
+          "city": "Conflans-Sainte-Honorine",
+          "phone": "+33 1 72 42 13 69",
+          "email": "technique@lesfilmsdelarche.com",
+          "currency": "EUR",
+          "languages": [
+            "French"
+          ],
+          "source_url": "https://www.lesfilmsdelarche.com/contact",
+          "unverified_fields": [
+            "street",
+            "postcode",
+            "opening_hours"
+          ],
+          "verified_on": "2026-12-31",
+          "opening_hours": "",
+          "postcode": "",
+          "region": "",
+          "street": "",
+          "delivery_area": ""
+        }
+      ],
+      "verified_on": "2026-12-31",
+      "unverified_fields": [],
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "camera-plus-hk",
+      "trading_name": "Camera Plus",
+      "legal_name": "Camera Plus (HK) Co., Limited",
+      "website": "",
+      "default_currency": "HKD",
+      "languages": [
+        "English",
+        "Cantonese"
+      ],
+      "categories": [
+        "Camera"
+      ],
+      "source_url": "",
+      "status": "Unverified",
+      "notes": "A Hong Kong company of this name is registered, but no official rental contact page was found.",
+      "unverified_fields": [
+        "website",
+        "phone",
+        "email",
+        "address"
+      ],
+      "branches": [],
+      "verified_on": "2026-12-31",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "kelvin-camera-hk",
+      "trading_name": "Kelvin Camera",
+      "legal_name": "",
+      "website": "",
+      "default_currency": "HKD",
+      "languages": [
+        "English",
+        "Cantonese"
+      ],
+      "categories": [
+        "Camera"
+      ],
+      "source_url": "",
+      "status": "Unverified",
+      "notes": "Named in the brief. No Hong Kong rental house of this name was confirmed. Kelvin lighting has a Hong Kong distributor, which is not a camera hire house.",
+      "unverified_fields": [
+        "website",
+        "phone",
+        "email",
+        "address"
+      ],
+      "branches": [],
+      "verified_on": "2026-12-31",
+      "brands": [],
+      "delivery_area": ""
+    },
+    {
+      "id": "fortune-star-hk",
+      "trading_name": "Fortune Star",
+      "legal_name": "",
+      "website": "",
+      "default_currency": "HKD",
+      "languages": [
+        "English",
+        "Cantonese"
+      ],
+      "categories": [
+        "Camera"
+      ],
+      "source_url": "",
+      "status": "Unverified",
+      "notes": "Named in the brief as a Fortune Star-type house. No official rental listing was confirmed.",
+      "unverified_fields": [
+        "website",
+        "phone",
+        "email",
+        "address"
+      ],
+      "branches": [],
+      "verified_on": "2026-12-31",
+      "brands": [],
+      "delivery_area": ""
+    }
+  ]
+}

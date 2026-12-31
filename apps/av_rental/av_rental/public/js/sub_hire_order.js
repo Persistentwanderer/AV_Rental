@@ -1,5 +1,6 @@
 frappe.ui.form.on("Sub Hire Order", {
 	refresh(frm) {
+		frm.add_custom_button(__("Pick Rental House"), () => pick_rental_house(frm));
 		if (frm.is_new()) {
 			return;
 		}
@@ -45,4 +46,74 @@ frappe.ui.form.on("Sub Hire Order", {
 			});
 		});
 	},
+	partner_rental_house(frm) {
+		if (!frm.doc.partner_rental_house) {
+			return;
+		}
+		frappe.db.get_value("Partner Rental House", frm.doc.partner_rental_house, ["supplier", "phone", "email", "address"], (r) => {
+			if (r && r.supplier && !frm.doc.supplier) {
+				frm.set_value("supplier", r.supplier);
+			}
+		});
+	},
 });
+
+function pick_rental_house(frm) {
+	const dialog = new frappe.ui.Dialog({
+		title: __("Rental House Directory"),
+		fields: [
+			{ fieldname: "country", fieldtype: "Data", label: __("Country") },
+			{ fieldname: "city", fieldtype: "Data", label: __("City") },
+			{ fieldname: "category", fieldtype: "Data", label: __("Category") },
+			{ fieldname: "brand", fieldtype: "Data", label: __("Brand") },
+			{ fieldname: "results", fieldtype: "HTML" },
+		],
+		primary_action_label: __("Search"),
+		primary_action() {
+			frappe.call({
+				method: "av_rental.rental_houses.list_rental_houses",
+				args: {
+					country: dialog.get_value("country"),
+					city: dialog.get_value("city"),
+					category: dialog.get_value("category"),
+					brand: dialog.get_value("brand"),
+					active_only: 1,
+				},
+				callback(res) {
+					const rows = (res.message && res.message.houses) || [];
+					const wrap = dialog.fields_dict.results.$wrapper;
+					wrap.empty();
+					if (!rows.length) {
+						wrap.append($("<p>").text(__("No rental houses match these filters.")));
+						return;
+					}
+					const table = $("<table class='table table-bordered table-condensed'>");
+					const head = $("<tr>");
+					[__("Partner Rental House"), __("Country"), __("City"), __("Phone"), __("Categories")].forEach((label) => {
+						head.append($("<th>").text(label));
+					});
+					table.append($("<thead>").append(head));
+					const body = $("<tbody>");
+					rows.slice(0, 40).forEach((row) => {
+						const tr = $("<tr>").css("cursor", "pointer");
+						[row.partner_name, row.country, row.city, row.phone, row.categories].forEach((value) => {
+							tr.append($("<td>").text(value || ""));
+						});
+						tr.on("click", () => {
+							frm.set_value("partner_rental_house", row.name);
+							if (row.supplier) {
+								frm.set_value("supplier", row.supplier);
+							}
+							dialog.hide();
+						});
+						body.append(tr);
+					});
+					table.append(body);
+					wrap.append(table);
+				},
+			});
+		},
+	});
+	dialog.show();
+	dialog.get_primary_action().click();
+}
