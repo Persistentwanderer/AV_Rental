@@ -192,6 +192,16 @@ SET_CONTENTS: dict[str, tuple[dict, ...]] = {
     "GR-AVG-CSTAND6": (
         _line("GR-AVG-A2030D", qty=6, primary=1, notes="VMI: six Avenger C-stands"),
     ),
+    "LT-KINO-4BANK-SYS": (
+        _line("LT-KINO-CFX4804", primary=1, notes="Kino Flo manual: fixture"),
+        _line("LT-KINO-BAL427", notes="BAL-427-230U ballast"),
+        _line("LT-KINO-KF55-4", qty=4, notes="4ft KF55 lamps"),
+    ),
+    "LT-DDO-DLH4KIT": (
+        _line("LT-DDO-DLH4", primary=1, notes="DLH4 head"),
+        _line("LT-DDO-DT24", notes="DT24-1 supply"),
+        _line("LT-DDO-DL150NB", notes="150W lamp"),
+    ),
     "PW-AB-DIONICXT-KIT": (
         _line("PW-AB-XT150V", qty=4, primary=1, notes="Dionic XT 150 V-Mount"),
         _line("PW-AB-LP4VM", notes="LP4 quad charger"),
@@ -467,6 +477,10 @@ NOT_COMBINATIONS: dict[str, str] = {
     "DIT-AUT-EXP17": "Teleprompter package hired as one prompting system.",
     "LNS-ARRI-MP-SET": "Brownian Motion Master Prime hire set; individual focal-length order codes were not confirmed in this pass.",
     "LNS-ARRI-UP-SET": "Brownian Motion Ultra Prime hire set; individual focal-length order codes were not confirmed in this pass.",
+    "LT-KINO-DIVA401": "Diva-Lite 401 is one fixture with onboard ballast, gel frame, and louver.",
+    "LT-KINO-DIVA400": "Diva-Lite 400 is one fixture with onboard ballast.",
+    "LT-KINO-SEL30": "Select LED 30 is one LED fixture.",
+    "LT-KINO-CEL250": "Celeb 250 is one LED fixture.",
 }
 
 

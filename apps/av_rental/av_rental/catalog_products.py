@@ -13,6 +13,7 @@ from pathlib import Path
 from av_rental import catalog
 from av_rental.catalog_products_brands import BRAND_EXPANSION_COMPOSITES, BRAND_EXPANSION_PRODUCTS
 from av_rental.catalog_products_expand import EXPAND_COMPOSITE_ASSEMBLIES, EXPAND_GEAR_PRODUCTS
+from av_rental.catalog_products_legacy import LEGACY_GEAR_PRODUCTS
 from av_rental.catalog_products_rental import RENTAL_GEAR_PRODUCTS
 from av_rental.catalog_products_sets import SET_COMPONENT_PRODUCTS
 from av_rental.catalog_rental_refs import rental_reference_for
@@ -4919,6 +4920,7 @@ GEAR_PRODUCTS = (
     + EXPAND_GEAR_PRODUCTS
     + SET_COMPONENT_PRODUCTS
     + RENTAL_GEAR_PRODUCTS
+    + LEGACY_GEAR_PRODUCTS
 )
 COMPOSITE_ASSEMBLIES.update(EXTRA_COMPOSITE_ASSEMBLIES)
 COMPOSITE_ASSEMBLIES.update(BRAND_EXPANSION_COMPOSITES)

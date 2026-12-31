@@ -5,11 +5,11 @@ The hire catalogue lives in the ERPNext / Frappe app on the `erpnext` branch.
 | Layer | Where it lives | Role |
 | --- | --- | --- |
 | Taxonomy | `apps/av_rental/av_rental/catalog.py` | Departments, `Gear Item Type`, brand templates |
-| Hire SKUs | `catalog_products.py` plus `catalog_products_extra.py`, `catalog_products_brands.py`, `catalog_products_expand.py`, `catalog_products_rental.py` | `Gear Product Reference` seed rows |
+| Hire SKUs | `catalog_products.py` plus `catalog_products_extra.py`, `catalog_products_brands.py`, `catalog_products_expand.py`, `catalog_products_rental.py`, `catalog_products_legacy.py` | `Gear Product Reference` seed rows |
 | Rental-house references | `catalog_rental_refs.py` → `rental_reference_url` | Public listing URL when a rental house stocks the item or kit |
 | Hidden sub-assemblies | `COMPOSITE_ASSEMBLIES` | Frankenstein roles (head / PSU / cable). Stay collapsed on gear lists |
 | Combination contents | `catalog_set_contents.py` → `Gear Product Reference.set_contents` | Rentman-style default content: component SKU + qty |
-| Spare parts | `catalog_spare_parts.py` → `Gear Product Reference.spare_parts` | Replacement parts with MPN, source URL, or `part_number_unverified` |
+| Spare parts | `catalog_spare_parts.py` and `catalog_spare_parts_legacy.py` → `Gear Product Reference.spare_parts` | Replacement parts with MPN, source URL, or `part_number_unverified` |
 
 ## Combination / kit SKUs
 

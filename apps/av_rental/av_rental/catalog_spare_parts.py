@@ -276,8 +276,10 @@ EXPLICIT_SPARES: dict[str, tuple[dict, ...]] = {
 
 
 def spare_parts_for(product: dict, category: str | None = None) -> list[dict]:
+    from av_rental.catalog_spare_parts_legacy import LEGACY_SPARES
+
     code = (product.get("product_code") or "").strip().upper()
-    rows = EXPLICIT_SPARES.get(code)
+    rows = tuple(EXPLICIT_SPARES.get(code) or ()) + tuple(LEGACY_SPARES.get(code) or ())
     if not rows:
         return []
     return [dict(row) for row in rows]

@@ -2,8 +2,8 @@
 
 - **Departments:** 20
 - **Item Types:** 174
-- **Manufacturer Brands:** 130
-- **Catalog SKUs:** 683
+- **Manufacturer Brands:** 134
+- **Catalog SKUs:** 733
 - **Composite Sub-Assembly SKUs:** 322
 - **Atomised combination / kit SKUs:** 75
 - **Verified Manufacturer Photos:** 132
