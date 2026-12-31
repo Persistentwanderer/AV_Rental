@@ -13,6 +13,7 @@ from pathlib import Path
 from av_rental import catalog
 from av_rental.catalog_products_brands import BRAND_EXPANSION_COMPOSITES, BRAND_EXPANSION_PRODUCTS
 from av_rental.catalog_products_expand import EXPAND_COMPOSITE_ASSEMBLIES, EXPAND_GEAR_PRODUCTS
+from av_rental.catalog_products_sets import SET_COMPONENT_PRODUCTS
 from av_rental.catalog_products_extra import EXTRA_COMPOSITE_ASSEMBLIES, EXTRA_GEAR_PRODUCTS
 from av_rental.catalog_set_contents import SET_CONTENTS, set_contents_for
 from av_rental.catalog_spare_parts import spare_part_stats, spare_parts_for
@@ -4909,7 +4910,13 @@ COMPOSITE_ASSEMBLIES: dict[str, tuple[dict, ...]] = {
     ),
 }
 
-GEAR_PRODUCTS = GEAR_PRODUCTS + EXTRA_GEAR_PRODUCTS + BRAND_EXPANSION_PRODUCTS + EXPAND_GEAR_PRODUCTS
+GEAR_PRODUCTS = (
+    GEAR_PRODUCTS
+    + EXTRA_GEAR_PRODUCTS
+    + BRAND_EXPANSION_PRODUCTS
+    + EXPAND_GEAR_PRODUCTS
+    + SET_COMPONENT_PRODUCTS
+)
 COMPOSITE_ASSEMBLIES.update(EXTRA_COMPOSITE_ASSEMBLIES)
 COMPOSITE_ASSEMBLIES.update(BRAND_EXPANSION_COMPOSITES)
 COMPOSITE_ASSEMBLIES.update(EXPAND_COMPOSITE_ASSEMBLIES)
@@ -5178,8 +5185,6 @@ def validate_products(manifest_path: Path | None = None, public_dir: Path | None
         code = entry.get("product_code", "")
         category = types.get(entry.get("item_type"), {}).get("category") or ""
         spares = spare_parts_for(entry, category)
-        if not spares:
-            errors.append(f"{code}: missing spare parts")
         for spare in spares:
             spare_mpn = (spare.get("manufacturer_part_no") or "").strip()
             spare_unverified = int(spare.get("part_number_unverified") or 0)

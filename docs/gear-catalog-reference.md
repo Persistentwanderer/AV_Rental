@@ -3,12 +3,12 @@
 - **Departments:** 20
 - **Item Types:** 174
 - **Manufacturer Brands:** 130
-- **Catalog SKUs:** 569
+- **Catalog SKUs:** 656
 - **Composite Sub-Assembly SKUs:** 322
-- **Atomised combination / kit SKUs:** 20
+- **Atomised combination / kit SKUs:** 75
 - **Verified Manufacturer Photos:** 132
 
-Combination SKUs now carry Rentman-style `set_contents` rows (component catalogue item + qty). Every SKU also carries `spare_parts` with manufacturer part numbers where verified, otherwise `part_number_unverified`. See [catalogue-data-model.md](./catalogue-data-model.md).
+Combination SKUs carry Rentman-style `set_contents` rows (component catalogue item + qty). Spare-part rows are model-specific; verified numbers include a source URL. See [catalogue-data-model.md](./catalogue-data-model.md).
 
 > Only genuine manufacturer raster photos (`.jpg`, `.png`, `.webp`) are included. Missing photos are tracked in [missing-product-photos-todo.md](./missing-product-photos-todo.md).
 

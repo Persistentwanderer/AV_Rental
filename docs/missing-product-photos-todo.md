@@ -2,9 +2,9 @@
 
 Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) are stored in this repository. No AI-generated or placeholder SVG photos are used.
 
-- **Total Catalogue SKUs:** 569
+- **Total Catalogue SKUs:** 656
 - **Verified Manufacturer Photos:** 132
-- **Missing (TODO):** 437
+- **Missing (TODO):** 524
 
 ## How to add a missing manufacturer photo
 
@@ -176,11 +176,12 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **EVF-ZAC-GRATICAL** — Zacuto Gratical Eye Micro-OLED EVF (Zacuto, MPN `Z-GEYE`) — [Official Product Page](https://www.zacuto.com/products/gratical-eye) — Target: `apps/av_rental/av_rental/public/images/products/EVF-ZAC-GRATICAL.jpg`
 - [ ] **EVF-ZAC-KAMELEON** — Zacuto Kameleon Pro Micro-OLED EVF (Zacuto, MPN `Z-KAM-PRO`) — [Official Product Page](https://www.zacuto.com/products/kameleon-evf-pro) — Target: `apps/av_rental/av_rental/public/images/products/EVF-ZAC-KAMELEON.jpg`
 
-## Camera Support & Movement (24 missing)
+## Camera Support & Movement (25 missing)
 
 - [ ] **SUP-CAR-FOCUS18** — Cartoni Focus 18 Fluid Head & Carbon Tripod System (Cartoni, MPN `KF18-C`) — [Official Product Page](https://www.cartoni.com/products/systems/focus-18/) — Target: `apps/av_rental/av_rental/public/images/products/SUP-CAR-FOCUS18.jpg`
 - [ ] **SUP-CAR-MASTERMK2** — Cartoni Master MK2 Fluid Head (100/150mm) (Cartoni, MPN `H540`) — [Official Product Page](https://www.cartoni.com/products/fluid-heads/master-mk2/) — Target: `apps/av_rental/av_rental/public/images/products/SUP-CAR-MASTERMK2.jpg`
 - [ ] **SUP-CAR-MAXIMA30** — Cartoni Maxima 30 Cine Fluid Head (Cartoni, MPN `H540`) — [Official Product Page](https://www.cartoni.com/product/maxima-30/) — Target: `apps/av_rental/av_rental/public/images/products/SUP-CAR-MAXIMA30.jpg`
+- [ ] **SUP-DANA-DOLLY-BASE** — Dana Dolly Universal Speedrail Dolly (Dana Dolly, MPN ``) — [Official Product Page](https://www.danadolly.com/) — Target: `apps/av_rental/av_rental/public/images/products/SUP-DANA-DOLLY-BASE.jpg`
 - [ ] **SUP-DANA-ORIGKIT** — Dana Dolly Original Universal Rental Kit w/ Track Ends (Dana Dolly, MPN `DD-ORIG-RENT`) — [Official Product Page](https://danadolly.com/shop/dana-dolly-original-rental-kit/) — Target: `apps/av_rental/av_rental/public/images/products/SUP-DANA-ORIGKIT.jpg`
 - [ ] **SUP-DJI-INSPIRE3** — DJI Inspire 3 8K Cinema Drone Package (DJI, MPN `CP.BX.00000188.01`) — [Official Product Page](https://www.dji.com/inspire-3) — Target: `apps/av_rental/av_rental/public/images/products/SUP-DJI-INSPIRE3.jpg`
 - [ ] **SUP-EASY-STABILG3** — Easyrig STABIL G3 Stabilizing Arm Upgrade (Easyrig, MPN `ER-STABIL-G3`) — [Official Product Page](https://easyrig.se/products/stabil-g3/) — Target: `apps/av_rental/av_rental/public/images/products/SUP-EASY-STABILG3.jpg`
@@ -203,38 +204,78 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **SUP-STDC-VOLTGIMBAL** — Steadicam Volt 3-Axis Gimbal Upgrade Kit (Steadicam, MPN `VOLT-KIT`) — [Official Product Page](https://tiffen.com/products/steadicam-volt) — Target: `apps/av_rental/av_rental/public/images/products/SUP-STDC-VOLTGIMBAL.jpg`
 - [ ] **SUP-TILTA-FLOAT** — Tilta Float Handheld Gimbal Support System (Tilta, MPN `GSS-T01`) — [Official Product Page](https://tilta.com/shop/tilta-float-handheld-gimbal-support-system/) — Target: `apps/av_rental/av_rental/public/images/products/SUP-TILTA-FLOAT.jpg`
 
-## Camera Control & FIZ (12 missing)
+## Camera Control & FIZ (24 missing)
 
 - [ ] **FIZ-ARRI-CMINIRF** — ARRI cforce mini RF Lens Motor (ARRI, MPN `K2.0015772`) — [Official Product Page](https://www.arri.com/en/camera-systems/electronic-control-system/cforce-mini-rf) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-ARRI-CMINIRF.jpg`
 - [ ] **FIZ-ARRI-CPLUS** — ARRI cforce plus High-Torque Lens Motor (ARRI, MPN `K2.0006354`) — [Official Product Page](https://www.arri.com/en/camera-systems/electronic-control-system/cforce-plus) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-ARRI-CPLUS.jpg`
 - [ ] **FIZ-ARRI-HI5** — ARRI Hi-5 3-Channel Wireless FIZ Kit (ARRI, MPN `KK.0040998`) — [Official Product Page](https://www.arri.com/en/camera-systems/electronic-control-system/hi-5) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-ARRI-HI5.jpg`
+- [ ] **FIZ-ARRI-HI5-HU** — ARRI Hi-5 Hand Unit Basic Set (ARRI, MPN `KK.0041791`) — [Official Product Page](https://www.arri.com/en/camera-systems/electronic-control-system/hi-5) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-ARRI-HI5-HU.jpg`
+- [ ] **FIZ-ARRI-RIA1** — ARRI Radio Interface Adapter RIA-1 (ARRI, MPN `K2.0036186`) — [Official Product Page](https://www.arri.com/en/camera-systems/electronic-control-system/hi-5) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-ARRI-RIA1.jpg`
 - [ ] **FIZ-ARRI-WCU4** — ARRI WCU-4 3-Axis Wireless Hand Unit (ARRI, MPN `K2.0005921`) — [Official Product Page](https://www.arri.com/en/camera-systems/electronic-control-system/wcu-4) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-ARRI-WCU4.jpg`
 - [ ] **FIZ-CHR-MAGNUM** — Chrosziel MagNum 2-Channel Wireless Lens Control (Chrosziel, MPN `MN-200`) — [Official Product Page](https://www.chrosziel.com/en/products/wireless-lens-control/) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-CHR-MAGNUM.jpg`
 - [ ] **FIZ-CMO-CFORCEMINIRF** — cmotion cforce mini RF Wireless Lens Motor (cmotion, MPN `K2.0019180`) — [Official Product Page](https://www.cmotion.eu/products/cforce-mini-rf) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-CMO-CFORCEMINIRF.jpg`
 - [ ] **FIZ-CMO-CPRO1** — cmotion cPRO Single-Axis Focus Hand Unit (cmotion, MPN `K2.0019200`) — [Official Product Page](https://www.cmotion.eu/products/cpro) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-CMO-CPRO1.jpg`
 - [ ] **FIZ-CMO-CPROPLUS** — cmotion cPRO Plus Hand Unit & Motor Kit (cmotion, MPN `CMO-CPRO-PLUS`) — [Official Product Page](https://www.cmotion.eu/en/products/cpro) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-CMO-CPROPLUS.jpg`
+- [ ] **FIZ-CMO-CPROPLUS-HU** — cmotion cPRO Plus Hand Unit (cmotion, MPN ``) — [Official Product Page](https://www.cmotion.eu/) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-CMO-CPROPLUS-HU.jpg`
+- [ ] **FIZ-CMO-MOTOR** — cmotion cPRO Lens Motor (cmotion, MPN ``) — [Official Product Page](https://www.cmotion.eu/) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-CMO-MOTOR.jpg`
+- [ ] **FIZ-PRESTON-HU4-HU** — Preston FI+Z HU4 Hand Unit (Preston, MPN ``) — [Official Product Page](https://www.prestoncinema.com/) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-PRESTON-HU4-HU.jpg`
+- [ ] **FIZ-PRS-DM2X** — Preston DM2X Lens Motor (Preston, MPN ``) — [Official Product Page](https://www.prestoncinema.com/) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-PRS-DM2X.jpg`
 - [ ] **FIZ-PRS-LR2** — Preston Light Ranger 2 Wireless Autofocus System (Preston, MPN `4160`) — [Official Product Page](https://www.prestoncinema.com/products_lr2.html) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-PRS-LR2.jpg`
+- [ ] **FIZ-PRS-MDR4** — Preston MDR-4 Motor Driver (Preston, MPN ``) — [Official Product Page](https://www.prestoncinema.com/) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-PRS-MDR4.jpg`
 - [ ] **FIZ-PRS-MDR4KIT** — Preston MDR-4 + 2x DM2X Motor Kit (Preston, MPN `PRS-4410-KIT`) — [Official Product Page](https://www.prestoncinema.com/products) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-PRS-MDR4KIT.jpg`
 - [ ] **FIZ-TER-RTCTRL3** — Teradek RT CTRL.3 3-Axis Wireless FIZ Kit (Teradek, MPN `11-0812`) — [Official Product Page](https://teradek.com/pages/teradek-rt) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-TER-RTCTRL3.jpg`
+- [ ] **FIZ-TER-RTCTRL3-HU** — Teradek RT CTRL.3 Hand Unit (Teradek, MPN ``) — [Official Product Page](https://teradek.com/) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-TER-RTCTRL3-HU.jpg`
+- [ ] **FIZ-TILTA-NANO2-HU** — Tilta Nucleus Nano II Hand Wheel (Tilta, MPN ``) — [Official Product Page](https://tilta.com/) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-TILTA-NANO2-HU.jpg`
+- [ ] **FIZ-TILTA-NANO2-MOT** — Tilta Nucleus Nano II Motor (Tilta, MPN ``) — [Official Product Page](https://tilta.com/) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-TILTA-NANO2-MOT.jpg`
 - [ ] **FIZ-TILTA-NUCLEUSM** — Tilta Nucleus-M Wireless FIZ Kit (Tilta, MPN `WLC-T03`) — [Official Product Page](https://tilta.com/shop/nucleus-m-wireless-follow-focus/) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-TILTA-NUCLEUSM.jpg`
+- [ ] **FIZ-TILTA-NUCLEUSM-HU** — Tilta Nucleus-M Hand Unit (Tilta, MPN ``) — [Official Product Page](https://tilta.com/) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-TILTA-NUCLEUSM-HU.jpg`
+- [ ] **FIZ-TILTA-NUCLEUSM-MOT** — Tilta Nucleus-M Lens Motor (Tilta, MPN ``) — [Official Product Page](https://tilta.com/) — Target: `apps/av_rental/av_rental/public/images/products/FIZ-TILTA-NUCLEUSM-MOT.jpg`
 
-## Matte Boxes & Filtration (13 missing)
+## Matte Boxes & Filtration (41 missing)
 
+- [ ] **FLT-ARRI-LMB-FRAME** — ARRI LMB Filter Frame 4x5.65/4x4 (ARRI, MPN `K2.0021499`) — [Official Product Page](https://www.arri.com/en/cine-systems/mechanical-accessories/matte-box/lmb-4x5/lmb-4x5-accessory-and-upgrade-options) — Target: `apps/av_rental/av_rental/public/images/products/FLT-ARRI-LMB-FRAME.jpg`
 - [ ] **FLT-ARRI-LMB4X5** — ARRI LMB 4x5 Pro Matte Box Set (ARRI, MPN `KK.0014830`) — [Official Product Page](https://www.arri.com/en/camera-systems/pro-camera-accessories/matte-boxes/lmb-4x5) — Target: `apps/av_rental/av_rental/public/images/products/FLT-ARRI-LMB4X5.jpg`
+- [ ] **FLT-ARRI-LMB4X5-BASIC** — ARRI LMB 4x5 Basic Module (ARRI, MPN `K2.0013589`) — [Official Product Page](https://shop.arri.com/LMB-4x5-Pro-Set/KK.0015177) — Target: `apps/av_rental/av_rental/public/images/products/FLT-ARRI-LMB4X5-BASIC.jpg`
 - [ ] **FLT-ARRI-LMB6X6** — ARRI LMB 6x6 Large-Format Matte Box Set (ARRI, MPN `KK.0019250`) — [Official Product Page](https://www.arri.com/en/camera-systems/pro-camera-accessories/matte-boxes/lmb-6x6) — Target: `apps/av_rental/av_rental/public/images/products/FLT-ARRI-LMB6X6.jpg`
 - [ ] **FLT-BT-MISFITATOM** — Bright Tangerine Misfit Atom 2-Stage (Bright Tangerine, MPN `B1210.0001`) — [Official Product Page](https://www.brighttangerine.com/product/misfit-atom/) — Target: `apps/av_rental/av_rental/public/images/products/FLT-BT-MISFITATOM.jpg`
 - [ ] **FLT-BT-MISFITKICK** — Bright Tangerine Misfit Kick 3-Stage (Bright Tangerine, MPN `B1235.0001`) — [Official Product Page](https://www.brighttangerine.com/product/misfit-kick/) — Target: `apps/av_rental/av_rental/public/images/products/FLT-BT-MISFITKICK.jpg`
 - [ ] **FLT-CHR-MB450R2** — Chrosziel MB 450R2 Super Wide 2-Stage Matte Box (Chrosziel, MPN `450-R2`) — [Official Product Page](https://www.chrosziel.com/en/products/matte-boxes/) — Target: `apps/av_rental/av_rental/public/images/products/FLT-CHR-MB450R2.jpg`
+- [ ] **FLT-SCH-HBM-1** — Schneider 4x5.65 Hollywood Black Magic 1 (Schneider, MPN `68-091356`) — [Official Product Page](https://www.bhphotovideo.com/c/product/902592-REG/Schneider_68_091356_4_x_5_65_Hollywood.html) — Target: `apps/av_rental/av_rental/public/images/products/FLT-SCH-HBM-1.jpg`
+- [ ] **FLT-SCH-HBM-12** — Schneider 4x5.65 Hollywood Black Magic 1/2 (Schneider, MPN `68-091256`) — [Official Product Page](https://www.ducloslenses.com/products/hollywood-black-magic) — Target: `apps/av_rental/av_rental/public/images/products/FLT-SCH-HBM-12.jpg`
+- [ ] **FLT-SCH-HBM-14** — Schneider 4x5.65 Hollywood Black Magic 1/4 (Schneider, MPN `68-091156`) — [Official Product Page](https://www.bhphotovideo.com/c/product/902591-REG/Schneider_68_091156_4_x_5_65_Hollywood.html) — Target: `apps/av_rental/av_rental/public/images/products/FLT-SCH-HBM-14.jpg`
+- [ ] **FLT-SCH-HBM-18** — Schneider 4x5.65 Hollywood Black Magic 1/8 (Schneider, MPN `68-091056`) — [Official Product Page](https://www.filmtools.com/schneider-optics-4x5-65-hollywood-black-magic-1-8-68-091056.html) — Target: `apps/av_rental/av_rental/public/images/products/FLT-SCH-HBM-18.jpg`
 - [ ] **FLT-SCH-HBM-SET4** — Schneider 4x5.65 Hollywood Black Magic Set (Schneider, MPN `SCH-HBM-4565-4`) — [Official Product Page](https://schneideroptics.com/hollywood-black-magic) — Target: `apps/av_rental/av_rental/public/images/products/FLT-SCH-HBM-SET4.jpg`
+- [ ] **FLT-SCH-RHO-03** — Schneider 4x5.65 RHOdium FSND 0.3 (Schneider, MPN `1104459`) — [Official Product Page](https://schneiderkreuznach.com/application/files/3716/8024/5279/Fact_Sheet_RHOdium_FSND_Schneider-Kreuznach.pdf) — Target: `apps/av_rental/av_rental/public/images/products/FLT-SCH-RHO-03.jpg`
+- [ ] **FLT-SCH-RHO-06** — Schneider 4x5.65 RHOdium FSND 0.6 (Schneider, MPN `1104460`) — [Official Product Page](https://schneiderkreuznach.com/application/files/3716/8024/5279/Fact_Sheet_RHOdium_FSND_Schneider-Kreuznach.pdf) — Target: `apps/av_rental/av_rental/public/images/products/FLT-SCH-RHO-06.jpg`
+- [ ] **FLT-SCH-RHO-09** — Schneider 4x5.65 RHOdium FSND 0.9 (Schneider, MPN `1104461`) — [Official Product Page](https://schneiderkreuznach.com/application/files/3716/8024/5279/Fact_Sheet_RHOdium_FSND_Schneider-Kreuznach.pdf) — Target: `apps/av_rental/av_rental/public/images/products/FLT-SCH-RHO-09.jpg`
+- [ ] **FLT-SCH-RHO-12** — Schneider 4x5.65 RHOdium FSND 1.2 (Schneider, MPN `1104462`) — [Official Product Page](https://schneiderkreuznach.com/application/files/3716/8024/5279/Fact_Sheet_RHOdium_FSND_Schneider-Kreuznach.pdf) — Target: `apps/av_rental/av_rental/public/images/products/FLT-SCH-RHO-12.jpg`
+- [ ] **FLT-SCH-RHO-15** — Schneider 4x5.65 RHOdium FSND 1.5 (Schneider, MPN `1104463`) — [Official Product Page](https://schneiderkreuznach.com/application/files/3716/8024/5279/Fact_Sheet_RHOdium_FSND_Schneider-Kreuznach.pdf) — Target: `apps/av_rental/av_rental/public/images/products/FLT-SCH-RHO-15.jpg`
 - [ ] **FLT-SCH-RHODIUMND** — Schneider RHOdium Full Spectrum IRND 4x5.65 Set (5) (Schneider, MPN `68-900565-SET`) — [Official Product Page](https://schneiderkreuznach.com/en/cine-optics/filters/rhodium-fsnd) — Target: `apps/av_rental/av_rental/public/images/products/FLT-SCH-RHODIUMND.jpg`
 - [ ] **FLT-SCH-STREAK** — Schneider True-Streak Blue & Clear 4x5.65 (Schneider, MPN `SCH-STRK-KIT`) — [Official Product Page](https://schneideroptics.com/true-streak) — Target: `apps/av_rental/av_rental/public/images/products/FLT-SCH-STREAK.jpg`
+- [ ] **FLT-SCH-STREAK-BLU** — Schneider 4x5.65 True-Streak Blue (Schneider, MPN ``) — [Official Product Page](https://schneiderkreuznach.com/en/cine-optics/filters/cine-filters/streak) — Target: `apps/av_rental/av_rental/public/images/products/FLT-SCH-STREAK-BLU.jpg`
+- [ ] **FLT-SCH-STREAK-CLR** — Schneider 4x5.65 True-Streak Clear (Schneider, MPN ``) — [Official Product Page](https://schneiderkreuznach.com/en/cine-optics/filters/cine-filters/streak) — Target: `apps/av_rental/av_rental/public/images/products/FLT-SCH-STREAK-CLR.jpg`
 - [ ] **FLT-TIF-BMIST-SET4** — Tiffen 4x5.65 Black Pro-Mist Set (1/8-1) (Tiffen, MPN `4565BPMSET4`) — [Official Product Page](https://tiffen.com/products/black-pro-mist-filter) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-BMIST-SET4.jpg`
+- [ ] **FLT-TIF-BPM-1** — Tiffen 4x5.65 Black Pro-Mist 1 (Tiffen, MPN `45650BPM1`) — [Official Product Page](https://www.bhphotovideo.com/c/product/85880-REG/Tiffen_45650BPM1_4x5_65_Black_Pro_Mist_F_X.html) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-BPM-1.jpg`
+- [ ] **FLT-TIF-BPM-12** — Tiffen 4x5.65 Black Pro-Mist 1/2 (Tiffen, MPN `45650BPM12`) — [Official Product Page](https://www.bhphotovideo.com/c/product/85879-REG/Tiffen_45650BPM12_4x5_65_Black_Pro_Mist_F_X.html) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-BPM-12.jpg`
+- [ ] **FLT-TIF-BPM-14** — Tiffen 4x5.65 Black Pro-Mist 1/4 (Tiffen, MPN `45650BPM14`) — [Official Product Page](https://www.bhphotovideo.com/c/product/85878-REG/Tiffen_45650BPM14_4x5_65_Black_Pro_Mist_F_X.html) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-BPM-14.jpg`
+- [ ] **FLT-TIF-BPM-18** — Tiffen 4x5.65 Black Pro-Mist 1/8 (Tiffen, MPN `45650BPM18`) — [Official Product Page](https://www.bhphotovideo.com/c/product/85877-REG/Tiffen_45650BPM18_4x5_65_Black_Pro_Mist_F_X.html) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-BPM-18.jpg`
+- [ ] **FLT-TIF-CLR** — Tiffen 4x5.65 Clear Standard Coated (Tiffen, MPN `45650CLR`) — [Official Product Page](https://www.bhphotovideo.com/c/product/86067-REG/Tiffen_45650CLR_4_x_5_65_Clear.html) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-CLR.jpg`
+- [ ] **FLT-TIF-GG-1** — Tiffen 4x5.65 Glimmerglass 1 (Tiffen, MPN `4565GG1`) — [Official Product Page](https://tiffen.com/products/4-x-5-65-glimmerglass-filter) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-GG-1.jpg`
+- [ ] **FLT-TIF-GG-12** — Tiffen 4x5.65 Glimmerglass 1/2 (Tiffen, MPN `4565GG12`) — [Official Product Page](https://tiffen.com/products/4-x-5-65-glimmerglass-filter) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-GG-12.jpg`
+- [ ] **FLT-TIF-GG-14** — Tiffen 4x5.65 Glimmerglass 1/4 (Tiffen, MPN `4565GG14`) — [Official Product Page](https://tiffen.com/products/4-x-5-65-glimmerglass-filter) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-GG-14.jpg`
+- [ ] **FLT-TIF-GG-18** — Tiffen 4x5.65 Glimmerglass 1/8 (Tiffen, MPN `4565GG18`) — [Official Product Page](https://www.bhphotovideo.com/c/product/1176215-REG/tiffen_4565gg18_4_x_5_65_glimmerglass.html) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-GG-18.jpg`
 - [ ] **FLT-TIF-GLIMMER4** — Tiffen 4x5.65 Glimmerglass Set (1/8 - 1) (Tiffen, MPN `4565GGSET4`) — [Official Product Page](https://tiffen.com/products/glimmerglass-filter) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-GLIMMER4.jpg`
+- [ ] **FLT-TIF-IRND-03** — Tiffen 4x5.65 IRND 0.3 (Tiffen, MPN `W45650IRND3`) — [Official Product Page](https://tiffen.com/products/4-x-5-65-irnd-filter) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-IRND-03.jpg`
+- [ ] **FLT-TIF-IRND-06** — Tiffen 4x5.65 IRND 0.6 (Tiffen, MPN `W45650IRND6`) — [Official Product Page](https://tiffen.com/products/4-x-5-65-irnd-filter) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-IRND-06.jpg`
+- [ ] **FLT-TIF-IRND-09** — Tiffen 4x5.65 IRND 0.9 (Tiffen, MPN `W45650IRND9`) — [Official Product Page](https://tiffen.com/products/4-x-5-65-irnd-filter) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-IRND-09.jpg`
+- [ ] **FLT-TIF-IRND-12** — Tiffen 4x5.65 IRND 1.2 (Tiffen, MPN `W45650IRND12`) — [Official Product Page](https://tiffen.com/products/4-x-5-65-irnd-filter) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-IRND-12.jpg`
+- [ ] **FLT-TIF-IRND-15** — Tiffen 4x5.65 IRND 1.5 (Tiffen, MPN `W45650IRND15`) — [Official Product Page](https://tiffen.com/products/4-x-5-65-irnd-filter) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-IRND-15.jpg`
+- [ ] **FLT-TIF-IRND-18** — Tiffen 4x5.65 IRND 1.8 (Tiffen, MPN `W45650IRND18`) — [Official Product Page](https://tiffen.com/products/4-x-5-65-irnd-filter) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-IRND-18.jpg`
 - [ ] **FLT-TIF-IRND-SET6** — Tiffen 4x5.65 Full Spectrum IRND Set (0.3-1.8) (Tiffen, MPN `4565FSNDSET6`) — [Official Product Page](https://tiffen.com/collections/neutral-density) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-IRND-SET6.jpg`
 - [ ] **FLT-TIF-OPTFLAT2** — Tiffen 4x5.65 Optical Clear Flat (2-Pack) (Tiffen, MPN `4565CLR-2`) — [Official Product Page](https://tiffen.com/products/clear-filter) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-OPTFLAT2.jpg`
 - [ ] **FLT-TIF-ROTAPOLA** — Tiffen 4x5.65 Linear Rota-Pola Filter (Tiffen, MPN `4565RP`) — [Official Product Page](https://tiffen.com/products/rota-pola) — Target: `apps/av_rental/av_rental/public/images/products/FLT-TIF-ROTAPOLA.jpg`
 
-## Camera Media & Power (18 missing)
+## Camera Media & Power (26 missing)
 
 - [ ] **MED-ANG-CFX1TB** — Angelbird AV PRO CFexpress B SE 1TB Card (Angelbird, MPN `AVP1T0CFXBSE`) — [Official Product Page](https://www.angelbird.com/prod/av-pro-cfexpress-b-se-2814/) — Target: `apps/av_rental/av_rental/public/images/products/MED-ANG-CFX1TB.jpg`
 - [ ] **MED-ANG-CFX4TB** — Angelbird AV PRO CFexpress SE 4TB Card (Angelbird, MPN `AVP4T0CFXBSE`) — [Official Product Page](https://www.angelbird.com/prod/av-pro-cfexpress-b-se-3240/) — Target: `apps/av_rental/av_rental/public/images/products/MED-ANG-CFX4TB.jpg`
@@ -247,15 +288,23 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **MED-SDP-PROG40-4TB** — SanDisk Professional PRO-G40 SSD 4TB (TB3/USB) (SanDisk Professional, MPN `SDPS31H-004T-GBCND`) — [Official Product Page](https://www.westerndigital.com/products/portable-drives/sandisk-professional-pro-g40-ssd) — Target: `apps/av_rental/av_rental/public/images/products/MED-SDP-PROG40-4TB.jpg`
 - [ ] **MED-SONY-AXS1TB** — Sony AXS-A1TS66 1TB High-Speed Memory Card (Sony, MPN `AXS-A1TS66`) — [Official Product Page](https://pro.sony/en_GB/products/axs-memory/axs-a1ts66) — Target: `apps/av_rental/av_rental/public/images/products/MED-SONY-AXS1TB.jpg`
 - [ ] **PW-AB-B26V-KIT** — Anton/Bauer Dionic 26V 240Wh B-Mount 4-Battery Kit (Anton/Bauer, MPN `8675-0155-K4`) — [Official Product Page](https://www.antonbauer.com/en/product/dionic-26v-b-mount-240wh/) — Target: `apps/av_rental/av_rental/public/images/products/PW-AB-B26V-KIT.jpg`
+- [ ] **PW-AB-B26V240** — Anton/Bauer Dionic 26V 240Wh B-Mount Battery (Anton/Bauer, MPN `8675-0178`) — [Official Product Page](https://www.antonbauer.com/en/product/dionic-26v-240wh-b-mount-battery/) — Target: `apps/av_rental/av_rental/public/images/products/PW-AB-B26V240.jpg`
 - [ ] **PW-AB-DIONICXT-KIT** — Anton/Bauer Dionic XT 150Wh V-Mount 4-Kit (Anton/Bauer, MPN `8675-0136-KIT4`) — [Official Product Page](https://www.antonbauer.com/en/product/dionic-xt-150-vm/) — Target: `apps/av_rental/av_rental/public/images/products/PW-AB-DIONICXT-KIT.jpg`
 - [ ] **PW-AB-LP4VM** — Anton/Bauer LP4 V-Mount Quad Charger (Anton/Bauer, MPN `8475-0128`) — [Official Product Page](https://www.antonbauer.com/en/product-category/cine/cine-batteries/) — Target: `apps/av_rental/av_rental/public/images/products/PW-AB-LP4VM.jpg`
+- [ ] **PW-AB-TITON240** — Anton/Bauer Titon 240 Gold Mount Battery (Anton/Bauer, MPN `8675-0159`) — [Official Product Page](https://www.antonbauer.com/en/product-category/cine/cine-batteries/) — Target: `apps/av_rental/av_rental/public/images/products/PW-AB-TITON240.jpg`
 - [ ] **PW-AB-TITON240-KIT** — Anton/Bauer Titon 240Wh Gold-Mount 4-Kit (Anton/Bauer, MPN `8675-0132-KIT4`) — [Official Product Page](https://www.antonbauer.com/en/product/titon-240-gm/) — Target: `apps/av_rental/av_rental/public/images/products/PW-AB-TITON240-KIT.jpg`
 - [ ] **PW-AB-XT150V** — Anton/Bauer Dionic XT 150 V-Mount Battery (Anton/Bauer, MPN `8675-0128`) — [Official Product Page](https://www.antonbauer.com/en/product-category/cine/cine-batteries/) — Target: `apps/av_rental/av_rental/public/images/products/PW-AB-XT150V.jpg`
+- [ ] **PW-BEB-B290CINE** — Bebob B290cine B-Mount Battery (Bebob, MPN `B290CINE`) — [Official Product Page](https://bebob.de/en/b290cine.html) — Target: `apps/av_rental/av_rental/public/images/products/PW-BEB-B290CINE.jpg`
+- [ ] **PW-BEB-BS4** — Bebob BS4 4-Channel B-Mount Charger (Bebob, MPN `BS4`) — [Official Product Page](https://bebob.de/en/bs4.html) — Target: `apps/av_rental/av_rental/public/images/products/PW-BEB-BS4.jpg`
+- [ ] **PW-BEB-V290RM** — Bebob V290RM-CINE V-Mount Battery (Bebob, MPN `V290RM-CINE`) — [Official Product Page](https://bebob.de/en/v290rm-cine.html) — Target: `apps/av_rental/av_rental/public/images/products/PW-BEB-V290RM.jpg`
+- [ ] **PW-BEB-VS4** — Bebob VS4 4-Channel V-Mount Charger (Bebob, MPN `VS4`) — [Official Product Page](https://bebob.de/en/vs4.html) — Target: `apps/av_rental/av_rental/public/images/products/PW-BEB-VS4.jpg`
 - [ ] **PW-COR-FLEETQ4A** — Core SWX Fleet Q4A Quad V-Mount Charger (Core SWX, MPN `FLT-Q4A-V`) — [Official Product Page](https://coreswx.com/product/fleet-q4a/) — Target: `apps/av_rental/av_rental/public/images/products/PW-COR-FLEETQ4A.jpg`
 - [ ] **PW-COR-HELIXMAX** — Core SWX Helix Max 150Wh Dual-Voltage 4-Kit (Core SWX, MPN `HLX-MAX150V-KIT4`) — [Official Product Page](https://coreswx.com/product/helix-max-150/) — Target: `apps/av_rental/av_rental/public/images/products/PW-COR-HELIXMAX.jpg`
+- [ ] **PW-COR-HLX150MXS** — Core SWX Helix Max 150 V-Mount Battery (Core SWX, MPN `HLX-150MXS`) — [Official Product Page](https://coreswx.com/product/helix-max-150/) — Target: `apps/av_rental/av_rental/public/images/products/PW-COR-HLX150MXS.jpg`
+- [ ] **PW-COR-NEO9S** — Core SWX Hypercore NEO 9 Mini V-Mount (Core SWX, MPN `NEO-9S`) — [Official Product Page](https://coreswx.com/) — Target: `apps/av_rental/av_rental/public/images/products/PW-COR-NEO9S.jpg`
 - [ ] **PW-COR-NEOMINI4** — Core SWX Hypercore NEO 9 Mini V-Mount 4-Pack (Core SWX, MPN `NEO-9MV-4K`) — [Official Product Page](https://coreswx.com/product/hypercore-neo-9-mini/) — Target: `apps/av_rental/av_rental/public/images/products/PW-COR-NEOMINI4.jpg`
 
-## DIT, Timecode & Comms (8 missing)
+## DIT, Timecode & Comms (13 missing)
 
 - [ ] **DIT-AMB-ACNLS** — Ambient ACN-LS Lockit Wireless Timecode Slate (Ambient, MPN `ACN-LS`) — [Official Product Page](https://ambient.de/en/product/lockit-slate) — Target: `apps/av_rental/av_rental/public/images/products/DIT-AMB-ACNLS.jpg`
 - [ ] **DIT-AMB-NANOLOCKIT** — Ambient NanoLockit Timecode Sync Box (Ambient, MPN `ACN-NL`) — [Official Product Page](https://ambient.de/en/product/nanolockit) — Target: `apps/av_rental/av_rental/public/images/products/DIT-AMB-NANOLOCKIT.jpg`
@@ -263,8 +312,13 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **DIT-AUT-PIONEER19** — Autocue Pioneer 19in Broadcast Teleprompter (Autocue, MPN `QTV-P19`) — [Official Product Page](https://www.autocue.com/products/pioneer-series/) — Target: `apps/av_rental/av_rental/public/images/products/DIT-AUT-PIONEER19.jpg`
 - [ ] **DIT-AUT-STARTER10** — Autocue Starter Series 10in Tablet Teleprompter (Autocue, MPN `QTV-ST10`) — [Official Product Page](https://www.autocue.com/products/starter-series/) — Target: `apps/av_rental/av_rental/public/images/products/DIT-AUT-STARTER10.jpg`
 - [ ] **DIT-CLR-FREESPEAK2** — Clear-Com FreeSpeak II 5-Beltpack Wireless Kit (Clear-Com, MPN `FSII-BASE-II`) — [Official Product Page](https://www.clearcom.com/product/freespeak-ii/) — Target: `apps/av_rental/av_rental/public/images/products/DIT-CLR-FREESPEAK2.jpg`
+- [ ] **DIT-CLR-FSBP** — Clear-Com FreeSpeak II Beltpack (Clear-Com, MPN ``) — [Official Product Page](https://www.clearcom.com/) — Target: `apps/av_rental/av_rental/public/images/products/DIT-CLR-FSBP.jpg`
+- [ ] **DIT-DTY-TC1** — Deity TC-1 Wireless Timecode Generator (Deity, MPN `DTT0272D80`) — [Official Product Page](https://deitymic.com/products/tc-1-timecode-box/) — Target: `apps/av_rental/av_rental/public/images/products/DIT-DTY-TC1.jpg`
+- [ ] **DIT-HOL-SOLIDCOM-HS** — Hollyland Solidcom C1 Pro Headset (Hollyland, MPN ``) — [Official Product Page](https://www.hollyland.com/) — Target: `apps/av_rental/av_rental/public/images/products/DIT-HOL-SOLIDCOM-HS.jpg`
 - [ ] **DIT-RDL-ARTIST1024** — Riedel Artist-1024 Digital Intercom Matrix Node (Riedel, MPN `ART-1024`) — [Official Product Page](https://www.riedel.net/en/products-solutions/intercom/artist/artist-1024) — Target: `apps/av_rental/av_rental/public/images/products/DIT-RDL-ARTIST1024.jpg`
+- [ ] **DIT-RDL-BOLERO-BP** — Riedel Bolero Wireless Beltpack (Riedel, MPN ``) — [Official Product Page](https://www.riedel.net/) — Target: `apps/av_rental/av_rental/public/images/products/DIT-RDL-BOLERO-BP.jpg`
 - [ ] **DIT-RDL-RSP1216HL** — Riedel SmartPanel RSP-1216HL 16-Key Intercom Panel (Riedel, MPN `RSP-1216HL`) — [Official Product Page](https://www.riedel.net/en/products-solutions/intercom/smartpanel/1200-series) — Target: `apps/av_rental/av_rental/public/images/products/DIT-RDL-RSP1216HL.jpg`
+- [ ] **DIT-TENT-SYNCE1** — Tentacle Sync E mkII Single Set (Tentacle Sync, MPN `TE1-MK2`) — [Official Product Page](https://tentaclesync.com/) — Target: `apps/av_rental/av_rental/public/images/products/DIT-TENT-SYNCE1.jpg`
 
 ## Drones & Aerial Systems (10 missing)
 
@@ -279,7 +333,7 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **DRN-IFL-PROTEK35** — iFlight ProTek35 3.5in CineWhoop FPV Drone (O3) (iFlight, MPN `IFL-PT35-O3`) — [Official Product Page](https://shop.iflight.com/protek35-hd-o3-cinewhoop-pro1982) — Target: `apps/av_rental/av_rental/public/images/products/DRN-IFL-PROTEK35.jpg`
 - [ ] **DRN-IFL-TAURUSX8** — iFlight Taurus X8 Pro Cinelifter Drone (iFlight, MPN `IFL-TAURUS-X8PRO`) — [Official Product Page](https://shop.iflight.com/taurus-x8-pro-bnf-pro1919) — Target: `apps/av_rental/av_rental/public/images/products/DRN-IFL-TAURUSX8.jpg`
 
-## Video & Monitoring (18 missing)
+## Video & Monitoring (24 missing)
 
 - [ ] **VD-ATM-NINJAULTRA** — Atomos Ninja Ultra 5.2in HDR Monitor-Recorder (Atomos, MPN `ATOMNJA004`) — [Official Product Page](https://www.atomos.com/explore/ninja-ultra/) — Target: `apps/av_rental/av_rental/public/images/products/VD-ATM-NINJAULTRA.jpg`
 - [ ] **VD-ATM-SHOGUNULTRA** — Atomos Shogun Ultra 7" HDR Monitor-Recorder (Atomos, MPN `ATOMSHG002`) — [Official Product Page](https://www.atomos.com/explore/shogun-ultra/) — Target: `apps/av_rental/av_rental/public/images/products/VD-ATM-SHOGUNULTRA.jpg`
@@ -288,6 +342,8 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **VD-BAR-UDM4K22** — Barco UDM-4K22 21,000-Lumen Laser Projector (Barco, MPN `R9009460`) — [Official Product Page](https://www.barco.com/en/product/udm-4k22) — Target: `apps/av_rental/av_rental/public/images/products/VD-BAR-UDM4K22.jpg`
 - [ ] **VD-FSI-DM241** — Flanders Scientific DM241 24" Reference Monitor (Flanders Scientific, MPN `DM241`) — [Official Product Page](https://www.flandersscientific.com/DM241/) — Target: `apps/av_rental/av_rental/public/images/products/VD-FSI-DM241.jpg`
 - [ ] **VD-HOL-MARS4K** — Hollyland Mars 4K Wireless Video TX/RX Kit (Hollyland, MPN `HL-MARS4K`) — [Official Product Page](https://www.hollyland.com/product/mars-4k) — Target: `apps/av_rental/av_rental/public/images/products/VD-HOL-MARS4K.jpg`
+- [ ] **VD-HOL-MARS4K-RX** — Hollyland Mars 4K Receiver (Hollyland, MPN ``) — [Official Product Page](https://www.hollyland.com/) — Target: `apps/av_rental/av_rental/public/images/products/VD-HOL-MARS4K-RX.jpg`
+- [ ] **VD-HOL-MARS4K-TX** — Hollyland Mars 4K Transmitter (Hollyland, MPN ``) — [Official Product Page](https://www.hollyland.com/) — Target: `apps/av_rental/av_rental/public/images/products/VD-HOL-MARS4K-TX.jpg`
 - [ ] **VD-PAN-PTRQ25K** — Panasonic PT-RQ25K 20,000-lm 4K Laser Projector (Panasonic, MPN `PT-RQ25KU`) — [Official Product Page](https://pro-av.panasonic.net/en/products/pt-rq25k/) — Target: `apps/av_rental/av_rental/public/images/products/VD-PAN-PTRQ25K.jpg`
 - [ ] **VD-PK-BM7II** — Portkeys BM7 II DS 7" 2200-nit Monitor (Portkeys, MPN `BM7-II-DS`) — [Official Product Page](https://www.portkeys.com/bm7-ii-ds/) — Target: `apps/av_rental/av_rental/public/images/products/VD-PK-BM7II.jpg`
 - [ ] **VD-PK-LH7P** — Portkeys LH7P 7in 1000-Nit Camera Control Monitor (Portkeys, MPN `PK-LH7P`) — [Official Product Page](https://www.portkeys.com/lh7p/) — Target: `apps/av_rental/av_rental/public/images/products/VD-PK-LH7P.jpg`
@@ -298,9 +354,13 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **VD-SHD-ULTRA7B6** — SmallHD Ultra 7 w/ Built-In Bolt 6 RX (SmallHD, MPN `MON-ULTRA7-RX`) — [Official Product Page](https://smallhd.com/products/ultra-7) — Target: `apps/av_rental/av_rental/public/images/products/VD-SHD-ULTRA7B6.jpg`
 - [ ] **VD-SONY-BVMHX310** — Sony BVM-HX310 31in 4K HDR Mastering Monitor (Sony, MPN `BVM-HX310`) — [Official Product Page](https://pro.sony/en_GB/products/broadcastpromonitors/bvm-hx310) — Target: `apps/av_rental/av_rental/public/images/products/VD-SONY-BVMHX310.jpg`
 - [ ] **VD-SONY-PVMX2400** — Sony PVM-X2400 24in 4K HDR Trimaster Monitor (Sony, MPN `PVM-X2400`) — [Official Product Page](https://pro.sony/en_GB/products/broadcastpromonitors/pvm-x2400) — Target: `apps/av_rental/av_rental/public/images/products/VD-SONY-PVMX2400.jpg`
+- [ ] **VD-TER-BOLT6-LT-RX** — Teradek Bolt 6 LT 750 Receiver (Teradek, MPN ``) — [Official Product Page](https://teradek.com/) — Target: `apps/av_rental/av_rental/public/images/products/VD-TER-BOLT6-LT-RX.jpg`
+- [ ] **VD-TER-BOLT6-LT-TX** — Teradek Bolt 6 LT 750 Transmitter (Teradek, MPN ``) — [Official Product Page](https://teradek.com/) — Target: `apps/av_rental/av_rental/public/images/products/VD-TER-BOLT6-LT-TX.jpg`
 - [ ] **VD-TER-BOLT6-LT750** — Teradek Bolt 6 LT 750 TX/RX Wireless Kit (Teradek, MPN `10-2205`) — [Official Product Page](https://teradek.com/pages/bolt-6) — Target: `apps/av_rental/av_rental/public/images/products/VD-TER-BOLT6-LT750.jpg`
+- [ ] **VD-TER-BOLT6-XT-RX** — Teradek Bolt 6 XT 1500 Receiver (Teradek, MPN ``) — [Official Product Page](https://teradek.com/) — Target: `apps/av_rental/av_rental/public/images/products/VD-TER-BOLT6-XT-RX.jpg`
+- [ ] **VD-TER-BOLT6-XT-TX** — Teradek Bolt 6 XT 1500 Transmitter (Teradek, MPN ``) — [Official Product Page](https://teradek.com/) — Target: `apps/av_rental/av_rental/public/images/products/VD-TER-BOLT6-XT-TX.jpg`
 
-## Lighting (53 missing)
+## Lighting (58 missing)
 
 - [ ] **LT-ALD-ALLIN2** — Aladdin ALL-IN 2 RGBWW Flexible LED Panel (Aladdin, MPN `ALD-AI2`) — [Official Product Page](https://aladdin-lights.com/all-in2/) — Target: `apps/av_rental/av_rental/public/images/products/LT-ALD-ALLIN2.jpg`
 - [ ] **LT-ALD-BIFLEX2** — Aladdin BI-FLEX 2 Bi-Color Flexible LED Mat (Aladdin, MPN `ALD-BF2`) — [Official Product Page](https://aladdin-lights.com/bi-flex2/) — Target: `apps/av_rental/av_rental/public/images/products/LT-ALD-BIFLEX2.jpg`
@@ -317,6 +377,8 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **LT-ARRI-ORBITER** — ARRI Orbiter LED Fixture (ARRI, MPN `L0.0033560`) — [Official Product Page](https://www.arri.com/en/lighting/led/orbiter) — Target: `apps/av_rental/av_rental/public/images/products/LT-ARRI-ORBITER.jpg`
 - [ ] **LT-ARRI-S60C** — ARRI SkyPanel S60-C 2x1 Soft LED (ARRI, MPN `L0.0007067`) — [Official Product Page](https://www.arri.com/en/lighting/led/skypanel/s60-c) — Target: `apps/av_rental/av_rental/public/images/products/LT-ARRI-S60C.jpg`
 - [ ] **LT-ARRI-SKYPANELX21** — ARRI SkyPanel X21 IP66 Modular LED (ARRI, MPN `L0.0046250`) — [Official Product Page](https://www.arri.com/en/lighting/led/skypanel-x) — Target: `apps/av_rental/av_rental/public/images/products/LT-ARRI-SKYPANELX21.jpg`
+- [ ] **LT-AST-HYDRA-FP6** — Astera HydraPanel FP6 (Astera, MPN `FP6`) — [Official Product Page](https://astera-led.com/products/hydrapanel-single-unit-kit/specs/) — Target: `apps/av_rental/av_rental/public/images/products/LT-AST-HYDRA-FP6.jpg`
+- [ ] **LT-AST-NYX-FP5** — Astera NYX Bulb FP5 (Astera, MPN `FP5-E27`) — [Official Product Page](https://astera-led.com/products/nyx-bulb/specs/) — Target: `apps/av_rental/av_rental/public/images/products/LT-AST-NYX-FP5.jpg`
 - [ ] **LT-AST-TITAN-KIT8** — Astera Titan Tube FP1 8-Tube Charging Kit (Astera, MPN `FP1-SET`) — [Official Product Page](https://astera-led.com/titan/) — Target: `apps/av_rental/av_rental/public/images/products/LT-AST-TITAN-KIT8.jpg`
 - [ ] **LT-CPK-AROLLAMP** — Claypaky Arolla Profile MP LED Moving Head (Claypaky, MPN `CL3033`) — [Official Product Page](https://www.claypaky.it/en/products/arolla-profile-mp) — Target: `apps/av_rental/av_rental/public/images/products/LT-CPK-AROLLAMP.jpg`
 - [ ] **LT-CPK-MINIBAQUA** — Claypaky Mini-B Aqua IP66 Moving Wash (Claypaky, MPN `CL3040`) — [Official Product Page](https://www.claypaky.it/en/products/mini-b-aqua) — Target: `apps/av_rental/av_rental/public/images/products/LT-CPK-MINIBAQUA.jpg`
@@ -325,10 +387,12 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **LT-CRS-VORTEX4** — Creamsource Vortex4 IP65 1x1 RGBW LED Panel (Creamsource, MPN `K-CSV4-ESS`) — [Official Product Page](https://www.creamsource.com/products/vortex4/) — Target: `apps/av_rental/av_rental/public/images/products/LT-CRS-VORTEX4.jpg`
 - [ ] **LT-CRS-VORTEX8** — Creamsource Vortex8 IP65 2x1 Soft LED (Creamsource, MPN `K-CSV8-001`) — [Official Product Page](https://creamsource.com/product/vortex8/) — Target: `apps/av_rental/av_rental/public/images/products/LT-CRS-VORTEX8.jpg`
 - [ ] **LT-DDO-DLED4BI** — Dedolight DLED4.1 Bi-Color Focusing LED Master Kit (Dedolight, MPN `DLED4.1-BI-K`) — [Official Product Page](https://www.dedolight.com/products/LED-lights/dled4-bi-color) — Target: `apps/av_rental/av_rental/public/images/products/LT-DDO-DLED4BI.jpg`
+- [ ] **LT-DDO-DLED7** — Dedolight DLED7 Bi-Color Head (Dedolight, MPN ``) — [Official Product Page](https://www.dedolight.com/) — Target: `apps/av_rental/av_rental/public/images/products/LT-DDO-DLED7.jpg`
 - [ ] **LT-DDO-DLED7KIT** — Dedolight DLED7 Bi-Color 3-Head Location Kit (Dedolight, MPN `DLED7-BI-3KIT`) — [Official Product Page](https://www.dedolight.com/products/dled7) — Target: `apps/av_rental/av_rental/public/images/products/LT-DDO-DLED7KIT.jpg`
 - [ ] **LT-DDO-DLED9BI** — Dedolight DLED9 Bi-Color Focusing Fresnel LED (Dedolight, MPN `DLED9-BI`) — [Official Product Page](https://www.dedolight.com/products/LED-lights/dled9-bi-color) — Target: `apps/av_rental/av_rental/public/images/products/LT-DDO-DLED9BI.jpg`
 - [ ] **LT-ETC-S4LED3** — ETC Source Four LED Series 3 Lustr X8 (ETC, MPN `S4LED3-LUSTRX8`) — [Official Product Page](https://www.etcconnect.com/Products/Lighting-Fixtures/Source-Four-LED-Series-3/) — Target: `apps/av_rental/av_rental/public/images/products/LT-ETC-S4LED3.jpg`
 - [ ] **LT-KINO-CELEB450Q** — Kino Flo Celeb 450Q LED DMX Softlight (Kino Flo, MPN `CEL-450Q-120U`) — [Official Product Page](https://kinoflo.com/celeb-450q/) — Target: `apps/av_rental/av_rental/public/images/products/LT-KINO-CELEB450Q.jpg`
+- [ ] **LT-KINO-FS48** — Kino Flo FreeStyle 4ft LED Tube FS-48 (Kino Flo, MPN `FS-48`) — [Official Product Page](https://kinoflo.com/freestyle-t44-t24-led/) — Target: `apps/av_rental/av_rental/public/images/products/LT-KINO-FS48.jpg`
 - [ ] **LT-KINO-FST44** — Kino Flo FreeStyle T44 LED Tube 4-Bank Kit (Kino Flo, MPN `FST-T44-K`) — [Official Product Page](https://kinoflo.com/freestyle-t44-t24/) — Target: `apps/av_rental/av_rental/public/images/products/LT-KINO-FST44.jpg`
 - [ ] **LT-LP-ASTRA6X** — Litepanels Astra 6X Bi-Color 1x1 LED Panel (Litepanels, MPN `935-2001`) — [Official Product Page](https://www.litepanels.com/en/products/astra-6x-bi-color/) — Target: `apps/av_rental/av_rental/public/images/products/LT-LP-ASTRA6X.jpg`
 - [ ] **LT-LP-GEM1X1HARD** — Litepanels Gemini 1x1 Hard RGBWW LED Panel (Litepanels, MPN `945-2301`) — [Official Product Page](https://www.litepanels.com/en/products/gemini-1x1-hard/) — Target: `apps/av_rental/av_rental/public/images/products/LT-LP-GEM1X1HARD.jpg`
@@ -339,6 +403,7 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **LT-NAN-FORZA500B2** — Nanlite Forza 500B II Bi-Color COB (Nanlite, MPN `FORZA500BII`) — [Official Product Page](https://www.nanlite.com/product/forza-500b-ii) — Target: `apps/av_rental/av_rental/public/images/products/LT-NAN-FORZA500B2.jpg`
 - [ ] **LT-NAN-FORZA60C** — Nanlite Forza 60C RGBLAC LED Spotlight Kit (Nanlite, MPN `FORZA60C`) — [Official Product Page](https://www.nanlite.com/product?name=Forza-60C) — Target: `apps/av_rental/av_rental/public/images/products/LT-NAN-FORZA60C.jpg`
 - [ ] **LT-NAN-FORZA720B** — Nanlite Forza 720B Bi-Color LED (Nanlite, MPN `FORZA720B`) — [Official Product Page](https://nanlite.com/productDetail/111) — Target: `apps/av_rental/av_rental/public/images/products/LT-NAN-FORZA720B.jpg`
+- [ ] **LT-NAN-PAVO30X** — Nanlite PavoTube II 30X 4ft (Nanlite, MPN `PT30X`) — [Official Product Page](https://nanlite.com/) — Target: `apps/av_rental/av_rental/public/images/products/LT-NAN-PAVO30X.jpg`
 - [ ] **LT-NAN-PAVO30X4** — Nanlite PavoTube II 30X 4ft RGBWW 4-Light Kit (Nanlite, MPN `PTII30X-4KIT`) — [Official Product Page](https://www.nanlite.com/product?name=PavoTube-II-30X) — Target: `apps/av_rental/av_rental/public/images/products/LT-NAN-PAVO30X4.jpg`
 - [ ] **LT-NLX-EVOKE1200B** — Nanlux Evoke 1200B Bi-Color LED COB (Nanlux, MPN `NLX-EV1200B`) — [Official Product Page](https://www.nanlux.com/product/evoke-1200b) — Target: `apps/av_rental/av_rental/public/images/products/LT-NLX-EVOKE1200B.jpg`
 - [ ] **LT-NLX-EVOKE2400B** — Nanlux Evoke 2400B IP55 Bi-Color LED COB (Nanlux, MPN `NLX-EV2400B`) — [Official Product Page](https://www.nanlux.com/product/evoke-2400b) — Target: `apps/av_rental/av_rental/public/images/products/LT-NLX-EVOKE2400B.jpg`
@@ -374,7 +439,7 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **LC-SWI-XND4** — Swisson XND-4 4-Port Art-Net/sACN DMX Node (Swisson, MPN `XND-4-5P`) — [Official Product Page](https://www.swisson.com/en/products/xnd-4/) — Target: `apps/av_rental/av_rental/public/images/products/LC-SWI-XND4.jpg`
 - [ ] **LC-SWI-XSP5B** — Swisson XSP-5B 5-Way RDM/DMX Splitter (Swisson, MPN `SWI-XSP5B`) — [Official Product Page](https://www.swisson.com/en/products/dmx-splitters/xsp-5b/) — Target: `apps/av_rental/av_rental/public/images/products/LC-SWI-XSP5B.jpg`
 
-## Grip & Support (32 missing)
+## Grip & Support (40 missing)
 
 - [ ] **GR-AVG-A1035CS** — Avenger A1035CS Steel Combo Stand (3.5m) (Avenger, MPN `A1035CS`) — [Official Product Page](https://www.manfrotto.com/global/avenger-combo-steel-stand-35-a1035cs/) — Target: `apps/av_rental/av_rental/public/images/products/GR-AVG-A1035CS.jpg`
 - [ ] **GR-AVG-A2030D** — Avenger A2030DKIT 40" C-Stand Kit (Avenger, MPN `A2030DKIT`) — [Official Product Page](https://www.manfrotto.com/global/avenger-c-stand-kit-30-with-detachable-base-a2030dkit/) — Target: `apps/av_rental/av_rental/public/images/products/GR-AVG-A2030D.jpg`
@@ -396,10 +461,18 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **GR-MAN-035** — Manfrotto 035 Super Clamp w/ 036 Stud (Manfrotto, MPN `035RL`) — [Official Product Page](https://www.manfrotto.com/global/035-super-clamp-without-stud-includes-035wdg-wedge-035/) — Target: `apps/av_rental/av_rental/public/images/products/GR-MAN-035.jpg`
 - [ ] **GR-MAN-143** — Manfrotto 143 Magic Arm Kit w/ Super Clamp (Manfrotto, MPN `143`) — [Official Product Page](https://www.manfrotto.com/global/magic-arm-kit-with-bracket-camera-and-super-clamp-143/) — Target: `apps/av_rental/av_rental/public/images/products/GR-MAN-143.jpg`
 - [ ] **GR-MSE-12X12** — Matthews 12x12 Butterfly Frame & Rag Kit (Matthews, MPN `MSE-12X12-KIT`) — [Official Product Page](https://www.msegrip.com/collections/overhead-frames-and-rags) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-12X12.jpg`
+- [ ] **GR-MSE-12X12-FRM** — Matthews 12x12 Butterfly Frame (Matthews, MPN ``) — [Official Product Page](https://www.msegrip.com/) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-12X12-FRM.jpg`
 - [ ] **GR-MSE-20X20** — Matthews 20x20 Overhead Frame & Rag Kit (Matthews, MPN `MSE-20X20-KIT`) — [Official Product Page](https://www.msegrip.com/collections/overhead-frames-and-rags) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-20X20.jpg`
+- [ ] **GR-MSE-20X20-FRM** — Matthews 20x20 Overhead Frame (Matthews, MPN ``) — [Official Product Page](https://www.msegrip.com/) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-20X20-FRM.jpg`
+- [ ] **GR-MSE-4X4FLOP** — Matthews 4x4 Floppy Solid Flag (Matthews, MPN ``) — [Official Product Page](https://www.msegrip.com/) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-4X4FLOP.jpg`
 - [ ] **GR-MSE-4X4FLOP4** — Matthews 4x4 Floppy Solid Flag (4-Pack) (Matthews, MPN `MSE-169062-4`) — [Official Product Page](https://www.msegrip.com/products/flags-and-cutters) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-4X4FLOP4.jpg`
 - [ ] **GR-MSE-8X8-FRAME** — Matthews 8x8 Overhead Frame & Rag Kit (Matthews, MPN `MSE-8X8-KIT`) — [Official Product Page](https://www.msegrip.com/collections/overhead-frames-and-rags) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-8X8-FRAME.jpg`
+- [ ] **GR-MSE-8X8-FRM** — Matthews 8x8 Overhead Frame (Matthews, MPN ``) — [Official Product Page](https://www.msegrip.com/) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-8X8-FRM.jpg`
 - [ ] **GR-MSE-APBX-FAM** — Matthews Apple Box Family Set (4-Piece) (Matthews, MPN `MSE-389000`) — [Official Product Page](https://www.msegrip.com/products/apple-boxes) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-APBX-FAM.jpg`
+- [ ] **GR-MSE-APBX-FULL** — Matthews Full Apple Box (Matthews, MPN `259535`) — [Official Product Page](https://www.msegrip.com/products/full-apple-box) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-APBX-FULL.jpg`
+- [ ] **GR-MSE-APBX-HALF** — Matthews Half Apple Box (Matthews, MPN `259536`) — [Official Product Page](https://www.msegrip.com/products/full-apple-box) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-APBX-HALF.jpg`
+- [ ] **GR-MSE-APBX-PAN** — Matthews Eighth / Pancake Apple Box (Matthews, MPN `259538`) — [Official Product Page](https://www.msegrip.com/products/full-apple-box) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-APBX-PAN.jpg`
+- [ ] **GR-MSE-APBX-QTR** — Matthews Quarter Apple Box (Matthews, MPN `259537`) — [Official Product Page](https://www.msegrip.com/products/full-apple-box) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-APBX-QTR.jpg`
 - [ ] **GR-MSE-CSTAND40** — Matthews 40in C-Stand w/ Turtle Base & Arm (Matthews, MPN `MSE-756040`) — [Official Product Page](https://www.msegrip.com/products/c-stands) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-CSTAND40.jpg`
 - [ ] **GR-MSE-MATTH2** — Matthews Matthellini 2in End-Jaw Clamp (Matthews, MPN `MSE-420120`) — [Official Product Page](https://www.msegrip.com/products/matthellini-clamps) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-MATTH2.jpg`
 - [ ] **GR-MSE-MENACE** — Matthews Menace Arm Speedrail Rigging Kit (Matthews, MPN `MSE-MENACE-KIT`) — [Official Product Page](https://www.msegrip.com/products/menace-arm-kit) — Target: `apps/av_rental/av_rental/public/images/products/GR-MSE-MENACE.jpg`
@@ -409,13 +482,14 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **GR-PLY-H30V-L300** — Prolyte H30V Square Truss 3.0m (Prolyte, MPN `H30V-L300`) — [Official Product Page](https://www.prolyte.com/products/aluminium-truss/square-truss/h30v-l100-square-30-length-100-cm) — Target: `apps/av_rental/av_rental/public/images/products/GR-PLY-H30V-L300.jpg`
 - [ ] **GRP-AVN-A5036CS** — Avenger A5036CS Heavy Roller Stand (Avenger, MPN `A5036CS`) — [Official Product Page](https://www.manfrotto.com/global/avenger-36-roller-stand-with-folding-base-a5036cs/) — Target: `apps/av_rental/av_rental/public/images/products/GRP-AVN-A5036CS.jpg`
 
-## Power & Distribution (11 missing)
+## Power & Distribution (12 missing)
 
 - [ ] **CAT-DOM-PLB40** — Dometic PLB40 40Ah Portable Lithium Battery (Dometic, MPN `9600012878`) — [Official Product Page](https://www.dometic.com/en-us/outdoor/power-and-control/portable-batteries/dometic-plb40-189681) — Target: `apps/av_rental/av_rental/public/images/products/CAT-DOM-PLB40.jpg`
 - [ ] **PW-BEB-CUBE1200** — Bebob Cube 1200 Multi-Voltage Floor Battery (Bebob, MPN `CUBE1200`) — [Official Product Page](https://bebob.de/en/cube1200.html) — Target: `apps/av_rental/av_rental/public/images/products/PW-BEB-CUBE1200.jpg`
 - [ ] **PW-ETC-SMARTPACK** — ETC SmartPack 12x10A Touring Dimmer (ETC, MPN `SP12-10-EU`) — [Official Product Page](https://www.etcconnect.com/Products/Power-Controls/Portable-Dimming/SmartPack/) — Target: `apps/av_rental/av_rental/public/images/products/PW-ETC-SMARTPACK.jpg`
 - [ ] **PW-IGD-LINK** — Instagrid LINK Intelligent Multi-Pack Splitter (Instagrid, MPN `IG-LINK-230`) — [Official Product Page](https://instagrid.co/en-eu/products/instagrid-link) — Target: `apps/av_rental/av_rental/public/images/products/PW-IGD-LINK.jpg`
 - [ ] **PW-IGD-ONEMAX** — Instagrid ONE Max 230V Portable Power (Instagrid, MPN `IG-ONE-MAX-230`) — [Official Product Page](https://instagrid.co/en-eu/products/instagrid-one) — Target: `apps/av_rental/av_rental/public/images/products/PW-IGD-ONEMAX.jpg`
+- [ ] **PW-IGD-ONEMAX-UNIT** — Instagrid ONE Max Power Pack (Instagrid, MPN ``) — [Official Product Page](https://instagrid.co/) — Target: `apps/av_rental/av_rental/public/images/products/PW-IGD-ONEMAX-UNIT.jpg`
 - [ ] **PW-IGD-ONERACK** — Instagrid ONE Max 120V/230V Dual-Pack Kit (Instagrid, MPN `IG-ONE-DUAL`) — [Official Product Page](https://instagrid.co/en-eu/products/instagrid-one) — Target: `apps/av_rental/av_rental/public/images/products/PW-IGD-ONERACK.jpg`
 - [ ] **PW-LEX-32ALUNCH** — LEX 32A 3-Phase Lunchbox Distro (LEX Products, MPN `LB32-3P-E`) — [Official Product Page](https://www.lexproducts.com/products/lunchbox-portable-power-distribution) — Target: `apps/av_rental/av_rental/public/images/products/PW-LEX-32ALUNCH.jpg`
 - [ ] **PW-LEX-63ADISTRO** — LEX 63A 3-Phase Power Distro Box (LEX Products, MPN `DB63-3P-EU`) — [Official Product Page](https://www.lexproducts.com/products/portable-power-distribution-boxes) — Target: `apps/av_rental/av_rental/public/images/products/PW-LEX-63ADISTRO.jpg`
@@ -423,9 +497,12 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **PW-LEX-SOCABRK** — LEX Socapex 6-Way True1 Breakout Fan (LEX Products, MPN `BO-SOCA-T1`) — [Official Product Page](https://www.lexproducts.com/products/breakouts) — Target: `apps/av_rental/av_rental/public/images/products/PW-LEX-SOCABRK.jpg`
 - [ ] **PW-LEX-T1-20M** — PowerCON TRUE1 20m Feeder Cable (LEX Products, MPN `PC-T1-20M`) — [Official Product Page](https://www.lexproducts.com/products/cable-assemblies) — Target: `apps/av_rental/av_rental/public/images/products/PW-LEX-T1-20M.jpg`
 
-## Audio (21 missing)
+## Audio (26 missing)
 
 - [ ] **AU-AMB-QP5130** — Ambient QP5130 QuickPole Carbon Boom (5m) (Ambient, MPN `AMB-QP5130`) — [Official Product Page](https://ambient.de/en/product/quickpole-series-5) — Target: `apps/av_rental/av_rental/public/images/products/AU-AMB-QP5130.jpg`
+- [ ] **AU-DPA-4099** — DPA 4099 CORE Instrument Microphone (DPA, MPN `4099-DC-1`) — [Official Product Page](https://www.dpamicrophones.com/microphones/instrument/4099) — Target: `apps/av_rental/av_rental/public/images/products/AU-DPA-4099.jpg`
+- [ ] **AU-DTY-THEOS-RX** — Deity Theos Receiver (Deity, MPN ``) — [Official Product Page](https://deitymic.com/) — Target: `apps/av_rental/av_rental/public/images/products/AU-DTY-THEOS-RX.jpg`
+- [ ] **AU-DTY-THEOS-TX** — Deity Theos Bodypack Transmitter (Deity, MPN ``) — [Official Product Page](https://deitymic.com/) — Target: `apps/av_rental/av_rental/public/images/products/AU-DTY-THEOS-TX.jpg`
 - [ ] **AU-LEC-DBSMD** — Lectrosonics DBSMD Dual-AA Digital Transmitter (Lectrosonics, MPN `LEC-DBSMD`) — [Official Product Page](https://www.lectrosonics.com/dbsmd-digital-bodypack-transmitter.html) — Target: `apps/av_rental/av_rental/public/images/products/AU-LEC-DBSMD.jpg`
 - [ ] **AU-LEC-DCR822** — Lectrosonics DCR822 Dual-Channel Digital Receiver (Lectrosonics, MPN `DCR822`) — [Official Product Page](https://www.lectrosonics.com/dcr822-receiver.html) — Target: `apps/av_rental/av_rental/public/images/products/AU-LEC-DCR822.jpg`
 - [ ] **AU-LEC-DSQD** — Lectrosonics DSQD 4-Channel Digital Receiver (Lectrosonics, MPN `DSQD`) — [Official Product Page](https://www.lectrosonics.com/dsqd-digital-slot-receiver.html) — Target: `apps/av_rental/av_rental/public/images/products/AU-LEC-DSQD.jpg`
@@ -438,6 +515,8 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **AU-SCH-MK41** — Schoeps CMC6 / MK41 Indoor Hypercardioid Kit (Schoeps, MPN `SCH-CMC6-MK41`) — [Official Product Page](https://schoeps.de/en/products/colette/capsules/hypercardioid/mk-41.html) — Target: `apps/av_rental/av_rental/public/images/products/AU-SCH-MK41.jpg`
 - [ ] **AU-SEN-MKH50** — Sennheiser MKH 50 P48 Supercardioid Mic (Sennheiser, MPN `SEN-003294`) — [Official Product Page](https://www.sennheiser.com/en-us/catalog/products/microphones/mkh-50/mkh-50-p48-003294) — Target: `apps/av_rental/av_rental/public/images/products/AU-SEN-MKH50.jpg`
 - [ ] **AU-SEN-MKH8060** — Sennheiser MKH 8060 Short Shotgun Mic (Sennheiser, MPN `SEN-504288`) — [Official Product Page](https://www.sennheiser.com/en-us/catalog/products/microphones/mkh-8060/mkh-8060-504288) — Target: `apps/av_rental/av_rental/public/images/products/AU-SEN-MKH8060.jpg`
+- [ ] **AU-SHU-AD1** — Shure Axient Digital AD1 Bodypack (Shure, MPN ``) — [Official Product Page](https://www.shure.com/en-US/products/wireless-systems/axient_digital) — Target: `apps/av_rental/av_rental/public/images/products/AU-SHU-AD1.jpg`
+- [ ] **AU-SHU-AD2** — Shure Axient Digital AD2 Handheld (Shure, MPN ``) — [Official Product Page](https://www.shure.com/en-US/products/wireless-systems/axient_digital) — Target: `apps/av_rental/av_rental/public/images/products/AU-SHU-AD2.jpg`
 - [ ] **AU-WSY-BFA** — Wisycom BFA Wideband RF Antenna Booster (Wisycom, MPN `BFA`) — [Official Product Page](https://wisycom.com/usa/product/bfa/) — Target: `apps/av_rental/av_rental/public/images/products/AU-WSY-BFA.jpg`
 - [ ] **AU-WSY-MCR54** — Wisycom MCR54 4-Channel Wideband Receiver (Wisycom, MPN `WSY-MCR54`) — [Official Product Page](https://wisycom.com/products/product/mcr54/) — Target: `apps/av_rental/av_rental/public/images/products/AU-WSY-MCR54.jpg`
 - [ ] **AU-WSY-MTP60** — Wisycom MTP60 Wideband Multiband Bodypack Transmitter (Wisycom, MPN `MTP60`) — [Official Product Page](https://wisycom.com/usa/product/mtp60/) — Target: `apps/av_rental/av_rental/public/images/products/AU-WSY-MTP60.jpg`
@@ -457,7 +536,7 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **FX-REFX-REFAN2** — Reel EFX RE-Fan II Turbo Effects Fan (Reel EFX, MPN `REFX-FAN2`) — [Official Product Page](https://reelefx.com/re-fan-ii/) — Target: `apps/av_rental/av_rental/public/images/products/FX-REFX-REFAN2.jpg`
 - [ ] **FX-REFX-REFAN3** — Reel EFX RE-Fan III Turbo Studio Wind Machine (Reel EFX, MPN `REFX-RF3`) — [Official Product Page](https://www.reelefx.com/product-page/re-fan-iii-turbo) — Target: `apps/av_rental/av_rental/public/images/products/FX-REFX-REFAN3.jpg`
 
-## Catering & Craft Services (17 missing)
+## Catering & Craft Services (18 missing)
 
 - [ ] **CAT-BUNN-AXIOM** — Bunn AXIOM Commercial Batch Coffee Brewer (Bunn, MPN `38700.0001`) — [Official Product Page](https://commercial.bunn.com/38700.0001) — Target: `apps/av_rental/av_rental/public/images/products/CAT-BUNN-AXIOM.jpg`
 - [ ] **CAT-CCF-EXP2X** — Camp Chef Explorer 2X Two-Burner Propane Stove (Camp Chef, MPN `EX60LW`) — [Official Product Page](https://www.campchef.com/explorer-2x-two-burner-stove/CC-EX60LW.html) — Target: `apps/av_rental/av_rental/public/images/products/CAT-CCF-EXP2X.jpg`
@@ -472,12 +551,13 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **CAT-HND-EU3200I** — Honda EU3200i 3200W Bluetooth Inverter Generator (Honda Power, MPN `EU3200IAN`) — [Official Product Page](https://powerequipment.honda.com/generators/models/eu3200i) — Target: `apps/av_rental/av_rental/public/images/products/CAT-HND-EU3200I.jpg`
 - [ ] **CAT-HND-EU7000IS** — Honda EU7000is 7kW Super-Quiet Generator (Honda Power, MPN `EU7000ISNAN`) — [Official Product Page](https://powerequipment.honda.com/generators/models/eu7000is) — Target: `apps/av_rental/av_rental/public/images/products/CAT-HND-EU7000IS.jpg`
 - [ ] **CAT-LMZ-GS3AV** — La Marzocco GS3 AV Volumetric Espresso Machine (La Marzocco, MPN `GS3-AV`) — [Official Product Page](https://home.lamarzoccousa.com/product/gs3-av/) — Target: `apps/av_rental/av_rental/public/images/products/CAT-LMZ-GS3AV.jpg`
+- [ ] **CAT-VOL-CHAFER** — Vollrath Full-Size Stainless Chafer (Vollrath, MPN ``) — [Official Product Page](https://www.vollrath.com/) — Target: `apps/av_rental/av_rental/public/images/products/CAT-VOL-CHAFER.jpg`
 - [ ] **CAT-VOL-CHAFER4** — Vollrath Full-Size Stainless Chafer 4-Pack (Vollrath, MPN `46121-4PK`) — [Official Product Page](https://www.vollrathfoodservice.com/products/buffet-and-serving/chafers) — Target: `apps/av_rental/av_rental/public/images/products/CAT-VOL-CHAFER4.jpg`
 - [ ] **CAT-VOL-MIRAGEPRO** — Vollrath Mirage Pro 1800W Induction Range (Vollrath, MPN `59500P`) — [Official Product Page](https://www.vollrathfoodservice.com/products/countertop-equipment/induction-ranges/mirage-pro-countertop-induction-ranges) — Target: `apps/av_rental/av_rental/public/images/products/CAT-VOL-MIRAGEPRO.jpg`
 - [ ] **CAT-VOL-SOUPKETTLE** — Vollrath 11qt Countertop Thermal Soup Rethermalizer (Vollrath, MPN `72017`) — [Official Product Page](https://www.vollrathfoodservice.com/products/countertop-equipment/warmers-rethermalizers) — Target: `apps/av_rental/av_rental/public/images/products/CAT-VOL-SOUPKETTLE.jpg`
 - [ ] **CAT-YETI-SILO6G** — YETI Silo 6G Insulated Water Cooler (YETI, MPN `YS6GW`) — [Official Product Page](https://www.yeti.com/coolers/hard-coolers/silo-6g.html) — Target: `apps/av_rental/av_rental/public/images/products/CAT-YETI-SILO6G.jpg`
 
-## Location & Production Support (17 missing)
+## Location & Production Support (23 missing)
 
 - [ ] **LOC-FLM-DIRCHAIR6** — Filmcraft Tall Director's Chair 6-Pack (Filmcraft, MPN `FC-TALL-6PK`) — [Official Product Page](https://filmcraftla.com/collections/directors-chairs) — Target: `apps/av_rental/av_rental/public/images/products/LOC-FLM-DIRCHAIR6.jpg`
 - [ ] **LOC-FLM-HMUSTATION** — Filmcraft Portable Makeup & Wardrobe Director Set (Filmcraft, MPN `FC-HMU-SET`) — [Official Product Page](https://www.filmcraftstudio.com/) — Target: `apps/av_rental/av_rental/public/images/products/LOC-FLM-HMUSTATION.jpg`
@@ -485,9 +565,14 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **LOC-JIF-ESTEAM** — Jiffy Esteam Handheld Travel Garment Steamer (Jiffy Steamer, MPN `ESTEAM`) — [Official Product Page](https://jiffysteamer.com/product/esteam-travel-steamer/) — Target: `apps/av_rental/av_rental/public/images/products/LOC-JIF-ESTEAM.jpg`
 - [ ] **LOC-JIF-J2000** — Jiffy Steamer J-2000 Garment Steamer (1300W) (Jiffy Steamer, MPN `J-2000`) — [Official Product Page](https://jiffysteamer.com/product/j-2000-garment-steamer/) — Target: `apps/av_rental/av_rental/public/images/products/LOC-JIF-J2000.jpg`
 - [ ] **LOC-JIF-J4000** — Jiffy Steamer J-4000 Commercial Wardrobe Steamer (Jiffy Steamer, MPN `J-4000`) — [Official Product Page](https://jiffysteamer.com/product/j-4000-garment-steamer/) — Target: `apps/av_rental/av_rental/public/images/products/LOC-JIF-J4000.jpg`
+- [ ] **LOC-LFT-CHAIR** — Lifetime Commercial Folding Chair (Lifetime, MPN ``) — [Official Product Page](https://www.lifetime.com/) — Target: `apps/av_rental/av_rental/public/images/products/LOC-LFT-CHAIR.jpg`
 - [ ] **LOC-LFT-TABLE4PK** — Lifetime 6ft Commercial Folding Table 4-Pack (Lifetime, MPN `80541-4PK`) — [Official Product Page](https://www.lifetime.com/tables) — Target: `apps/av_rental/av_rental/public/images/products/LOC-LFT-TABLE4PK.jpg`
+- [ ] **LOC-LFT-TABLE6** — Lifetime 6ft Commercial Folding Table (Lifetime, MPN ``) — [Official Product Page](https://www.lifetime.com/lifetime-2901g-6-foot-folding-table-commercial) — Target: `apps/av_rental/av_rental/public/images/products/LOC-LFT-TABLE6.jpg`
+- [ ] **LOC-MOT-CP200D** — Motorola CP200d Portable Radio (Motorola Solutions, MPN ``) — [Official Product Page](https://www.motorolasolutions.com/) — Target: `apps/av_rental/av_rental/public/images/products/LOC-MOT-CP200D.jpg`
 - [ ] **LOC-MOT-CP200D12** — Motorola CP200d 12-Radio Production Kit (Motorola Solutions, MPN `AAH01QDC9JC2AN-12`) — [Official Product Page](https://www.motorolasolutions.com/en_us/products/two-way-radios/commercial-business-radios/on-site-business-radios/cp200d.html) — Target: `apps/av_rental/av_rental/public/images/products/LOC-MOT-CP200D12.jpg`
+- [ ] **LOC-MOT-R7** — Motorola R7 Digital Portable Radio (Motorola Solutions, MPN ``) — [Official Product Page](https://www.motorolasolutions.com/) — Target: `apps/av_rental/av_rental/public/images/products/LOC-MOT-R7.jpg`
 - [ ] **LOC-MOT-R7-12PK** — Motorola R7 Digital Portable Radio 12-Pack (Motorola Solutions, MPN `AAH06RDN9WA1-12`) — [Official Product Page](https://www.motorolasolutions.com/en_us/products/mototrbo-r7.html) — Target: `apps/av_rental/av_rental/public/images/products/LOC-MOT-R7-12PK.jpg`
+- [ ] **LOC-MOT-XPR7550** — Motorola XPR 7550e Portable Radio (Motorola Solutions, MPN ``) — [Official Product Page](https://www.motorolasolutions.com/) — Target: `apps/av_rental/av_rental/public/images/products/LOC-MOT-XPR7550.jpg`
 - [ ] **LOC-MOT-XPR7550E** — Motorola XPR 7550e UHF Digital Radio 6-Pack (Motorola Solutions, MPN `AAH56RDN9RA1-6`) — [Official Product Page](https://www.motorolasolutions.com/en_us/products/mototrbo-xpr-7000e-series.html) — Target: `apps/av_rental/av_rental/public/images/products/LOC-MOT-XPR7550E.jpg`
 - [ ] **LOC-PEP-BR1PRO5G** — Peplink MAX BR1 Pro 5G Production Router (Peplink, MPN `MAX-BR1-PRO-5GN-T-PRM`) — [Official Product Page](https://www.peplink.com/products/max-single-cellular-br1-pro-5g/) — Target: `apps/av_rental/av_rental/public/images/products/LOC-PEP-BR1PRO5G.jpg`
 - [ ] **LOC-PEP-TRANSIT5G** — Peplink MAX Transit Duo Pro 5G/LTE Bonding Router (Peplink, MPN `MAX-TST-PRO-E-T-PRM`) — [Official Product Page](https://www.peplink.com/products/max-transit-pro-e/) — Target: `apps/av_rental/av_rental/public/images/products/LOC-PEP-TRANSIT5G.jpg`
@@ -496,8 +581,9 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **LOC-SLK-GEN3** — Starlink Standard Kit (Gen 3) Location Internet (Starlink, MPN `SLK-STD-G3`) — [Official Product Page](https://www.starlink.com/business) — Target: `apps/av_rental/av_rental/public/images/products/LOC-SLK-GEN3.jpg`
 - [ ] **LOC-SLK-MINI** — Starlink Mini Compact Portable Satellite Kit (Starlink, MPN `SLK-MINI-01`) — [Official Product Page](https://www.starlink.com/roam) — Target: `apps/av_rental/av_rental/public/images/products/LOC-SLK-MINI.jpg`
 - [ ] **LOC-YJK-RAMP3CH** — Yellow Jacket 3-Channel Heavy Duty Cable Protector (4x) (Yellow Jacket, MPN `YJ3-125-4PK`) — [Official Product Page](https://www.checkers-safety.com/cable-protectors/yellow-jacket) — Target: `apps/av_rental/av_rental/public/images/products/LOC-YJK-RAMP3CH.jpg`
+- [ ] **LOC-YJK-RAMP5** — Yellow Jacket 5-Channel Cable Ramp (Yellow Jacket, MPN ``) — [Official Product Page](https://www.yellowjacket.com/) — Target: `apps/av_rental/av_rental/public/images/products/LOC-YJK-RAMP5.jpg`
 
-## Consumables (9 missing)
+## Consumables (10 missing)
 
 - [ ] **CS-LEE-201** — LEE Filters 201 Full CTB Gel Roll (48in x 25ft) (LEE Filters, MPN `LEE-201-ROLL`) — [Official Product Page](https://leefilters.com/colour/201-full-ctb/) — Target: `apps/av_rental/av_rental/public/images/products/CS-LEE-201.jpg`
 - [ ] **CS-LEE-204** — LEE Filters 204 Full CTO Gel Roll (48in x 25ft) (LEE Filters, MPN `LEE-204-ROLL`) — [Official Product Page](https://leefilters.com/colour/204-full-cto/) — Target: `apps/av_rental/av_rental/public/images/products/CS-LEE-204.jpg`
@@ -507,4 +593,5 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **CS-PRO-BATTBOX** — Procell Alkaline AA (24pk) + 9V (12pk) Audio Box (Pro Tapes, MPN `PROC-AA9V-BOX`) — [Official Product Page](https://www.protapes.com/) — Target: `apps/av_rental/av_rental/public/images/products/CS-PRO-BATTBOX.jpg`
 - [ ] **CS-PRO-GAFF2BLK** — Pro Tapes Pro-Gaff 2in x 55yd Matte Black (Pro Tapes, MPN `PROGFF-2BLK`) — [Official Product Page](https://www.protapes.com/products/pro-gaff-tape/) — Target: `apps/av_rental/av_rental/public/images/products/CS-PRO-GAFF2BLK.jpg`
 - [ ] **CS-PRO-GAFF2FLU** — Pro Tapes Pro-Gaff Fluoro 4-Pack (Spike Tape) (Pro Tapes, MPN `PROGFF-FLU4`) — [Official Product Page](https://www.protapes.com/products/pro-gaff-tape/) — Target: `apps/av_rental/av_rental/public/images/products/CS-PRO-GAFF2FLU.jpg`
+- [ ] **CS-PRO-GAFF2FLU1** — Pro Tapes Pro-Gaff Fluoro 2in Roll (Pro Tapes, MPN ``) — [Official Product Page](https://www.protapes.com/) — Target: `apps/av_rental/av_rental/public/images/products/CS-PRO-GAFF2FLU1.jpg`
 - [ ] **CS-ROS-TRICKLINE** — Rosco #4 Black Trick Line / Sash Cord (600ft) (Rosco, MPN `ROS-TL4-600`) — [Official Product Page](https://us.rosco.com/en/product/tie-line) — Target: `apps/av_rental/av_rental/public/images/products/CS-ROS-TRICKLINE.jpg`

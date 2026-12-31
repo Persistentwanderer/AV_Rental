@@ -261,7 +261,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertNotIn(src, seen_urls, f"{code} duplicates photo URL of {seen_urls.get(src)}: {src}")
                 seen_urls[src] = code
 
-    def test_sets_are_atomised_and_every_sku_has_spare_parts(self):
+    def test_sets_are_atomised_and_spare_parts_are_model_specific(self):
         pmap = catalog_products.product_map()
         signature = pmap["LNS-ARRI-SIGP-SET6"]
         self.assertEqual(signature["is_combination"], 1)
@@ -284,14 +284,50 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(titan["set_contents"][0]["component_product"], "LT-AST-TITAN-FP1")
         self.assertEqual(titan["set_contents"][0]["qty"], 8)
 
+        irnd = {row["component_product"] for row in pmap["FLT-TIF-IRND-SET6"]["set_contents"]}
+        self.assertEqual(
+            irnd,
+            {
+                "FLT-TIF-IRND-03",
+                "FLT-TIF-IRND-06",
+                "FLT-TIF-IRND-09",
+                "FLT-TIF-IRND-12",
+                "FLT-TIF-IRND-15",
+                "FLT-TIF-IRND-18",
+            },
+        )
+        bebop = {row["component_product"]: row["qty"] for row in pmap["PW-BEB-B290-KIT"]["set_contents"]}
+        self.assertEqual(bebop.get("PW-BEB-B290CINE"), 4)
+        self.assertEqual(bebop.get("PW-BEB-BS4"), 1)
+
+        from av_rental.catalog_set_contents import NOT_COMBINATIONS, SET_CONTENTS
+
+        keys = ("set", "kit", "combo", "package", "pack", "family")
+        for prod in catalog_products.GEAR_PRODUCTS:
+            blob = f"{prod['product_code']} {prod['product_name']}".lower()
+            if not any(token in blob for token in keys):
+                continue
+            code = prod["product_code"]
+            if code in SET_CONTENTS:
+                self.assertTrue(pmap[code]["set_contents"], code)
+                self.assertEqual(pmap[code]["is_combination"], 1)
+            else:
+                self.assertIn(code, NOT_COMBINATIONS, f"{code} looks like a set but is neither atomised nor classified")
+
         stats = catalog_products.spare_part_stats(catalog_products.GEAR_PRODUCTS)
-        self.assertEqual(stats["products_with_spares"], len(catalog_products.GEAR_PRODUCTS))
-        self.assertGreaterEqual(stats["spare_parts"], len(catalog_products.GEAR_PRODUCTS))
+        self.assertGreater(stats["verified_part_numbers"], 48)
+        self.assertEqual(stats["unverified_part_numbers"], 0)
         s60 = {row["manufacturer_part_no"] for row in pmap["LT-ARRI-S60C"]["spare_parts"]}
         self.assertIn("L2.0012492", s60)
         self.assertIn("L2.0003345", s60)
+        placeholder_bits = ("protective cap / cover", "mounting hardware / fastener", "flightcase foam insert")
         for prod in catalog_products.GEAR_PRODUCTS:
-            self.assertTrue(pmap[prod["product_code"]]["spare_parts"], prod["product_code"])
+            for spare in pmap[prod["product_code"]]["spare_parts"]:
+                name = (spare.get("part_name") or "").lower()
+                for bit in placeholder_bits:
+                    self.assertNotIn(bit, name, prod["product_code"])
+                self.assertTrue((spare.get("manufacturer_part_no") or "").strip(), spare)
+                self.assertTrue((spare.get("source_url") or "").startswith("https://"), spare)
             if int(prod.get("part_number_unverified") or 0):
                 self.assertFalse((prod.get("manufacturer_part_no") or "").strip())
             else:
