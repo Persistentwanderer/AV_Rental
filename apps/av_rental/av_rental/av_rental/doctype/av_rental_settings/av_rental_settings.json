@@ -18,6 +18,8 @@
   "quote_require_signature",
   "quote_prompt_deposit",
   "default_contract_terms",
+  "sb_directory",
+  "skip_rental_house_seed",
   "sb_integrations",
   "alert_webhook_url",
   "stripe_preauth_enabled"
@@ -91,6 +93,18 @@
    "fieldname": "default_contract_terms",
    "fieldtype": "Small Text",
    "label": "Default Contract Terms"
+  },
+  {
+   "fieldname": "sb_directory",
+   "fieldtype": "Section Break",
+   "label": "Rental House Directory"
+  },
+  {
+   "default": "0",
+   "fieldname": "skip_rental_house_seed",
+   "fieldtype": "Check",
+   "label": "Skip Rental House Seed",
+   "description": "Leave the researched rental-house suppliers unchanged on install and migrate."
   },
   {
    "fieldname": "sb_integrations",

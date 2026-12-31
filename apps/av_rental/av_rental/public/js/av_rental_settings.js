@@ -27,6 +27,17 @@ frappe.ui.form.on("AV Rental Settings", {
 		frm.add_custom_button(__("Open Warehouse Day Board"), () => {
 			frappe.set_route("warehouse-day-board");
 		});
+		frm.add_custom_button(__("Seed Rental House Directory"), () => {
+			frappe.call({
+				method: "av_rental.rental_house_api.seed_directory",
+				freeze: true,
+				callback(res) {
+					if (!res.exc) {
+						frappe.show_alert({ message: __("Rental house directory seeded"), indicator: "green" });
+					}
+				},
+			});
+		});
 		frm.add_custom_button(__("Reorder Warehouse Statuses"), () => {
 			const rows = (frm.doc.warehouse_statuses || []).map((r, idx) => ({
 				status_name: r.status_name,

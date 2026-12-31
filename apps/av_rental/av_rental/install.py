@@ -407,7 +407,10 @@ def seed_defaults():
             {"partner_name": "Son Pro Hub (Gennevilliers)", "city": "Gennevilliers, FR", "address": "6 Avenue Louis Roche, 92230 Gennevilliers, France", "latitude": 48.9324, "longitude": 2.2995, "dock_load_minutes": 20, "courier_transit_hours": 20, "courier_cutoff_hour": 14, "specialties": "Wireless RF, Mixers, PA, Intercom"},
         ):
             if not frappe.db.exists("Partner Rental House", ph["partner_name"]):
-                frappe.get_doc({"doctype": "Partner Rental House", **ph}).insert(ignore_permissions=True)
+                frappe.get_doc({"doctype": "Partner Rental House", "record_kind": "Demo", "operating_status": "Active", **ph}).insert(ignore_permissions=True)
+    from av_rental.rental_house_seed import seed_rental_houses
+
+    seed_rental_houses()
 
 
 def ensure_item_custom_fields():

@@ -7,10 +7,34 @@
  "engine": "InnoDB",
  "field_order": [
   "partner_name",
+  "legal_name",
+  "trading_name",
+  "operating_status",
+  "record_kind",
+  "supplier",
+  "successor",
+  "sb_address",
+  "street",
   "city",
+  "county_region",
+  "postcode",
+  "country",
   "address",
   "latitude",
   "longitude",
+  "cb_contact",
+  "website",
+  "phone",
+  "email",
+  "opening_hours",
+  "delivery_area",
+  "sb_hire",
+  "categories",
+  "notable_brands",
+  "specialties",
+  "source_url",
+  "contact_checked_on",
+  "unverified_fields",
   "cb_ops",
   "pickup_open_time",
   "pickup_close_time",
@@ -19,7 +43,6 @@
   "courier_transit_hours",
   "courier_cutoff_hour",
   "sb_meta",
-  "specialties",
   "notes"
  ],
  "fields": [
@@ -32,14 +55,83 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "legal_name",
+   "fieldtype": "Data",
+   "label": "Legal Name"
+  },
+  {
+   "fieldname": "trading_name",
+   "fieldtype": "Data",
+   "label": "Trading Name"
+  },
+  {
+   "default": "Active",
+   "fieldname": "operating_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Operating Status",
+   "options": "Active\nClosed\nMerged"
+  },
+  {
+   "default": "Directory",
+   "fieldname": "record_kind",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Record Kind",
+   "options": "Directory\nDemo"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Supplier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "successor",
+   "fieldtype": "Data",
+   "label": "Successor"
+  },
+  {
+   "fieldname": "sb_address",
+   "fieldtype": "Section Break",
+   "label": "Address"
+  },
+  {
+   "fieldname": "street",
+   "fieldtype": "Data",
+   "label": "Street"
+  },
+  {
    "fieldname": "city",
    "fieldtype": "Data",
-   "label": "City",
-   "in_list_view": 1
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "City"
+  },
+  {
+   "fieldname": "county_region",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "County or Region"
+  },
+  {
+   "fieldname": "postcode",
+   "fieldtype": "Data",
+   "label": "Eircode or Postcode"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Country"
   },
   {
    "fieldname": "address",
-   "fieldtype": "Data",
+   "fieldtype": "Small Text",
    "label": "Address",
    "reqd": 1
   },
@@ -54,6 +146,76 @@
    "fieldtype": "Float",
    "label": "Longitude",
    "precision": "6"
+  },
+  {
+   "fieldname": "cb_contact",
+   "fieldtype": "Column Break",
+   "label": "Hire Contact"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Small Text",
+   "label": "Website",
+   "length": 512
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Main Phone"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Hire Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "opening_hours",
+   "fieldtype": "Small Text",
+   "label": "Opening Hours"
+  },
+  {
+   "fieldname": "delivery_area",
+   "fieldtype": "Small Text",
+   "label": "Delivery Area"
+  },
+  {
+   "fieldname": "sb_hire",
+   "fieldtype": "Section Break",
+   "label": "Hire Profile"
+  },
+  {
+   "fieldname": "categories",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Service Categories"
+  },
+  {
+   "fieldname": "notable_brands",
+   "fieldtype": "Small Text",
+   "label": "Notable Brands or Specialities"
+  },
+  {
+   "fieldname": "specialties",
+   "fieldtype": "Data",
+   "label": "Specialties"
+  },
+  {
+   "fieldname": "source_url",
+   "fieldtype": "Small Text",
+   "label": "Source URL",
+   "length": 512
+  },
+  {
+   "fieldname": "contact_checked_on",
+   "fieldtype": "Date",
+   "label": "Contact Checked On"
+  },
+  {
+   "fieldname": "unverified_fields",
+   "fieldtype": "Small Text",
+   "label": "Unverified Fields"
   },
   {
    "fieldname": "cb_ops",
@@ -101,12 +263,6 @@
    "label": "Details"
   },
   {
-   "fieldname": "specialties",
-   "fieldtype": "Data",
-   "label": "Specialties",
-   "in_list_view": 1
-  },
-  {
    "fieldname": "notes",
    "fieldtype": "Small Text",
    "label": "Notes"
@@ -116,7 +272,7 @@
  "istable": 0,
  "issingle": 0,
  "links": [],
- "modified": "2026-12-27 23:35:00.000000",
+ "modified": "2026-12-31 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "Partner Rental House",
@@ -157,8 +313,10 @@
    "print": 1
   }
  ],
- "sort_field": "modified",
- "sort_order": "DESC",
+ "search_fields": "partner_name,city,country,categories,supplier",
+ "sort_field": "partner_name",
+ "sort_order": "ASC",
  "states": [],
- "autoname": "field:partner_name"
+ "autoname": "field:partner_name",
+ "title_field": "partner_name"
 }
