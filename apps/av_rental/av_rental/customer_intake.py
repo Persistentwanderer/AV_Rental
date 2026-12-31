@@ -98,8 +98,22 @@ def _rate_limit(bucket: str):
     cache.set_value(key, count + 1, expires_in_sec=3600)
 
 
+def _as_text(value):
+    if isinstance(value, bytes):
+        return value.decode()
+    return "" if value is None else str(value)
+
+
 def _captcha_secret():
-    return frappe.local.conf.get("encryption_key") or frappe.generate_hash(length=20)
+    key = frappe.conf.get("encryption_key") or frappe.local.conf.get("encryption_key")
+    if key:
+        return _as_text(key)
+    cached = frappe.cache().get_value("av_intake_captcha_secret")
+    if cached:
+        return _as_text(cached)
+    secret = frappe.generate_hash(length=32)
+    frappe.cache().set_value("av_intake_captcha_secret", secret)
+    return secret
 
 
 def _issue_captcha():
@@ -114,7 +128,7 @@ def _check_captcha(challenge_id, answer):
     if not challenge_id or answer in (None, ""):
         frappe.throw("Complete the anti-spam question")
     key = f"av_intake_captcha:{challenge_id}"
-    expected = frappe.cache().get_value(key)
+    expected = _as_text(frappe.cache().get_value(key))
     frappe.cache().delete_value(key)
     if not expected or expected != captcha_digest(str(challenge_id), str(answer).strip(), _captcha_secret()):
         frappe.throw("The anti-spam answer was not accepted")

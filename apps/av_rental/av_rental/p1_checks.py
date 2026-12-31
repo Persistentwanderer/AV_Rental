@@ -256,10 +256,13 @@ def _intake():
         "captcha_answer": "1",
     }
     frappe.set_user("Guest")
-    _reject(lambda: customer_intake.submit_customer_intake({**payload, "website": "spam"}))
+    spam = customer_intake._issue_captcha()
+    left, right = [int(part) for part in spam["question"].split(" + ")]
+    _reject(lambda: customer_intake.submit_customer_intake({
+        **payload, "website": "spam", "challenge_id": spam["challenge_id"], "captcha_answer": str(left + right),
+    }))
     challenge = customer_intake._issue_captcha()
     payload["challenge_id"] = challenge["challenge_id"]
-    # Recover the answer from the issued question "a + b".
     left, right = [int(part) for part in challenge["question"].split(" + ")]
     payload["captcha_answer"] = str(left + right)
     created = customer_intake.submit_customer_intake(payload)
