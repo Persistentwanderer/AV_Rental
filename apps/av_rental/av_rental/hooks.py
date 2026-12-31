@@ -19,7 +19,10 @@ after_migrate = "av_rental.install.after_migrate"
 scheduler_events = {
     "hourly": [
         "av_rental.api.expire_stale_holds",
-    ]
+    ],
+    "daily": [
+        "av_rental.customer_intake.remind_expiring_coi",
+    ],
 }
 
 doc_events = {
@@ -60,6 +63,7 @@ doctype_list_js = {
     "Rental Project": "public/js/project_list.js",
     "Gear Product Reference": "public/js/product_list.js",
     "Rental Unit": "public/js/inspection_queue.js",
+    "Customer Intake": "public/js/customer_intake_list.js",
 }
 
 page_js = {"print": "public/js/invoice_preview.js"}

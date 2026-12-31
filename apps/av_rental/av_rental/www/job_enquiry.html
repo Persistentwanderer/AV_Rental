@@ -1,0 +1,83 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+{% if embedded %}<style>header,nav.navbar,footer {display:none}</style>{% endif %}
+<div style="max-width:860px;margin:24px auto;padding:16px;">
+  <h1>{{ _("Job Enquiry") }}</h1>
+  {% if not form.enabled %}
+    <p>{{ _("Public intake is closed") }}</p>
+  {% else %}
+    <p>{{ _("Send a dated rental or crew enquiry. Staff link it to your intake or an existing customer, then use the rental request or quote flow.") }}</p>
+    <form id="job-enquiry-form">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <label class="w-100">{{ _("Intake Token") }}<input class="form-control" name="intake_token" maxlength="80" value="{{ token | e }}"></label>
+      <label class="w-100">{{ _("Enquiry Type") }}
+        <select class="form-control" name="enquiry_kind">
+          {% for kind in ["Rental", "Crew", "Rental and crew"] %}
+          <option value="{{ kind | e }}">{{ _(kind) }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="w-100">{{ _("Company Name") }}<input class="form-control" name="company_name" required maxlength="140"></label>
+      <div class="row">
+        <label class="col-sm-4">{{ _("Contact Name") }}<input class="form-control" name="contact_name" required maxlength="140"></label>
+        <label class="col-sm-4">{{ _("Contact Email") }}<input class="form-control" type="email" name="contact_email" required maxlength="140"></label>
+        <label class="col-sm-4">{{ _("Contact Phone") }}<input class="form-control" name="contact_phone" maxlength="40"></label>
+      </div>
+      <div class="row">
+        <label class="col-sm-6">{{ _("Start Date") }}<input class="form-control" type="date" name="starts_on" required></label>
+        <label class="col-sm-6">{{ _("End Date") }}<input class="form-control" type="date" name="ends_on" required></label>
+      </div>
+      <label class="w-100">{{ _("Location") }}<input class="form-control" name="location" maxlength="140"></label>
+      <label class="w-100">{{ _("Equipment Notes") }}<textarea class="form-control" name="equipment_notes" maxlength="2000"></textarea></label>
+      <label class="w-100">{{ _("Crew Notes") }}<textarea class="form-control" name="crew_notes" maxlength="2000"></textarea></label>
+      <label class="w-100">{{ _("Notes") }}<textarea class="form-control" name="notes" maxlength="2000"></textarea></label>
+      <div class="alert alert-secondary" style="margin-top:16px;">
+        <p>{{ form.gdpr_consent_text | e }}</p>
+        <p>{{ form.retention_note | e }}</p>
+        <label><input type="checkbox" name="gdpr_consent" value="1" required> {{ _("GDPR Consent") }}</label>
+      </div>
+      <p id="captcha-question"></p>
+      <label>{{ _("Anti-spam answer") }}<input class="form-control" name="captcha_answer" required style="max-width:8rem"></label>
+      <input type="hidden" name="challenge_id">
+      <button class="btn btn-primary" type="submit" style="margin-top:12px;">{{ _("Submit Enquiry") }}</button>
+    </form>
+    <p id="enquiry-reference" role="status" hidden>{{ _("Request received") }} <strong></strong></p>
+  {% endif %}
+</div>
+<script>
+(function () {
+  const form = document.getElementById("job-enquiry-form");
+  if (!form) return;
+  function loadCaptcha() {
+    frappe.call({
+      method: "av_rental.customer_intake.get_intake_challenge",
+      callback: function (r) {
+        if (!r.message) return;
+        form.challenge_id.value = r.message.challenge_id;
+        document.getElementById("captcha-question").textContent = r.message.question;
+      }
+    });
+  }
+  loadCaptcha();
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const button = form.querySelector("button[type=submit]");
+    button.disabled = true;
+    const payload = Object.fromEntries(new FormData(form));
+    payload.gdpr_consent = form.gdpr_consent.checked ? 1 : 0;
+    frappe.call({
+      method: "av_rental.customer_intake.submit_job_enquiry",
+      args: {payload: payload},
+      callback: function (response) {
+        if (!response.message) { loadCaptcha(); return; }
+        form.hidden = true;
+        const receipt = document.getElementById("enquiry-reference");
+        receipt.querySelector("strong").textContent = response.message.name;
+        receipt.hidden = false;
+      },
+      always: function () { button.disabled = false; }
+    });
+  });
+})();
+</script>
+{% endblock %}

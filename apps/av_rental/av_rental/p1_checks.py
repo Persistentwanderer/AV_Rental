@@ -11,7 +11,7 @@ def run():
     if not __debug__ or frappe.local.site != "safety.localhost":
         raise RuntimeError("Requires assertions and the disposable safety.localhost site")
     results = []
-    for case in (_project, _fleet, _maintenance, _calendar_and_catalogue, _requests, _losses):
+    for case in (_project, _fleet, _maintenance, _calendar_and_catalogue, _requests, _intake, _losses):
         try:
             case()
             results.append(case.__name__)
@@ -230,6 +230,76 @@ def _requests():
     record = frappe.get_doc("Rental Hold", hold)
     assert record.hold_priority == "2nd Hold" and record.items[0].item_code == line.item_code
     assert record.items[0].daily_rate == 45 and record.items[0].qty == 2
+
+
+def _intake():
+    from av_rental import customer_intake
+    from av_rental.customer_intake_rules import match_customer
+    from av_rental.site_checks import _user
+
+    uid = frappe.generate_hash(length=6)
+    payload = {
+        "legal_name": "Intake Films " + uid,
+        "trading_name": "Intake Films",
+        "cro_number": "654321",
+        "vat_number": "IE6388047V",
+        "billing_line1": "2 Quay Street",
+        "billing_city": "Cork",
+        "billing_country": "Ireland",
+        "delivery_same_as_billing": 1,
+        "accounts_name": "Pat Byrne",
+        "accounts_email": f"accounts-{uid.lower()}@intake-films.ie",
+        "payment_terms_requested": "14 days",
+        "heard_about": "Referral",
+        "gdpr_consent": 1,
+        "challenge_id": "x",
+        "captcha_answer": "1",
+    }
+    frappe.set_user("Guest")
+    spam = customer_intake._issue_captcha()
+    left, right = [int(part) for part in spam["question"].split(" + ")]
+    _reject(lambda: customer_intake.submit_customer_intake({
+        **payload, "website": "spam", "challenge_id": spam["challenge_id"], "captcha_answer": str(left + right),
+    }))
+    challenge = customer_intake._issue_captcha()
+    payload["challenge_id"] = challenge["challenge_id"]
+    left, right = [int(part) for part in challenge["question"].split(" + ")]
+    payload["captcha_answer"] = str(left + right)
+    created = customer_intake.submit_customer_intake(payload)
+    name = created["name"]
+    assert created["status"] == "Submitted"
+    assert not frappe.has_permission("Customer Intake", "read", name)
+    frappe.set_user("Administrator")
+    doc = frappe.get_doc("Customer Intake", name)
+    assert doc.accounts_email.endswith("@intake-films.ie")
+    match = match_customer(doc.vat_number, doc.cro_number, doc.accounts_email, customer_intake._customer_index())
+    approved = customer_intake.approve_customer_intake(name)
+    customer = approved["customer"]
+    assert frappe.db.get_value("Customer", customer, "tax_id") == "IE6388047V"
+    again = customer_intake.approve_customer_intake(name)
+    assert again["existing"] is True and again["customer"] == customer
+    enquiry = None
+    frappe.set_user("Guest")
+    challenge = customer_intake._issue_captcha()
+    left, right = [int(part) for part in challenge["question"].split(" + ")]
+    enquiry = customer_intake.submit_job_enquiry({
+        "enquiry_kind": "Rental",
+        "company_name": doc.legal_name,
+        "contact_name": "Pat Byrne",
+        "contact_email": doc.accounts_email,
+        "starts_on": add_days(nowdate(), 10),
+        "ends_on": add_days(nowdate(), 12),
+        "gdpr_consent": 1,
+        "intake_token": doc.intake_token,
+        "challenge_id": challenge["challenge_id"],
+        "captcha_answer": str(left + right),
+    })
+    frappe.set_user("Administrator")
+    linked = customer_intake.link_job_enquiry(enquiry["name"], customer)
+    assert linked["customer"] == customer
+    manager = _user("Rental Manager", uid)
+    frappe.set_user(manager)
+    assert frappe.has_permission("Customer Intake", "read", name)
 
 
 def _losses():

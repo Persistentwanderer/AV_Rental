@@ -1175,3 +1175,114 @@ Showing {0} of {1} findings,{0} von {1} Ergebnissen
 "UBL 2.1 schema, EN 16931 and Peppol billing rules","UBL-2.1-Schema, EN 16931 und Peppol-Rechnungsregeln"
 Validation unavailable,Prüfung nicht verfügbar
 Warnings,Warnungen
+14 days,14 Tage
+30 days,30 Tage
+7 days,7 Tage
+AI API Key,KI-API-Schlüssel
+AI Base URL,KI-Basis-URL
+AI Intake Log,KI-Aufnahmeprotokoll
+AI Model,KI-Modell
+AI draft,KI-Entwurf
+AI-Assisted Intake,KI-gestützte Aufnahme
+Accounts Contact,Buchhaltungskontakt
+Accounts Email,Buchhaltungs-E-Mail
+Accounts Phone,Buchhaltungstelefon
+Apply For Credit Account,Kreditkonto beantragen
+Approve Intake,Aufnahme freigeben
+Approved,Freigegeben
+Approved Credit Limit,Freigegebenes Kreditlimit
+Billing Address,Rechnungsadresse
+Billing Address Line 1,Rechnungsadresse Zeile 1
+Billing Address Line 2,Rechnungsadresse Zeile 2
+Billing City,Rechnungsstadt
+Billing Country,Rechnungsland
+Billing County,Rechnungsgrafschaft
+Billing Eircode,Rechnungs-Eircode
+COI Certificate File,Versicherungszertifikat-Datei
+COI Cover Amount,COI-Deckungssumme
+CRO Company Number,CRO-Firmennummer
+Company Name,Firmenname
+Confirm AI Draft,KI-Entwurf bestätigen
+Contact Email,Kontakt-E-Mail
+Credit Account,Kreditkonto
+Credit Account Approved,Kreditkonto freigegeben
+Credit Account Document,Kreditkonto-Dokument
+Credit account,Kreditkonto
+Crew,Crew
+Crew Notes,Crew-Notizen
+Customer Intake,Kundenaufnahme
+Customer Intake Contact,Kundenaufnahme-Kontakt
+Customer Intake Settings,Kundenaufnahme-Einstellungen
+Customer intake approved,Kundenaufnahme freigegeben
+Delivery Address,Lieferadresse
+Delivery Address Line 1,Lieferadresse Zeile 1
+Delivery Address Line 2,Lieferadresse Zeile 2
+Delivery City,Lieferstadt
+Delivery Country,Lieferland
+Delivery County,Liefergrafschaft
+Delivery Eircode,Liefer-Eircode
+Delivery Same As Billing,Lieferung wie Rechnung
+Enable AI-Assisted Intake,KI-gestützte Aufnahme aktivieren
+End Date,Enddatum
+Endpoint Host,Endpunkt-Host
+Enquiry Token,Anfrage-Token
+Enquiry Type,Anfragetyp
+Equipment Notes,Gerätenotizen
+Extract With AI,Mit KI extrahieren
+Festival or event,Festival oder Event
+GDPR Consent,DSGVO-Einwilligung
+GDPR Consent At,DSGVO-Einwilligung am
+GDPR Consent Text,DSGVO-Einwilligungstext
+How They Heard About Us,Wie sie von uns erfahren haben
+ID Document,Ausweisdokument
+Insurance Certificate,Versicherungszertifikat
+Intake Retention Days,Aufbewahrungstage der Aufnahme
+Intake Token,Aufnahme-Token
+Job Details,Jobdetails
+Job Enquiry,Jobanfrage
+Legal Name,Rechtlicher Name
+Link Customer,Kunde verknüpfen
+Linked,Verknüpft
+Linked Records,Verknüpfte Datensätze
+Matched Customer,Zugeordneter Kunde
+Needs Info Message,Nachricht zu fehlenden Angaben
+Needs info,Angaben fehlen
+No intake draft was created,Es wurde kein Aufnahmeentwurf erstellt
+Open the signed-in rental request form to continue the quote,"Öffnen Sie das angemeldete Mietanfrageformular, um das Angebot fortzusetzen"
+Outcome,Ergebnis
+PDF,PDF
+PO Requirements,Bestellanforderungen
+Paste enquiry or email,Anfrage oder E-Mail einfügen
+Payment Terms Requested,Gewünschte Zahlungsbedingungen
+Prepay,Vorauszahlung
+Privacy,Datenschutz
+Production Contacts,Produktionskontakte
+Prompt Excerpt,Prompt-Auszug
+Public Form Rate Limit Per Hour,Stundenlimit des öffentlichen Formulars
+Public Intake Enabled,Öffentliche Aufnahme aktiviert
+Public form,Öffentliches Formular
+Purchase Order Required,Bestellung erforderlich
+Redact AI Logs,KI-Protokolle schwärzen
+Redacted,Geschwärzt
+Referral,Empfehlung
+Reject Intake,Aufnahme ablehnen
+Rental,Miete
+Rental and crew,Miete und Crew
+Repeat customer,Stammkunde
+Request More Info,Weitere Angaben anfordern
+Requested Credit Limit,Beantragtes Kreditlimit
+Response Excerpt,Antwortauszug
+Retention Note,Aufbewahrungshinweis
+Retention Until,Aufbewahrung bis
+Reviewed At,Geprüft am
+Reviewed By,Geprüft von
+Search,Suche
+Source Kind,Quellenart
+Staff,Personal
+Staff Notes,Interne Notizen
+Start Date,Startdatum
+Submitted,Eingereicht
+Text,Text
+The customer can update the same form,Der Kunde kann dasselbe Formular aktualisieren
+Trading Name,Handelsname
+VAT Number,USt-IdNr.

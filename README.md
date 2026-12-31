@@ -6,6 +6,8 @@ This portfolio project runs on upstream ERPNext as the Frappe app `av_rental`. T
 
 See the [P1 workflow guide](docs/p1-workflows.md) for project templates and costs, fleet scheduling, packing, repairs, lost gear and the signed-in rental request form.
 
+See the [customer intake guide](docs/customer-intake.md) for the public company form, staff review, job enquiries and optional local AI extraction.
+
 See the [P2 workflow guide](docs/p2-workflows.md) for reporting, scanner sessions, file imports, optional local AI and invoice export configuration. The [Sales Invoice preview](docs/p2-workflows.md#electronic-invoice-validation-143) checks UBL 2.3, Factur-X XML and Peppol BIS Billing 3.0 locally.
 
 See the [Desk workflow guide](docs/desk-workflows.md) for project timelines, personal shifts, margins, labels, bulk booking and mobile or RFID scanning.

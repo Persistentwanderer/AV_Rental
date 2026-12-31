@@ -1175,3 +1175,114 @@ Showing {0} of {1} findings,{0} résultats affichés sur {1}
 "UBL 2.1 schema, EN 16931 and Peppol billing rules","Schéma UBL 2.1, EN 16931 et règles de facturation Peppol"
 Validation unavailable,Validation indisponible
 Warnings,Avertissements
+14 days,14 jours
+30 days,30 jours
+7 days,7 jours
+AI API Key,Clé API IA
+AI Base URL,URL de base IA
+AI Intake Log,Journal d'admission IA
+AI Model,Modèle IA
+AI draft,Brouillon IA
+AI-Assisted Intake,Admission assistée par IA
+Accounts Contact,Contact comptabilité
+Accounts Email,E-mail comptabilité
+Accounts Phone,Téléphone comptabilité
+Apply For Credit Account,Demander un compte crédit
+Approve Intake,Approuver l'admission
+Approved,Approuvé
+Approved Credit Limit,Plafond de crédit approuvé
+Billing Address,Adresse de facturation
+Billing Address Line 1,Adresse de facturation ligne 1
+Billing Address Line 2,Adresse de facturation ligne 2
+Billing City,Ville de facturation
+Billing Country,Pays de facturation
+Billing County,Comté de facturation
+Billing Eircode,Eircode de facturation
+COI Certificate File,Fichier du certificat d'assurance
+COI Cover Amount,Montant de couverture COI
+CRO Company Number,Numéro CRO
+Company Name,Nom de la société
+Confirm AI Draft,Confirmer le brouillon IA
+Contact Email,E-mail du contact
+Credit Account,Compte crédit
+Credit Account Approved,Compte crédit approuvé
+Credit Account Document,Document de compte crédit
+Credit account,Compte crédit
+Crew,Équipe
+Crew Notes,Notes d'équipe
+Customer Intake,Admission client
+Customer Intake Contact,Contact d'admission client
+Customer Intake Settings,Paramètres d'admission client
+Customer intake approved,Admission client approuvée
+Delivery Address,Adresse de livraison
+Delivery Address Line 1,Adresse de livraison ligne 1
+Delivery Address Line 2,Adresse de livraison ligne 2
+Delivery City,Ville de livraison
+Delivery Country,Pays de livraison
+Delivery County,Comté de livraison
+Delivery Eircode,Eircode de livraison
+Delivery Same As Billing,Livraison identique à la facturation
+Enable AI-Assisted Intake,Activer l'admission assistée par IA
+End Date,Date de fin
+Endpoint Host,Hôte du point de terminaison
+Enquiry Token,Jeton de demande
+Enquiry Type,Type de demande
+Equipment Notes,Notes matériel
+Extract With AI,Extraire avec l'IA
+Festival or event,Festival ou événement
+GDPR Consent,Consentement RGPD
+GDPR Consent At,Consentement RGPD le
+GDPR Consent Text,Texte de consentement RGPD
+How They Heard About Us,Comment ils nous ont connus
+ID Document,Pièce d'identité
+Insurance Certificate,Certificat d'assurance
+Intake Retention Days,Jours de conservation de l'admission
+Intake Token,Jeton d'admission
+Job Details,Détails du travail
+Job Enquiry,Demande de travail
+Legal Name,Raison sociale
+Link Customer,Lier le client
+Linked,Lié
+Linked Records,Enregistrements liés
+Matched Customer,Client correspondant
+Needs Info Message,Message d'informations manquantes
+Needs info,Infos manquantes
+No intake draft was created,Aucun brouillon d'admission n'a été créé
+Open the signed-in rental request form to continue the quote,Ouvrez le formulaire de demande connecté pour poursuivre le devis
+Outcome,Résultat
+PDF,PDF
+PO Requirements,Exigences de bon de commande
+Paste enquiry or email,Coller la demande ou l'e-mail
+Payment Terms Requested,Conditions de paiement demandées
+Prepay,Prépaiement
+Privacy,Confidentialité
+Production Contacts,Contacts de production
+Prompt Excerpt,Extrait de l'invite
+Public Form Rate Limit Per Hour,Limite horaire du formulaire public
+Public Intake Enabled,Admission publique activée
+Public form,Formulaire public
+Purchase Order Required,Bon de commande requis
+Redact AI Logs,Masquer les journaux IA
+Redacted,Masqué
+Referral,Recommandation
+Reject Intake,Rejeter l'admission
+Rental,Location
+Rental and crew,Location et équipe
+Repeat customer,Client habituel
+Request More Info,Demander plus d'informations
+Requested Credit Limit,Plafond de crédit demandé
+Response Excerpt,Extrait de la réponse
+Retention Note,Note de conservation
+Retention Until,Conservation jusqu'au
+Reviewed At,Examiné le
+Reviewed By,Examiné par
+Search,Recherche
+Source Kind,Type de source
+Staff,Personnel
+Staff Notes,Notes internes
+Start Date,Date de début
+Submitted,Soumis
+Text,Texte
+The customer can update the same form,Le client peut mettre à jour le même formulaire
+Trading Name,Nom commercial
+VAT Number,Numéro de TVA
