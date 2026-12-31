@@ -167,6 +167,31 @@ SET_CONTENTS: dict[str, tuple[dict, ...]] = {
     "LT-AST-TITAN-KIT8": (
         _line("LT-AST-TITAN-FP1", qty=8, primary=1, notes="Titan Tube FP1"),
     ),
+    "LNS-ZEISS-CP3-SET6": (
+        _line("LNS-ZEISS-CP3-18", primary=1, notes="Lensrentals CP.3 PL 6-lens set"),
+        _line("LNS-ZEISS-CP3-25"),
+        _line("LNS-ZEISS-CP3-35"),
+        _line("LNS-ZEISS-CP3-50"),
+        _line("LNS-ZEISS-CP3-85"),
+        _line("LNS-ZEISS-CP3-135"),
+    ),
+    "LT-ARRI-S60-SNAP": (
+        _line("LT-ARRI-S60C", primary=1, notes="Panalux: S60 c/w SnapBag & Grid"),
+        _line("LC-DOP-SBS60", notes="SnapBag softbox"),
+        _line("LC-DOP-SGS60", notes="40deg Snapgrid"),
+    ),
+    "LT-AST-AX5-KIT8": (
+        _line("LT-AST-AX5", qty=8, primary=1, notes="Panalux AX5 x8 heads"),
+    ),
+    "LT-AST-AX9-KIT8": (
+        _line("LT-AST-AX9", qty=8, primary=1, notes="Panalux AX9 x8 heads"),
+    ),
+    "LT-AST-HELIOS-KIT8": (
+        _line("LT-AST-HELIOS-FP2", qty=8, primary=1, notes="Panalux Helios Tube 2ft x8"),
+    ),
+    "GR-AVG-CSTAND6": (
+        _line("GR-AVG-A2030D", qty=6, primary=1, notes="VMI: six Avenger C-stands"),
+    ),
     "PW-AB-DIONICXT-KIT": (
         _line("PW-AB-XT150V", qty=4, primary=1, notes="Dionic XT 150 V-Mount"),
         _line("PW-AB-LP4VM", notes="LP4 quad charger"),
@@ -440,6 +465,8 @@ NOT_COMBINATIONS: dict[str, str] = {
     "GR-MSE-MENACE": "Menace arm kit hired as one rigging arm.",
     "FLT-ARRI-LMB6X6": "LMB 6x6 Pro set is a matte-box assembly; component order codes were not confirmed in this pass.",
     "DIT-AUT-EXP17": "Teleprompter package hired as one prompting system.",
+    "LNS-ARRI-MP-SET": "Brownian Motion Master Prime hire set; individual focal-length order codes were not confirmed in this pass.",
+    "LNS-ARRI-UP-SET": "Brownian Motion Ultra Prime hire set; individual focal-length order codes were not confirmed in this pass.",
 }
 
 

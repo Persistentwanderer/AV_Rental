@@ -300,6 +300,24 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(bebop.get("PW-BEB-B290CINE"), 4)
         self.assertEqual(bebop.get("PW-BEB-BS4"), 1)
 
+        snap = pmap["LT-ARRI-S60-SNAP"]
+        self.assertTrue(snap["rental_reference_url"].startswith("https://"))
+        snap_children = {row["component_product"] for row in snap["set_contents"]}
+        self.assertEqual(snap_children, {"LT-ARRI-S60C", "LC-DOP-SBS60", "LC-DOP-SGS60"})
+        cp3 = {row["component_product"] for row in pmap["LNS-ZEISS-CP3-SET6"]["set_contents"]}
+        self.assertEqual(
+            cp3,
+            {
+                "LNS-ZEISS-CP3-18",
+                "LNS-ZEISS-CP3-25",
+                "LNS-ZEISS-CP3-35",
+                "LNS-ZEISS-CP3-50",
+                "LNS-ZEISS-CP3-85",
+                "LNS-ZEISS-CP3-135",
+            },
+        )
+        self.assertEqual(pmap["LT-AST-AX5-KIT8"]["set_contents"][0]["qty"], 8)
+
         from av_rental.catalog_set_contents import NOT_COMBINATIONS, SET_CONTENTS
 
         keys = ("set", "kit", "combo", "package", "pack", "family")

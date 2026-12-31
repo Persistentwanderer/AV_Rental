@@ -13,7 +13,9 @@ from pathlib import Path
 from av_rental import catalog
 from av_rental.catalog_products_brands import BRAND_EXPANSION_COMPOSITES, BRAND_EXPANSION_PRODUCTS
 from av_rental.catalog_products_expand import EXPAND_COMPOSITE_ASSEMBLIES, EXPAND_GEAR_PRODUCTS
+from av_rental.catalog_products_rental import RENTAL_GEAR_PRODUCTS
 from av_rental.catalog_products_sets import SET_COMPONENT_PRODUCTS
+from av_rental.catalog_rental_refs import rental_reference_for
 from av_rental.catalog_products_extra import EXTRA_COMPOSITE_ASSEMBLIES, EXTRA_GEAR_PRODUCTS
 from av_rental.catalog_set_contents import SET_CONTENTS, set_contents_for
 from av_rental.catalog_spare_parts import spare_part_stats, spare_parts_for
@@ -4916,6 +4918,7 @@ GEAR_PRODUCTS = (
     + BRAND_EXPANSION_PRODUCTS
     + EXPAND_GEAR_PRODUCTS
     + SET_COMPONENT_PRODUCTS
+    + RENTAL_GEAR_PRODUCTS
 )
 COMPOSITE_ASSEMBLIES.update(EXTRA_COMPOSITE_ASSEMBLIES)
 COMPOSITE_ASSEMBLIES.update(BRAND_EXPANSION_COMPOSITES)
@@ -5003,6 +5006,7 @@ def _enrich_product(entry: dict, manifest: dict[str, dict]) -> dict:
         "set_contents": contents,
         "spare_parts": spare_parts_for(entry, category),
         "part_number_unverified": int(entry.get("part_number_unverified") or 0),
+        "rental_reference_url": (entry.get("rental_reference_url") or rental_reference_for(entry["product_code"])).strip(),
     }
 
 
@@ -5112,6 +5116,9 @@ def validate_products(manifest_path: Path | None = None, public_dir: Path | None
         manual_url = entry.get("manual_url") or ""
         if manual_url and not manual_url.startswith("https://"):
             errors.append(f"{code}: manual_url must start with https:// (got {manual_url!r})")
+        rental_url = (entry.get("rental_reference_url") or rental_reference_for(code) or "").strip()
+        if rental_url and not rental_url.startswith("https://"):
+            errors.append(f"{code}: rental_reference_url must start with https://")
         for field in ("weight_kg", "power_watts", "daily_rate", "replacement_value", "max_payload_kg", "max_height_cm"):
             if float(entry.get(field) or 0) < 0:
                 errors.append(f"{code}: {field} cannot be negative")

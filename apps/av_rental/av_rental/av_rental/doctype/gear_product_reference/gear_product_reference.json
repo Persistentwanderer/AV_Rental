@@ -25,6 +25,7 @@
   "linked_item",
   "product_url",
   "manual_url",
+  "rental_reference_url",
   "section_break_specs",
   "mount_standard",
   "weight_kg",
@@ -173,6 +174,12 @@
    "fieldname": "manual_url",
    "fieldtype": "Data",
    "label": "Manual / Support URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "rental_reference_url",
+   "fieldtype": "Data",
+   "label": "Rental House Reference URL",
    "options": "URL"
   },
   {

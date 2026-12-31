@@ -1398,6 +1398,12 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                     doc_data["is_composite_unit"] = 1 if asm else 0
                     if asm:
                         doc_data["assembly_components"] = [dict(a) for a in asm]
+                if prod_meta.has_field("rental_reference_url"):
+                    doc_data["rental_reference_url"] = (
+                        product.get("rental_reference_url")
+                        or catalog_products.product_map().get(code, {}).get("rental_reference_url")
+                        or ""
+                    )
                 if prod_meta.has_field("set_contents"):
                     # Child links are written after every product exists.
                     doc_data["is_combination"] = 0

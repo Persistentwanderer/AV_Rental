@@ -2,9 +2,9 @@
 
 Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) are stored in this repository. No AI-generated or placeholder SVG photos are used.
 
-- **Total Catalogue SKUs:** 656
+- **Total Catalogue SKUs:** 683
 - **Verified Manufacturer Photos:** 132
-- **Missing (TODO):** 524
+- **Missing (TODO):** 551
 
 ## How to add a missing manufacturer photo
 
@@ -12,26 +12,37 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 2. Save it to `apps/av_rental/av_rental/public/images/products/<SKU>.jpg` (or `.png` / `.webp`), **or** upload it directly via the **Product Photo** field on the `Gear Product Reference` record in ERPNext.
 3. Re-run `python3 scripts/sync-manufacturer-photos.py --audit` to validate magic bytes, update `apps/av_rental/av_rental/product_photos_manifest.json`, and remove completed items from this TODO list.
 
-## Camera Bodies (14 missing)
+## Camera Bodies (22 missing)
 
 - [ ] **CAM-ARRI-ALEXA265** — ARRI ALEXA 265 65mm Cinema Camera (ARRI, MPN `K1.0052000`) — [Official Product Page](https://www.arri.com/en/camera-systems/cameras/alexa-265) — Target: `apps/av_rental/av_rental/public/images/products/CAM-ARRI-ALEXA265.jpg`
+- [ ] **CAM-ARRI-ALEXA35X** — ARRI ALEXA 35 Xtreme Camera Body (ARRI, MPN `K1.0053455`) — [Official Product Page](https://www.arri.com/en/camera-systems/cameras/alexa-35) — Target: `apps/av_rental/av_rental/public/images/products/CAM-ARRI-ALEXA35X.jpg`
+- [ ] **CAM-ARRI-ALEXAMINI** — ARRI ALEXA Mini Camera Body (ARRI, MPN ``) — [Official Product Page](https://www.arri.com/en/camera-systems/cameras/alexa-mini) — Target: `apps/av_rental/av_rental/public/images/products/CAM-ARRI-ALEXAMINI.jpg`
+- [ ] **CAM-CAN-C300III** — Canon EOS C300 Mark III Camera Body (Canon, MPN `3795C002`) — [Official Product Page](https://www.canon.co.uk/video-cameras/eos-c300-mark-iii/) — Target: `apps/av_rental/av_rental/public/images/products/CAM-CAN-C300III.jpg`
 - [ ] **CAM-CAN-C400** — Canon EOS C400 6K Full-Frame (Canon, MPN `6576C002`) — [Official Product Page](https://www.canon.co.uk/video-cameras/eos-c400/) — Target: `apps/av_rental/av_rental/public/images/products/CAM-CAN-C400.jpg`
+- [ ] **CAM-CAN-C500II** — Canon EOS C500 Mark II Camera Body (Canon, MPN `3794C002`) — [Official Product Page](https://www.canon.co.uk/video-cameras/eos-c500-mark-ii/) — Target: `apps/av_rental/av_rental/public/images/products/CAM-CAN-C500II.jpg`
 - [ ] **CAM-CAN-C80** — Canon EOS C80 6K Full-Frame RF Cinema Camera (Canon, MPN `6885C002`) — [Official Product Page](https://www.canon.co.uk/video-cameras/eos-c80/) — Target: `apps/av_rental/av_rental/public/images/products/CAM-CAN-C80.jpg`
 - [ ] **CAM-CAN-R5C** — Canon EOS R5 C Hybrid Full-Frame Cinema B-Cam (Canon, MPN `5077C002`) — [Official Product Page](https://www.canon.co.uk/cameras/eos-r5-c/) — Target: `apps/av_rental/av_rental/public/images/products/CAM-CAN-R5C.jpg`
+- [ ] **CAM-FRF-EMBERS5K** — Freefly Ember S5K High-Speed Camera (Freefly, MPN ``) — [Official Product Page](https://freeflysystems.com/) — Target: `apps/av_rental/av_rental/public/images/products/CAM-FRF-EMBERS5K.jpg`
 - [ ] **CAM-KIN-MAVOEDGE8K** — Kinefinity MAVO Edge 8K Full-Frame Cinema Camera (Kinefinity, MPN `KIN-EDGE-8K`) — [Official Product Page](https://www.kinefinity.com/mavo-edge-8k/) — Target: `apps/av_rental/av_rental/public/images/products/CAM-KIN-MAVOEDGE8K.jpg`
 - [ ] **CAM-KIN-MAVOMK2LF** — Kinefinity MAVO mark2 LF 6K Cinema Body (Kinefinity, MPN `KIN-M2-LF`) — [Official Product Page](https://www.kinefinity.com/mavo-mark2-lf/) — Target: `apps/av_rental/av_rental/public/images/products/CAM-KIN-MAVOMK2LF.jpg`
 - [ ] **CAM-PAN-BS1H** — Panasonic LUMIX BS1H Full-Frame Box Camera (Panasonic, MPN `DC-BS1H`) — [Official Product Page](https://pro-av.panasonic.net/en/products/dc-bs1h/) — Target: `apps/av_rental/av_rental/public/images/products/CAM-PAN-BS1H.jpg`
+- [ ] **CAM-RED-KOMODO** — RED KOMODO 6K Camera (RED, MPN `710-0333`) — [Official Product Page](https://www.red.com/komodo) — Target: `apps/av_rental/av_rental/public/images/products/CAM-RED-KOMODO.jpg`
+- [ ] **CAM-RED-VRAPTOR-S35** — RED V-RAPTOR 8K S35 Rhino Camera (RED, MPN `710-0372`) — [Official Product Page](https://www.red.com/v-raptor) — Target: `apps/av_rental/av_rental/public/images/products/CAM-RED-VRAPTOR-S35.jpg`
 - [ ] **CAM-RED-VRAPTORXL** — RED V-RAPTOR XL [X] 8K VV Production Camera (RED, MPN `710-0396`) — [Official Product Page](https://www.red.com/v-raptor-xl-x) — Target: `apps/av_rental/av_rental/public/images/products/CAM-RED-VRAPTORXL.jpg`
 - [ ] **CAM-SONY-BURANO** — Sony BURANO 8.6K Full-Frame Cinema Camera (Sony, MPN `MPC-2610`) — [Official Product Page](https://pro.sony/en_GB/products/digital-cinema-cameras/burano) — Target: `apps/av_rental/av_rental/public/images/products/CAM-SONY-BURANO.jpg`
 - [ ] **CAM-SONY-FR7** — Sony FR7 Full-Frame Cinema Line PTZ Camera (Sony, MPN `ILME-FR7`) — [Official Product Page](https://pro.sony/en_GB/products/ptz-network-cameras/ilme-fr7) — Target: `apps/av_rental/av_rental/public/images/products/CAM-SONY-FR7.jpg`
 - [ ] **CAM-SONY-FX3** — Sony FX3 Full-Frame Cinema Camera (Sony, MPN `ILME-FX3`) — [Official Product Page](https://pro.sony/en_GB/products/handheld-camcorders/ilme-fx3) — Target: `apps/av_rental/av_rental/public/images/products/CAM-SONY-FX3.jpg`
 - [ ] **CAM-SONY-FX6** — Sony FX6 Full-Frame Cinema Camera (Sony, MPN `ILME-FX6V`) — [Official Product Page](https://pro.sony/en_GB/products/handheld-camcorders/ilme-fx6) — Target: `apps/av_rental/av_rental/public/images/products/CAM-SONY-FX6.jpg`
 - [ ] **CAM-SONY-FX9** — Sony PXW-FX9 6K Full-Frame Camera (Sony, MPN `PXW-FX9V`) — [Official Product Page](https://pro.sony/en_GB/products/handheld-camcorders/pxw-fx9) — Target: `apps/av_rental/av_rental/public/images/products/CAM-SONY-FX9.jpg`
+- [ ] **CAM-SONY-VENICE2-6K** — Sony VENICE 2 6K Full-Frame Camera (Sony, MPN `MPC-3626`) — [Official Product Page](https://pro.sony/en_GB/products/digital-cinema-cameras/venice-2) — Target: `apps/av_rental/av_rental/public/images/products/CAM-SONY-VENICE2-6K.jpg`
 - [ ] **CAM-SONY-VENICE2-8K** — Sony VENICE 2 8K Full-Frame Camera (Sony, MPN `MPC-3628`) — [Official Product Page](https://pro.sony/en_GB/products/digital-cinema-cameras/venice2) — Target: `apps/av_rental/av_rental/public/images/products/CAM-SONY-VENICE2-8K.jpg`
 
-## Cinema Lenses (116 missing)
+## Cinema Lenses (124 missing)
 
 - [ ] **LNS-ANG-EZ1-3090** — Angénieux EZ-1 30-90mm T2.0 / 45-135mm T3.0 (Angénieux, MPN `EZ-1-PL-FF`) — [Official Product Page](https://www.angenieux.com/lenses/ez-series/) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ANG-EZ1-3090.jpg`
+- [ ] **LNS-ANG-EZ2-1540** — Angénieux EZ-2 15-40mm T2.0 / 22-60mm T3.0 (Angénieux, MPN `0320805`) — [Official Product Page](https://www.angenieux.com/) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ANG-EZ2-1540.jpg`
+- [ ] **LNS-ANG-OPT19594** — Angénieux Optimo 19.5-94mm T2.6 Zoom (Angénieux, MPN `311307`) — [Official Product Page](https://www.angenieux.com/) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ANG-OPT19594.jpg`
+- [ ] **LNS-ANG-OPT2876** — Angénieux Optimo 28-76mm T2.6 Zoom (Angénieux, MPN `313320`) — [Official Product Page](https://www.angenieux.com/) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ANG-OPT2876.jpg`
 - [ ] **LNS-ANG-OPT56152** — Angénieux Optimo 56-152mm T4.0 A2S 2x Anamorphic (Angénieux, MPN `OPT-56-152-A2S`) — [Official Product Page](https://www.angenieux.com/lenses/optimo-anamorphic/) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ANG-OPT56152.jpg`
 - [ ] **LNS-ANG-OPTU12X** — Angenieux Optimo Ultra 12X Zoom (24-290mm) (Angénieux, MPN `ANG-U12X-FF`) — [Official Product Page](https://www.angenieux.com/lenses/optimo-ultra-12x/) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ANG-OPTU12X.jpg`
 - [ ] **LNS-ARRI-LPL-PL** — ARRI PL-to-LPL Lens Mount Adapter (ARRI, MPN `K2.0016936`) — [Official Product Page](https://www.arri.com/en/camera-systems/cine-lenses/lpl-mount) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ARRI-LPL-PL.jpg`
@@ -40,6 +51,7 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **LNS-ARRI-MA-40** — ARRI Master Anamorphic 40mm (ARRI, MPN ``) — [Official Product Page](https://www.arri.com/en/camera-systems/cine-lenses/master-anamorphic-lenses) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ARRI-MA-40.jpg`
 - [ ] **LNS-ARRI-MA-50** — ARRI Master Anamorphic 50mm (ARRI, MPN ``) — [Official Product Page](https://www.arri.com/en/camera-systems/cine-lenses/master-anamorphic-lenses) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ARRI-MA-50.jpg`
 - [ ] **LNS-ARRI-MA-75** — ARRI Master Anamorphic 75mm (ARRI, MPN ``) — [Official Product Page](https://www.arri.com/en/camera-systems/cine-lenses/master-anamorphic-lenses) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ARRI-MA-75.jpg`
+- [ ] **LNS-ARRI-MP-SET** — ARRI Master Prime Set (ARRI, MPN ``) — [Official Product Page](https://www.brownianmotion.co.uk/products/category/lenses?brand=array) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ARRI-MP-SET.jpg`
 - [ ] **LNS-ARRI-SIGP-125** — ARRI Signature Prime 125mm T1.8 (ARRI, MPN `KK.0019109`) — [Official Product Page](https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ARRI-SIGP-125.jpg`
 - [ ] **LNS-ARRI-SIGP-18** — ARRI Signature Prime 18mm T1.8 (ARRI, MPN `KK.0019191`) — [Official Product Page](https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ARRI-SIGP-18.jpg`
 - [ ] **LNS-ARRI-SIGP-25** — ARRI Signature Prime 25mm T1.8 (ARRI, MPN `KK.0019196`) — [Official Product Page](https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ARRI-SIGP-25.jpg`
@@ -48,6 +60,7 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **LNS-ARRI-SIGP-75** — ARRI Signature Prime 75mm T1.8 (ARRI, MPN `KK.0019107`) — [Official Product Page](https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ARRI-SIGP-75.jpg`
 - [ ] **LNS-ARRI-SIGZ-45135** — ARRI Signature Zoom 45-135mm T2.8 LPL (ARRI, MPN `KK.0040320`) — [Official Product Page](https://www.arri.com/en/camera-systems/cine-lenses/signature-lenses) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ARRI-SIGZ-45135.jpg`
 - [ ] **LNS-ARRI-SIGZ-65300** — ARRI Signature Zoom 65-300mm T2.8 LPL (ARRI, MPN `KK.0040321`) — [Official Product Page](https://www.arri.com/en/camera-systems/cine-lenses/signature-lenses) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ARRI-SIGZ-65300.jpg`
+- [ ] **LNS-ARRI-UP-SET** — ARRI Ultra Prime Set (ARRI, MPN ``) — [Official Product Page](https://www.brownianmotion.co.uk/products/category/lenses?brand=array) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ARRI-UP-SET.jpg`
 - [ ] **LNS-ATLAS-MERC-36** — Atlas Mercury 36mm 1.5x Anamorphic (Atlas Lens Co., MPN ``) — [Official Product Page](https://atlaslensco.com/mercury/) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ATLAS-MERC-36.jpg`
 - [ ] **LNS-ATLAS-MERC-42** — Atlas Mercury 42mm 1.5x Anamorphic (Atlas Lens Co., MPN ``) — [Official Product Page](https://atlaslensco.com/mercury/) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ATLAS-MERC-42.jpg`
 - [ ] **LNS-ATLAS-MERC-72** — Atlas Mercury 72mm 1.5x Anamorphic (Atlas Lens Co., MPN ``) — [Official Product Page](https://atlaslensco.com/mercury/) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ATLAS-MERC-72.jpg`
@@ -130,11 +143,14 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **LNS-SIGMA-FF-50** — Sigma FF High Speed Prime 50mm T1.5 (Sigma, MPN ``) — [Official Product Page](https://www.sigma-global.com/en/cine-lenses/ff-high-speed-prime/) — Target: `apps/av_rental/av_rental/public/images/products/LNS-SIGMA-FF-50.jpg`
 - [ ] **LNS-SIGMA-FF-85** — Sigma FF High Speed Prime 85mm T1.5 (Sigma, MPN ``) — [Official Product Page](https://www.sigma-global.com/en/cine-lenses/ff-high-speed-prime/) — Target: `apps/av_rental/av_rental/public/images/products/LNS-SIGMA-FF-85.jpg`
 - [ ] **LNS-ZEISS-CP3-100** — ZEISS CP.3 XD 100mm T2.1 (ZEISS, MPN ``) — [Official Product Page](https://www.zeiss.com/consumer-products/int/cinematography/compact-prime-cp3-lenses.html) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ZEISS-CP3-100.jpg`
+- [ ] **LNS-ZEISS-CP3-135** — ZEISS CP.3 135mm T2.1 (ZEISS, MPN ``) — [Official Product Page](https://www.zeiss.com/consumer-products/int/cinematography/compact-prime-cp3-lenses.html) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ZEISS-CP3-135.jpg`
+- [ ] **LNS-ZEISS-CP3-18** — ZEISS CP.3 18mm T2.9 (ZEISS, MPN ``) — [Official Product Page](https://www.zeiss.com/consumer-products/int/cinematography/compact-prime-cp3-lenses.html) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ZEISS-CP3-18.jpg`
 - [ ] **LNS-ZEISS-CP3-25** — ZEISS CP.3 XD 25mm T2.1 (ZEISS, MPN ``) — [Official Product Page](https://www.zeiss.com/consumer-products/int/cinematography/compact-prime-cp3-lenses.html) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ZEISS-CP3-25.jpg`
 - [ ] **LNS-ZEISS-CP3-35** — ZEISS CP.3 XD 35mm T2.1 (ZEISS, MPN ``) — [Official Product Page](https://www.zeiss.com/consumer-products/int/cinematography/compact-prime-cp3-lenses.html) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ZEISS-CP3-35.jpg`
 - [ ] **LNS-ZEISS-CP3-50** — ZEISS CP.3 XD 50mm T2.1 (ZEISS, MPN ``) — [Official Product Page](https://www.zeiss.com/consumer-products/int/cinematography/compact-prime-cp3-lenses.html) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ZEISS-CP3-50.jpg`
 - [ ] **LNS-ZEISS-CP3-85** — ZEISS CP.3 XD 85mm T2.1 (ZEISS, MPN ``) — [Official Product Page](https://www.zeiss.com/consumer-products/int/cinematography/compact-prime-cp3-lenses.html) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ZEISS-CP3-85.jpg`
 - [ ] **LNS-ZEISS-CP3-SET5** — ZEISS Compact Prime CP.3 XD 5-Lens Set (ZEISS, MPN `2220-001`) — [Official Product Page](https://www.zeiss.com/consumer-products/int/cinematography/compact-prime-cp3-lenses.html) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ZEISS-CP3-SET5.jpg`
+- [ ] **LNS-ZEISS-CP3-SET6** — ZEISS CP.3 6-Lens Set (18-135mm) (ZEISS, MPN ``) — [Official Product Page](https://www.lensrentals.com/rent/zeiss-compact-prime-cp.3-cine-6-lens-set-pl) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ZEISS-CP3-SET6.jpg`
 - [ ] **LNS-ZEISS-RAD-100** — ZEISS Supreme Prime Radiance 100mm T1.5 (ZEISS, MPN ``) — [Official Product Page](https://www.zeiss.com/consumer-products/int/cinematography/supreme-prime-radiance-lenses.html) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ZEISS-RAD-100.jpg`
 - [ ] **LNS-ZEISS-RAD-21** — ZEISS Supreme Prime Radiance 21mm T1.5 (ZEISS, MPN ``) — [Official Product Page](https://www.zeiss.com/consumer-products/int/cinematography/supreme-prime-radiance-lenses.html) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ZEISS-RAD-21.jpg`
 - [ ] **LNS-ZEISS-RAD-29** — ZEISS Supreme Prime Radiance 29mm T1.5 (ZEISS, MPN ``) — [Official Product Page](https://www.zeiss.com/consumer-products/int/cinematography/supreme-prime-radiance-lenses.html) — Target: `apps/av_rental/av_rental/public/images/products/LNS-ZEISS-RAD-29.jpg`
@@ -360,7 +376,7 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **VD-TER-BOLT6-XT-RX** — Teradek Bolt 6 XT 1500 Receiver (Teradek, MPN ``) — [Official Product Page](https://teradek.com/) — Target: `apps/av_rental/av_rental/public/images/products/VD-TER-BOLT6-XT-RX.jpg`
 - [ ] **VD-TER-BOLT6-XT-TX** — Teradek Bolt 6 XT 1500 Transmitter (Teradek, MPN ``) — [Official Product Page](https://teradek.com/) — Target: `apps/av_rental/av_rental/public/images/products/VD-TER-BOLT6-XT-TX.jpg`
 
-## Lighting (58 missing)
+## Lighting (67 missing)
 
 - [ ] **LT-ALD-ALLIN2** — Aladdin ALL-IN 2 RGBWW Flexible LED Panel (Aladdin, MPN `ALD-AI2`) — [Official Product Page](https://aladdin-lights.com/all-in2/) — Target: `apps/av_rental/av_rental/public/images/products/LT-ALD-ALLIN2.jpg`
 - [ ] **LT-ALD-BIFLEX2** — Aladdin BI-FLEX 2 Bi-Color Flexible LED Mat (Aladdin, MPN `ALD-BF2`) — [Official Product Page](https://aladdin-lights.com/bi-flex2/) — Target: `apps/av_rental/av_rental/public/images/products/LT-ALD-BIFLEX2.jpg`
@@ -374,9 +390,18 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **LT-APU-LS600XPRO** — Aputure LS 600x Pro Bi-Color LED (Aputure, MPN `APA0173A20`) — [Official Product Page](https://aputure.com/en-US/products/ls-600x-pro) — Target: `apps/av_rental/av_rental/public/images/products/LT-APU-LS600XPRO.jpg`
 - [ ] **LT-APU-NOVAP300C** — Aputure Nova P300c RGBWW Panel (Aputure, MPN `APC0107A2B`) — [Official Product Page](https://aputure.com/en-US/products/nova-p300c) — Target: `apps/av_rental/av_rental/public/images/products/LT-APU-NOVAP300C.jpg`
 - [ ] **LT-APU-STORM80C** — Aputure STORM 80c BLAIR-CG LED (Aputure, MPN `AP00336A21`) — [Official Product Page](https://aputure.com/en-US/products/storm-80c) — Target: `apps/av_rental/av_rental/public/images/products/LT-APU-STORM80C.jpg`
+- [ ] **LT-ARRI-L7CPLUS** — ARRI L7-C Plus LED Fresnel (ARRI, MPN `L1.0048804`) — [Official Product Page](https://www.arri.com/en/lighting) — Target: `apps/av_rental/av_rental/public/images/products/LT-ARRI-L7CPLUS.jpg`
 - [ ] **LT-ARRI-ORBITER** — ARRI Orbiter LED Fixture (ARRI, MPN `L0.0033560`) — [Official Product Page](https://www.arri.com/en/lighting/led/orbiter) — Target: `apps/av_rental/av_rental/public/images/products/LT-ARRI-ORBITER.jpg`
+- [ ] **LT-ARRI-S360C** — ARRI SkyPanel S360-C LED Soft Light (ARRI, MPN `L0.0016325`) — [Official Product Page](https://www.arri.com/en/lighting/led/skypanel) — Target: `apps/av_rental/av_rental/public/images/products/LT-ARRI-S360C.jpg`
+- [ ] **LT-ARRI-S60-SNAP** — ARRI SkyPanel S60-C with SnapBag and Snapgrid (ARRI, MPN ``) — [Official Product Page](https://www.panavision.com/docs/default-source/forms/panalux-quote-request-form.xlsx) — Target: `apps/av_rental/av_rental/public/images/products/LT-ARRI-S60-SNAP.jpg`
 - [ ] **LT-ARRI-S60C** — ARRI SkyPanel S60-C 2x1 Soft LED (ARRI, MPN `L0.0007067`) — [Official Product Page](https://www.arri.com/en/lighting/led/skypanel/s60-c) — Target: `apps/av_rental/av_rental/public/images/products/LT-ARRI-S60C.jpg`
 - [ ] **LT-ARRI-SKYPANELX21** — ARRI SkyPanel X21 IP66 Modular LED (ARRI, MPN `L0.0046250`) — [Official Product Page](https://www.arri.com/en/lighting/led/skypanel-x) — Target: `apps/av_rental/av_rental/public/images/products/LT-ARRI-SKYPANELX21.jpg`
+- [ ] **LT-AST-AX3** — Astera AX3 LightDrop (Astera, MPN `AX3-BTB`) — [Official Product Page](https://astera-led.com/) — Target: `apps/av_rental/av_rental/public/images/products/LT-AST-AX3.jpg`
+- [ ] **LT-AST-AX5** — Astera AX5 TriplePAR (Astera, MPN `AX5-BTB`) — [Official Product Page](https://astera-led.com/products/ax5-triplepar/specs/) — Target: `apps/av_rental/av_rental/public/images/products/LT-AST-AX5.jpg`
+- [ ] **LT-AST-AX5-KIT8** — Astera AX5 8-Head Kit (Astera, MPN ``) — [Official Product Page](https://www.panavision.com/docs/default-source/forms/panalux-quote-request-form.xlsx) — Target: `apps/av_rental/av_rental/public/images/products/LT-AST-AX5-KIT8.jpg`
+- [ ] **LT-AST-AX9** — Astera AX9 PowerPAR (Astera, MPN `AX9`) — [Official Product Page](https://astera-led.com/) — Target: `apps/av_rental/av_rental/public/images/products/LT-AST-AX9.jpg`
+- [ ] **LT-AST-AX9-KIT8** — Astera AX9 8-Head Kit (Astera, MPN ``) — [Official Product Page](https://www.panavision.com/docs/default-source/forms/panalux-quote-request-form.xlsx) — Target: `apps/av_rental/av_rental/public/images/products/LT-AST-AX9-KIT8.jpg`
+- [ ] **LT-AST-HELIOS-KIT8** — Astera Helios Tube 8-Light Kit (Astera, MPN ``) — [Official Product Page](https://www.panavision.com/docs/default-source/forms/panalux-quote-request-form.xlsx) — Target: `apps/av_rental/av_rental/public/images/products/LT-AST-HELIOS-KIT8.jpg`
 - [ ] **LT-AST-HYDRA-FP6** — Astera HydraPanel FP6 (Astera, MPN `FP6`) — [Official Product Page](https://astera-led.com/products/hydrapanel-single-unit-kit/specs/) — Target: `apps/av_rental/av_rental/public/images/products/LT-AST-HYDRA-FP6.jpg`
 - [ ] **LT-AST-NYX-FP5** — Astera NYX Bulb FP5 (Astera, MPN `FP5-E27`) — [Official Product Page](https://astera-led.com/products/nyx-bulb/specs/) — Target: `apps/av_rental/av_rental/public/images/products/LT-AST-NYX-FP5.jpg`
 - [ ] **LT-AST-TITAN-KIT8** — Astera Titan Tube FP1 8-Tube Charging Kit (Astera, MPN `FP1-SET`) — [Official Product Page](https://astera-led.com/titan/) — Target: `apps/av_rental/av_rental/public/images/products/LT-AST-TITAN-KIT8.jpg`
@@ -421,10 +446,11 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **LT-USH-HPL575** — USHIO HPL 575W/230V Long-Life Source Four Lamp (USHIO, MPN `1000682`) — [Official Product Page](https://www.ushio.com/product/hpl-halogen-lamps/) — Target: `apps/av_rental/av_rental/public/images/products/LT-USH-HPL575.jpg`
 - [ ] **LT-USH-UMI4000** — USHIO UMI-4000W/SE Single-Ended HMI Lamp (USHIO, MPN `5001168`) — [Official Product Page](https://www.ushio.com/product/umi-metal-halide-lamps/) — Target: `apps/av_rental/av_rental/public/images/products/LT-USH-UMI4000.jpg`
 
-## Lighting Control & Modifiers (15 missing)
+## Lighting Control & Modifiers (16 missing)
 
 - [ ] **LC-APU-LDOME3** — Aputure Light Dome III Quick-Setup Softbox (Aputure, MPN `APA0238A10`) — [Official Product Page](https://www.aputure.com/products/light-dome-iii/) — Target: `apps/av_rental/av_rental/public/images/products/LC-APU-LDOME3.jpg`
 - [ ] **LC-APU-SPOTMAX36** — Aputure Spotlight Max 36deg Projection Kit (Aputure, MPN `APA0244A10`) — [Official Product Page](https://www.aputure.com/products/spotlight-max/) — Target: `apps/av_rental/av_rental/public/images/products/LC-APU-SPOTMAX36.jpg`
+- [ ] **LC-ARRI-SKYREMOTE** — ARRI SkyPanel Remote (ARRI, MPN `L2.0022690`) — [Official Product Page](https://www.arri.com/en/lighting) — Target: `apps/av_rental/av_rental/public/images/products/LC-ARRI-SKYREMOTE.jpg`
 - [ ] **LC-CHM-MQ500** — ChamSys MagicQ MQ500 Stadium Console (ChamSys, MPN `0100-0601`) — [Official Product Page](https://chamsyslighting.com/products/magicq-mq500-stadium-console) — Target: `apps/av_rental/av_rental/public/images/products/LC-CHM-MQ500.jpg`
 - [ ] **LC-CHM-MQ60** — ChamSys MagicQ MQ60 Compact Console (ChamSys, MPN `0100-0060`) — [Official Product Page](https://chamsyslighting.com/product/magicq-mq60-compact-console/) — Target: `apps/av_rental/av_rental/public/images/products/LC-CHM-MQ60.jpg`
 - [ ] **LC-CHM-MQ70** — ChamSys MagicQ MQ70 Compact Console (ChamSys, MPN `0100-0070`) — [Official Product Page](https://chamsyslighting.com/product/magicq-mq70-compact-console) — Target: `apps/av_rental/av_rental/public/images/products/LC-CHM-MQ70.jpg`
@@ -439,11 +465,12 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **LC-SWI-XND4** — Swisson XND-4 4-Port Art-Net/sACN DMX Node (Swisson, MPN `XND-4-5P`) — [Official Product Page](https://www.swisson.com/en/products/xnd-4/) — Target: `apps/av_rental/av_rental/public/images/products/LC-SWI-XND4.jpg`
 - [ ] **LC-SWI-XSP5B** — Swisson XSP-5B 5-Way RDM/DMX Splitter (Swisson, MPN `SWI-XSP5B`) — [Official Product Page](https://www.swisson.com/en/products/dmx-splitters/xsp-5b/) — Target: `apps/av_rental/av_rental/public/images/products/LC-SWI-XSP5B.jpg`
 
-## Grip & Support (40 missing)
+## Grip & Support (41 missing)
 
 - [ ] **GR-AVG-A1035CS** — Avenger A1035CS Steel Combo Stand (3.5m) (Avenger, MPN `A1035CS`) — [Official Product Page](https://www.manfrotto.com/global/avenger-combo-steel-stand-35-a1035cs/) — Target: `apps/av_rental/av_rental/public/images/products/GR-AVG-A1035CS.jpg`
 - [ ] **GR-AVG-A2030D** — Avenger A2030DKIT 40" C-Stand Kit (Avenger, MPN `A2030DKIT`) — [Official Product Page](https://www.manfrotto.com/global/avenger-c-stand-kit-30-with-detachable-base-a2030dkit/) — Target: `apps/av_rental/av_rental/public/images/products/GR-AVG-A2030D.jpg`
 - [ ] **GR-AVG-B7038-LJ** — Avenger B7038 Long John Silver Junior Stand (Avenger, MPN `B7038`) — [Official Product Page](https://www.manfrotto.com/global/avenger/) — Target: `apps/av_rental/av_rental/public/images/products/GR-AVG-B7038-LJ.jpg`
+- [ ] **GR-AVG-CSTAND6** — Avenger 6 C-Stand Kit (Avenger, MPN ``) — [Official Product Page](https://vmi.tv/manufacturer/avenger/) — Target: `apps/av_rental/av_rental/public/images/products/GR-AVG-CSTAND6.jpg`
 - [ ] **GR-AVG-D600** — Avenger D600 Mini Boom Arm (117-212cm) (Avenger, MPN `D600`) — [Official Product Page](https://www.manfrotto.com/global/avenger-mini-boom-d600/) — Target: `apps/av_rental/av_rental/public/images/products/GR-AVG-D600.jpg`
 - [ ] **GR-GTR-F34100** — Global Truss F34 1.0m Quad Truss (Global Truss, MPN `F34100`) — [Official Product Page](https://globaltruss.de/en/F34-100cm/F34100) — Target: `apps/av_rental/av_rental/public/images/products/GR-GTR-F34100.jpg`
 - [ ] **GR-GTR-F34200** — Global Truss F34 2.0m Quad Truss (Global Truss, MPN `F34200`) — [Official Product Page](https://globaltruss.de/en/F34-200cm/F34200) — Target: `apps/av_rental/av_rental/public/images/products/GR-GTR-F34200.jpg`

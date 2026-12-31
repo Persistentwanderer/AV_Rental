@@ -5,7 +5,8 @@ The hire catalogue lives in the ERPNext / Frappe app on the `erpnext` branch.
 | Layer | Where it lives | Role |
 | --- | --- | --- |
 | Taxonomy | `apps/av_rental/av_rental/catalog.py` | Departments, `Gear Item Type`, brand templates |
-| Hire SKUs | `catalog_products.py` plus `catalog_products_extra.py`, `catalog_products_brands.py`, `catalog_products_expand.py` | `Gear Product Reference` seed rows |
+| Hire SKUs | `catalog_products.py` plus `catalog_products_extra.py`, `catalog_products_brands.py`, `catalog_products_expand.py`, `catalog_products_rental.py` | `Gear Product Reference` seed rows |
+| Rental-house references | `catalog_rental_refs.py` → `rental_reference_url` | Public listing URL when a rental house stocks the item or kit |
 | Hidden sub-assemblies | `COMPOSITE_ASSEMBLIES` | Frankenstein roles (head / PSU / cable). Stay collapsed on gear lists |
 | Combination contents | `catalog_set_contents.py` → `Gear Product Reference.set_contents` | Rentman-style default content: component SKU + qty |
 | Spare parts | `catalog_spare_parts.py` → `Gear Product Reference.spare_parts` | Replacement parts with MPN, source URL, or `part_number_unverified` |
@@ -26,6 +27,10 @@ A lens set, battery kit, or Titan 8-tube case remains a bookable parent SKU. Its
 Spare-part rows are model-specific replacement parts only. Generic placeholders (unnamed caps, cables, foam, or fasteners) are not generated. A SKU with no confirmed model-specific spare has an empty `spare_parts` table. Verified MPNs keep a manufacturer or dealer `source_url`. If a number cannot be confirmed, `manufacturer_part_no` is empty and `part_number_unverified` is ticked. The same rule applies to catalogue SKUs whose individual order number is not published.
 
 A name containing kit, set, combo, pack, or package is atomised when the hire item is a combination of separately identifiable components. Single manufactured products and manufacturer bundles hired as one order code are listed in `NOT_COMBINATIONS` in `catalog_set_contents.py`.
+
+## Rental-house references
+
+New hire SKUs are chosen from public catalogues of working rental houses, including VMI, Sunbelt / Movietech, Panalux, Brownian Motion, Lensrentals, Shoot Blue, and Cine Electric. When a house lists what ships in a kit, that manifest sets `set_contents`. `rental_reference_url` stores the listing URL. Manufacturer part numbers are still taken only from manufacturer or dealer pages.
 
 ## Similar rental software (catalogue / inventory features)
 

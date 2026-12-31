@@ -39,6 +39,14 @@ ARRI_LIGHT = "https://www.arri.com/resource/blob/250174/b4b68d41218d2d1f9dce6206
 ARRI_ORB = "https://www.arri.com/en/lighting/led-spotlights/orbiter/accessories/optics"
 
 EXPLICIT_SPARES: dict[str, tuple[dict, ...]] = {
+    "LT-ARRI-S360C": (
+        _sp("Standard Diffusion for SkyPanel S360-C", "L2.0015014",
+            "https://www.arri.com/resource/blob/389042/3118cf5bae1816dca592dfe62ef93878/arri-lighting-americas-product-catalog-data.pdf",
+            kind="Replacement", notes="ARRI Americas lighting catalogue."),
+        _sp("Intensifier for SkyPanel S360-C", "L2.0015022",
+            "https://www.arri.com/resource/blob/389042/3118cf5bae1816dca592dfe62ef93878/arri-lighting-americas-product-catalog-data.pdf",
+            kind="Replacement"),
+    ),
     "LT-ARRI-S60C": (
         _sp("SkyPanel S60/S120 PSU (black)", "L2.0012492", "https://www.arri.com/en/lighting/accessories/other-accessories", kind="Power"),
         _sp("Standard Diffusion S60-C", "L2.0003345", "https://www.arri.com/en/lighting/accessories/diffusion-spill-rings-snoots-louvers", kind="Optic / Diffusion"),

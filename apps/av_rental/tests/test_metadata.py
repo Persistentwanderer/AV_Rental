@@ -87,7 +87,7 @@ class AppMetadataTest(unittest.TestCase):
         fieldnames = {f["fieldname"] for f in prod_ref["fields"]}
         self.assertTrue({"image", "photo_status", "photo_source_url"}.issubset(fieldnames))
         self.assertTrue(
-            {"spare_parts", "set_contents", "is_combination", "part_number_unverified", "part_number_source_url"}.issubset(
+            {"spare_parts", "set_contents", "is_combination", "part_number_unverified", "part_number_source_url", "rental_reference_url"}.issubset(
                 fieldnames
             )
         )
