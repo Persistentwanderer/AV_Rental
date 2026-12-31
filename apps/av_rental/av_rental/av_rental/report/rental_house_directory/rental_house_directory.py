@@ -33,6 +33,7 @@ def execute(filters=None):
             "currency",
             "verified_on",
             "unverified_fields",
+            "notes",
         ],
         order_by="country asc, city asc, partner_name asc",
         limit_page_length=0,
@@ -57,5 +58,6 @@ def execute(filters=None):
         {"label": _("Brands"), "fieldname": "brands", "fieldtype": "Data", "width": 160},
         {"label": _("Directory Status"), "fieldname": "directory_status", "fieldtype": "Data", "width": 120},
         {"label": _("Verified On"), "fieldname": "verified_on", "fieldtype": "Date", "width": 110},
+        {"label": _("Notes"), "fieldname": "notes", "fieldtype": "Data", "width": 280},
     ]
     return columns, filtered

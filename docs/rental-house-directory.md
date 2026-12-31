@@ -34,6 +34,10 @@ The same rows are on **AV Rental → Rental House Directory**, with filters for 
 
 ## Coverage notes
 
-Priority markets are Ireland, Northern Ireland, the UK, France, the United States and Hong Kong. Secondary hubs include Spain, Belgium, the Netherlands, Germany, Italy, Singapore, mainland China, Japan, Taiwan, the UAE and Australia.
+Priority markets are Ireland, Northern Ireland, the UK, France, the United States and Hong Kong. Secondary hubs include Spain, Belgium, the Netherlands, Germany, Italy, Singapore, mainland China, Japan, Taiwan, the UAE and Australia. Macau desks are stored with country China and market Macau.
 
-Closed, merged, rebranded or unverified names from the brief stay in the JSON with that status and are not offered as active hire desks. Examples: Transpalux merged into TRANSPA, Panavision Alga is now Panavision Paris, Gearhouse Broadcast is Gravity Media, Hollywood Rentals now trades from the MBS Sylmar depot.
+Irish and UK addresses that are a registered office, a corporate suite, or a residential address are flagged in the branch notes and shown on the Rental House Directory report.
+
+Closed, merged, rebranded or unverified names stay in the JSON with that status and are not offered as active hire desks. Examples: Transpalux merged into TRANSPA, Panavision Alga is now Panavision Paris, Gearhouse Broadcast is Gravity Media, Hollywood Rentals now trades from the MBS Sylmar depot, Pixipixel closed in November 2024, Movietech merged into Sunbelt, Media Film Service is now ARRI Rental UK, and XL Video is now PRG.
+
+This is a working hire directory, not a claim that every freelance kit owner in each city is listed. Remaining gaps include smaller regional French desks whose street address was not published, Japanese houses whose official contact page was not confirmed, and Irish AV names that could not be matched to a live hire desk.

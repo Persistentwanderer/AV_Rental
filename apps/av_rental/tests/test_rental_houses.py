@@ -44,10 +44,30 @@ class RentalHouseDirectoryTest(unittest.TestCase):
 
     def test_priority_markets_are_present(self):
         counts = directory_counts(self.payload)
-        for market in ("Ireland", "Northern Ireland", "United Kingdom", "France", "United States", "Hong Kong"):
-            self.assertGreaterEqual(counts["houses_by_market"].get(market, 0), 1, market)
-        self.assertGreaterEqual(counts["active_houses"], 40)
-        self.assertGreaterEqual(counts["active_branches"], 80)
+        minimums = {
+            "Ireland": 15,
+            "Northern Ireland": 8,
+            "United Kingdom": 25,
+            "France": 15,
+            "United States": 25,
+            "Hong Kong": 8,
+            "Spain": 4,
+            "Belgium": 5,
+            "Netherlands": 5,
+            "Germany": 5,
+            "Italy": 5,
+            "Singapore": 3,
+            "China": 3,
+            "Japan": 5,
+            "Taiwan": 3,
+            "United Arab Emirates": 4,
+            "Australia": 4,
+            "Macau": 2,
+        }
+        for market, minimum in minimums.items():
+            self.assertGreaterEqual(counts["houses_by_market"].get(market, 0), minimum, market)
+        self.assertGreaterEqual(counts["active_houses"], 120)
+        self.assertGreaterEqual(counts["active_branches"], 200)
 
     def test_country_filter_and_limit_are_idempotent_subsets(self):
         ireland = filter_houses(self.payload, ["Ireland"])
@@ -89,7 +109,22 @@ class RentalHouseDirectoryTest(unittest.TestCase):
         self.assertEqual(inactive["transpalux-legacy"], "Merged")
         self.assertEqual(inactive["gearhouse-broadcast-legacy"], "Rebranded")
         self.assertEqual(inactive["old-fashioned-camera"], "Unverified")
+        self.assertEqual(inactive["pixipixel-legacy"], "Closed")
+        self.assertEqual(inactive["movietech-legacy"], "Merged")
+        self.assertEqual(inactive["xl-video-legacy"], "Merged")
+        self.assertEqual(inactive["mcr-group"], "Not a rental house")
         self.assertNotIn("old-fashioned-camera", {h["id"] for h in self.payload["houses"] if h["status"] == "Active"})
+
+    def test_registered_office_flags_are_recorded(self):
+        notes = []
+        for house in self.payload["houses"]:
+            notes.append(house.get("notes") or "")
+            for branch in house.get("branches") or []:
+                notes.append(branch.get("notes") or "")
+        blob = "\n".join(notes).lower()
+        self.assertIn("registered office", blob)
+        self.assertIn("loughlahan", blob)
+        self.assertIn("beaconsfield", blob)
 
 
 if __name__ == "__main__":
