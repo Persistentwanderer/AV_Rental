@@ -1,5 +1,11 @@
 frappe.ui.form.on("Sub Hire Order", {
 	refresh(frm) {
+		frm.add_custom_button(__("Rental House Directory"), () => {
+			frappe.set_route("query-report", "Rental House Directory", {
+				operating_status: "Active",
+				record_kind: "Directory",
+			});
+		});
 		if (frm.is_new()) {
 			return;
 		}
@@ -43,6 +49,21 @@ frappe.ui.form.on("Sub Hire Order", {
 					}
 				},
 			});
+		});
+	},
+	partner_rental_house(frm) {
+		if (!frm.doc.partner_rental_house) {
+			return;
+		}
+		frappe.call({
+			method: "av_rental.rental_house_api.get_partner_supplier",
+			args: { partner_name: frm.doc.partner_rental_house },
+			callback(res) {
+				const supplier = res.message && res.message.supplier;
+				if (supplier && frm.doc.supplier !== supplier) {
+					frm.set_value("supplier", supplier);
+				}
+			},
 		});
 	},
 });
