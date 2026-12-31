@@ -28,6 +28,7 @@ The [feature checklist](rentman-parity-todo.md) tracks feature scope. The [safet
 
 - **#065, #240** — Use Webshop Settings on Item or edit the linked Gear Product Reference. Only explicitly published active stock products with positive online daily rates appear. Use one catalogue currency, the site default. Multiple references for one Item are managed in the filtered reference list.
 - **#033, #237, #238** — Signed-in customers use `/rental_request` or the same-origin widget below. Quantities, dates in site time and optional notes produce an immutable Rental Request. Rates and product links come from the server. Review the requester, match a Customer and choose Company and Warehouse before clicking Create 2nd Hold. Repeating the action returns the original non-blocking hold. This does not confirm availability or create an invoice.
+- New companies use `/customer_intake`. Staff approve a Customer Intake before a Customer is created. Dated rental or crew briefs use `/job_enquiry` and then continue on the rental request or quote path. See [customer intake](customer-intake.md).
 
 ```html
 <iframe title="Rental request" src="/rental_request?embed=1" width="100%" height="720"></iframe>

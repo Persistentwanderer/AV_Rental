@@ -22,6 +22,8 @@ SCRIPTS = (
     ("Gear Product Reference", "gear_product_reference.js", "AV Rental Gear Product Reference"),
     ("Partner Rental House", "partner_rental_house.js", "AV Rental Partner Rental House"),
     ("AV Rental Settings", "av_rental_settings.js", "AV Rental Settings"),
+    ("Customer Intake", "customer_intake.js", "AV Rental Customer Intake"),
+    ("Job Enquiry", "job_enquiry.js", "AV Rental Job Enquiry"),
 )
 
 WAREHOUSE_CUSTOM_FIELDS = (
@@ -156,6 +158,30 @@ CUSTOMER_CUSTOM_FIELDS = (
      "insert_after": "av_planning_notes"},
     {"fieldname": "av_endpoint_id", "fieldtype": "Data", "label": "E-Invoice Endpoint ID",
      "insert_after": "av_endpoint_scheme"},
+    {"fieldname": "av_trading_name", "fieldtype": "Data", "label": "Trading Name",
+     "insert_after": "customer_name"},
+    {"fieldname": "av_cro_number", "fieldtype": "Data", "label": "CRO Company Number",
+     "insert_after": "tax_id", "in_standard_filter": 1},
+    {"fieldname": "av_po_required", "fieldtype": "Check", "label": "Purchase Order Required",
+     "insert_after": "av_cro_number"},
+    {"fieldname": "av_payment_terms_requested", "fieldtype": "Data", "label": "Payment Terms Requested",
+     "insert_after": "av_po_required"},
+    {"fieldname": "av_coi_insurer", "fieldtype": "Data", "label": "COI Insurer",
+     "insert_after": "av_payment_terms_requested"},
+    {"fieldname": "av_coi_policy_number", "fieldtype": "Data", "label": "COI Policy Number",
+     "insert_after": "av_coi_insurer"},
+    {"fieldname": "av_coi_coverage_limit", "fieldtype": "Currency", "label": "COI Cover Amount",
+     "insert_after": "av_coi_policy_number"},
+    {"fieldname": "av_coi_expiry_date", "fieldtype": "Date", "label": "COI Expiry Date",
+     "insert_after": "av_coi_coverage_limit"},
+    {"fieldname": "av_coi_document", "fieldtype": "Attach", "label": "COI Certificate File",
+     "insert_after": "av_coi_expiry_date"},
+    {"fieldname": "av_credit_account", "fieldtype": "Check", "label": "Credit Account Approved",
+     "insert_after": "av_coi_document"},
+    {"fieldname": "av_credit_limit", "fieldtype": "Currency", "label": "Approved Credit Limit",
+     "insert_after": "av_credit_account"},
+    {"fieldname": "av_customer_intake", "fieldtype": "Link", "label": "Customer Intake",
+     "options": "Customer Intake", "insert_after": "av_credit_limit", "read_only": 1},
     {
         "fieldname": "av_discount_group",
         "fieldtype": "Link",
@@ -201,6 +227,10 @@ ROLE_MATRIX = {
         "Rental Factor Group": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Discount Group": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Invoice Moment Template": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Customer Intake": ("read", "write", "create", "report", "export", "print"),
+        "Job Enquiry": ("read", "write", "create", "report", "export", "print"),
+        "Customer Intake Settings": ("read", "print"),
+        "AI Intake Log": ("read", "report", "print"),
     },
     "Warehouse Technician": {
         "Rental Project": ("read", "report", "print"),
@@ -263,6 +293,8 @@ ROLE_MATRIX = {
         "Rental Factor Group": ("read", "report"),
         "Rental Discount Group": ("read", "report"),
         "Rental Invoice Moment Template": ("read", "report"),
+        "Customer Intake": ("read", "write", "create", "report", "print"),
+        "Job Enquiry": ("read", "write", "create", "report", "print"),
     },
 }
 
@@ -277,6 +309,7 @@ def after_install():
     ensure_client_scripts()
     ensure_permissions()
     seed_defaults()
+    seed_intake_settings()
 
 
 def after_migrate():
@@ -289,6 +322,32 @@ def after_migrate():
     ensure_client_scripts()
     ensure_permissions()
     seed_defaults()
+    seed_intake_settings()
+
+
+def seed_intake_settings():
+    if not frappe.db.exists("DocType", "Customer Intake Settings"):
+        return
+    from av_rental.customer_intake import DEFAULT_GDPR, DEFAULT_RETENTION
+    doc = frappe.get_single("Customer Intake Settings")
+    changed = False
+    if doc.public_intake_enabled is None:
+        doc.public_intake_enabled = 1
+        changed = True
+    if not doc.retention_days:
+        doc.retention_days = 730
+        changed = True
+    if not doc.rate_limit_per_hour:
+        doc.rate_limit_per_hour = 8
+        changed = True
+    if not doc.gdpr_consent_text:
+        doc.gdpr_consent_text = DEFAULT_GDPR
+        changed = True
+    if not doc.retention_note:
+        doc.retention_note = DEFAULT_RETENTION
+        changed = True
+    if changed:
+        doc.save(ignore_permissions=True)
 
 
 def ensure_invoice_link():
