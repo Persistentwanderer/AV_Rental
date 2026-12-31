@@ -1,3 +1,5 @@
+from av_rental.permissions import PROJECT_RECORDS as _project_records
+
 app_name = "av_rental"
 app_title = "AV Rental"
 app_publisher = "Issac"
@@ -21,6 +23,7 @@ scheduler_events = {
 }
 
 doc_events = {
+    "Holiday List": {"on_update": "av_rental.operations.calendar_changed"},
     "Item": {
         "before_save": "av_rental.barcode_hooks.ensure_item_barcode",
     },
@@ -30,8 +33,16 @@ doc_events = {
 }
 
 permission_query_conditions = {
+    "Rental Hold": "av_rental.permissions.rental_hold_query",
     "Gear Product Reference": "av_rental.permissions.gear_product_reference_query",
     "Rental Project": "av_rental.permissions.rental_project_query",
+    **{dt: "av_rental.permissions.project_record_query" for dt in _project_records},
+}
+
+has_permission = {
+    "Rental Hold": "av_rental.permissions.project_record_permission",
+    "Rental Project": "av_rental.permissions.project_record_permission",
+    **{dt: "av_rental.permissions.project_record_permission" for dt in _project_records},
 }
 
 add_to_apps_screen = [
@@ -43,3 +54,12 @@ add_to_apps_screen = [
         "has_permission": "av_rental.api.has_app_permission",
     }
 ]
+
+doctype_list_js = {
+    "Item": "public/js/item_list.js",
+    "Rental Project": "public/js/project_list.js",
+    "Gear Product Reference": "public/js/product_list.js",
+    "Rental Unit": "public/js/inspection_queue.js",
+}
+
+page_js = {"print": "public/js/invoice_preview.js"}

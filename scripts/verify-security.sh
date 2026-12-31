@@ -14,7 +14,9 @@ echo "==> Checking Python syntax (py_compile)"
 python3 -m py_compile $(find apps/av_rental scripts -name '*.py')
 
 echo "==> Checking shell script syntax (bash -n)"
-bash -n scripts/*.sh
+for script in scripts/*.sh; do
+  bash -n "$script"
+done
 
 echo "==> Verifying zero SVG product photo placeholders"
 if find apps/av_rental/av_rental/public/images/products -name '*.svg' 2>/dev/null | grep -q .; then

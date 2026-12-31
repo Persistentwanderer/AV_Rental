@@ -15,6 +15,11 @@ DB_PASSWORD="${DB_PASSWORD:-change-me}"
 ADMIN_PASSWORD="${ADMIN_PASSWORD:-change-me}"
 SITE_NAME="${SITE_NAME:-avrental.localhost}"
 HTTP_PUBLISH_PORT="${HTTP_PUBLISH_PORT:-18080}"
+# Frappe checks the Desk hostname against the nginx site header for Socket.IO.
+DESK_HOST=127.0.0.1
+if [[ "$SITE_NAME" == *.localhost ]]; then
+  DESK_HOST="$SITE_NAME"
+fi
 
 echo "Waiting for the backend to accept connections on port 8000..."
 ready=0
@@ -51,11 +56,11 @@ if ! grep -q '^av_rental' /tmp/av-rental-apps.txt 2>/dev/null \
 fi
 
 docker compose exec -T backend bench use "$SITE_NAME"
-docker compose exec -T backend bench --site "$SITE_NAME" set-config host_name "http://127.0.0.1:${HTTP_PUBLISH_PORT}"
+docker compose exec -T backend bench --site "$SITE_NAME" set-config host_name "http://${DESK_HOST}:${HTTP_PUBLISH_PORT}"
 docker compose exec -T backend bench --site "$SITE_NAME" enable-scheduler || true
 
 echo
-echo "Desk: http://127.0.0.1:${HTTP_PUBLISH_PORT}"
+echo "Desk: http://${DESK_HOST}:${HTTP_PUBLISH_PORT}"
 echo "Site: ${SITE_NAME}"
 echo "User: Administrator"
 echo "Password: the ADMIN_PASSWORD in .env (placeholder is change-me)."

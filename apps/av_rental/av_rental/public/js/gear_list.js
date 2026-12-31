@@ -1,5 +1,18 @@
+// {% include "av_rental/public/js/scan_dialog.js" %}
+// {% include "av_rental/public/js/qr_labels.js" %}
 frappe.ui.form.on("Gear List", {
 	refresh(frm) {
+		if (!frm.is_new()) frm.add_custom_button(__("QR Labels"), () => rental_qr_labels(frm.doctype, [frm.doc.name]));
+		if (!frm.is_new()) frm.add_custom_button(__("Zebra Labels"), () => {
+			frappe.call("av_rental.desk_tools.zebra_labels", {doctype:frm.doctype, name:frm.doc.name}).then(r => {
+				if (!r.message) return;
+				const link = document.createElement("a");
+				link.href = URL.createObjectURL(new Blob([r.message], {type:"text/plain"}));
+				link.download = "rental-labels.zpl";
+				link.click();
+				setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+			});
+		});
 		if (frm.is_new()) {
 			return;
 		}
@@ -87,9 +100,13 @@ frappe.ui.form.on("Gear List", {
 		);
 
 		const warehouse = __("Warehouse");
+		if (frappe.user.has_role("Rental Manager") || frappe.user.has_role("System Manager")) {
+			frm.add_custom_button(__("Import SKU and Qty"), () => preview_equipment_file(frm), warehouse);
+		}
+		frm.add_custom_button(__("Packing List"), () => open_packing_list(frm), warehouse);
 		frm.add_custom_button(
 			__("Scan Checkout / Check-In"),
-			() => open_scanner_dialog(frm),
+			() => open_rental_scanner(frm.doc.name, frm.doc.list_name, () => frm.reload_doc()),
 			warehouse
 		).addClass("btn-primary");
 		frm.add_custom_button(
@@ -221,6 +238,8 @@ frappe.ui.form.on("Gear List", {
 							},
 						},
 						{ fieldname: "qty", fieldtype: "Float", label: __("Qty"), default: 1, reqd: 1 },
+						{ fieldname: "serial_numbers", fieldtype: "Small Text", label: __("Serial Nos (optional)") },
+						{ fieldname: "seal_number", fieldtype: "Data", label: __("Tamper Seal Number") },
 						{ fieldname: "target_warehouse", fieldtype: "Link", options: "Warehouse", label: __("Target Warehouse"), reqd: 1 },
 						{ fieldname: "reason", fieldtype: "Small Text", label: __("Reason"), reqd: 1 },
 					],
@@ -229,7 +248,8 @@ frappe.ui.form.on("Gear List", {
 							method: "av_rental.api.return_to_alternate_warehouse",
 							args: {
 								gear_list: frm.doc.name,
-								lines: [{ rental_line: values.rental_line, qty: values.qty }],
+								lines: [{ rental_line: values.rental_line, qty: values.qty, seal_number: values.seal_number }],
+								serial_numbers: values.serial_numbers,
 								target_warehouse: values.target_warehouse,
 								reason: values.reason,
 							},
@@ -326,6 +346,7 @@ function line_qty_dialog(frm, title, method, is_damage) {
 		},
 		{ fieldname: "qty", fieldtype: "Float", label: __("Qty"), reqd: 1 },
 		{ fieldname: "serial_numbers", fieldtype: "Small Text", label: __("Serial Nos (optional)") },
+		{ fieldname: "seal_number", fieldtype: "Data", label: __("Tamper Seal Number") },
 		{ fieldname: "reason", fieldtype: "Small Text", label: __("Reason"), reqd: 1 },
 	];
 	if (is_damage) {
@@ -343,7 +364,7 @@ function line_qty_dialog(frm, title, method, is_damage) {
 				gear_list: frm.doc.name,
 				reason: values.reason,
 				serial_numbers: values.serial_numbers || "",
-				lines: [{ rental_line: values.rental_line, qty: values.qty }],
+				lines: [{ rental_line: values.rental_line, qty: values.qty, seal_number: values.seal_number }],
 			};
 			if (is_damage) {
 				args.create_maintenance_ticket = values.create_maintenance_ticket ? 1 : 0;
@@ -370,146 +391,6 @@ function hire_call(frm, method, args) {
 			}
 		},
 	});
-}
-
-function open_scanner_dialog(frm) {
-	const scanned = [];
-	const dialog = new frappe.ui.Dialog({
-		title: __("Scan Checkout / Check-In — {0}", [frm.doc.list_name]),
-		size: "large",
-		fields: [
-			{
-				fieldname: "mode",
-				fieldtype: "Select",
-				label: __("Scan Action"),
-				options: "issue\nreturn\nfound\nmissing",
-				default: "issue",
-				reqd: 1,
-			},
-			{
-				fieldname: "scan_input",
-				fieldtype: "Data",
-				label: __("Scan Barcode / Serial / Item (USB Scanner or Enter)"),
-				description: __("Works with USB/Bluetooth keyboard-wedge scanners or click Camera Scan below."),
-			},
-			{ fieldname: "camera_btn", fieldtype: "Button", label: __("Camera QR / Barcode Scan") },
-			{ fieldname: "reason", fieldtype: "Small Text", label: __("Batch Reason"), default: __("Scanner batch on {0}", [frm.doc.list_name]) },
-			{ fieldname: "results_html", fieldtype: "HTML" },
-		],
-		primary_action_label: __("Commit Scan Batch"),
-		primary_action(values) {
-			if (!scanned.length) {
-				frappe.msgprint(__("Scan at least one item before committing."));
-				return;
-			}
-			frappe.call({
-				method: "av_rental.api.commit_scan_batch",
-				args: {
-					gear_list: frm.doc.name,
-					mode: values.mode,
-					scans: scanned,
-					reason: values.reason || "",
-				},
-				freeze: true,
-				callback(res) {
-					if (!res.exc) {
-						frappe.show_alert({ message: __("Committed {0} scanned item(s)", [scanned.length]), indicator: "green" });
-						dialog.hide();
-						frm.reload_doc();
-					}
-				},
-			});
-		},
-	});
-
-	function render() {
-		const wrapper = dialog.fields_dict.results_html.$wrapper;
-		if (!scanned.length) {
-			wrapper.html(`<div class="text-muted small" style="padding:8px 0;">${__("No scans recorded yet.")}</div>`);
-			return;
-		}
-		const rows = scanned
-			.map((row, idx) => {
-				const note = row.frankenstein_summary
-					? `<span class="indicator-pill orange">${frappe.utils.escape_html(row.frankenstein_summary)}</span>`
-					: row.warning
-					? `<span class="indicator-pill red">${frappe.utils.escape_html(row.warning)}</span>`
-					: "";
-				return `<tr>
-					<td>${idx + 1}</td>
-					<td><b>${frappe.utils.escape_html(row.item_code)}</b></td>
-					<td>${frappe.utils.escape_html(row.serial_no || "-")}</td>
-					<td>${row.qty}</td>
-					<td>${note}</td>
-				</tr>`;
-			})
-			.join("");
-		wrapper.html(`<table class="table table-bordered table-condensed" style="margin-top:8px;">
-			<thead><tr><th>#</th><th>${__("Item")}</th><th>${__("Serial / Component")}</th><th>${__("Qty")}</th><th>${__("Status / Frankenstein")}</th></tr></thead>
-			<tbody>${rows}</tbody>
-		</table>`);
-	}
-
-	function handle_scan(raw_code) {
-		const code = (raw_code || "").trim();
-		if (!code) {
-			return;
-		}
-		frappe.call({
-			method: "av_rental.api.resolve_scan",
-			args: { code, gear_list: frm.doc.name },
-			callback(res) {
-				if (res.exc || !res.message) {
-					return;
-				}
-				const payload = res.message;
-				if (!payload.ok) {
-					frappe.show_alert({ message: payload.error || __("Scan failed"), indicator: "red" });
-					return;
-				}
-				const frank = payload.unit && payload.unit.is_frankenstein ? payload.unit.frankenstein_summary : "";
-				scanned.push({
-					rental_line: payload.line.rental_line,
-					item_code: payload.item_code,
-					serial_no: payload.serial_no || "",
-					qty: 1,
-					frankenstein_summary: frank,
-					warning: payload.warning || "",
-				});
-				if (payload.warning) {
-					frappe.show_alert({ message: payload.warning, indicator: "orange" });
-				} else {
-					frappe.show_alert({ message: __("Scanned {0}", [payload.serial_no || payload.item_code]), indicator: "green" });
-				}
-				dialog.set_value("scan_input", "");
-				render();
-			},
-		});
-	}
-
-	dialog.fields_dict.scan_input.$input.on("keydown", (evt) => {
-		if (evt.key === "Enter") {
-			evt.preventDefault();
-			handle_scan(dialog.get_value("scan_input"));
-		}
-	});
-	dialog.fields_dict.camera_btn.$input.on("click", () => {
-		if (frappe.ui && frappe.ui.Scanner) {
-			new frappe.ui.Scanner({
-				dialog: true,
-				multiple: true,
-				on_scan(data) {
-					handle_scan(data && data.decodedText ? data.decodedText : "");
-				},
-			});
-		} else {
-			frappe.msgprint(__("Camera scanner unavailable in this browser; use the USB/manual scan input."));
-		}
-	});
-
-	render();
-	dialog.show();
-	setTimeout(() => dialog.fields_dict.scan_input.$input.focus(), 200);
 }
 
 function print_barcode_labels(doctype, name) {
@@ -542,4 +423,161 @@ function print_barcode_labels(doctype, name) {
 			win.document.close();
 		},
 	});
+}
+
+function open_packing_list(frm) {
+	const esc = value => frappe.utils.escape_html(String(value ?? ""));
+	const key = "av-packing:" + frappe.session.user;
+	const columns = {
+		item_code: __("Item Code"), item_name: __("Item Name"), warehouse: __("Warehouse"),
+		planned_qty: __("Planned Qty"), issued_qty: __("Issued"), returned_qty: __("Returned"),
+		to_pull_qty: __("To Pull"), serial_no: __("Serial No"), total_weight_kg: __("Weight (kg)"),
+	};
+	const groups = {list_path: __("Gear List"), warehouse: __("Warehouse"), item_code: __("Item Code")};
+	let preferences = {};
+	try { preferences = JSON.parse(localStorage.getItem(key)) || {}; } catch (_) {}
+	let visible = Object.keys(columns).filter(k => k === "item_code" || preferences[k] !== false);
+	let group = Object.hasOwn(groups, preferences.group) ? preferences.group : "list_path";
+	const dialog = new frappe.ui.Dialog({
+		title: __("Packing List"), size: "extra-large",
+		fields: [{fieldname: "sheet", fieldtype: "HTML"}],
+	});
+	const host = dialog.fields_dict.sheet.$wrapper;
+	let payload;
+	function load() {
+		return frappe.call("av_rental.operations.packing", {project: frm.doc.rental_project, gear_list: frm.doc.name})
+			.then(r => { payload = r.message; draw(); });
+	}
+	function draw() {
+		const t = payload.totals;
+		const warning = t.unknown_weight || (t.capacity > 0 && t.total_weight_kg > t.capacity);
+		const options = Object.keys(groups).map(k =>
+			`<option value="${k}" ${k === group ? "selected" : ""}>${esc(groups[k])}</option>`).join("");
+		const switches = Object.keys(columns).slice(1).map(k =>
+			`<label style="margin-right:12px"><input type="checkbox" data-col="${k}" ${visible.includes(k) ? "checked" : ""}> ${esc(columns[k])}</label>`).join("");
+		let previous;
+		let body = "";
+		payload.rows.slice().sort((a,b) => String(a[group]).localeCompare(String(b[group]))).forEach(row => {
+			if (previous !== row[group]) {
+				previous = row[group];
+				body += `<tr class="bg-light"><td colspan="${visible.length+1}"><b>${esc(previous || "—")}</b></td></tr>`;
+			}
+			const index = payload.rows.indexOf(row);
+			const menu = [["open", __("Rental Line")]];
+			if (frappe.model.can_write("Gear List")) menu.push(["note", __("Notes")]);
+			if (frappe.model.can_write("Rental Line") && !row.issued_qty) {
+				menu.push(["serial", __("Serial No")]);
+			}
+			if (row.can_substitute && (frappe.model.can_write("Rental Line") ||
+				(row.alternative && frappe.user.has_role("Warehouse Technician")))) {
+				menu.push(["swap", __("Substitute")]);
+			}
+			if (frappe.model.can_create("Gear Maintenance Ticket")) menu.push(["damage", __("Record damage")]);
+			body += `<tr>${visible.map(k => `<td>${esc(row[k])}</td>`).join("")}
+				<td><select data-row="${index}" aria-label="${esc(__("Actions"))}" class="form-control input-xs">
+				<option value="">${esc(__("Actions"))}</option>
+				${menu.map(([k,label])=>`<option value="${k}">${esc(label)}</option>`).join("")}</select></td></tr>`;
+		});
+		const book = t.to_pull_qty > 0 && frappe.model.can_create("Rental Event")
+			? `<button type="button" class="btn btn-primary btn-sm av-book-all">${esc(__("Book Everything"))}</button>` : "";
+		host.html(`<div style="max-height:68vh;overflow:auto" class="av-pack">
+			<div style="position:sticky;top:0;background:var(--card-bg);z-index:2;padding:12px 0">
+			${book} <b>${esc(__("Issued"))} ${t.issued_qty} / ${t.planned_qty} · ${esc(__("Returned"))} ${t.returned_qty}</b>
+			<span class="indicator-pill ${warning ? "red" : "blue"}">${esc(__("Weight (kg)"))} ${t.total_weight_kg} / ${t.capacity || "—"} ${t.unknown_weight ? esc(__("Missing weight")) : ""}</span>
+			<label style="margin-left:20px">${esc(__("Group By"))} <select class="av-group">${options}</select></label>
+			<details><summary style="cursor:pointer">${esc(__("Columns"))}</summary>${switches}</details></div>
+			<table class="table table-bordered"><thead><tr>${visible.map(k=>`<th>${esc(columns[k])}</th>`).join("")}<th></th></tr></thead>
+			<tbody>${body}</tbody></table></div>`);
+		host.find(".av-book-all").on("click", () => {
+			ask_reason(__("Book Everything"), __("Dispatch outstanding gear on this list and its children"), reason =>
+				frappe.call({method:"av_rental.api.issue_gear_list",args:{gear_list:frm.doc.name,reason},freeze:true,
+					callback:r => { if (r.message) { load(); frm.reload_doc(); } }}));
+		});
+		host.find("[data-col],.av-group").on("change", function () {
+			if (this.dataset.col) preferences[this.dataset.col] = this.checked;
+			else group = this.value;
+			preferences.group = group;
+			visible = Object.keys(columns).filter(k => k === "item_code" || preferences[k] !== false);
+			try { localStorage.setItem(key, JSON.stringify(preferences)); } catch (_) {}
+			draw();
+		});
+		host.find("[data-row]").on("change", function () {
+			const action = this.value;
+			this.value = "";
+			edit(action, payload.rows[Number(this.dataset.row)]);
+		});
+	}
+	function edit(action, row) {
+		const line = row.rental_line;
+		if (action === "open") {
+			dialog.hide();
+			return frappe.set_route("Form", "Rental Line", line);
+		}
+		if (action === "swap") {
+			const swap = replacement => frappe.call("av_rental.operations.substitute",
+				{line, original:row.item_code, replacement}).then(load);
+			if (!frappe.model.can_write("Rental Line")) {
+				return frappe.confirm(__("Replace {0} with {1}?", [esc(row.item_code), esc(row.alternative)]),
+					() => swap(row.alternative));
+			}
+			return frappe.prompt([{fieldname:"replacement", fieldtype:"Link", options:"Item",
+				label:__("Substitute"), default:row.alternative || "", reqd:1,
+				get_query:() => ({filters:{disabled:0,is_stock_item:1}})}], v => swap(v.replacement));
+		}
+		if (action === "damage") {
+			return frappe.prompt([
+				{fieldname:"qty", fieldtype:"Float", label:__("Qty"), default:1, reqd:1},
+				{fieldname:"serial_numbers", fieldtype:"Data", label:__("Serial No")},
+				{fieldname:"reason", fieldtype:"Small Text", label:__("Reason"), reqd:1},
+			], v => frappe.call("av_rental.api.record_damage", {lines:[{rental_line:line,qty:v.qty}],
+				gear_list:row.gear_list, reason:v.reason, serial_numbers:v.serial_numbers, create_maintenance_ticket:1}).then(load));
+		}
+		if (action === "note") {
+			return frappe.prompt([{fieldname:"note", fieldtype:"Small Text", label:__("Notes"), reqd:1}],
+				v => frappe.call("av_rental.operations.packing_note", {line, note:v.note})
+					.then(() => frappe.show_alert(__("Saved"))));
+		}
+		if (action !== "serial") return;
+		const field = "serial_no";
+		frappe.db.get_value("Rental Line", line, field).then(r => {
+			frappe.prompt([{fieldname:field, fieldtype:"Small Text", default:r.message[field] || "",
+				label:__("Serial No")}],
+				v => frappe.db.set_value("Rental Line", line, field, v[field] || "").then(load));
+		});
+	}
+	dialog.show();
+	load();
+}
+
+function preview_equipment_file(frm) {
+	const input = document.createElement("input");
+	input.type = "file";
+	input.accept = ".csv,.xlsx,.pdf";
+	input.onchange = () => {
+		const file = input.files[0];
+		if (!file) return;
+		if (file.size > 2097152) return frappe.msgprint(__("Maximum file size is 2 MiB"));
+		const reader = new FileReader();
+		reader.onload = async () => {
+			const args = {gear_list:frm.doc.name, filename:file.name, content:reader.result.split(",")[1]};
+			const method = "av_rental.smart_tools.equipment_import";
+			const {message} = await frappe.call({method,args,freeze:true});
+			if (!message) return;
+			const d = new frappe.ui.Dialog({
+				title:__("Review Equipment Import"),
+				fields:[{fieldname:"preview",fieldtype:"HTML"}],
+				primary_action_label:__("Add to Gear List"),
+				primary_action() {
+					frappe.call({method,args:{...args,approved:JSON.stringify(message)},freeze:true,
+						callback:r => { if (r.message) { d.hide(); frm.reload_doc(); } }});
+				},
+			});
+			for (const row of message) {
+				$("<p>").text([row.item_code, row.item_name, "× " + row.qty].join(" · ")).appendTo(d.fields_dict.preview.$wrapper);
+			}
+			d.show();
+		};
+		reader.readAsDataURL(file);
+	};
+	input.click();
 }

@@ -1,3 +1,5 @@
+from math import isfinite
+
 import frappe
 from frappe.model.document import Document
 
@@ -7,6 +9,15 @@ class GearProductReference(Document):
         self.product_code = (self.product_code or "").strip().upper()
         if not self.product_code:
             frappe.throw("Product Code (SKU) is required")
+        rate = float(self.online_rate or 0)
+        if not isfinite(rate) or rate < 0:
+            frappe.throw("Invalid online rate")
+        if self.featured_online and not self.published_online:
+            frappe.throw("Publish a product before featuring it")
+        if self.published_online and (not rate or not self.linked_item or not frappe.db.exists(
+            "Item", {"name": self.linked_item, "disabled": 0, "is_stock_item": 1}
+        )):
+            frappe.throw("Publish only active stock items with a positive online rate")
         for url_field in ("product_url", "manual_url", "photo_source_url"):
             val = (self.get(url_field) or "").strip()
             if val and not (val.startswith("https://") or val.startswith("http://")):

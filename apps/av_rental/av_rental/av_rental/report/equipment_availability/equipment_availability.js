@@ -62,7 +62,19 @@ frappe.query_reports["Equipment Availability"] = {
 		{ fieldname: "include_holds", label: __("Include 1st Holds"), fieldtype: "Check", default: 1 },
 		{ fieldname: "shortages_only", label: __("Shortages Only"), fieldtype: "Check", default: 0 },
 	],
+	formatter(value, row, column, data, default_formatter) {
+		const formatted = default_formatter(value, row, column, data);
+		if (!data || column.fieldname !== "shortage_incl_holds_qty" || !(data.shortage_incl_holds_qty > 0) ||
+			!["Sub Hire Order", "Stock Entry"].some(dt => frappe.model.can_create(dt)) &&
+			!frappe.model.can_write("Rental Line")) return formatted;
+		const code = frappe.utils.escape_html(data.item_code);
+		return `<button type="button" class="btn btn-xs btn-danger av-shortage" data-sku="${code}"
+			data-qty="${Number(data.shortage_incl_holds_qty)}">${__("Resolve")} · ${Number(data.shortage_incl_holds_qty)}</button>`;
+	},
 	onload(report) {
+		$(report.page.wrapper).off("click.avResolution").on("click.avResolution", ".av-shortage", function () {
+			resolve_rental_shortage(report, this.dataset.sku, Number(this.dataset.qty));
+		});
 		const presets = [
 			["All", "", 0],
 			["Camera", "Camera Bodies", 0],
@@ -82,3 +94,50 @@ frappe.query_reports["Equipment Availability"] = {
 		});
 	},
 };
+
+function resolve_rental_shortage(report, original, qty) {
+	const actions = [];
+	if (frappe.model.can_create("Sub Hire Order")) actions.push({value:"hire", label:__("Sub Hire Order")});
+	if (frappe.model.can_create("Stock Entry")) actions.push({value:"transfer", label:__("Material Transfer")});
+	if (frappe.model.can_write("Rental Line")) actions.push({value:"swap", label:__("Substitute")});
+	if (!actions.length) return;
+	const dialog = new frappe.ui.Dialog({
+		title: __("Resolve") + " · " + frappe.utils.escape_html(original),
+		fields: [
+			{fieldname:"method", fieldtype:"Select", label:__("Action"), options:actions, default:actions[0].value, reqd:1},
+			{fieldname:"qty", fieldtype:"Float", label:__("Qty"), default:qty, depends_on:"eval:doc.method!=='swap'"},
+			{fieldname:"source", fieldtype:"Link", label:__("Source Warehouse"), options:"Warehouse", depends_on:"eval:doc.method==='transfer'"},
+			{fieldname:"target", fieldtype:"Link", label:__("Target Warehouse"), options:"Warehouse",
+				default:report.get_filter_value("warehouse"), depends_on:"eval:doc.method==='transfer'"},
+			{fieldname:"line", fieldtype:"Link", label:__("Rental Line"), options:"Rental Line",
+				get_query:()=>({filters:{item_code:original}}), depends_on:"eval:doc.method==='swap'"},
+			{fieldname:"replacement", fieldtype:"Link", label:__("Substitute"), options:"Item",
+				get_query:()=>({filters:{is_stock_item:1, disabled:0}}), depends_on:"eval:doc.method==='swap'"},
+		],
+		primary_action_label: __("Continue"),
+		primary_action(v) {
+			if (v.method === "swap") {
+				if (!v.line || !v.replacement) return frappe.msgprint(__("Select a line and replacement"));
+				frappe.call("av_rental.operations.substitute", {line:v.line, original, replacement:v.replacement}).then(() => {
+					dialog.hide();
+					report.refresh();
+				});
+				return;
+			}
+			if (!(v.qty > 0)) return frappe.msgprint(__("Enter a positive quantity"));
+			if (v.method === "hire") {
+				dialog.hide();
+				frappe.new_doc("Sub Hire Order", {item_code:original, qty:v.qty, status:"Requested",
+					needed_from:report.get_filter_value("from_date"), needed_until:report.get_filter_value("to_date")});
+			} else if (v.method === "transfer") {
+				if (!v.source || !v.target || v.source === v.target) return frappe.msgprint(__("Choose two different warehouses"));
+				dialog.hide();
+				frappe.new_doc("Stock Entry", {stock_entry_type:"Material Transfer"}, doc => {
+					const item = frappe.model.add_child(doc, "Stock Entry Detail", "items");
+					Object.assign(item, {item_code:original, qty:v.qty, s_warehouse:v.source, t_warehouse:v.target});
+				});
+			}
+		},
+	});
+	dialog.show();
+}

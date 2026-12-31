@@ -32,8 +32,8 @@ def execute(filters=None):
         if filters.get(key):
             query_filters[key] = filters[key]
 
-    rows = frappe.get_all(
-        "Rental Hold",
+    rows = frappe.get_list(
+        "Rental Hold", limit_page_length=0,
         filters=query_filters,
         fields=[
             "name",

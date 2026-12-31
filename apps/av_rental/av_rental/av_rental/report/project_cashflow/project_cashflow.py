@@ -1,6 +1,6 @@
 from frappe import _
 
-from av_rental.api import project_cashflow_rows
+from av_rental.api import _can_read_crew_cost, project_cashflow_rows
 
 COLUMNS = [
     {"label": "Project", "fieldname": "rental_project", "fieldtype": "Link", "options": "Rental Project", "width": 140},
@@ -14,6 +14,8 @@ COLUMNS = [
     {"label": "Collected Cash", "fieldname": "collected_cash", "fieldtype": "Currency", "width": 125},
     {"label": "Receivables Due", "fieldname": "receivables_outstanding", "fieldtype": "Currency", "width": 125},
     {"label": "Sub-Hire Cost", "fieldname": "subhire_cost", "fieldtype": "Currency", "width": 120},
+    {"label": "Crew Cost", "fieldname": "crew_cost", "fieldtype": "Currency", "width": 120},
+    {"label": "Services and Additional Costs", "fieldname": "project_cost", "fieldtype": "Currency", "width": 140},
     {"label": "Repair Cost", "fieldname": "repair_cost", "fieldtype": "Currency", "width": 115},
     {"label": "Projected Margin", "fieldname": "projected_margin", "fieldtype": "Currency", "width": 130},
     {"label": "Net Cashflow", "fieldname": "net_cashflow", "fieldtype": "Currency", "width": 125},
@@ -37,7 +39,7 @@ def execute(filters=None):
     summary = [
         {"label": _("Expected Revenue"), "value": total_expected, "datatype": "Currency", "indicator": "Blue"},
         {"label": _("Collected Cash"), "value": total_collected, "datatype": "Currency", "indicator": "Green"},
-        {"label": _("Sub-Hire + Repairs"), "value": total_cost, "datatype": "Currency", "indicator": "Orange"},
+        {"label": _("Total Cost") if _can_read_crew_cost() else _("Costs excluding crew"), "value": total_cost, "datatype": "Currency", "indicator": "Orange"},
         {
             "label": _("Net Cashflow"),
             "value": total_net,
@@ -59,4 +61,5 @@ def execute(filters=None):
         "type": "bar",
         "colors": ["#2563eb", "#16a34a", "#f97316", "#0ea5e9"],
     } if top else None
-    return [{**c, "label": _(c["label"])} for c in COLUMNS], rows, None, chart, summary
+    return [{**c, "label": _(c["label"])} for c in COLUMNS
+            if c["fieldname"] != "crew_cost" or _can_read_crew_cost()], rows, None, chart, summary

@@ -21,6 +21,7 @@ from av_rental import assemblies, barcodes, compliance, domain, holds, pricing
 GUARD_TOKENS = (
     "_require_perm",
     "_require_roles",
+    "_require_quote_recipient",
     "_require_finance_read",
     "_require_event_create",
     "_snapshot",

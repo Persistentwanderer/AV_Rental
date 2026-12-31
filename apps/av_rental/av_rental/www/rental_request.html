@@ -1,0 +1,58 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+{% if embedded %}<style>header,nav.navbar,footer {display:none}</style>{% endif %}
+<h1>{{ _("Rental Request") }}</h1>
+{% if products %}
+<form id="rental-wishlist">
+  <p>{{ _("Choose quantities and request a quote. Availability is subject to review.") }}</p>
+  <div class="row">
+    {% for field, label in [("requested_from", _("From")), ("requested_until", _("To"))] %}
+    <label class="col-sm-6">{{ label }} ({{ timezone | e }})
+      <input class="form-control" type="datetime-local" name="{{ field }}" required>
+    </label>
+    {% endfor %}
+  </div>
+  <table class="table">
+    <thead><tr><th>{{ _("Item") }}</th><th>{{ _("Daily Rate") }} {{ currency | e }}</th><th>{{ _("Qty") }}</th></tr></thead>
+    <tbody>
+    {% for product in products %}
+    <tr>
+      <td><label for="item-{{ loop.index }}">{{ product.product_name | e }}</label>
+        {% if product.featured_online %}<span class="badge badge-info">{{ _("Featured") }}</span>{% endif %}</td>
+      <td>{{ product.online_rate }}</td>
+      <td><input class="form-control" style="max-width:7rem" type="number" min="0" max="10000" step="1"
+        value="0" id="item-{{ loop.index }}" data-product="{{ product.name | e }}"></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <label class="w-100">{{ _("Notes") }}<textarea class="form-control" name="notes" maxlength="2000"></textarea></label>
+  <button class="btn btn-primary" type="submit">{{ _("Request a Quote") }}</button>
+</form>
+<p id="request-reference" role="status" hidden>{{ _("Request received") }} <strong></strong></p>
+<script>
+document.getElementById("rental-wishlist").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const form = this;
+    const items = Array.from(form.querySelectorAll("[data-product]"))
+        .filter(input => input.valueAsNumber > 0)
+        .map(input => ({product:input.dataset.product, qty:input.valueAsNumber}));
+    if (!items.length) return frappe.msgprint(__("Select at least one product"));
+    const button = form.querySelector("button");
+    button.disabled = true;
+    frappe.call({
+        method:"av_rental.operations.submit_request",
+        args:{...Object.fromEntries(new FormData(form)), items:JSON.stringify(items)},
+        callback(response) {
+            if (!response.message) return;
+            form.hidden = true;
+            const receipt = document.getElementById("request-reference");
+            receipt.querySelector("strong").textContent = response.message;
+            receipt.hidden = false;
+        },
+        always() { button.disabled = false; },
+    });
+});
+</script>
+{% else %}<p>{{ _("No products are published.") }}</p>{% endif %}
+{% endblock %}

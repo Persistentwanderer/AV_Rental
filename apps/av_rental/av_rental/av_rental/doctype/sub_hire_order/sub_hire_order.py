@@ -1,11 +1,19 @@
 import frappe
 from frappe.model.document import Document
+from frappe.utils import now_datetime
+
+from av_rental.operations import apply_vehicle
 
 from av_rental import domain, pricing
 
 
 class SubHireOrder(Document):
     def validate(self):
+        apply_vehicle(self)
+        before = self.get_doc_before_save()
+        self.received_at = before.received_at if before else None
+        if self.status == "Received" and not self.received_at and (not before or before.status != "Received"):
+            self.received_at = now_datetime()
         if domain.qty(self.qty) <= 0:
             frappe.throw("Sub-hire qty must be positive")
         start = domain.parse_dt(self.needed_from) if self.needed_from else None

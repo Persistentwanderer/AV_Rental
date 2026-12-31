@@ -12,6 +12,49 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Two-truck hire rules
-        working-directory: apps/av_rental
-        run: python -m unittest discover -s tests -v
+      - name: Offline rules, translations and syntax
+        run: ./scripts/verify-security.sh
+
+  erpnext:
+    runs-on: ubuntu-latest
+    needs: hire-rules
+    env:
+      SITE_NAME: safety.localhost
+      FRAPPE_SITE_NAME_HEADER: safety.localhost
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install disposable ERPNext site
+        run: |
+          docker compose up -d --build frontend
+          ./scripts/create-site.sh
+      - name: Migrate and verify the demo twice
+        run: |
+          docker compose exec -T backend bench --site safety.localhost migrate
+          ./scripts/run-demo.sh
+          ./scripts/run-demo.sh
+      - name: Test Frappe permissions, custody and commercial records
+        run: docker compose exec -T backend bench --site safety.localhost execute av_rental.site_checks.run
+      - name: Verify serials, time changes, exports, historical records and posted invoices
+        run: docker compose exec -T backend bench --site safety.localhost execute av_rental.acceptance_checks.run
+      - name: Verify project, fleet, maintenance and customer intake workflows
+        run: docker compose exec -T backend bench --site safety.localhost execute av_rental.p1_checks.run
+      - name: Verify reporting and integrations
+        run: docker compose exec -T backend bench --site safety.localhost execute av_rental.p2_checks.run
+      - name: Verify Desk calendars, costing, QR labels, packing and RFID
+        run: docker compose exec -T backend bench --site safety.localhost execute av_rental.desk_checks.run
+      - name: Race independent database sessions
+        run: docker compose exec -T backend bench --site safety.localhost execute av_rental.site_checks.run_concurrently
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify customer, warehouse and invoice preview workflows in Chromium
+        run: |
+          python3 -m pip install playwright==1.60.0
+          python3 -m playwright install --with-deps chromium
+          docker compose exec -T backend bench --site safety.localhost set-config -p av_invoice_exports "$(cat scripts/invoice-preview-fixture.json)"
+          docker compose exec -T backend bench --site safety.localhost execute av_rental.site_checks.browser_fixtures |
+            python3 scripts/verify-browser.py http://safety.localhost:18080
+      - name: Remove disposable test stack
+        if: always()
+        run: docker compose down --volumes

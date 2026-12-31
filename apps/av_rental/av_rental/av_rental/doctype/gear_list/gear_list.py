@@ -1,16 +1,23 @@
 import frappe
 from frappe.model.document import Document
 
+from av_rental.operations import apply_vehicle
+
 from av_rental import barcodes, domain, warehouse
 from av_rental.guards import lock_baseline, reject_delete_with_events
 
 
 class GearList(Document):
     def validate(self):
+        apply_vehicle(self)
         start = domain.parse_dt(self.planned_out) if self.planned_out else None
         end = domain.parse_dt(self.planned_in) if self.planned_in else None
         if start and end and end <= start:
             frappe.throw("Planned in must be after planned out")
+        try:
+            domain.load_weight(self.max_payload_kg)
+        except domain.DomainError as exc:
+            frappe.throw(str(exc))
         self._parent_in_same_project()
         self._unique_name()
         self._validate_prep_status()
@@ -21,7 +28,6 @@ class GearList(Document):
     def _validate_prep_status(self):
         if not self.prep_status:
             self.prep_status = "Pending"
-            return
         if not frappe.db.exists("DocType", "AV Rental Settings"):
             return
         cfg_rows = frappe.get_all(

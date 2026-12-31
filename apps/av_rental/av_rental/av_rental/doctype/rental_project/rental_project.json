@@ -8,9 +8,12 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "general_tab",
+  "progress_header",
   "naming_series",
   "project_title",
   "project_status",
+  "project_type",
   "parent_rental_project",
   "column_break_identity",
   "customer",
@@ -39,8 +42,13 @@
   "invoice_moment_template",
   "prep_buffer_hours",
   "turnaround_hours",
+  "non_working_days",
   "section_break_schedules",
   "time_schedules",
+  "equipment_tab",
+  "equipment_panel",
+  "transport_tab",
+  "transport_panel",
   "section_break_venue",
   "venue_name",
   "venue_address",
@@ -51,6 +59,8 @@
   "show_start",
   "show_end",
   "load_out",
+  "financial_tab",
+  "profit_panel",
   "section_break_commercial",
   "quotation",
   "sales_invoice",
@@ -58,6 +68,9 @@
   "total_weight_kg",
   "total_power_watts",
   "estimated_hire_total",
+  "section_charges",
+  "services",
+  "additional_costs",
   "section_break_invoice_moments",
   "invoice_moments",
   "section_break_online_quote",
@@ -84,13 +97,28 @@
   "security_deposit_received",
   "deposit_status",
   "block_dispatch_on_compliance_fail",
+  "subrent_tab",
+  "subrent_panel",
+  "notes_tab",
   "section_break_notes",
   "notes",
+  "customer_planning_notes",
   "credit_limit",
   "open_receivables",
-  "coi_document"
+  "coi_document",
+  "accepted_quote"
  ],
  "fields": [
+  {
+   "fieldname": "general_tab",
+   "label": "General",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "progress_header",
+   "label": "Project Progress",
+   "fieldtype": "HTML"
+  },
   {
    "default": "RP-.YYYY.-",
    "fieldname": "naming_series",
@@ -117,6 +145,12 @@
    "label": "Project Status",
    "options": "Draft\nConfirmed\nIn Progress\nClosed\nCancelled",
    "reqd": 1
+  },
+  {
+   "fieldname": "project_type",
+   "label": "Project Type",
+   "fieldtype": "Link",
+   "options": "Rental Project Type"
   },
   {
    "description": "Optional parent project when this record is a subproject (e.g. a stage, day, or branch).",
@@ -302,6 +336,12 @@
    "non_negative": 1
   },
   {
+   "fieldname": "non_working_days",
+   "label": "Non-working Days",
+   "fieldtype": "Link",
+   "options": "Holiday List"
+  },
+  {
    "collapsible": 1,
    "fieldname": "section_break_schedules",
    "fieldtype": "Section Break",
@@ -312,6 +352,26 @@
    "fieldtype": "Table",
    "label": "Time Schedules",
    "options": "Rental Project Schedule"
+  },
+  {
+   "fieldname": "equipment_tab",
+   "label": "Equipment",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "equipment_panel",
+   "label": "Equipment",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "transport_tab",
+   "label": "Crew and Transport",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "transport_panel",
+   "label": "Transport",
+   "fieldtype": "HTML"
   },
   {
    "collapsible": 1,
@@ -364,6 +424,16 @@
    "label": "Load Out"
   },
   {
+   "fieldname": "financial_tab",
+   "label": "Financial",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "profit_panel",
+   "label": "Profit and Loss",
+   "fieldtype": "HTML"
+  },
+  {
    "fieldname": "section_break_commercial",
    "fieldtype": "Section Break",
    "label": "Commercial & Logistics Rollups"
@@ -409,6 +479,23 @@
    "label": "Estimated Hire Total",
    "options": "currency",
    "read_only": 1
+  },
+  {
+   "fieldname": "section_charges",
+   "label": "Services and Additional Costs",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "services",
+   "label": "Services",
+   "fieldtype": "Table",
+   "options": "Rental Project Charge"
+  },
+  {
+   "fieldname": "additional_costs",
+   "label": "Additional Costs",
+   "fieldtype": "Table",
+   "options": "Rental Project Charge"
   },
   {
    "collapsible": 1,
@@ -567,6 +654,21 @@
    "label": "Block Dispatch on Compliance Fail"
   },
   {
+   "fieldname": "subrent_tab",
+   "label": "Subrent",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "subrent_panel",
+   "label": "Subrent",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "notes_tab",
+   "label": "Notes",
+   "fieldtype": "Tab Break"
+  },
+  {
    "fieldname": "section_break_notes",
    "fieldtype": "Section Break"
   },
@@ -574,6 +676,12 @@
    "fieldname": "notes",
    "fieldtype": "Small Text",
    "label": "Notes"
+  },
+  {
+   "fieldname": "customer_planning_notes",
+   "label": "Customer Planning Notes",
+   "fieldtype": "Small Text",
+   "no_copy": 1
   },
   {
    "fieldname": "credit_limit",
@@ -591,10 +699,18 @@
    "fieldname": "coi_document",
    "fieldtype": "Attach",
    "label": "COI Certificate File (Private)"
+  },
+  {
+   "fieldname": "accepted_quote",
+   "label": "Accepted Quote",
+   "fieldtype": "Long Text",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1
   }
  ],
  "links": [],
- "modified": "2026-12-27 08:30:00.000000",
+ "modified": "2026-12-29 01:00:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "Rental Project",

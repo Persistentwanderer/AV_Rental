@@ -1,0 +1,68 @@
+{
+ "doctype": "DocType",
+ "module": "AV Rental",
+ "name": "Rental Project Charge",
+ "creation": "2026-12-28 23:30:00.000000",
+ "modified": "2026-12-28 23:30:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "description",
+   "label": "Description",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "qty",
+   "label": "Qty",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "unit_cost",
+   "label": "Unit Cost",
+   "fieldtype": "Currency",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "rate",
+   "label": "Customer Rate",
+   "fieldtype": "Currency",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "item_code",
+   "label": "Item",
+   "fieldtype": "Link",
+   "options": "Item",
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "field_order": [
+  "description",
+  "qty",
+  "unit_cost",
+  "rate",
+  "item_code"
+ ],
+ "permissions": [],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "istable": 1,
+ "editable_grid": 1
+}

@@ -3,6 +3,26 @@ frappe.ui.form.on("Gear Product Reference", {
 		if (frm.is_new()) {
 			return;
 		}
+		if (frappe.user.has_role("Rental Manager") || frappe.user.has_role("System Manager")) {
+			frm.add_custom_button(__("Fill in with AI"), () => frappe.prompt([
+				{fieldname:"source", fieldtype:"Long Text", reqd:1, label:__("Manufacturer text for the local model")},
+			], async ({source}) => {
+				const {message} = await frappe.call({method:"av_rental.smart_tools.suggest_specs",
+					args:{product:frm.doc.name,source},freeze:true});
+				if (!message) return;
+				const fields = Object.keys(message).filter(key => !frm.doc[key]).map(key => ({
+					fieldname:key, label:__(frm.fields_dict[key].df.label), default:message[key],
+					fieldtype:typeof message[key] === "number" ? "Float" : "Small Text",
+				}));
+				if (!fields.length) return frappe.msgprint(__("No empty fields to fill"));
+				fields.push({fieldname:"verified",fieldtype:"Check",label:__("I checked the suggested specifications against the source"),reqd:1});
+				frappe.prompt(fields, values => {
+					if (!values.verified) return;
+					delete values.verified;
+					frm.set_value(values);
+				}, __("Review suggestions before saving"));
+			}));
+		}
 		if (frm.doc.linked_item) {
 			frm.add_custom_button(__("Open ERPNext Item"), () => {
 				frappe.set_route("Form", "Item", frm.doc.linked_item);

@@ -74,7 +74,8 @@ frappe.ui.form.on("Rental Project", {
 				},
 			});
 		}, compliance_grp);
-		frm.add_custom_button(__("ATA Carnet Manifest"), () => {
+		frm.add_custom_button(__("ATA Carnet Manifest"), print_carnet, compliance_grp);
+		function print_carnet() {
 			frappe.call({
 				method: "av_rental.api.generate_carnet_manifest",
 				args: { rental_project: frm.doc.name },
@@ -122,7 +123,7 @@ frappe.ui.form.on("Rental Project", {
 					win.document.close();
 				},
 			});
-		}, compliance_grp);
+		}
 
 		const commercial = __("Commercial");
 		frm.add_custom_button(__("Refresh totals"), () => {
@@ -223,6 +224,40 @@ frappe.ui.form.on("Rental Project", {
 		}, commercial);
 
 		const planning_grp = __("Planning");
+		project_panels(frm);
+		frm.add_custom_button(__("Project Timeline"), () => frappe.set_route("project-timeline"), planning_grp);
+		frm.add_custom_button(__("Project Documents"), () => {
+			frappe.prompt([{fieldname:"document", fieldtype:"Select", label:__("Document"), reqd:1,
+				options:[
+					{value:"pull",label:__("Warehouse pull sheet")},
+					{value:"quote",label:__("Quote")},
+					{value:"contract",label:__("Print Contract / Certificate")},
+					{value:"carnet",label:__("ATA Carnet Manifest")},
+				]}], ({document}) => {
+				if (document === "pull") return frappe.set_route("query-report", "Warehouse Pull Sheet", {rental_project:frm.doc.name});
+				if (document === "quote") return window.open("/online_quote?project="+encodeURIComponent(frm.doc.name), "_blank", "noopener");
+				if (document === "contract") print_contract();
+				if (document === "carnet") print_carnet();
+			}, __("Project Documents"), __("Open"));
+		});
+		if (frappe.model.can_create("Rental Project Template")) {
+			frm.add_custom_button(__("Save as Template"), () => {
+				frappe.prompt([{fieldname:"template_name", fieldtype:"Data", label:__("Template Name"), reqd:1}],
+					values => frappe.call({method:"av_rental.operations.save_template",
+						args:{project:frm.doc.name, ...values}, freeze:true,
+						callback:r => { if (r.message) frappe.show_alert(__("Template saved")); }}));
+			}, planning_grp);
+		}
+		if (frm.doc.project_status === "Draft" && frappe.model.can_write("Rental Project")) {
+			frm.add_custom_button(__("Apply Project Template"), () => {
+				frappe.prompt([{fieldname:"template", fieldtype:"Link", options:"Rental Project Template",
+					label:__("Rental Project Template"), reqd:1}], values => frappe.call({
+						method:"av_rental.operations.apply_template", args:{project:frm.doc.name,...values},
+						freeze:true, callback:r => { if (!r.exc) frm.reload_doc(); },
+					}));
+			}, planning_grp);
+		}
+
 		frm.add_custom_button(__("View Subprojects"), () => {
 			frappe.call({
 				method: "av_rental.api.get_subprojects",
@@ -309,7 +344,8 @@ frappe.ui.form.on("Rental Project", {
 				__("Prepare")
 			);
 		}, quote_grp);
-		frm.add_custom_button(__("Print Contract / Certificate"), () => {
+		frm.add_custom_button(__("Print Contract / Certificate"), print_contract, quote_grp);
+		function print_contract() {
 			frappe.call({
 				method: "av_rental.api.render_project_contract",
 				args: { rental_project: frm.doc.name },
@@ -326,6 +362,66 @@ frappe.ui.form.on("Rental Project", {
 					win.document.close();
 				},
 			});
-		}, quote_grp);
+		}
 	},
 });
+
+function project_panels(frm) {
+	const project = frm.doc.name;
+	const filters = {rental_project:project};
+	const panel = name => frm.fields_dict[name].$wrapper.empty();
+	const progress = panel("progress_header");
+	const profit = panel("profit_panel");
+	const equipment = panel("equipment_panel");
+	const transport = panel("transport_panel");
+	const subrent = panel("subrent_panel");
+
+	function related(host, doctype, fields, label) {
+		if (!frappe.model.can_read(doctype)) return;
+		const section = $("<section>").css("margin-bottom","16px").appendTo(host);
+		$('<button type="button" class="btn btn-default btn-sm">').text(label)
+			.on("click", () => frappe.set_route("List", doctype, filters)).appendTo(section);
+		if (frappe.model.can_create(doctype)) {
+			$('<button type="button" class="btn btn-xs btn-secondary ml-2">').text(__("New"))
+				.on("click", () => frappe.new_doc(doctype, {...filters})).appendTo(section);
+		}
+		frappe.db.get_list(doctype, {fields:["name", ...fields], filters, limit:10}).then(rows => {
+			for (const row of rows) {
+				$("<a>").addClass("d-block mt-2").attr("href", frappe.utils.get_form_link(doctype,row.name))
+					.text([row.name,...fields.map(f=>row[f])].filter(Boolean).join(" · ")).appendTo(section);
+			}
+		});
+	}
+	related(equipment, "Gear List", ["list_name","list_status","fleet_vehicle"], __("Gear lists"));
+	related(equipment, "Rental Line", ["item_code","qty"], __("Rental Line"));
+	related(transport, "Rental Crew Assignment", ["role","start_at","status"], __("Rental Crew Assignment"));
+	related(transport, "Rental Shipment", ["direction","carrier","status"], __("Rental Shipment"));
+	related(subrent, "Sub Hire Order", ["item_code","qty","status"], __("Sub Hire Order"));
+
+	const status = $("<div>").addClass("av-progress").appendTo(progress);
+	frappe.call("av_rental.operations.packing", {project}).then(({message}) => {
+		if (!message) return;
+		const t = message.totals;
+		$("<strong>").text([__("Project Progress"),__(message.status)].join(" · ")).appendTo(status);
+		$("<progress>").attr({max:t.planned_qty || 1,value:t.issued_qty,"aria-label":__("Issued")})
+			.css({display:"block",width:"100%",height:"16px"}).appendTo(status);
+		$("<div>").text([__("Issued")+" "+t.issued_qty+" / "+t.planned_qty,
+			__("Returned")+" "+t.returned_qty, __("Missing")+" "+t.missing_qty].join(" · ")).appendTo(status);
+	});
+
+	if (!frappe.user.has_role("Rental Manager") && !frappe.user.has_role("System Manager")) return;
+	const card = $("<div>").addClass("av-profit").appendTo(profit);
+	frappe.call("av_rental.api.project_profit", {rental_project:project}).then(({message}) => {
+		if (!message) return;
+		$("<h5>").text(__("Profit and Loss")).appendTo(card);
+		const table = $("<table>").addClass("table table-bordered").appendTo(card);
+		const labels = {expected_revenue:__("Expected Revenue"), subhire_cost:__("Sub-Hire Cost"),
+			crew_cost:__("Crew Cost"), repair_cost:__("Repair Cost"), project_cost:__("Services and Additional Costs"),
+			total_cost:__("Total Cost"), projected_margin:__("Projected Margin")};
+		for (const [field,label] of Object.entries(labels)) {
+			const row = $("<tr>").appendTo(table);
+			$("<th>").text(label).appendTo(row);
+			$("<td>").addClass("text-right").text(format_currency(message[field],frm.doc.currency)).appendTo(row);
+		}
+	});
+}

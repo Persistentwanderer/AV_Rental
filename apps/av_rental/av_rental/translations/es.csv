@@ -977,3 +977,201 @@ stripe,Stripe
 "purple","morado"
 "red","rojo"
 "yellow","amarillo"
+Template Version,Versión de plantilla
+Inspector,Inspector
+Scan Request,Solicitud de escaneo
+Scan Details,Detalles del escaneo
+Accepted Quote,Presupuesto aceptado
+Authorization Expires At,Vencimiento de la autorización
+Actions,Acciones
+Add to Gear List,Añadir a la lista de equipos
+Additional Costs,Costes adicionales
+Apply Project Template,Aplicar plantilla de proyecto
+Billed,Facturado
+Billing,Facturación
+Choose 1 to 50 units,Seleccione de 1 a 50 unidades
+Choose two different warehouses,Seleccione dos almacenes diferentes
+Clear for Use,Autorizar el uso
+Clearance Reason,Motivo de la autorización
+Cleared At,Fecha de autorización
+Cleared By,Autorizado por
+Cleared for Use,Uso autorizado
+Columns,Columnas
+Continue,Continuar
+Create 2nd Hold,Crear reserva de segunda prioridad
+Customer Rate,Tarifa del cliente
+Disabled,Desactivado
+Draft Project Invoice,Crear borrador de factura del proyecto
+Draft the full project invoice including all unrecovered gear?,¿Preparar la factura completa del proyecto con todos los equipos no recuperados?
+Enter a positive quantity,Introduzca una cantidad positiva
+Featured Online,Destacado en línea
+Fleet Vehicle,Vehículo de la flota
+Group By,Agrupar por
+Group by Item,Agrupar por artículo
+Inspect Selected Units,Inspeccionar unidades seleccionadas
+Inspection Evidence,Evidencia de inspección
+Inspections Due,Inspecciones pendientes
+Item Code,Código de artículo
+MOT Due,Vencimiento de la ITV
+Material Transfer,Traslado de material
+Missing weight,Falta el peso
+Non-working Days,Días no laborables
+Online Daily Rate,Tarifa diaria en línea
+Online Rate,Tarifa en línea
+Packing List,Lista de embalaje
+Prep Buffer Hours,Margen de preparación en horas
+Project Progress,Progreso del proyecto
+Project Type,Tipo de proyecto
+Published Online,Publicado en línea
+Quarantined units: {0},Unidades en cuarentena: {0}
+Registration Plate,Matrícula
+Rental Project Charge,Cargo del proyecto de alquiler
+Rental Project Template,Plantilla de proyecto de alquiler
+Rental Project Type,Tipo de proyecto de alquiler
+Rental Request,Solicitud de alquiler
+Rental Vehicle,Vehículo de alquiler
+Repair Report,Informe de reparación
+Requested By,Solicitado por
+Resolve,Resolver
+Review invoice,Revisar factura
+Save as Template,Guardar como plantilla
+Saved,Guardado
+Select a line and replacement,Seleccione una línea y un sustituto
+Service Due,Próxima revisión
+Services,Servicios
+Services and Additional Costs,Servicios y costes adicionales
+Shortage Reasons,Motivos de escasez
+Shortage incl. Holds,Faltante con reservas
+Source Warehouse,Almacén de origen
+Substitute,Sustituir
+Summary,Resumen
+Template Contents,Contenido de la plantilla
+Template saved,Plantilla guardada
+Ticket,Incidencia
+Tickets,Incidencias
+Unit Cost,Coste unitario
+Vehicle Name,Nombre del vehículo
+Verify customer and warehouse,Verificar cliente y almacén
+Webshop,Tienda en línea
+Webshop Settings,Configuración de la tienda en línea
+Repair History,Historial de reparaciones
+Lost Gear,Equipo perdido
+Rental Loss Event,Evento de pérdida de equipo
+Supplier RMA,Devolución al proveedor
+Featured,Destacado
+Choose quantities and request a quote. Availability is subject to review.,Elija cantidades y solicite un presupuesto. Comprobaremos la disponibilidad.
+Request a Quote,Solicitar presupuesto
+Request received,Solicitud recibida
+Select at least one product,Seleccione al menos un producto
+No products are published.,No hay productos publicados.
+Accepted,Aceptado
+Accounting Export,Exportación contable
+Active Operators,Operadores activos
+Average Daily Rate,Tarifa diaria media
+Average Discount,Descuento medio
+Blocked,Bloqueado
+Buyer Reference,Referencia del comprador
+Chart Type,Tipo de gráfico
+Customer Planning Notes,Notas de planificación del cliente
+Date Range,Intervalo de fechas
+Delivery Evidence,Justificante de entrega
+Delivery History,Historial de entrega
+Delivery Reference,Referencia de entrega
+Delivery Status,Estado de entrega
+Equipment,Equipos
+Export,Exportar
+Export Selected,Exportar selección
+Fill in with AI,Rellenar con IA
+First Series,Primera serie
+Format,Formato
+I checked the suggested specifications against the source,He verificado las especificaciones sugeridas con la fuente
+Import SKU and Qty,Importar SKU y cantidad
+Invoice Delivery Update,Actualización de entrega de factura
+Item Group,Grupo de artículos
+Manufacturer text for the local model,Texto del fabricante para el modelo local
+Maximum file size is 2 MiB,El tamaño máximo del archivo es de 2 MiB
+Next 30 Days,Próximos 30 días
+No empty fields to fill,No hay campos vacíos
+On Time,A tiempo
+On-Time Receipts %,Recepciones puntuales %
+Orders,Pedidos
+Past 30 Days,Últimos 30 días
+Planned Unit-Days,Unidades-día previstas
+Platform,Plataforma
+Projects by Type,Proyectos por tipo
+Queued,En cola
+Record Status,Registrar estado
+Recorded Receipts,Recepciones registradas
+Reference,Referencia
+Rejected,Rechazado
+Repair Unit-Days,Unidades-día en reparación
+Revenue,Ingresos
+Revenue by Rental Equipment,Ingresos por equipo de alquiler
+Review Equipment Import,Revisar la importación de equipos
+Review suggestions before saving,Revisar sugerencias antes de guardar
+Second Series,Segunda serie
+Select columns to export,Seleccione las columnas que desea exportar
+Select rows to export,Seleccione las filas que desea exportar
+Service Date,Fecha del servicio
+Source,Origen
+Staged: {0},Preparados: {0}
+Sub-Hire Unit-Days,Unidades-día subalquiladas
+Subrental Analytics,Análisis de subalquileres
+Today,Hoy
+Unusable %,No utilizable %
+Usage %,Uso %
+Validate this XML with KoSIT before sending.,Valide este XML con KoSIT antes de enviarlo.
+View,Vista
+Volume (m³),Volumen (m³)
+Zebra Labels,Etiquetas Zebra
+Travel and Access Notes,Notas de viaje y acceso
+Rental Planning Notes,Notas de planificación del alquiler
+E-Invoice Endpoint ID,Identificador de destino de factura electrónica
+E-Invoice Endpoint Scheme,Esquema de destino de factura electrónica
+Rental Equipment Revenue,Ingresos por alquiler de equipos
+Subtotal,Subtotal
+Approved Alternative,Alternativa aprobada
+Book Everything,Dar salida a todo
+Costs excluding crew,Costes sin personal
+Crew Cost,Coste de personal
+Crew and Transport,Equipo y transporte
+Document,Documento
+External Remarks,Observaciones externas
+Financial,Finanzas
+General,General
+Internal Remarks,Observaciones internas
+Mobile Scanner,Escáner móvil
+My Rental Schedule,Mi calendario de alquileres
+New,Nuevo
+Next week,Semana siguiente
+No bookings this week,No hay reservas esta semana
+Previous week,Semana anterior
+Profit and Loss,Pérdidas y ganancias
+Project Documents,Documentos del proyecto
+Project Timeline,Cronograma de proyectos
+QR Labels,Etiquetas QR
+Quote,Presupuesto
+"RFID tags, one per line","Etiquetas RFID, una por línea"
+Read RFID tags,Leer etiquetas RFID
+Refresh,Actualizar
+Replace {0} with {1}?,¿Sustituir {0} por {1}?
+Review,Revisar
+Scan sounds,Sonidos del escáner
+Serial already staged,Número de serie ya escaneado
+Staff User,Usuario del personal
+Subrent,Subalquiler
+Total Cost,Coste total
+Transport,Transporte
+Unknown RFID tags: {0},Etiquetas RFID desconocidas: {0}
+Check the validator installation or reload the invoice.,Compruebe la instalación del validador o vuelva a cargar la factura.
+Checking…,Comprobando…
+EN 16931 XML only. PDF/A-3 packaging is unchecked.,Solo XML EN 16931. No se comprueba el contenedor PDF/A-3.
+Electronic Invoice Validation,Validación de factura electrónica
+Invoice XML schema,Esquema XML de la factura
+Recheck,Volver a comprobar
+Save the invoice before validation.,Guarde la factura antes de validarla.
+Saved draft,Borrador guardado
+Showing {0} of {1} findings,Se muestran {0} de {1} resultados
+"UBL 2.1 schema, EN 16931 and Peppol billing rules","Esquema UBL 2.1, EN 16931 y reglas de facturación de Peppol"
+Validation unavailable,Validación no disponible
+Warnings,Advertencias

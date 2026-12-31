@@ -3,10 +3,13 @@ from frappe.model.document import Document
 from frappe.utils import now_datetime
 
 from av_rental import domain, holds
+from av_rental.guards import require_validated_insert
 
 
 class RentalHold(Document):
     def validate(self):
+        if self.is_new() and (self.converted_project or self.status == holds.STATUS_CONVERTED):
+            frappe.throw("Create an open hold before converting it")
         if not self.expires_at:
             self.expires_at = holds.default_expiry(now_datetime(), holds.DEFAULT_HOLD_HOURS)
 
@@ -37,6 +40,15 @@ class RentalHold(Document):
                     row.gear_item_type = info["av_gear_item_type"]
 
         if not self.is_new():
-            prev_status = frappe.db.get_value("Rental Hold", self.name, "status")
+            previous = self.get_doc_before_save()
+            prev_status = previous.status
+            if (self.converted_project != previous.converted_project or
+                    (self.status == holds.STATUS_CONVERTED and prev_status != holds.STATUS_CONVERTED)):
+                require_validated_insert(self)
+            if self.status in holds.OPEN_STATUSES or self.status == holds.STATUS_CONVERTED:
+                if holds.is_hold_expired(previous.as_dict(), now_datetime()):
+                    frappe.throw("This hold has expired")
+                if prev_status in (holds.STATUS_RELEASED, holds.STATUS_EXPIRED):
+                    frappe.throw("Closed holds cannot be reopened or converted")
             if prev_status == holds.STATUS_CONVERTED and self.status != holds.STATUS_CONVERTED:
                 frappe.throw("Converted holds cannot be reopened; create a new Rental Hold instead.")

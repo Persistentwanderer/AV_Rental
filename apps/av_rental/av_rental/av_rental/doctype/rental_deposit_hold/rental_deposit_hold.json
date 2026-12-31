@@ -10,6 +10,7 @@
   "rental_project",
   "provider",
   "external_intent_id",
+  "authorization_expires_at",
   "amount",
   "currency",
   "status"
@@ -46,6 +47,12 @@
    "read_only": 1
   },
   {
+   "fieldname": "authorization_expires_at",
+   "fieldtype": "Datetime",
+   "label": "Authorization Expires At",
+   "description": "Use the provider expiry. Authorizations without a future expiry do not count toward dispatch."
+  },
+  {
    "fieldname": "amount",
    "fieldtype": "Currency",
    "label": "Hold Amount",
@@ -71,7 +78,7 @@
  "istable": 0,
  "issingle": 0,
  "links": [],
- "modified": "2026-12-27 23:35:00.000000",
+ "modified": "2026-12-28 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "Rental Deposit Hold",

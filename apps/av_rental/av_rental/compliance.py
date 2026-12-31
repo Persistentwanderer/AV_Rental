@@ -7,6 +7,7 @@ and fuzzed directly without a running ERPNext site.
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta
+from math import isfinite
 
 from av_rental import domain
 
@@ -128,6 +129,8 @@ def _non_negative(value, label: str) -> float:
         num = float(value or 0)
     except (TypeError, ValueError) as exc:
         raise domain.DomainError(f"{label} must be numeric") from exc
+    if not isfinite(num):
+        raise domain.DomainError(f"{label} must be finite")
     if num < 0:
         raise domain.DomainError(f"{label} cannot be negative")
     return round(num, 2)
@@ -265,6 +268,8 @@ def evaluate_deposit(project: dict) -> dict:
     required = _non_negative(project.get("security_deposit_required"), "security_deposit_required")
     received = _non_negative(project.get("security_deposit_received"), "security_deposit_received")
     declared = (project.get("deposit_status") or DEPOSIT_NOT_REQUIRED).strip()
+    if declared == DEPOSIT_REFUNDED:
+        received = 0.0
     shortfall = round(max(0.0, required - received), 2)
 
     if required <= 0:
@@ -278,8 +283,8 @@ def evaluate_deposit(project: dict) -> dict:
             "message": "No security deposit required",
         }
 
-    if received >= required or declared in (DEPOSIT_HELD, "Waived"):
-        status = DEPOSIT_REFUNDED if declared == DEPOSIT_REFUNDED else DEPOSIT_HELD
+    if received >= required:
+        status = DEPOSIT_HELD
         return {
             "status": status,
             "required": required,
@@ -290,6 +295,8 @@ def evaluate_deposit(project: dict) -> dict:
         }
 
     status = DEPOSIT_PARTIAL if received > 0 else DEPOSIT_UNPAID
+    if declared == DEPOSIT_REFUNDED:
+        status = DEPOSIT_REFUNDED
     return {
         "status": status,
         "required": required,
@@ -343,13 +350,20 @@ def evaluate_vehicle_payload(gear_lists: list[dict], lines: list[dict]) -> list[
     checks: list[dict] = []
     for gl in gear_lists:
         max_kg = _non_negative(gl.get("max_payload_kg"), "max_payload_kg")
-        if max_kg <= 0:
+        if not max_kg and gl.get("list_type") not in ("Truck", "Case / Rack"):
             continue
         rollup = domain.rollup_logistics(gear_lists, lines, root=gl["name"])
         total_kg = round(float(rollup.get("total_weight_kg") or 0), 2)
         overweight = round(max(0.0, total_kg - max_kg), 2)
-        pct = round((total_kg / max_kg) * 100.0, 1)
-        if overweight > 0:
+        pct = round((total_kg / max_kg) * 100.0, 1) if max_kg else None
+        if not max_kg:
+            status = "Capacity missing"
+            overweight = None
+            blocking = True
+        elif rollup["unweighed_lines"]:
+            status = "Weight missing"
+            blocking = True
+        elif overweight > 0:
             status = "Overweight"
             blocking = True
         elif pct >= 90.0:
@@ -366,6 +380,7 @@ def evaluate_vehicle_payload(gear_lists: list[dict], lines: list[dict]) -> list[
                 "total_weight_kg": total_kg,
                 "max_payload_kg": max_kg,
                 "utilization_pct": pct,
+                "unweighed_lines": rollup["unweighed_lines"],
                 "overweight_kg": overweight,
                 "status": status,
                 "blocking": blocking,
@@ -473,7 +488,11 @@ def assess_project_compliance(
     if deposit["blocking"]:
         blocking_issues.append(deposit["message"])
     for p in payloads:
-        if p["blocking"]:
+        if p["status"] == "Capacity missing":
+            blocking_issues.append(f"Payload capacity missing on {p['list_name']}")
+        elif p["unweighed_lines"]:
+            blocking_issues.append(f"Weight missing on {p['list_name']}: " + ", ".join(p["unweighed_lines"]))
+        elif p["blocking"]:
             blocking_issues.append(
                 f"Payload limit exceeded on {p['list_name']} ({p['total_weight_kg']} kg > {p['max_payload_kg']} kg)"
             )

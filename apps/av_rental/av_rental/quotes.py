@@ -88,6 +88,11 @@ def strokes_to_safe_svg(strokes, width: int = 420, height: int = 140) -> str:
     )
 
 
+def quotation_description(path, line, charge_days):
+    label = f"[{path}] {line.get('item_name') or line['item_code']} ({charge_days:g} charge days)"
+    return "<br>".join(html.escape(text) for text in (label, line.get("external_remarks")) if text)
+
+
 def build_quote_payload(
     project: dict,
     gear_lists: list[dict],
@@ -101,6 +106,7 @@ def build_quote_payload(
     show_prices = bool(cfg.get("show_line_prices", True))
 
     quote_lines = []
+    prices = {r["rental_line"]: r for r in financials.get("baseline_rows", [])}
     for line in sorted(
         lines,
         key=lambda l: (
@@ -126,11 +132,23 @@ def build_quote_payload(
             "is_comment": int(is_comment),
             "is_temporary": int(domain.is_temporary_line(line)),
         }
+        if not is_comment and line.get("external_remarks"):
+            row["external_remarks"] = line["external_remarks"]
         if show_prices and not is_comment:
             row["daily_rate"] = round(float(line.get("daily_rate") or 0), 2)
             row["charge_days"] = round(float(line.get("charge_days") or 1), 4)
             row["discount_pct"] = round(float(line.get("discount_pct") or 0), 2)
-            row["line_total"] = round(float(line.get("line_total") or 0), 2)
+            price = prices.get(row["rental_line"])
+            if price:
+                row["charge_days"] = price["charge_days"]
+            row["line_total"] = price["amount"] if price else round(float(line.get("line_total") or 0), 2)
+        quote_lines.append(row)
+
+    for charge in financials.get("charge_rows", []):
+        row = dict(list_path=charge["group"], item_name=charge["description"], qty=charge["qty"],
+                   item_code=charge["item_code"], is_temporary=0, is_comment=0)
+        if show_prices:
+            row["line_total"] = charge["amount"]
         quote_lines.append(row)
 
     expires_at = project.get("quote_expires_at")
@@ -165,6 +183,12 @@ def build_quote_payload(
     }
 
 
+def revision(payload):
+    """Fingerprint exactly what the authenticated reviewer was shown."""
+    data = json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()
+
+
 def compute_signature_digest(
     payload: dict,
     signer_name: str,
@@ -175,6 +199,7 @@ def compute_signature_digest(
     """Compute canonical SHA-256 acceptance digest binding quote contents to signature."""
     norm_strokes = normalize_signature_strokes(strokes)
     envelope = {
+        "revision": revision(payload),
         "project": payload.get("project"),
         "customer": payload.get("customer"),
         "grand_total": payload.get("grand_total"),
@@ -212,7 +237,7 @@ def evaluate_quote_acceptance(
         raise domain.DomainError("Valid acceptance timestamp is required")
 
     expires = domain.parse_dt(project.get("quote_expires_at") or payload.get("quote_expires_at"))
-    if expires is not None and now_parsed > expires:
+    if expires is not None and now_parsed >= expires:
         raise domain.DomainError("This online quote has expired")
 
     clean_name = (signer_name or "").strip()
@@ -250,6 +275,8 @@ def render_contract_html(project: dict, payload: dict) -> str:
             )
             continue
         badge = " (Temp)" if line.get("is_temporary") else ""
+        if line.get("external_remarks"):
+            badge += "<br/>" + esc(line["external_remarks"]).replace("\n", "<br/>")
         price_cols = ""
         if show_prices:
             price_cols = (

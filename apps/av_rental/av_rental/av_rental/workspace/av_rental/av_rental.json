@@ -1,6 +1,11 @@
 {
- "charts": [],
- "content": "[{\"id\": \"hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>AV Rental Desk</b></span><br>Nested gear lists, temporary holds (1st/2nd pencils), composite units &amp; Frankenstein recovery, automatic Code128 barcodes &amp; scanning, per-person project management, cashflows, missing gear, and append-only hire events.\", \"col\": 12}}, {\"id\": \"h_ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h6\\\"><b>Desk &amp; Projects</b></span>\", \"col\": 12}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Project\", \"col\": 3}}, {\"id\": \"s14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Hold\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear List\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Line\", \"col\": 3}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Event\", \"col\": 3}}, {\"id\": \"s16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Unit\", \"col\": 3}}, {\"id\": \"h_cat\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h6\\\"><b>Catalog &amp; Standards</b></span>\", \"col\": 12}}, {\"id\": \"s11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear Item Type\", \"col\": 3}}, {\"id\": \"s12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear Brand Template\", \"col\": 3}}, {\"id\": \"s13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear Product Reference\", \"col\": 3}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear Kit\", \"col\": 3}}, {\"id\": \"h_wh\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h6\\\"><b>Dashboards, Team &amp; Cashflow</b></span>\", \"col\": 12}}, {\"id\": \"s19\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Project Management by Person\", \"col\": 4}}, {\"id\": \"s17\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Project Cashflow\", \"col\": 4}}, {\"id\": \"s18\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Missing and Overdue Gear\", \"col\": 4}}, {\"id\": \"s6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Warehouse Pull Sheet\", \"col\": 4}}, {\"id\": \"s7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Effective On Hire\", \"col\": 4}}, {\"id\": \"s15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Active Rental Holds\", \"col\": 4}}, {\"id\": \"s20\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fleet Utilization and ROI\", \"col\": 4}}, {\"id\": \"h_fleet\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h6\\\"><b>Availability, Sub-Hire &amp; Workshop</b></span>\", \"col\": 12}}, {\"id\": \"s8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Equipment Availability\", \"col\": 4}}, {\"id\": \"s9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sub Hire Order\", \"col\": 4}}, {\"id\": \"s10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear Maintenance Ticket\", \"col\": 4}}]",
+ "charts": [
+  {
+   "chart_name": "Rental Equipment Revenue",
+   "label": "Rental Equipment Revenue"
+  }
+ ],
+ "content": "[{\"id\": \"hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>AV Rental Desk</b></span><br>Nested gear lists, temporary holds (1st/2nd pencils), composite units &amp; Frankenstein recovery, automatic Code128 barcodes &amp; scanning, per-person project management, cashflows, missing gear, and append-only hire events.\", \"col\": 12}}, {\"id\": \"rental_scanner\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Mobile Scanner\", \"col\": 4}}, {\"id\": \"my_rental_schedule\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Rental Schedule\", \"col\": 4}}, {\"id\": \"project_timeline\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Project Timeline\", \"col\": 4}}, {\"id\": \"h_ops\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h6\\\"><b>Desk &amp; Projects</b></span>\", \"col\": 12}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Project\", \"col\": 3}}, {\"id\": \"s14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Hold\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear List\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Line\", \"col\": 3}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Event\", \"col\": 3}}, {\"id\": \"s16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Unit\", \"col\": 3}}, {\"id\": \"h_cat\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h6\\\"><b>Catalog &amp; Standards</b></span>\", \"col\": 12}}, {\"id\": \"s11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear Item Type\", \"col\": 3}}, {\"id\": \"s12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear Brand Template\", \"col\": 3}}, {\"id\": \"s13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear Product Reference\", \"col\": 3}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear Kit\", \"col\": 3}}, {\"id\": \"h_wh\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h6\\\"><b>Dashboards, Team &amp; Cashflow</b></span>\", \"col\": 12}}, {\"id\": \"s19\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Project Management by Person\", \"col\": 4}}, {\"id\": \"s17\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Project Cashflow\", \"col\": 4}}, {\"id\": \"s18\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Missing and Overdue Gear\", \"col\": 4}}, {\"id\": \"s6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Warehouse Pull Sheet\", \"col\": 4}}, {\"id\": \"s7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Effective On Hire\", \"col\": 4}}, {\"id\": \"s15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Active Rental Holds\", \"col\": 4}}, {\"id\": \"s20\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fleet Utilization and ROI\", \"col\": 4}}, {\"id\": \"h_fleet\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h6\\\"><b>Availability, Sub-Hire &amp; Workshop</b></span>\", \"col\": 12}}, {\"id\": \"s8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Equipment Availability\", \"col\": 4}}, {\"id\": \"s9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sub Hire Order\", \"col\": 4}}, {\"id\": \"s10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gear Maintenance Ticket\", \"col\": 4}}, {\"id\": \"equipmentRevenue\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Rental Equipment Revenue\", \"col\": 12}}, {\"id\": \"report0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Revenue by Rental Equipment\", \"col\": 4}}, {\"id\": \"report1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Subrental Analytics\", \"col\": 4}}, {\"id\": \"report2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Projects by Type\", \"col\": 4}}, {\"id\": \"report3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Repair History\", \"col\": 4}}, {\"id\": \"report4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lost Gear\", \"col\": 4}}]",
  "creation": "2026-11-06 08:00:00.000000",
  "custom_blocks": [],
  "doctype": "Workspace",
@@ -10,7 +15,7 @@
  "is_hidden": 0,
  "label": "AV Rental",
  "links": [],
- "modified": "2026-12-27 10:15:00.000000",
+ "modified": "2026-12-29 01:00:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "AV Rental",
@@ -221,6 +226,51 @@
    "label": "Rental Invoice Moment Template",
    "link_to": "Rental Invoice Moment Template",
    "type": "DocType"
+  },
+  {
+   "type": "Report",
+   "label": "Revenue by Rental Equipment",
+   "link_to": "Revenue by Rental Equipment",
+   "report_ref_doctype": "Rental Project"
+  },
+  {
+   "type": "Report",
+   "label": "Subrental Analytics",
+   "link_to": "Subrental Analytics",
+   "report_ref_doctype": "Sub Hire Order"
+  },
+  {
+   "type": "Report",
+   "label": "Projects by Type",
+   "link_to": "Projects by Type",
+   "report_ref_doctype": "Rental Project"
+  },
+  {
+   "type": "Report",
+   "label": "Repair History",
+   "link_to": "Repair History",
+   "report_ref_doctype": "Gear Maintenance Ticket"
+  },
+  {
+   "type": "Report",
+   "label": "Lost Gear",
+   "link_to": "Lost Gear",
+   "report_ref_doctype": "Rental Line"
+  },
+  {
+   "type": "Page",
+   "label": "Project Timeline",
+   "link_to": "project-timeline"
+  },
+  {
+   "type": "Page",
+   "label": "My Rental Schedule",
+   "link_to": "my-rental-schedule"
+  },
+  {
+   "type": "Page",
+   "label": "Mobile Scanner",
+   "link_to": "rental-scanner"
   }
  ],
  "standard": 1,

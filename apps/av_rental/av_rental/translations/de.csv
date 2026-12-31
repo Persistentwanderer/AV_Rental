@@ -977,3 +977,201 @@ stripe,Stripe
 "purple","lila"
 "red","rot"
 "yellow","gelb"
+Template Version,Vorlagenversion
+Inspector,Prüfer
+Scan Request,Scananfrage
+Scan Details,Scandetails
+Accepted Quote,Angenommenes Angebot
+Authorization Expires At,Autorisierung läuft ab am
+Actions,Aktionen
+Add to Gear List,Zur Materialliste hinzufügen
+Additional Costs,Zusatzkosten
+Apply Project Template,Projektvorlage anwenden
+Billed,Berechnet
+Billing,Abrechnung
+Choose 1 to 50 units,1 bis 50 Einheiten auswählen
+Choose two different warehouses,Zwei verschiedene Lager auswählen
+Clear for Use,Zur Nutzung freigeben
+Clearance Reason,Freigabegrund
+Cleared At,Freigegeben am
+Cleared By,Freigegeben von
+Cleared for Use,Zur Nutzung freigegeben
+Columns,Spalten
+Continue,Weiter
+Create 2nd Hold,Zweite Option anlegen
+Customer Rate,Kundenpreis
+Disabled,Deaktiviert
+Draft Project Invoice,Projektrechnung entwerfen
+Draft the full project invoice including all unrecovered gear?,Vollständige Projektrechnung mit allen nicht zurückgegebenen Geräten entwerfen?
+Enter a positive quantity,Positive Menge eingeben
+Featured Online,Online hervorgehoben
+Fleet Vehicle,Flottenfahrzeug
+Group By,Gruppieren nach
+Group by Item,Nach Artikel gruppieren
+Inspect Selected Units,Ausgewählte Einheiten prüfen
+Inspection Evidence,Prüfnachweis
+Inspections Due,Fällige Prüfungen
+Item Code,Artikelnummer
+MOT Due,Hauptuntersuchung fällig
+Material Transfer,Materialumbuchung
+Missing weight,Gewicht fehlt
+Non-working Days,Arbeitsfreie Tage
+Online Daily Rate,Online-Tagessatz
+Online Rate,Onlinepreis
+Packing List,Packliste
+Prep Buffer Hours,Vorbereitungspuffer in Stunden
+Project Progress,Projektfortschritt
+Project Type,Projekttyp
+Published Online,Online veröffentlicht
+Quarantined units: {0},Einheiten in Quarantäne: {0}
+Registration Plate,Kennzeichen
+Rental Project Charge,Mietprojektkosten
+Rental Project Template,Mietprojektvorlage
+Rental Project Type,Mietprojekttyp
+Rental Request,Mietanfrage
+Rental Vehicle,Mietfahrzeug
+Repair Report,Reparaturbericht
+Requested By,Angefragt von
+Resolve,Beheben
+Review invoice,Rechnung prüfen
+Save as Template,Als Vorlage speichern
+Saved,Gespeichert
+Select a line and replacement,Position und Ersatz auswählen
+Service Due,Wartung fällig
+Services,Leistungen
+Services and Additional Costs,Leistungen und Zusatzkosten
+Shortage Reasons,Engpassgründe
+Shortage incl. Holds,Fehlmenge inkl. Optionen
+Source Warehouse,Quelllager
+Substitute,Ersetzen
+Summary,Übersicht
+Template Contents,Vorlageninhalt
+Template saved,Vorlage gespeichert
+Ticket,Ticket
+Tickets,Tickets
+Unit Cost,Stückkosten
+Vehicle Name,Fahrzeugname
+Verify customer and warehouse,Kunde und Lager prüfen
+Webshop,Onlineshop
+Webshop Settings,Onlineshop-Einstellungen
+Repair History,Reparaturverlauf
+Lost Gear,Verlorene Geräte
+Rental Loss Event,Verlustereignis
+Supplier RMA,Lieferantenretoure
+Featured,Empfohlen
+Choose quantities and request a quote. Availability is subject to review.,Mengen angeben und Angebot anfordern. Die Verfügbarkeit wird geprüft.
+Request a Quote,Angebot anfordern
+Request received,Anfrage eingegangen
+Select at least one product,Mindestens ein Produkt auswählen
+No products are published.,Keine Produkte veröffentlicht.
+Accepted,Akzeptiert
+Accounting Export,Buchhaltungsexport
+Active Operators,Aktive Benutzer
+Average Daily Rate,Durchschnittlicher Tagessatz
+Average Discount,Durchschnittlicher Rabatt
+Blocked,Gesperrt
+Buyer Reference,Käuferreferenz
+Chart Type,Diagrammtyp
+Customer Planning Notes,Planungshinweise zum Kunden
+Date Range,Zeitraum
+Delivery Evidence,Zustellnachweis
+Delivery History,Zustellverlauf
+Delivery Reference,Zustellreferenz
+Delivery Status,Zustellstatus
+Equipment,Geräte
+Export,Exportieren
+Export Selected,Auswahl exportieren
+Fill in with AI,Mit KI ausfüllen
+First Series,Erste Datenreihe
+Format,Format
+I checked the suggested specifications against the source,Ich habe die vorgeschlagenen Angaben anhand der Quelle geprüft
+Import SKU and Qty,Artikelnummern und Mengen importieren
+Invoice Delivery Update,Aktualisierung der Rechnungszustellung
+Item Group,Artikelgruppe
+Manufacturer text for the local model,Herstellertext für das lokale Modell
+Maximum file size is 2 MiB,Maximale Dateigröße 2 MiB
+Next 30 Days,Nächste 30 Tage
+No empty fields to fill,Keine leeren Felder vorhanden
+On Time,Pünktlich
+On-Time Receipts %,Pünktliche Wareneingänge %
+Orders,Bestellungen
+Past 30 Days,Letzte 30 Tage
+Planned Unit-Days,Geplante Gerätetage
+Platform,Plattform
+Projects by Type,Projekte nach Typ
+Queued,In Warteschlange
+Record Status,Status erfassen
+Recorded Receipts,Erfasste Wareneingänge
+Reference,Referenz
+Rejected,Abgelehnt
+Repair Unit-Days,Gerätetage in Reparatur
+Revenue,Umsatz
+Revenue by Rental Equipment,Umsatz nach Mietgerät
+Review Equipment Import,Geräteimport prüfen
+Review suggestions before saving,Vorschläge vor dem Speichern prüfen
+Second Series,Zweite Datenreihe
+Select columns to export,Spalten für den Export auswählen
+Select rows to export,Zeilen für den Export auswählen
+Service Date,Leistungsdatum
+Source,Quelle
+Staged: {0},Vorgemerkt: {0}
+Sub-Hire Unit-Days,Zugemietete Gerätetage
+Subrental Analytics,Zumietungsanalyse
+Today,Heute
+Unusable %,Nicht nutzbar %
+Usage %,Auslastung %
+Validate this XML with KoSIT before sending.,Diese XML-Datei vor dem Versand mit KoSIT prüfen.
+View,Ansicht
+Volume (m³),Volumen (m³)
+Zebra Labels,Zebra-Etiketten
+Travel and Access Notes,Anreise- und Zugangshinweise
+Rental Planning Notes,Mietplanungshinweise
+E-Invoice Endpoint ID,E-Rechnungs-Empfängerkennung
+E-Invoice Endpoint Scheme,Kennungsschema der E-Rechnung
+Rental Equipment Revenue,Umsatz aus Gerätevermietung
+Subtotal,Zwischensumme
+Approved Alternative,Freigegebener Ersatz
+Book Everything,Alles ausgeben
+Costs excluding crew,Kosten ohne Personal
+Crew Cost,Personalkosten
+Crew and Transport,Personal und Transport
+Document,Dokument
+External Remarks,Externe Hinweise
+Financial,Finanzen
+General,Allgemein
+Internal Remarks,Interne Hinweise
+Mobile Scanner,Mobiler Scanner
+My Rental Schedule,Mein Einsatzplan
+New,Neu
+Next week,Nächste Woche
+No bookings this week,Keine Buchungen diese Woche
+Previous week,Vorherige Woche
+Profit and Loss,Gewinn und Verlust
+Project Documents,Projektdokumente
+Project Timeline,Projektzeitplan
+QR Labels,QR-Etiketten
+Quote,Angebot
+"RFID tags, one per line","RFID-Tags, einer pro Zeile"
+Read RFID tags,RFID-Tags lesen
+Refresh,Aktualisieren
+Replace {0} with {1}?,{0} durch {1} ersetzen?
+Review,Prüfen
+Scan sounds,Scannertöne
+Serial already staged,Seriennummer bereits gescannt
+Staff User,Mitarbeiterkonto
+Subrent,Zumietung
+Total Cost,Gesamtkosten
+Transport,Transport
+Unknown RFID tags: {0},Unbekannte RFID-Tags: {0}
+Check the validator installation or reload the invoice.,Prüfinstallation kontrollieren oder Rechnung neu laden.
+Checking…,Prüfung läuft…
+EN 16931 XML only. PDF/A-3 packaging is unchecked.,Nur EN 16931-XML. Der PDF/A-3-Container wird nicht geprüft.
+Electronic Invoice Validation,E-Rechnung prüfen
+Invoice XML schema,XML-Schema der Rechnung
+Recheck,Erneut prüfen
+Save the invoice before validation.,Rechnung vor der Prüfung speichern.
+Saved draft,Gespeicherter Entwurf
+Showing {0} of {1} findings,{0} von {1} Ergebnissen
+"UBL 2.1 schema, EN 16931 and Peppol billing rules","UBL-2.1-Schema, EN 16931 und Peppol-Rechnungsregeln"
+Validation unavailable,Prüfung nicht verfügbar
+Warnings,Warnungen

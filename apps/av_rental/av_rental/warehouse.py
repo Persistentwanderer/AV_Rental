@@ -464,7 +464,7 @@ def plan_alternate_warehouse_return(
         if domain.is_comment_line(line):
             continue
         src_wh = (line.get("warehouse") or gear_list_doc.get("warehouse") or "").strip()
-        return_specs.append({"rental_line": line_name, "qty": q})
+        return_specs.append({**spec, "qty": q})
         if (
             src_wh
             and src_wh != dest

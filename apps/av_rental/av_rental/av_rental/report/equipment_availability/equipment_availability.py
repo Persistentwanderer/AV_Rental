@@ -27,7 +27,7 @@ def execute(filters=None):
     total_owned = sum(float(r.get("owned_qty") or 0) for r in rows)
     total_committed = sum(float(r.get("committed_qty") or 0) for r in rows)
     total_held = sum(float(r.get("held_qty") or 0) for r in rows)
-    shortage_items = sum(1 for r in rows if float(r.get("shortage_qty") or 0) > 0)
+    shortage_items = sum(1 for r in rows if float(r.get("shortage_incl_holds_qty") or 0) > 0)
 
     summary = [
         {"label": frappe._("Total Owned Fleet"), "value": total_owned, "datatype": "Float", "indicator": "Blue"},

@@ -93,11 +93,17 @@ frappe.pages["warehouse-day-board"].on_page_load = function (wrapper) {
 							.join("");
 						return `<div class="av-day-board-card">
 							<div class="av-day-board-card-title">
-								<a href="/app/gear-list/${encodeURIComponent(c.gear_list)}">${esc(c.list_name)}</a>
+								<a href="/desk/gear-list/${encodeURIComponent(c.gear_list)}">${esc(c.list_name)}</a>
 							</div>
 							<div class="text-muted">${esc(c.rental_project)} ${c.vehicle_ref ? "| " + esc(c.vehicle_ref) : ""}</div>
+							<div>${esc(__("List Status"))}: ${esc(c.list_status)}</div>
 							<div>${c.issued_qty}/${c.planned_qty} ${esc(__("units"))} &middot; ${c.total_weight_kg} kg${subTag}</div>
 							<div style="margin-top:6px;">
+								${frappe.model.can_create("Rental Event") ? `<select class="form-control input-xs av-list-action" data-list="${esc(c.gear_list)}">
+									<option value="">${esc(__("Actions"))}</option>
+									<option value="issue">${esc(__("Issue outstanding"))}</option>
+									<option value="return">${esc(__("Return remaining"))}</option>
+								</select>` : ""}
 								<select class="form-control input-xs av-move-status" data-list="${esc(c.gear_list)}">
 									<option value="">${esc(__("Move to..."))}</option>
 									${nextBtns}
@@ -133,7 +139,39 @@ frappe.pages["warehouse-day-board"].on_page_load = function (wrapper) {
 			</table>
 		</div>`;
 
-		$content.html(summaryHtml + crossHtml + `<div class="av-day-board-columns">${colsHtml}</div>` + transHtml);
+		function strip(kind, title) {
+			const rows = (data.allocations || []).filter(r => (r.kind === "Rental Crew Assignment") === kind);
+			if (!rows.length) return "";
+			return `<section class="av-allocation" style="margin:18px 0">
+				<h5>${esc(title)}</h5>
+				<div style="display:grid;grid-template-columns: minmax(180px,26%) 1fr;gap:6px;align-items:center">
+				<span class="text-muted">${__("Time")}</span>
+				<div style="display:flex;justify-content:space-between;font-size:12px">
+				${["00:00","06:00","12:00","18:00","24:00"].map(t=>`<span>${t}</span>`).join("")}</div>
+				${rows.map(r => `<a href="/desk/${r.kind.toLowerCase().replaceAll(" ", "-")}/${encodeURIComponent(r.name)}">
+					<b>${esc(r.resource)}</b> · ${esc(r.label)}<br>
+					<small>${r.start} – ${r.end} ${r.conflict ? __("Overlap") : ""}</small></a>
+					<div style="background:var(--control-bg);border-radius:5px">
+					<div style="margin-left:${r.offset}%;width:${r.width}%;border-radius:5px;height:18px;background:${r.conflict ? "#c44d32" : kind ? "#267f76" : "#5078b9"}"></div>
+					</div>`).join("")}</div></section>`;
+		}
+		const timelines = strip(false, __("Vehicle Allocations")) + strip(true, __("Crew Shifts"));
+		$content.html(summaryHtml + timelines + crossHtml + `<div class="av-day-board-columns">${colsHtml}</div>` + transHtml);
+		$content.find(".av-list-action").on("change", function () {
+			const action = this.value;
+			this.value = "";
+			if (!action) return;
+			const gear_list = this.dataset.list;
+			const issue = action === "issue";
+			const title = issue ? __("Issue outstanding") : __("Return remaining");
+			frappe.prompt([{fieldname:"reason", fieldtype:"Small Text", label:__("Reason"), reqd:1,
+				default:issue ? __("Dispatch outstanding gear on this list and its children")
+					: __("Check in remaining returnable gear on this list and its children")}],
+				({reason}) => frappe.call({
+					method:issue ? "av_rental.api.issue_gear_list" : "av_rental.api.return_gear_list",
+					args:{gear_list,reason},freeze:true,callback:r => { if (r.message) refreshBoard(); },
+				}), title+" · "+esc(gear_list), __("Confirm"));
+		});
 		$content.find(".av-move-status").on("change", function () {
 			const gl = $(this).data("list");
 			const nextStatus = $(this).val();
@@ -165,16 +203,27 @@ frappe.pages["warehouse-day-board"].on_page_load = function (wrapper) {
 					options: "Good\nNeeds Cleaning\nDamaged",
 					default: "Good",
 				},
+				{ fieldname: "seal_number", fieldtype: "Data", label: __("Tamper Seal Number") },
 				{ fieldname: "target_warehouse", fieldtype: "Link", options: "Warehouse", label: __("Return to Alternate Warehouse (optional)") },
 				{ fieldname: "notes", fieldtype: "Small Text", label: __("Notes") },
 			],
-			(values) => {
+			function submitReturn(values) {
 				frappe.call({
 					method: "av_rental.api.scan_return_on_board",
 					args: values,
 					freeze: true,
 					callback(r) {
 						if (!r.exc && r.message) {
+							if (r.message.candidates && r.message.candidates.length) {
+								const rows = r.message.candidates;
+								frappe.prompt([{
+									fieldname: "rental_line", fieldtype: "Select", label: __("Rental Line"), reqd: 1,
+									options: [{ value: "", label: "" }, ...rows.map(row => ({
+										value: row.name, label: [row.list_name || row.gear_list, row.rental_project, row.name].join(" / "),
+									}))],
+								}], choice => submitReturn({ ...values, ...choice }));
+								return;
+							}
 							if (!r.message.ok) {
 								frappe.show_alert({ message: r.message.error || __("Scan return failed"), indicator: "red" });
 								return;

@@ -27,7 +27,9 @@
   "seal_number",
   "section_break_reason",
   "reason",
-  "notes"
+  "notes",
+  "request_key",
+  "request_payload"
  ],
  "fields": [
   {
@@ -175,10 +177,25 @@
    "fieldname": "notes",
    "fieldtype": "Small Text",
    "label": "Notes"
+  },
+  {
+   "fieldname": "request_key",
+   "label": "Scan Request",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "unique": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "request_payload",
+   "label": "Scan Details",
+   "fieldtype": "Long Text",
+   "read_only": 1,
+   "hidden": 1
   }
  ],
  "links": [],
- "modified": "2026-12-27 08:30:00.000000",
+ "modified": "2026-12-28 01:10:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "Rental Event",

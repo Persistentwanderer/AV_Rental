@@ -72,6 +72,7 @@ function qty_action(frm, title, method, is_damage) {
 	const fields = [
 		{ fieldname: "qty", fieldtype: "Float", label: __("Qty"), reqd: 1 },
 		{ fieldname: "serial_numbers", fieldtype: "Small Text", label: __("Serial Nos (optional)") },
+		{ fieldname: "seal_number", fieldtype: "Data", label: __("Tamper Seal Number") },
 		{ fieldname: "reason", fieldtype: "Small Text", label: __("Reason"), reqd: 1 },
 	];
 	if (is_damage) {
@@ -88,7 +89,7 @@ function qty_action(frm, title, method, is_damage) {
 			const args = {
 				reason: values.reason,
 				serial_numbers: values.serial_numbers || "",
-				lines: [{ rental_line: frm.doc.name, qty: values.qty }],
+				lines: [{ rental_line: frm.doc.name, qty: values.qty, seal_number: values.seal_number }],
 			};
 			if (is_damage) {
 				args.create_maintenance_ticket = values.create_maintenance_ticket ? 1 : 0;

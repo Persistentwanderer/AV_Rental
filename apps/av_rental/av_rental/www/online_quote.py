@@ -22,6 +22,7 @@ def get_context(context):
         return context
     try:
         context.quote = av_api.get_online_quote(rental_project=project, quote_token=token)
+        context.quote_token = token
         context.error = None
     except Exception as exc:
         context.quote = None

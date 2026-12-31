@@ -49,6 +49,14 @@ flowchart TD
 | Equipment Availability | Read-only Script Report (`av_rental.availability`) using a sweep-line across overlapping hires, blocking `1st Hold`s, buffers, extensions, quarantines, and confirmed sub-hires. |
 | Warehouse Pull Sheet | Read-only Script Report (`av_rental.api.warehouse_pull_sheet`) with pick quantities, warehouse `Bin` stock, serials, weight (kg), and power (W). |
 
+## Write boundaries
+
+The rental action locks the project and checks configured commercial and payload rules. The event controller validates current line balances and calls `dispatch.validate_movement` for serialized custody. Only server-created actions can insert events or bench records. The scanner can reuse a request UUID for an identical retry. QC history, inspection, open tickets and seals can each block a unit independently.
+
+Reservation windows include outstanding, missing and returned quantities. Confirming a hold locks its items and rechecks competing bookings. Reports count competing demand across assignments while hiding restricted details. Project assignment also governs direct reads, lists and exports of linked records, including shipments, crew, deposits and custody. Managers and operational warehouse, stock and service roles retain their existing broader scope where their DocType permissions allow access. Other sales users see hold details only as owner or account manager. Availability Viewer combined with Sales User remains restricted to aggregate demand. Hidden holds still use capacity.
+
+Quote acceptance archives the reviewed revision. New Sales Invoices link back through `av_rental_project`. Billing includes both draft and posted net amounts, excludes cancelled documents and counts legacy links once. Transfers and invoices remain drafts until reviewed in ERPNext.
+
 ## Pure-Python engines (zero Frappe imports)
 
 - `av_rental/domain.py`: event validation (`Issue`, `Partial Return`, `Extend`, `Damage`, `Missing`, `Found`), consumable handling, subtree scoping, logistics rollups (weight, power, 230V amps), kit expansion, and pull sheets.
@@ -129,12 +137,14 @@ flowchart LR
 
 The configurator runs once, writes `sites/apps.txt` from the apps directory (so `av_rental` is included), and points the bench at `db`, `redis-cache`, and `redis-queue`. Site creation is a second step (`scripts/create-site.sh`) because upstream frappe_docker does not create a site inside `up`.
 
-Host port **18080** is bound on **127.0.0.1** only. Container nginx still listens on **8080**. `FRAPPE_SITE_NAME_HEADER` defaults to `avrental.localhost`, which is also the site name, so `http://127.0.0.1:18080` resolves without a hosts-file entry.
+Host port **18080** is bound on **127.0.0.1** only. Container nginx still listens on **8080**. `FRAPPE_SITE_NAME_HEADER` defaults to `avrental.localhost`, which is also the site name. Open `http://avrental.localhost:18080` to match the Socket.IO origin. The configurator tells the Socket.IO container to authenticate with the internal back end at `backend:8000`.
 
 MariaDB and Redis are not published. The root password is `DB_PASSWORD` from `.env`, falling back to the local placeholder `change-me`. The first database initialisation stores that password; changing `.env` later does not rotate it.
 
 Workers and the scheduler are part of the default stack so background jobs match a normal frappe_docker bench. The demo itself is synchronous. On a small machine, `docker compose stop queue-short queue-long scheduler` frees memory without affecting the desk actions.
 
-## Out of scope
+## Scope of the ERPNext branch
 
-Crew scheduling, transport routing, a client portal, barcode hardware, RFID, and automated invoicing. Serial numbers can be recorded on a line; this MVP does not post a stock ledger entry for them.
+The core workflow covers nested dry hires, temporary bookings, warehouse custody, maintenance and draft ERPNext documents. A Rental Event records custody. Posting a stock movement is a separate ERPNext action.
+
+Crew and call-sheet records, route estimates, RFID lookup and authenticated online quotes extend the original MVP. Public self-service, physical reader integration, payment capture and autonomous invoicing remain outside the verified workflow. The [safety review](safety-todo.md) lists gaps between the intended rules and the current controllers, reports and Desk actions.

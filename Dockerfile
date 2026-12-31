@@ -7,6 +7,11 @@ FROM frappe/erpnext:${ERPNEXT_VERSION}
 USER frappe
 WORKDIR /home/frappe/frappe-bench
 
+# Install the local validation engine and versioned rules separately from app code.
+COPY --chown=frappe:frappe scripts/install-invoice-rules.py /tmp/install-invoice-rules.py
+RUN env/bin/pip install --no-cache-dir --only-binary=:all: saxonche==13.1.1 \
+    && env/bin/python /tmp/install-invoice-rules.py
+
 COPY --chown=frappe:frappe apps/av_rental /home/frappe/frappe-bench/apps/av_rental
 
 # Editable install registers the app with the bench virtualenv.

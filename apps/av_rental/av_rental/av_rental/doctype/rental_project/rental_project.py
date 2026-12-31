@@ -1,12 +1,18 @@
 import frappe
 from frappe.model.document import Document
 
+from av_rental.operations import holiday_dates, project_defaults, update_project_prices
+
 from av_rental import domain
 from av_rental.guards import lock_baseline, reject_delete_with_events
 
 
 class RentalProject(Document):
     def validate(self):
+        project_defaults(self)
+        before = self.get_doc_before_save()
+        if self.customer and (not before or self.customer != before.customer):
+            self.customer_planning_notes = frappe.db.get_value("Customer", self.customer, "av_planning_notes") or ""
         start = domain.parse_dt(self.planned_start) if self.planned_start else None
         end = domain.parse_dt(self.planned_end) if self.planned_end else None
         if start and end and end <= start:
@@ -21,6 +27,12 @@ class RentalProject(Document):
             frappe.throw("Load out must be after load in")
         if not self.pricing_profile:
             self.pricing_profile = "3-Day Week"
+        previous = self.get_doc_before_save()
+        immutable = ("accepted_quote", "signature_hash", "signature_svg", "signed_by_email", "signed_by_name", "signed_at")
+        if any((self.get(k) or "") != (previous.get(k) if previous and previous.get(k) else "") for k in immutable):
+            frappe.throw("Use online quote acceptance to record a signature")
+        if (self.contract_status == "Signed") != bool(previous and previous.contract_status == "Signed"):
+            frappe.throw("Signed status can only be recorded by accepting a quote")
         self._validate_parent_project()
         self._validate_schedules()
         self._apply_customer_discount_group()
@@ -33,6 +45,16 @@ class RentalProject(Document):
             if not self.primary_client_phone and primary.phone:
                 self.primary_client_phone = primary.phone
         lock_baseline(self)
+
+    def on_update(self):
+        before = self.get_doc_before_save()
+        dates = set()
+        if before and before.non_working_days != self.non_working_days:
+            dates = holiday_dates(before.non_working_days) ^ holiday_dates(self.non_working_days)
+        reset = bool(before and self.project_type and self.project_type != before.project_type
+                     and self.pricing_profile != before.pricing_profile)
+        if dates or reset or self.services or self.additional_costs or (before and (before.services or before.additional_costs)):
+            self.estimated_hire_total = update_project_prices(self.name, changed_dates=dates, reset_profile=reset)
 
     def _validate_parent_project(self):
         parent = self.parent_rental_project

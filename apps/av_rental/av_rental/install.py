@@ -7,6 +7,9 @@ import os
 import frappe
 
 SCRIPTS = (
+    ("Sales Invoice", "invoice_delivery.js", "AV Rental Invoice Delivery"),
+    ("Rental Request", "rental_request.js", "AV Rental Request Review"),
+    ("Item", "item_webshop.js", "AV Rental Webshop"),
     ("Gear List", "gear_list.js", "AV Rental Gear List"),
     ("Rental Line", "rental_line.js", "AV Rental Rental Line"),
     ("Rental Project", "rental_project.js", "AV Rental Rental Project"),
@@ -126,6 +129,13 @@ ITEM_CUSTOM_FIELDS = (
         "label": "Component Role Code",
         "insert_after": "av_parent_product_reference",
     },
+    {"fieldname": "av_internal_remarks", "fieldtype": "Small Text", "label": "Internal Remarks", "print_hide": 1,
+     "insert_after": "av_product_reference"},
+    {"fieldname": "av_external_remarks", "fieldtype": "Small Text", "label": "External Remarks",
+     "insert_after": "av_internal_remarks"},
+    {"fieldname": "av_alternative_item", "fieldtype": "Link", "label": "Approved Alternative",
+     "options": "Item", "insert_after": "av_external_remarks"},
+
 )
 
 SERIAL_CUSTOM_FIELDS = (
@@ -140,6 +150,12 @@ SERIAL_CUSTOM_FIELDS = (
 )
 
 CUSTOMER_CUSTOM_FIELDS = (
+    {"fieldname": "av_planning_notes", "fieldtype": "Small Text", "label": "Rental Planning Notes",
+     "insert_after": "customer_group", "description": "Internal instructions copied to new rental projects."},
+    {"fieldname": "av_endpoint_scheme", "fieldtype": "Data", "label": "E-Invoice Endpoint Scheme",
+     "insert_after": "av_planning_notes"},
+    {"fieldname": "av_endpoint_id", "fieldtype": "Data", "label": "E-Invoice Endpoint ID",
+     "insert_after": "av_endpoint_scheme"},
     {
         "fieldname": "av_discount_group",
         "fieldtype": "Link",
@@ -158,6 +174,7 @@ CUSTOM_ROLES = (
 
 # Never grant write or delete on Rental Event to any role (append-only trail).
 ROLE_MATRIX = {
+    "Availability Viewer": {"Gear Item Type": ("read", "report")},
     "Rental Manager": {
         "Rental Project": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Hold": ("read", "write", "create", "delete", "report", "export", "print"),
@@ -256,6 +273,7 @@ def after_install():
     ensure_serial_custom_fields()
     ensure_warehouse_custom_fields()
     ensure_customer_custom_fields()
+    ensure_invoice_link()
     ensure_client_scripts()
     ensure_permissions()
     seed_defaults()
@@ -267,15 +285,45 @@ def after_migrate():
     ensure_serial_custom_fields()
     ensure_warehouse_custom_fields()
     ensure_customer_custom_fields()
+    ensure_invoice_link()
     ensure_client_scripts()
     ensure_permissions()
     seed_defaults()
+
+
+def ensure_invoice_link():
+    if not frappe.db.exists("Custom Field", "Sales Invoice-av_exclude_accounting_export"):
+        frappe.get_doc({
+            "doctype": "Custom Field", "dt": "Sales Invoice", "fieldname": "av_exclude_accounting_export",
+            "fieldtype": "Check", "label": "Exclude from Accounting Export",
+            "insert_after": "customer", "allow_on_submit": 1, "no_copy": 1, "in_standard_filter": 1,
+        }).insert(ignore_permissions=True)
+
+    if not frappe.db.exists("Custom Field", "Sales Invoice Item-av_loss_event"):
+        frappe.get_doc({
+            "doctype": "Custom Field", "dt": "Sales Invoice Item", "fieldname": "av_loss_event",
+            "fieldtype": "Link", "options": "Rental Event", "label": "Rental Loss Event",
+            "insert_after": "description", "read_only": 1, "no_copy": 1, "search_index": 1,
+        }).insert(ignore_permissions=True)
+
+    if not frappe.db.exists("Custom Field", "Sales Invoice-av_rental_project"):
+        frappe.get_doc({
+            "doctype": "Custom Field", "dt": "Sales Invoice", "fieldname": "av_rental_project",
+            "fieldtype": "Link", "options": "Rental Project", "label": "Rental Project",
+            "insert_after": "customer", "read_only": 1, "no_copy": 1, "search_index": 1,
+        }).insert(ignore_permissions=True)
 
 
 def ensure_customer_custom_fields():
     """Add Rental Discount Group link to ERPNext Customer without forking ERPNext."""
     if not frappe.db.exists("DocType", "Custom Field") or not frappe.db.exists("DocType", "Customer"):
         return
+    if not frappe.db.exists("Custom Field", "Contact-av_travel_notes"):
+        frappe.get_doc({
+            "doctype": "Custom Field", "dt": "Contact", "fieldname": "av_travel_notes",
+            "label": "Travel and Access Notes", "fieldtype": "Small Text", "insert_after": "designation",
+            "description": "Use for travel logistics only. Do not store access codes or credentials.",
+        }).insert(ignore_permissions=True)
     for spec in CUSTOMER_CUSTOM_FIELDS:
         name = f"Customer-{spec['fieldname']}"
         if frappe.db.exists("Custom Field", name):
@@ -396,10 +444,12 @@ def ensure_roles():
 
 
 def ensure_client_scripts():
+    from frappe.model.utils import render_include
+
     base = os.path.join(os.path.dirname(__file__), "public", "js")
     for dt, filename, name in SCRIPTS:
         with open(os.path.join(base, filename), encoding="utf-8") as handle:
-            script = handle.read()
+            script = render_include(handle.read())
         payload = {
             "doctype": "Client Script",
             "dt": dt,

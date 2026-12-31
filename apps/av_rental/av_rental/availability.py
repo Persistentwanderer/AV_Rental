@@ -8,12 +8,12 @@ quarantined maintenance tickets, and confirmed sub-hire supply.
 from __future__ import annotations
 
 from collections import defaultdict
-from datetime import timedelta
+from datetime import datetime, timedelta
 
-from av_rental import domain
+from av_rental import custody, domain, planning
 
 
-def effective_booking_window(line, events, prep_hours: float = 0.0, turnaround_hours: float = 0.0):
+def effective_booking_window(line, events, prep_hours: float = 0.0, turnaround_hours: float = 0.0, holidays=()):
     """Return (start_with_prep, effective_end_with_turnaround) or None if invalid."""
     start = domain.parse_dt(line.get("planned_out"))
     end = domain.effective_expected_in(line, events)
@@ -21,7 +21,7 @@ def effective_booking_window(line, events, prep_hours: float = 0.0, turnaround_h
         return None
     prep = max(0.0, float(prep_hours or 0))
     turn = max(0.0, float(turnaround_hours or 0))
-    return (start - timedelta(hours=prep), end + timedelta(hours=turn))
+    return (start - timedelta(hours=prep), planning.after_turnaround(end, turn, holidays))
 
 
 def booking_qty(line, events) -> float:
@@ -33,11 +33,44 @@ def booking_qty(line, events) -> float:
     if line.get("is_consumable") or domain.is_comment_line(line) or domain.is_temporary_line(line):
         return 0.0
     planned = domain.qty(line.get("qty"))
-    issued = domain.issued_qty(events)
-    if issued <= 0:
-        return planned
-    on_hire = domain.on_hire_qty(events)
-    return max(0.0, on_hire)
+    return max(0.0, domain.qty(planned - domain.returned_qty(events)))
+
+
+def reservation_intervals(line, events, project, as_of, quarantined=()):
+    """Split pending, overdue, missing and returned quantities without losing turnaround."""
+    turn = max(0.0, float(project.get("turnaround_hours") or 0))
+    holidays = project.get("holidays", ())
+    window = effective_booking_window(line, events, project.get("prep_buffer_hours"), turn, holidays)
+    if not window or line.get("is_consumable") or domain.is_comment_line(line) or domain.is_temporary_line(line):
+        return []
+    start, end = window
+    now = domain.parse_dt(as_of)
+    due = domain.effective_expected_in(line, events)
+    outstanding = domain.on_hire_qty(events)
+    missing = domain.unresolved_missing_qty(events)
+    pending = max(0, domain.qty(booking_qty(line, events) - outstanding))
+    rows = []
+
+    def reserve(amount, until, returned_at=None):
+        if amount > 0 and until > start:
+            rows.append({"item_code": line["item_code"], "qty": amount, "start": start,
+                         "end": until, "turnaround_start": returned_at or (due if until == end else None),
+                         "project": project.get("project_title") or line.get("rental_project")})
+
+    # A serial already removed from fleet supply must not also consume capacity.
+    out_codes, missing_codes = custody.outstanding(events)
+    outstanding -= len(out_codes.intersection(quarantined))
+    missing -= len(missing_codes.intersection(quarantined))
+    if project.get("project_status") not in ("Closed", "Cancelled"):
+        reserve(pending, end)
+    reserve(outstanding - missing, datetime.max if due <= now else end)
+    reserve(missing, datetime.max)
+    for event in events:
+        if event.get("event_type") == domain.EVENT_RETURN and event.get("event_timestamp"):
+            held = set(custody.serials(event.get("serial_numbers"))).intersection(quarantined)
+            received = domain.parse_dt(event["event_timestamp"])
+            reserve(domain.qty(event["qty"]) - len(held), planning.after_turnaround(received, turn, holidays), received)
+    return rows
 
 
 def _overlaps(start_a, end_a, start_b, end_b) -> bool:
@@ -115,6 +148,33 @@ def redact_availability_rows(rows: list[dict], can_view_project_names: bool = Fa
     return out
 
 
+def _capacity(bookings, holds, supply, fleet, start, end):
+    """Sweep half-open intervals together. Apply simultaneous changes as one delta."""
+    deltas = defaultdict(lambda: [0.0, 0.0, 0.0])
+    deltas[start]
+    for index, rows in enumerate((bookings, holds, supply)):
+        for row in rows:
+            left, right = domain.parse_dt(row.get("start")), domain.parse_dt(row.get("end"))
+            qty = domain.qty(row.get("qty"))
+            if not left or not right or qty <= 0 or max(start, left) >= min(end, right):
+                continue
+            deltas[max(start, left)][index] += qty
+            if right < end:
+                deltas[right][index] -= qty
+    booked = held = partner = peak_supply = 0.0
+    free = after = float("inf")
+    worst = start
+    for timestamp in sorted(deltas):
+        b, h, p = deltas[timestamp]
+        booked, held, partner = booked + b, held + h, partner + p
+        free = min(free, fleet + partner - booked)
+        if fleet + partner - booked - held < after:
+            after = fleet + partner - booked - held
+            worst = timestamp
+        peak_supply = max(peak_supply, partner)
+    return domain.qty(free), domain.qty(after), domain.qty(peak_supply), worst
+
+
 def availability_rows(
     items,
     owned_by_item: dict[str, float],
@@ -152,7 +212,7 @@ def availability_rows(
         for h_entry in holds_mod.hold_bookings(holds, ref_dt):
             holds_by_item[h_entry["item_code"]].append(h_entry)
 
-    subhire_by_item: dict[str, float] = defaultdict(float)
+    subhire_by_item: dict[str, list] = defaultdict(list)
     for subhire in subhires:
         item_code = subhire.get("item_code")
         if not item_code:
@@ -164,7 +224,7 @@ def availability_rows(
         s_start = domain.parse_dt(subhire.get("effective_available_from") or subhire.get("needed_from"))
         s_end = domain.parse_dt(subhire.get("effective_available_until") or subhire.get("needed_until"))
         if s_start and s_end and s_end > s_start and _overlaps(s_start, s_end, w_start, w_end):
-            subhire_by_item[item_code] += domain.qty(subhire.get("qty"))
+            subhire_by_item[item_code].append({"start": s_start, "end": s_end, "qty": subhire.get("qty")})
 
     rows = []
     for item in items:
@@ -172,34 +232,34 @@ def availability_rows(
         owned = domain.qty(owned_by_item.get(code, 0))
         quarantined = domain.qty(quarantined_by_item.get(code, 0))
         net_fleet = max(0.0, domain.qty(owned - quarantined))
-        subhire_qty = domain.qty(subhire_by_item.get(code, 0))
         item_bookings = bookings_by_item.get(code, [])
         item_holds = holds_by_item.get(code, [])
         demand = peak_demand_in_window(item_bookings, w_start, w_end)
         committed = demand["peak_qty"]
-        total_supply = domain.qty(net_fleet + subhire_qty)
-        available = domain.qty(total_supply - committed)
-        shortage = max(0.0, domain.qty(committed - total_supply))
+        available, available_after_holds, subhire_qty, worst = _capacity(
+            item_bookings, item_holds, subhire_by_item[code], net_fleet, w_start, w_end
+        )
+        shortage = max(0.0, -available)
+        shortage_incl_holds = max(0.0, -available_after_holds)
 
         hold_demand = peak_demand_in_window(item_holds, w_start, w_end) if item_holds else {"peak_qty": 0.0}
         held_qty = hold_demand["peak_qty"]
-        if item_holds:
-            combined_demand = peak_demand_in_window(item_bookings + item_holds, w_start, w_end)
-            peak_combined = combined_demand["peak_qty"]
-            active_hold_labels = sorted(
-                {
-                    h["hold_label"]
-                    for h in item_holds
-                    if h.get("hold_label") and _overlaps(h["start"], h["end"], w_start, w_end)
-                }
-            )
-        else:
-            peak_combined = committed
-            active_hold_labels = []
-        available_after_holds = domain.qty(total_supply - peak_combined)
-        shortage_incl_holds = max(0.0, domain.qty(peak_combined - total_supply))
+        active_hold_labels = sorted({
+            h["hold_label"] for h in item_holds
+            if h.get("hold_label") and _overlaps(h["start"], h["end"], w_start, w_end)
+        })
 
-        if shortages_only and shortage <= 0:
+        reasons = set()
+        if shortage_incl_holds:
+            if quarantined:
+                reasons.add("Quarantined")
+            for booking in item_bookings:
+                if domain.parse_dt(booking["start"]) <= worst < domain.parse_dt(booking["end"]):
+                    turn = booking.get("turnaround_start")
+                    reasons.add("Turnaround" if turn and worst >= turn else "Booked")
+            if any(h["start"] <= worst < h["end"] for h in item_holds):
+                reasons.add("Hold")
+        if shortages_only and shortage_incl_holds <= 0:
             continue
         rows.append(
             {
@@ -212,6 +272,7 @@ def availability_rows(
                 "committed_qty": committed,
                 "available_qty": available,
                 "shortage_qty": shortage,
+                "shortage_reasons": ", ".join(sorted(reasons)),
                 "held_qty": held_qty,
                 "available_after_holds_qty": available_after_holds,
                 "shortage_incl_holds_qty": shortage_incl_holds,
@@ -259,77 +320,34 @@ def six_hour_availability_timeline(
         )
         cursor = slot_end
 
-    bookings_by_item: dict[str, list] = defaultdict(list)
-    for booking in bookings:
-        code = booking.get("item_code")
-        if code:
-            bookings_by_item[code].append(booking)
-
-    holds_by_item: dict[str, list] = defaultdict(list)
-    if holds is not None:
-        from av_rental import holds as holds_mod
-
-        ref_dt = domain.parse_dt(as_of) if as_of is not None else raw_start
-        for h_entry in holds_mod.hold_bookings(holds, ref_dt):
-            holds_by_item[h_entry["item_code"]].append(h_entry)
-
-    subhires_by_item: dict[str, list] = defaultdict(list)
-    for subhire in subhires:
-        code = subhire.get("item_code")
-        if not code or subhire.get("status") not in ("Confirmed", "Received") or subhire.get("logistics_blocked"):
-            continue
-        subhires_by_item[code].append(subhire)
-
-    rows = []
-    for item in items:
-        code = item["item_code"]
-        owned = domain.qty(owned_by_item.get(code, 0))
-        quarantined = domain.qty(quarantined_by_item.get(code, 0))
-        net_fleet = max(0.0, domain.qty(owned - quarantined))
-        item_bookings = bookings_by_item.get(code, [])
-        item_holds = holds_by_item.get(code, [])
-        item_subs = subhires_by_item.get(code, [])
-        cells = []
-        for slot in slots:
-            s_start, s_end = slot["start"], slot["end"]
-            sub_qty = 0.0
-            for sh in item_subs:
-                sh_start = domain.parse_dt(sh.get("effective_available_from") or sh.get("needed_from"))
-                sh_end = domain.parse_dt(sh.get("effective_available_until") or sh.get("needed_until"))
-                if sh_start and sh_end and sh_end > sh_start and _overlaps(sh_start, sh_end, s_start, s_end):
-                    sub_qty += domain.qty(sh.get("qty"))
-            supply = domain.qty(net_fleet + sub_qty)
-            committed = peak_demand_in_window(item_bookings, s_start, s_end)["peak_qty"]
-            held = peak_demand_in_window(item_holds, s_start, s_end)["peak_qty"] if item_holds else 0.0
-            available = domain.qty(supply - committed)
-            shortage = max(0.0, domain.qty(committed - supply))
-            if shortage > 0:
+    # Reuse the exact report calculation, clipping the first and last cells to the request.
+    by_code = {}
+    for slot in slots:
+        stats = availability_rows(
+            items, owned_by_item, bookings, subhires, quarantined_by_item,
+            max(slot["start"], raw_start), min(slot["end"], w_end),
+            holds=holds, as_of=as_of or raw_start,
+        )
+        for row in stats:
+            code = row["item_code"]
+            entry = by_code.setdefault(code, {
+                "item_code": code, "item_name": row["item_name"],
+                "net_fleet_qty": row["net_fleet_qty"], "cells": [],
+            })
+            if row["shortage_qty"]:
                 status = "shortage"
-            elif supply > 0 and committed + held > supply:
+            elif row["shortage_incl_holds_qty"]:
                 status = "held"
-            elif supply > 0 and available <= max(1.0, supply * 0.2) and committed > 0:
+            elif row["committed_qty"] and row["available_qty"] <= max(1, row["net_fleet_qty"] * 0.2):
                 status = "tight"
             else:
                 status = "ok"
-            cells.append(
-                {
-                    "slot_index": slot["index"],
-                    "start": slot["label"],
-                    "committed_qty": committed,
-                    "held_qty": held,
-                    "available_qty": available,
-                    "shortage_qty": shortage,
-                    "status": status,
-                }
-            )
-        rows.append(
-            {
-                "item_code": code,
-                "item_name": item.get("item_name") or code,
-                "net_fleet_qty": net_fleet,
-                "cells": cells,
-            }
-        )
+            entry["cells"].append({
+                "slot_index": slot["index"], "start": slot["label"], "status": status,
+                **{k: row[k] for k in ("committed_qty", "held_qty", "available_qty", "shortage_qty",
+                                      "available_after_holds_qty", "shortage_incl_holds_qty")},
+            })
+    rows = list(by_code.values())
     rows.sort(key=lambda r: r["item_code"])
     return {
         "slots": [{"index": s["index"], "label": s["label"], "hour": s["hour"]} for s in slots],

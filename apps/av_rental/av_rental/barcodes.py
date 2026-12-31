@@ -186,3 +186,32 @@ def render_code128_svg(
         f"{sub_xml}"
         f"</svg>"
     )
+
+
+def zpl_labels(labels):
+    """Emit 4 × 2 inch, 203 dpi Code 128 labels. Never truncate scanner data."""
+    blocks = []
+    for row in labels:
+        code = row["code"]
+        if not re.fullmatch(r"[A-Za-z0-9._/-]{1,60}", code):
+            raise ValueError("Check barcode length and characters before exporting Zebra labels")
+        # Code 128B uses 11 modules per character, start and checksum, then a 13-module stop.
+        width = 2 if len(code) <= 30 else 1
+        title = re.sub(r"[^a-zA-Z0-9 .()/_-]", " ", str(row.get("label") or ""))[:38]
+        blocks.append(
+            f"^XA^PW812^LL406^FO40,35^A0N,32,19^FD{title}^FS"
+            f"^FO40,105^BY{width}^BCN,155,Y,N,N^FD{code}^FS^XZ"
+        )
+    return "\n".join(blocks)
+
+
+def reader_tags(tags):
+    """Deduplicate a bounded keyboard-wedge or middleware burst in scan order."""
+    if not isinstance(tags, list) or not 1 <= len(tags) <= 500:
+        raise ValueError("Provide 1 to 500 RFID tags")
+    unique = {}
+    for value in tags:
+        if not isinstance(value, str) or not value.strip() or len(value) > 140 or not value.isprintable():
+            raise ValueError("Invalid RFID tag")
+        unique[value.strip().upper()] = None
+    return list(unique)

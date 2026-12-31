@@ -2,11 +2,9 @@
 
 Comparison of features across leading AV, cinema, lighting, and equipment rental platforms (**Rentman**, **Current RMS**, **Flex Rental Solutions**, **Locasyst**, **Booqable**, **Point of Rental**, **Cheqroom**) mapped to `AV_Rental`.
 
-## Status Legend
+## How to read the benchmark
 
-- **Implemented** — Built in `apps/av_rental` with unit tests and Desk UI.
-- **Implemented (Core)** — Pure engine + DocType/API/UI live now; deeper automation planned next.
-- **Planned** — Recommended next-phase feature not yet implemented.
+Start with the [ERPNext safety review](safety-todo.md) for known defects and required regression checks. This historical comparison spans two implementations. “Implemented” and “Implemented (Core)” describe the feature or underlying engine at the time of comparison. Rows citing `option2-go` refer to the standalone Go app. Verify equivalent ERPNext functionality separately, especially portal access, payments, stock movements and workshop checks.
 
 ## Feature Benchmark Matrix
 
@@ -41,13 +39,8 @@ Comparison of features across leading AV, cinema, lighting, and equipment rental
 | **8. Client Portal & API** | Reusable Gear Kits explosion & serialized unit creation/component toggle | Rentman, Flex, ERPNext | **Implemented (Core)** | `gear_kits` (`/api/v1/kits`), `add-kit`, `POST /api/v1/units`, `PATCH /api/v1/units/{id}/components`, batch `/api/v1/barcodes/labels` (`option2-go`) |
 | **8. Client Portal & API** | RFID bulk-scan gate bridge | Point of Rental, Flex | **Implemented (Core)** | EPC `rfid_tag` fields on units/components + `POST /api/v1/scan/rfid-gate` burst deduplication, quarantine/Frankenstein flags & idempotent bulk events (`option2-go`) |
 
-## Remaining Out-of-Scope / Future Work
+## ERPNext priorities
 
-1. **Full Rentman 259-Feature Parity Backlog** — unpacked from `rental-house-package.zip` into [docs/rentman-reference/](rentman-reference/README.md) and tracked 1-to-1 in **[docs/rentman-parity-todo.md](rentman-parity-todo.md)**:
-   - **60** implemented in `apps/av_rental` + **96** native in **ERPNext v16 / Frappe Core** = **156 / 259 (60.2%) covered today**.
-   - **15** partial (engine/DocType exists, needs Desk UI wiring).
-   - **32 P0** (Warehouse Day Board, Subprojects, Planning vs Usage Periods, Factor/Discount Groups, Invoice Moments/Partial/Deduct Invoicing, Online Quotes & Digital Signing, Smart Suggestions, Temp Items, Comment Lines, Seals).
-   - **28 P1** (Shortage Resolution Workbench, Inspection Queue & Bulk Inspection, Lost Equipment, Repair Documents, Usability During Repair, Fleet Vehicles & Timeline, Project Templates/Types/Important Days, Customer RFQ Webshop Intake).
-   - **28 P2** (Revenue by Rental/Subrental/Project Type Reports, E-Invoicing Factur-X/Peppol, External Accounting Connectors, Zebra/RFID Hardware Bridge, AI Spec Fill-In).
-2. **Physical RFID Reader Vendor Middleware** (connect hardware antenna reader HTTP webhooks to `av_rental.api.rfid_gate_scan`).
-3. **Production Provider Credentials** (configure webhook URLs, Stripe pre-auth keys, and private file storage).
+1. Address the [safety backlog](safety-todo.md) before expanding the affected workflows. Verify dispatch, custody, reservations, role checks and commercial records on a disposable site.
+2. Use the [259-feature checklist](rentman-parity-todo.md) for current counts and regression evidence. The [source inventory](rentman-reference/README.md) preserves the original reference scope.
+3. Defer reader middleware and provider setup until the associated branch integrations and permissions have been verified.

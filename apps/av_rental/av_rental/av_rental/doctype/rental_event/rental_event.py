@@ -2,17 +2,17 @@ import frappe
 from frappe.model.document import Document
 from frappe.utils import now_datetime
 
-from av_rental import domain
+from av_rental import dispatch, domain
+from av_rental.guards import require_validated_insert
 
 
 class RentalEvent(Document):
     def validate(self):
         if not self.is_new():
             frappe.throw("Rental Events are append-only and cannot be edited")
-        if not self.actor:
-            self.actor = frappe.session.user
-        if not self.event_timestamp:
-            self.event_timestamp = now_datetime()
+        require_validated_insert(self)
+        self.actor = frappe.session.user
+        self.event_timestamp = now_datetime()
         if not self.batch_id:
             self.batch_id = frappe.generate_hash(length=16)
         if not self.scope:
@@ -27,19 +27,22 @@ class RentalEvent(Document):
                 "gear_list",
                 "rental_project",
                 "item_code",
+                "serial_no",
+                "warehouse",
+                "line_type",
                 "qty",
                 "planned_out",
                 "planned_in",
                 "is_consumable",
             ],
-            as_dict=True,
+            as_dict=True, for_update=True,
         )
         if not line:
             frappe.throw("Rental Line was not found")
-        prior = frappe.get_all(
-            "Rental Event",
-            filters={"rental_line": self.rental_line, "name": ["!=", self.name]},
-            fields=["rental_line", "event_type", "qty", "extended_until"],
+        prior = frappe.db.get_values(
+            "Rental Event", {"rental_line": self.rental_line},
+            ["rental_line", "event_type", "qty", "extended_until", "serial_numbers"],
+            as_dict=True, for_update=True,
         )
         try:
             normalised = domain.validate_event(
@@ -57,6 +60,7 @@ class RentalEvent(Document):
                     "serial_numbers": self.serial_numbers,
                 },
             )
+            dispatch.validate_movement(line, normalised, prior, self.seal_number)
         except domain.DomainError as exc:
             frappe.throw(str(exc), frappe.ValidationError)
         self.gear_list = normalised["gear_list"]

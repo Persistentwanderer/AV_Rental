@@ -21,6 +21,7 @@
   "planned_in",
   "warehouse",
   "vehicle_ref",
+  "fleet_vehicle",
   "max_payload_kg",
   "handoff_signed_by",
   "handoff_signed_at",
@@ -132,6 +133,12 @@
    "label": "Vehicle / Flightcase Ref"
   },
   {
+   "fieldname": "fleet_vehicle",
+   "label": "Fleet Vehicle",
+   "fieldtype": "Link",
+   "options": "Rental Vehicle"
+  },
+  {
    "default": "0",
    "description": "Optional max payload capacity in kg; dispatch warns or blocks if subtree weight exceeds this limit.",
    "fieldname": "max_payload_kg",
@@ -184,7 +191,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-27 08:30:00.000000",
+ "modified": "2026-12-28 23:30:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "Gear List",
@@ -204,7 +211,7 @@
    "write": 1
   }
  ],
- "search_fields": "list_name,rental_project,list_status,prep_status,list_type",
+ "search_fields": "list_name,rental_project,list_status,prep_status,list_type,list_barcode",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],

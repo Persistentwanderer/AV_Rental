@@ -17,6 +17,7 @@ def execute(filters=None):
         {"label": frappe._("Status"), "fieldname": "project_status", "fieldtype": "Data", "width": 100},
         {"label": frappe._("Planned End"), "fieldname": "planned_end", "fieldtype": "Datetime", "width": 150},
         {"label": frappe._("Estimated Total"), "fieldname": "estimated_total", "fieldtype": "Currency", "width": 120},
+        {"label": frappe._("Draft"), "fieldname": "draft_total", "fieldtype": "Currency", "width": 120},
         {"label": frappe._("Invoiced Total"), "fieldname": "invoiced_total", "fieldtype": "Currency", "width": 120},
         {"label": frappe._("Uninvoiced Balance"), "fieldname": "uninvoiced_balance", "fieldtype": "Currency", "width": 130},
         {"label": frappe._("Pending Moments"), "fieldname": "pending_moments", "fieldtype": "Int", "width": 110},

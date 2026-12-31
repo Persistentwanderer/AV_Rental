@@ -2,7 +2,15 @@
 
 A locally hosted dry-hire desk for AV and lighting. A project is either one gear list or a list of lists (a festival, two trucks, FOH and Stage Left inside Truck A). Partial returns, damage, and extensions are events on the lines they touch. They do not rewrite the job, and they do not move the other truck's dates.
 
-This is a portfolio project. It sits on ERPNext as the Frappe app `av_rental`. ERPNext is not forked. Crew scheduling, transport routing, a client portal, barcode hardware, RFID, and automated invoicing are out of scope.
+This portfolio project runs on upstream ERPNext as the Frappe app `av_rental`. The core workflow covers planning, warehouse custody, returns and draft ERPNext documents. This branch also contains crew records, route estimates, RFID lookup and an authenticated quote page.
+
+See the [P1 workflow guide](docs/p1-workflows.md) for project templates and costs, fleet scheduling, packing, repairs, lost gear and the signed-in rental request form.
+
+See the [P2 workflow guide](docs/p2-workflows.md) for reporting, scanner sessions, file imports, optional local AI and invoice export configuration. The [Sales Invoice preview](docs/p2-workflows.md#electronic-invoice-validation-143) checks UBL 2.3, Factur-X XML and Peppol BIS Billing 3.0 locally.
+
+See the [Desk workflow guide](docs/desk-workflows.md) for project timelines, personal shifts, margins, labels, bulk booking and mobile or RFID scanning.
+
+**Demo use only for now.** The [safety review and repair backlog](docs/safety-todo.md) tracks the dispatch, quarantine, availability and billing fixes and the remaining staging checks. Check it before relying on the [feature checklist](docs/rentman-parity-todo.md) or using the desk with live jobs.
 
 ## The problem
 
@@ -68,12 +76,12 @@ docker compose up -d --build
 
 | What | Where |
 |---|---|
-| Desk | http://127.0.0.1:18080 |
+| Desk | http://avrental.localhost:18080 |
 | Site name | `avrental.localhost` |
 | User | `Administrator` |
 | Password | `ADMIN_PASSWORD` in `.env` |
 
-Port **18080** is bound on loopback so it does not take the usual 8080. Inside the container, nginx still listens on 8080, which is the frappe_docker default. MariaDB and Redis are not published to the host.
+Use the site hostname for Desk so the browser and Socket.IO proxy agree on the origin. Port **18080** is bound on loopback so it does not take the usual 8080. Inside the container, nginx still listens on 8080, which is the frappe_docker default. MariaDB and Redis are not published to the host.
 
 The image is the official `frappe/erpnext:v16.54.0` image with `apps/av_rental` installed into the bench. `compose.yaml` follows the current frappe_docker services (configurator, backend, frontend, websocket, workers, scheduler, MariaDB 11.8, Redis 8.6). It is not a copy of the ERPNext source.
 
@@ -118,6 +126,22 @@ The same assertions run without Docker:
 ```
 
 That executes all unit, compliance, utilization, and security tests under `apps/av_rental/tests/` against the pure rules with no MariaDB or ERPNext required. See [docs/security-and-safety-testing-protocol.md](docs/security-and-safety-testing-protocol.md).
+
+## Upgrading an existing demo
+
+Back up the site, rebuild the image with the updated app, start the updated containers, then run `docker compose exec -T backend bench --site avrental.localhost migrate` using your site name. This installs the invoice link, authorization expiry, quote archive, QC evidence and scanner request fields. Reload Desk after migration.
+
+- Use the rental actions for custody and bench QC. Direct event and QC inserts are rejected. Scan one serial per tracked unit and enter the seal when present. Supply limits and weights for trucks and cases before enabling the project compliance gate. Unit checks apply even when that gate is off.
+- Check existing deposit holds against provider records. Only a documented, unexpired, unambiguous Stripe authorization in the project currency contributes alongside received funds. The app does not fetch or capture payments.
+- Reconcile old invoices lacking project links and preserve original copies of older signed contracts. Migration cannot reconstruct an accepted quote or infer an unlinked invoice. New quotes require the designated customer’s email and an authenticated account.
+
+For a read-only list of records needing review, use an Administrator bench session on a migrated site.
+
+```sh
+docker compose exec -T backend bench --site avrental.localhost execute av_rental.reconciliation.review
+```
+
+The [review procedure](docs/security-and-safety-testing-protocol.md#historical-records) explains how to check the returned IDs. No records are relinked automatically.
 
 ## What was verified
 

@@ -12,7 +12,7 @@ _NUMBERS = {"qty"}
 LOCKED_FIELDS = {
     "Rental Project": ["customer", "company", "planned_start", "planned_end", "warehouse"],
     "Gear List": ["parent_gear_list", "rental_project", "planned_out", "planned_in", "warehouse"],
-    "Rental Line": ["gear_list", "rental_project", "item_code", "qty", "planned_out", "planned_in", "warehouse"],
+    "Rental Line": ["gear_list", "rental_project", "item_code", "line_type", "is_consumable", "serial_no", "qty", "planned_out", "planned_in", "warehouse"],
 }
 
 
@@ -57,7 +57,7 @@ def lock_baseline(doc):
             changed.append(field)
     if not changed:
         return
-    if has_events(doc):
+    if has_events(before):
         frappe.throw(
             "The planned baseline stays as recorded. "
             f"Changed: {', '.join(changed)}. "
@@ -69,3 +69,12 @@ def lock_baseline(doc):
 def reject_delete_with_events(doc, label: str):
     if has_events(doc):
         frappe.throw(f"Cannot delete {label} because hire events already record its history")
+
+
+# Object identity cannot be supplied by a Desk form, import or JSON document.
+VALIDATED_INSERT = object()
+
+
+def require_validated_insert(doc):
+    if doc.flags.get("rental_validation") is not VALIDATED_INSERT:
+        frappe.throw("Use the rental actions to create this record", frappe.PermissionError)

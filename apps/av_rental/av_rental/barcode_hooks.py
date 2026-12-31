@@ -18,7 +18,6 @@ def ensure_item_barcode(doc, method=None):
         "barcodes",
         {
             "barcode": barcodes.generate_item_barcode(doc.item_code),
-            "barcode_type": "Code128",
         },
     )
 

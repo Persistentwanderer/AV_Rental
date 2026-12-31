@@ -12,6 +12,10 @@
   "status",
   "severity",
   "quarantined",
+  "repair_clearance",
+  "cleared_by",
+  "cleared_at",
+  "clearance_reason",
   "column_break_asset",
   "item_code",
   "item_name",
@@ -67,6 +71,31 @@
    "fieldtype": "Check",
    "in_list_view": 1,
    "label": "Quarantined"
+  },
+  {
+   "fieldname": "repair_clearance",
+   "label": "Cleared for Use",
+   "fieldtype": "Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cleared_by",
+   "label": "Cleared By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cleared_at",
+   "label": "Cleared At",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "clearance_reason",
+   "label": "Clearance Reason",
+   "fieldtype": "Small Text",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_asset",
@@ -182,7 +211,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-27 08:30:00.000000",
+ "modified": "2026-12-28 23:30:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "Gear Maintenance Ticket",

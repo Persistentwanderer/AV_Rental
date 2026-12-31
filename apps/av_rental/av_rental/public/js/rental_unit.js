@@ -1,5 +1,17 @@
+// {% include "av_rental/public/js/qr_labels.js" %}
 frappe.ui.form.on("Rental Unit", {
 	refresh(frm) {
+		if (!frm.is_new()) frm.add_custom_button(__("QR Labels"), () => rental_qr_labels(frm.doctype, [frm.doc.name]));
+		if (!frm.is_new()) frm.add_custom_button(__("Zebra Labels"), () => {
+			frappe.call("av_rental.desk_tools.zebra_labels", {doctype:frm.doctype, name:frm.doc.name}).then(r => {
+				if (!r.message) return;
+				const link = document.createElement("a");
+				link.href = URL.createObjectURL(new Blob([r.message], {type:"text/plain"}));
+				link.download = "rental-labels.zpl";
+				link.click();
+				setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+			});
+		});
 		if (frm.is_new()) {
 			return;
 		}

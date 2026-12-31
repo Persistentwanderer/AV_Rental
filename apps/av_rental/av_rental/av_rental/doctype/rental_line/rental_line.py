@@ -2,7 +2,8 @@ import frappe
 from frappe.model.document import Document
 
 from av_rental import domain, pricing
-from av_rental.guards import lock_baseline, reject_delete_with_events
+from av_rental.operations import holiday_dates
+from av_rental.guards import VALIDATED_INSERT, lock_baseline, reject_delete_with_events
 
 
 class RentalLine(Document):
@@ -40,6 +41,10 @@ class RentalLine(Document):
 
         self._apply_linked_schedule()
 
+        try:
+            domain.load_weight(self.unit_weight_kg)
+        except domain.DomainError as exc:
+            frappe.throw(str(exc))
         if self.line_type == domain.LINE_TYPE_COMMENT:
             self.qty = 0
             self.daily_rate = 0
@@ -50,6 +55,7 @@ class RentalLine(Document):
             self.unit_power_watts = 0
             if not (self.item_name or self.description):
                 frappe.throw("Comment / Section line requires Item Name or Description")
+            lock_baseline(self)
             return
 
         if self.line_type == domain.LINE_TYPE_CATALOG and not self.item_code:
@@ -57,6 +63,7 @@ class RentalLine(Document):
         if self.line_type == domain.LINE_TYPE_TEMP and not (self.item_name or self.description):
             frappe.throw("Temporary Equipment requires a name or description")
 
+        swapping = self.flags.get('approved_swap') is VALIDATED_INSERT
         if self.item_code:
             item_meta = frappe.get_meta("Item")
             item_fields = ["item_name", "stock_uom", "standard_rate", "valuation_rate", "weight_per_unit", "brand"]
@@ -64,8 +71,15 @@ class RentalLine(Document):
                 item_fields.append("av_gear_item_type")
             if item_meta.has_field("av_power_watts"):
                 item_fields.append("av_power_watts")
+            item_fields.extend(["av_external_remarks", "av_product_reference"])
             item = frappe.db.get_value("Item", self.item_code, item_fields, as_dict=True)
             if item:
+                # Snapshot public copy once. Never refresh a quoted line from a changing catalog.
+                if (self.is_new() and not self.external_remarks) or (not self.is_new() and self.has_value_changed("item_code")):
+                    self.external_remarks = item.av_external_remarks or (
+                        frappe.db.get_value("Gear Product Reference", item.av_product_reference, "external_remarks")
+                        if item.av_product_reference else None
+                    )
                 self.item_name = item.item_name
                 if not self.uom:
                     self.uom = item.stock_uom
@@ -75,7 +89,7 @@ class RentalLine(Document):
                     self.gear_item_type = item.av_gear_item_type
                 if not self.unit_power_watts and item.get("av_power_watts"):
                     self.unit_power_watts = item.av_power_watts
-                if not self.daily_rate and item.standard_rate:
+                if not swapping and not self.daily_rate and item.standard_rate:
                     self.daily_rate = item.standard_rate
                 if not self.replacement_value and item.valuation_rate:
                     self.replacement_value = item.valuation_rate
@@ -97,7 +111,7 @@ class RentalLine(Document):
             if type_doc:
                 if not self.is_consumable and type_doc.is_consumable:
                     self.is_consumable = 1
-                if not self.daily_rate and type_doc.typical_daily_rate:
+                if not swapping and not self.daily_rate and type_doc.typical_daily_rate:
                     self.daily_rate = type_doc.typical_daily_rate
                 if not self.unit_weight_kg and type_doc.typical_weight_kg:
                     self.unit_weight_kg = type_doc.typical_weight_kg
@@ -119,12 +133,12 @@ class RentalLine(Document):
         proj_meta = frappe.db.get_value(
             "Rental Project",
             self.rental_project,
-            ["pricing_profile", "factor_group", "discount_group"],
+            ["pricing_profile", "factor_group", "discount_group", "non_working_days"],
             as_dict=True,
         ) or {}
         profile = proj_meta.get("pricing_profile") or pricing.PROFILE_3_DAY_WEEK
         day_curve, extra_inc = self._load_factor_curve(proj_meta.get("factor_group"))
-        if not float(self.discount_pct or 0) and proj_meta.get("discount_group"):
+        if not swapping and not float(self.discount_pct or 0) and proj_meta.get("discount_group"):
             dg_doc = self._load_discount_group(proj_meta.get("discount_group"))
             category = ""
             if self.gear_item_type and frappe.db.exists("Gear Item Type", self.gear_item_type):
@@ -156,6 +170,7 @@ class RentalLine(Document):
             charge_days_override=self.charge_days or None,
             day_curve=day_curve,
             extra_day_increment=extra_inc,
+            holidays=holiday_dates(proj_meta.get("non_working_days")),
         )
         self.charge_days = charge["charge_days"]
         self.line_total = charge["net_total"]

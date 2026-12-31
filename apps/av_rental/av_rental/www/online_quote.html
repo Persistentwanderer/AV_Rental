@@ -2,14 +2,14 @@
 {% block page_content %}
 <div style="max-width:860px;margin:24px auto;padding:16px;">
   {% if error %}
-    <div class="alert alert-danger">{{ error }}</div>
+    <div class="alert alert-danger">{{ error | e }}</div>
   {% elif quote %}
-    <h2>{{ _("Online Rental Quote") }}: {{ quote.project_title }}</h2>
+    <h2>{{ _("Online Rental Quote") }}: {{ quote.project_title | e }}</h2>
     <p class="text-muted">
-      <b>{{ _("Ref") }}:</b> {{ quote.project }} &nbsp;|&nbsp;
-      <b>{{ _("Customer") }}:</b> {{ quote.customer }} &nbsp;|&nbsp;
-      <b>{{ _("Status") }}:</b> {{ quote.contract_status }} &nbsp;|&nbsp;
-      <b>{{ _("Valid Until") }}:</b> {{ quote.quote_expires_at or "-" }}
+      <b>{{ _("Ref") }}:</b> {{ quote.project | e }} &nbsp;|&nbsp;
+      <b>{{ _("Customer") }}:</b> {{ quote.customer | e }} &nbsp;|&nbsp;
+      <b>{{ _("Status") }}:</b> {{ quote.contract_status | e }} &nbsp;|&nbsp;
+      <b>{{ _("Valid Until") }}:</b> {{ (quote.quote_expires_at or "-") | e }}
     </p>
 
     <table class="table table-bordered table-sm" style="margin-top:16px;">
@@ -27,13 +27,14 @@
         {% for line in quote.lines %}
           {% if line.is_comment %}
             <tr style="background:#f3f4f6;">
-              <td colspan="{{ 4 if quote.show_line_prices else 3 }}"><b>{{ line.item_name }}</b></td>
+              <td colspan="{{ 4 if quote.show_line_prices else 3 }}"><b>{{ line.item_name | e }}</b></td>
             </tr>
           {% else %}
             <tr>
-              <td>{{ line.list_path }}</td>
-              <td>{{ line.item_name }}{% if line.is_temporary %} <span class="badge">{{ _("Temp") }}</span>{% endif %}</td>
-              <td style="text-align:right;">{{ line.qty }}</td>
+              <td>{{ line.list_path | e }}</td>
+              <td>{{ line.item_name | e }}{% if line.is_temporary %} <span class="badge">{{ _("Temp") }}</span>{% endif %}
+                {% if line.external_remarks %}<div style="white-space:pre-line">{{ line.external_remarks | e }}</div>{% endif %}</td>
+              <td style="text-align:right;">{{ line.qty | e }}</td>
               {% if quote.show_line_prices %}
               <td style="text-align:right;">{{ "%.2f"|format(line.line_total or 0) }}</td>
               {% endif %}
@@ -43,25 +44,25 @@
       </tbody>
     </table>
 
-    <h4>{{ _("Grand Total") }}: {{ "%.2f"|format(quote.grand_total or 0) }} {{ quote.currency }}</h4>
+    <h4>{{ _("Grand Total") }}: {{ "%.2f"|format(quote.grand_total or 0) }} {{ quote.currency | e }}</h4>
     {% if quote.prompt_deposit and quote.security_deposit_required > 0 %}
-      <p><b>{{ _("Security Deposit Required") }}:</b> {{ "%.2f"|format(quote.security_deposit_required) }} {{ quote.currency }}</p>
+      <p><b>{{ _("Security Deposit Required") }}:</b> {{ "%.2f"|format(quote.security_deposit_required) }} {{ quote.currency | e }}</p>
     {% endif %}
 
     {% if quote.terms %}
       <div style="margin:14px 0;padding:10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-size:13px;">
         <b>{{ _("Terms & Conditions") }}</b><br>
-        {{ quote.terms }}
+        {{ quote.terms | e }}
       </div>
     {% endif %}
 
     {% if quote.contract_status == "Signed" %}
       <div class="alert alert-success">
-        <b>{{ _("Signed") }}</b> {{ _("by") }} {{ quote.signed_by_name }} ({{ quote.signed_by_email }})
-        — {{ quote.signed_at }}<br>
-        <small>SHA-256: <code>{{ quote.signature_hash }}</code></small>
+        <b>{{ _("Signed") }}</b> {{ _("by") }} {{ quote.signed_by_name | e }} ({{ quote.signed_by_email | e }})
+        — {{ quote.signed_at | e }}<br>
+        <small>SHA-256: <code>{{ quote.signature_hash | e }}</code></small>
       </div>
-    {% else %}
+    {% elif quote.can_sign %}
       <div style="margin-top:20px;border:1px solid #d1d5db;border-radius:8px;padding:16px;">
         <h4>{{ _("Digital Acceptance & Signature") }}</h4>
         <div class="row">
@@ -124,6 +125,8 @@
             method: "av_rental.api.sign_online_quote",
             args: {
               rental_project: {{ quote.project | tojson }},
+              quote_token: {{ quote_token | tojson }},
+              revision: {{ quote.revision | tojson }},
               signer_name: document.getElementById("av-signer-name").value,
               signer_email: document.getElementById("av-signer-email").value,
               signature_strokes: strokes,

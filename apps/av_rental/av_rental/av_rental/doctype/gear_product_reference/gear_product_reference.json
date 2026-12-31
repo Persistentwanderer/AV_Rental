@@ -29,6 +29,7 @@
   "power_watts",
   "voltage_input",
   "dimensions_cm",
+  "volume_m3",
   "column_break_specs",
   "sensor_or_output",
   "max_payload_kg",
@@ -36,6 +37,8 @@
   "color_temp_range",
   "section_break_key_specs",
   "key_specs",
+  "internal_remarks",
+  "external_remarks",
   "section_break_commercial",
   "daily_rate",
   "replacement_value",
@@ -49,7 +52,11 @@
   "department",
   "stocked_in_workshop",
   "owned_fleet_qty",
-  "turnaround_hours_override"
+  "turnaround_hours_override",
+  "section_webshop",
+  "published_online",
+  "featured_online",
+  "online_rate"
  ],
  "fields": [
   {
@@ -115,7 +122,8 @@
    "fieldname": "photo_source_url",
    "fieldtype": "Data",
    "label": "Manufacturer Photo Source URL",
-   "options": "URL"
+   "options": "URL",
+   "length": 512
   },
   {
    "fieldname": "manufacturer_part_no",
@@ -185,6 +193,13 @@
    "label": "Dimensions (cm)"
   },
   {
+   "fieldname": "volume_m3",
+   "label": "Volume (m³)",
+   "fieldtype": "Float",
+   "non_negative": 1,
+   "precision": "6"
+  },
+  {
    "fieldname": "column_break_specs",
    "fieldtype": "Column Break"
   },
@@ -222,6 +237,17 @@
    "fieldname": "key_specs",
    "fieldtype": "Small Text",
    "label": "Key Specs Summary"
+  },
+  {
+   "fieldname": "internal_remarks",
+   "print_hide": 1,
+   "label": "Internal Remarks",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "external_remarks",
+   "label": "External Remarks",
+   "fieldtype": "Small Text"
   },
   {
    "fieldname": "section_break_commercial",
@@ -310,10 +336,31 @@
    "fieldtype": "Int",
    "label": "Return Turnaround Hours Override",
    "description": "Leave 0 to inherit category/company default turnaround buffer."
+  },
+  {
+   "fieldname": "section_webshop",
+   "label": "Webshop",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "published_online",
+   "label": "Published Online",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "featured_online",
+   "label": "Featured Online",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "online_rate",
+   "label": "Online Daily Rate",
+   "fieldtype": "Currency",
+   "non_negative": 1
   }
  ],
  "links": [],
- "modified": "2026-12-27 10:15:00.000000",
+ "modified": "2026-12-29 01:00:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "Gear Product Reference",

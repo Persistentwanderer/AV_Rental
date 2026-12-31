@@ -11,7 +11,7 @@ from __future__ import annotations
 import math
 from collections import defaultdict
 
-from av_rental import domain
+from av_rental import domain, planning
 
 PROFILE_3_DAY_WEEK = "3-Day Week"
 PROFILE_LINEAR = "Linear Daily"
@@ -113,15 +113,15 @@ def resolve_discount_pct(
     return round(max(0.0, min(100.0, float(discount_group.get("default_discount_pct") or 0))), 4)
 
 
-def hire_days(start_dt, end_dt) -> int:
-    """Whole calendar/24h rental days rounded up, minimum 1."""
+def hire_days(start_dt, end_dt, holidays=()) -> int:
+    """Round billable time up to 24h days. A wholly closed period is free."""
     start = domain.parse_dt(start_dt)
     end = domain.parse_dt(end_dt)
     if start is None or end is None:
         return 1
-    seconds = (end - start).total_seconds()
+    seconds = planning.working_seconds(start, end, holidays)
     if seconds <= 0:
-        return 1
+        return 0 if holidays and end > start else 1
     return max(1, int(math.ceil(seconds / 86400.0)))
 
 
@@ -132,6 +132,8 @@ def charge_factor(
     extra_day_increment: float = 0.5,
 ) -> float:
     """Convert raw rental days into billable day multiplier."""
+    if days == 0:
+        return 0.0
     d = max(1, int(days))
     if day_curve:
         return charge_factor_from_curve(d, day_curve, extra_day_increment=extra_day_increment)
@@ -166,15 +168,20 @@ def line_charge(
     charge_days_override: float | None = None,
     day_curve: dict[int, float] | list[dict] | None = None,
     extra_day_increment: float = 0.5,
+    holidays=(),
 ) -> dict:
     """Compute baseline charge breakdown for a single rental line."""
     amount = domain.qty(qty)
     rate = float(daily_rate or 0)
     discount = max(0.0, min(100.0, float(discount_pct or 0)))
-    days = hire_days(start_dt, end_dt)
+    days = hire_days(start_dt, end_dt, holidays)
     if is_consumable:
         billable_days = 1.0
-    elif charge_days_override is not None and float(charge_days_override) > 0:
+    elif days == 0:
+        billable_days = 0.0
+    elif (charge_days_override is not None and float(charge_days_override) > 0
+          and (not holidays or not start_dt or not end_dt or not planning.intersects_closure(
+              domain.parse_dt(start_dt), domain.parse_dt(end_dt), holidays))):
         billable_days = float(charge_days_override)
     else:
         billable_days = charge_factor(
@@ -201,6 +208,7 @@ def extension_charge(
     profile: str = PROFILE_3_DAY_WEEK,
     day_curve: dict[int, float] | list[dict] | None = None,
     extra_day_increment: float = 0.5,
+    holidays=(),
 ) -> dict:
     """Compute incremental charge for extensions past planned_in."""
     if line.get("is_consumable") or domain.is_comment_line(line):
@@ -232,8 +240,8 @@ def extension_charge(
             "extended_qty": 0.0,
             "amount": 0.0,
         }
-    base_days = hire_days(planned_out, planned_in)
-    ext_days = hire_days(planned_out, effective_in)
+    base_days = hire_days(planned_out, planned_in, holidays)
+    ext_days = hire_days(planned_out, effective_in, holidays)
     extra_factor = max(
         0.0,
         round(
@@ -271,6 +279,7 @@ def project_financials(
     profile: str = PROFILE_3_DAY_WEEK,
     day_curve: dict[int, float] | list[dict] | None = None,
     extra_day_increment: float = 0.5,
+    holidays=(),
 ) -> dict:
     """Summarize baseline hire, extension surcharges, billable repairs, and missing items."""
     events_by_line: dict[str, list] = defaultdict(list)
@@ -299,6 +308,7 @@ def project_financials(
             charge_days_override=line.get("charge_days") or None,
             day_curve=day_curve,
             extra_day_increment=extra_day_increment,
+            holidays=holidays,
         )
         baseline_rows.append(
             {
@@ -320,6 +330,7 @@ def project_financials(
             profile=profile,
             day_curve=day_curve,
             extra_day_increment=extra_day_increment,
+            holidays=holidays,
         )
         if ext["amount"] > 0:
             extension_rows.append(ext)
@@ -332,6 +343,8 @@ def project_financials(
                     "rental_line": line["name"],
                     "item_code": line.get("item_code"),
                     "qty": unresolved,
+                    "loss_event": next((e.get("name") for e in reversed(line_events)
+                                        if e.get("event_type") in (domain.EVENT_MISSING, domain.EVENT_FOUND)), None),
                     "unit_replacement_value": replacement,
                     "amount": round(unresolved * replacement, 2),
                 }
@@ -448,7 +461,9 @@ def build_partial_invoice_plan(
     else:
         raise domain.DomainError("Provide percentage, amount, or mark is_final=True")
 
-    if net_billable <= 0:
+    if not 0 < net_billable <= round(total - prior, 2):
+        if net_billable > 0:
+            raise domain.DomainError("Invoice amount exceeds the remaining project balance")
         raise domain.DomainError(
             f"Nothing left to invoice (total={total:.2f}, previously invoiced={prior:.2f})"
         )
@@ -509,3 +524,25 @@ def pending_invoice_rows(
         )
     rows.sort(key=lambda r: (-r["uninvoiced_balance"], str(r.get("planned_end") or ""), r["rental_project"]))
     return rows
+
+def with_waiver(summary, percent):
+    pct = float(percent or 0)
+    if not 0 <= pct <= 100:
+        raise domain.DomainError("Waiver percentage must be between zero and 100")
+    fee = round(summary["baseline_total"] * pct / 100, 2)
+    return {**summary, "waiver_total": fee, "grand_total": round(summary["grand_total"] + fee, 2)}
+
+
+def projected_profit(summary, orders, repairs, shifts):
+    """Estimate costs in project currency. Each shift starts its own 24-hour day."""
+    subhire = sum(domain.qty(row["qty"]) * float(row.get("supplier_rate") or 0)
+                  * charge_factor(hire_days(row["needed_from"], row["needed_until"]), PROFILE_3_DAY_WEEK)
+                  for row in orders if row.get("status") != "Cancelled")
+    crew = sum(float(row.get("day_rate") or 0) * hire_days(row["start_at"], row["end_at"])
+               for row in shifts if row.get("status") in ("Penciled", "Confirmed"))
+    costs = dict(subhire_cost=round(subhire, 2), crew_cost=round(crew, 2),
+                 repair_cost=round(sum(float(row.get("repair_cost") or 0) for row in repairs), 2),
+                 project_cost=summary["project_cost"])
+    total = round(sum(costs.values()), 2)
+    revenue = summary["grand_total"]
+    return dict(**costs, total_cost=total, expected_revenue=revenue, projected_margin=round(revenue-total, 2))

@@ -10,6 +10,7 @@
  "field_order": [
   "naming_series",
   "status",
+  "received_at",
   "supplier",
   "company",
   "column_break_context",
@@ -33,6 +34,7 @@
   "fulfillment_mode",
   "assigned_crew_ref",
   "vehicle_ref",
+  "fleet_vehicle",
   "pickup_window_start",
   "pickup_window_end",
   "cb_courier",
@@ -65,6 +67,13 @@
    "label": "Status",
    "options": "Requested\nConfirmed\nReceived\nReturned to Supplier\nCancelled",
    "reqd": 1
+  },
+  {
+   "fieldname": "received_at",
+   "label": "Received At",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "no_copy": 1
   },
   {
    "fieldname": "supplier",
@@ -215,6 +224,12 @@
    "label": "Vehicle Ref"
   },
   {
+   "fieldname": "fleet_vehicle",
+   "label": "Fleet Vehicle",
+   "fieldtype": "Link",
+   "options": "Rental Vehicle"
+  },
+  {
    "fieldname": "pickup_window_start",
    "fieldtype": "Datetime",
    "label": "Pickup Window Start"
@@ -283,7 +298,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-27 08:30:00.000000",
+ "modified": "2026-12-28 23:30:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "Sub Hire Order",

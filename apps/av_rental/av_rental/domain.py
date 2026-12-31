@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from datetime import date, datetime
+from math import isfinite
 
 EVENT_ISSUE = "Issue"
 EVENT_RETURN = "Partial Return"
@@ -187,7 +188,23 @@ def parse_dt(value):
 
 
 def qty(value) -> float:
-    return round(float(value or 0), 4)
+    try:
+        amount = float(value or 0)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise DomainError("Quantity must be numeric") from exc
+    if not isfinite(amount):
+        raise DomainError("Quantity must be finite")
+    return round(amount, 4)
+
+
+def load_weight(value) -> float:
+    try:
+        weight = float(value or 0)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise DomainError("Weight must be numeric") from exc
+    if not isfinite(weight) or weight < 0:
+        raise DomainError("Weight must be finite and non-negative")
+    return weight
 
 
 def subtree_names(gear_lists, root: str) -> list[str]:
@@ -446,6 +463,7 @@ def rollup_logistics(gear_lists, lines, root: str | None = None) -> dict:
     else:
         scoped_lines = list(lines)
 
+    unweighed = []
     total_weight = 0.0
     total_power = 0.0
     total_units = 0.0
@@ -454,13 +472,19 @@ def rollup_logistics(gear_lists, lines, root: str | None = None) -> dict:
             continue
         amount = qty(line.get("qty"))
         total_units += amount
-        total_weight += amount * float(line.get("unit_weight_kg") or 0)
+        if amount < 0:
+            raise DomainError("Load quantity cannot be negative")
+        weight = load_weight(line.get("unit_weight_kg"))
+        if amount and not weight:
+            unweighed.append(line.get("name") or line.get("item_code") or line["gear_list"])
+        total_weight += amount * weight
         total_power += amount * float(line.get("unit_power_watts") or 0)
 
     total_weight = round(total_weight, 2)
     total_power = round(total_power, 2)
     return {
         "line_count": len(scoped_lines),
+        "unweighed_lines": unweighed,
         "total_units": qty(total_units),
         "total_weight_kg": total_weight,
         "total_power_watts": total_power,

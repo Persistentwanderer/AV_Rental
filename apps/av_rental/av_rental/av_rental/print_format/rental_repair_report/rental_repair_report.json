@@ -1,0 +1,14 @@
+{
+ "creation": "2026-12-27 18:10:00.000000",
+ "modified": "2026-12-27 18:10:00.000000",
+ "owner": "Administrator",
+ "module": "AV Rental",
+ "modified_by": "Administrator",
+ "doctype": "Print Format",
+ "doc_type": "Gear Maintenance Ticket",
+ "name": "Rental Repair Report",
+ "standard": "Yes",
+ "custom_format": 1,
+ "print_format_type": "Jinja",
+ "html": "<h2>{{ _(\"Repair Report\") }} / {{ _(\"Supplier RMA\") }}</h2>\n<p>{{ doc.name | e }} &middot; {{ doc.get_formatted(\"reported_on\") | e }}</p>\n<table class=\"table table-bordered\">\n{% for field in [\"item_code\", \"item_name\", \"serial_no\", \"qty\", \"warehouse\", \"severity\", \"status\", \"issue_description\", \"resolution_notes\", \"resolved_on\"] %}\n<tr><th>{{ _(doc.meta.get_label(field)) | e }}</th><td style=\"white-space:pre-wrap\">{{ (doc.get(field) or \"\") | e }}</td></tr>\n{% endfor %}\n</table>\n<p>{{ _(\"Supplier RMA\") }} ________________________</p>\n<p>{{ _(\"Signature\") }} ________________________</p>"
+}

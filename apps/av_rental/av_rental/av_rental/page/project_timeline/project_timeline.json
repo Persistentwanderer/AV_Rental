@@ -1,0 +1,38 @@
+{
+ "content": null,
+ "creation": "2026-12-28 00:20:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-29 01:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "project-timeline",
+ "owner": "Administrator",
+ "page_name": "project-timeline",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Rental Manager"
+  },
+  {
+   "role": "Sales User"
+  },
+  {
+   "role": "Warehouse Technician"
+  },
+  {
+   "role": "Stock User"
+  },
+  {
+   "role": "Service Technician"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Project Timeline"
+}

@@ -8,6 +8,7 @@ from av_rental import assemblies, barcodes, catalog_products, compliance
 
 class RentalUnit(Document):
     def validate(self):
+        self.rfid_tag = (self.rfid_tag or "").strip().upper() or None
         self.unit_code = (self.unit_code or self.serial_no or "").strip().upper()
         self.serial_no = (self.serial_no or self.unit_code).strip().upper()
         if not self.unit_barcode:
@@ -78,7 +79,20 @@ class RentalUnit(Document):
             }
         )
         self.inspection_status = insp["status"]
-        if self.inspection_status == compliance.INSPECTION_FAILED:
+        if self.status == assemblies.UNIT_STATUS_RETIRED:
+            return
+        if self.inspection_status == compliance.INSPECTION_FAILED or self.seal_status == compliance.SEAL_BROKEN:
+            self.status = assemblies.UNIT_STATUS_QUARANTINED
+        # A component swap cannot clear a failed checklist. Only a later pass of
+        # the same template can do so. Tickets remain independent dispatch holds.
+        latest = {}
+        if not self.is_new():
+            for record in frappe.get_all(
+                "Bench QC Record", filters={"rental_unit": self.name},
+                fields=["template", "passed"], order_by="creation desc, name desc",
+            ):
+                latest.setdefault(record.template, record.passed)
+        if any(not passed for passed in latest.values()):
             self.status = assemblies.UNIT_STATUS_QUARANTINED
 
     def _template_roles(self) -> list[dict]:
