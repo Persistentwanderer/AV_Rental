@@ -470,7 +470,7 @@ def _fleet_suggestion(proj, estimate: dict) -> dict:
     )
 
 
-def _pickup_load_payload(proj, gear_list: str | None = None) -> dict:
+def _pickup_load_payload(proj, gear_list: str | None = None, *, customer_view=False) -> dict:
     from av_rental.catalog_kit_visibility import handover_lines
     from av_rental.catalog_packing import estimate_load, item_load_row
     from av_rental.catalog_products import product_map
@@ -533,10 +533,11 @@ def _pickup_load_payload(proj, gear_list: str | None = None) -> dict:
     )
     estimate["project"] = proj.name
     estimate["project_title"] = proj.project_title
-    estimate["customer"] = proj.customer
     estimate["override_notes"] = proj.get("pickup_load_notes") or ""
-    estimate["fleet_suggestion"] = _fleet_suggestion(proj, estimate)
-    estimate["handover_rows"] = domain.pull_sheet_rows(gear_lists, handover_lines(lines), events)
+    if not customer_view:
+        estimate["customer"] = proj.customer
+        estimate["fleet_suggestion"] = _fleet_suggestion(proj, estimate)
+        estimate["handover_rows"] = domain.pull_sheet_rows(gear_lists, handover_lines(lines), events)
     return estimate
 
 
@@ -610,13 +611,7 @@ def get_online_pickup(rental_project: str | None = None, pickup_token: str | Non
         _require_pickup_recipient(proj, pickup_token)
     else:
         _require_perm("Rental Project", "read", target)
-    payload = _pickup_load_payload(proj)
-    staff = frappe.session.user == "Administrator" or bool(
-        set(frappe.get_roles()) & {"System Manager", "Rental Manager", "Warehouse Technician", "Sales User"}
-    )
-    if pickup_token and not staff:
-        payload.pop("fleet_suggestion", None)
-    return payload
+    return _pickup_load_payload(proj, customer_view=True)
 
 
 def _active_holds_snapshot(item_code: str | None = None, warehouse: str | None = None) -> list[dict]:
@@ -662,6 +657,7 @@ def _availability_context(
     include_drafts: int = 0,
     include_holds: int = 1,
     confirming_items=None,
+    line_intervals=None,
 ):
     statuses = ["Confirmed", "In Progress", "Closed", "Cancelled"]
     if int(include_drafts or 0):
@@ -781,9 +777,12 @@ def _availability_context(
     for line in demand_lines:
         proj = proj_map[line["rental_project"]]
         line_events = events_by_line.get(line["name"], [])
-        bookings.extend(availability.reservation_intervals(
+        intervals = availability.reservation_intervals(
             line, line_events, proj, at, blocked.get(line.get("item_code"), ()),
-        ))
+        )
+        bookings.extend(intervals)
+        if line_intervals is not None and intervals:
+            line_intervals.append((line, intervals))
 
     active_holds = (
         _active_holds_snapshot(item_code=item_code, warehouse=warehouse)
@@ -810,11 +809,13 @@ def equipment_availability(
     roles = set(frappe.get_roles())
     if "Availability Viewer" not in roles:
         _require_perm("Rental Project", "read")
+    line_intervals = []
     bookings, subhires, quarantined_by_item, active_holds = _availability_context(
         item_code=item_code,
         warehouse=warehouse,
         include_drafts=include_drafts,
         include_holds=include_holds,
+        line_intervals=line_intervals,
     )
     as_of = now_datetime()
 
@@ -868,7 +869,8 @@ def equipment_availability(
             quarantined_by_item,
             from_date,
             to_date,
-            shortages_only=bool(int(shortages_only or 0)),
+            # Keep parents until component shortages have been applied.
+            shortages_only=False,
             holds=active_holds if int(include_holds or 0) else None,
             as_of=as_of,
         )
@@ -876,20 +878,16 @@ def equipment_availability(
         _raise_domain(exc)
 
     from av_rental.catalog_kit_visibility import (
-        expand_kit_demand,
+        kit_demand_in_window,
         kit_shortage_warnings,
         roll_up_kit_shortages,
         source_before_prep_list,
     )
     from av_rental.catalog_set_contents import set_contents_for
 
-    booked_lines = frappe.get_all(
-        "Rental Line",
-        fields=["name", "item_code", "parent_rental_line", "qty", "gear_list", "planned_out", "shortage_severity"],
-    )
-    kit_codes = {(line.get("item_code") or "").strip().upper() for line in booked_lines}
+    demand = kit_demand_in_window(line_intervals, from_date, to_date)
+    kit_codes = {(line.get("item_code") or "").strip().upper() for line in demand}
     contents_by_kit = {code: set_contents_for(code) for code in kit_codes if code}
-    demand = expand_kit_demand(booked_lines, contents_by_kit)
     warnings = kit_shortage_warnings(rows, demand, contents_by_kit)
     rows = roll_up_kit_shortages(rows, demand, contents_by_kit)
     if int(shortages_only or 0):

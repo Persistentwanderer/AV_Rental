@@ -16,6 +16,7 @@ from av_rental.catalog_kit_visibility import (
     expand_kit_demand,
     handover_lines,
     kit_component_daily_rate,
+    kit_demand_in_window,
     kit_shortage_warnings,
     locked_component_removal_blocked,
     missing_returnables,
@@ -154,6 +155,20 @@ class KitVisibilityTest(unittest.TestCase):
         )
         kit = next(row for row in rows if row["item_code"] == "LNS-ARRI-SIGP-SET6")
         self.assertGreater(kit["shortage_qty"], 0)
+        self.assertGreaterEqual(kit["shortage_incl_holds_qty"], kit["shortage_qty"])
+
+    def test_kit_warnings_use_only_overlapping_reservations(self):
+        from datetime import datetime
+
+        def interval(start, end):
+            return {"start": datetime(2027, 1, start), "end": datetime(2027, 1, end)}
+
+        lines = [
+            ({"name": "earlier"}, [interval(1, 2)]),
+            ({"name": "overlap"}, [interval(1, 2), interval(2, 4)]),
+            ({"name": "later"}, [interval(3, 5)]),
+        ]
+        self.assertEqual(kit_demand_in_window(lines, "2027-01-02", "2027-01-03"), [{"name": "overlap"}])
 
     def test_lens_set_stays_customer_visible(self):
         rows = set_contents_for("LNS-ARRI-SIGP-SET6")

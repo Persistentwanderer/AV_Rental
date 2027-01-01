@@ -234,6 +234,17 @@ def expand_kit_demand(lines: list[dict], contents_by_kit: dict[str, list[dict]])
     return expanded
 
 
+def kit_demand_in_window(line_intervals, from_date, to_date):
+    """Use the same warehouse, status and effective reservation times as availability."""
+    from av_rental.domain import parse_dt
+
+    start, end = parse_dt(from_date), parse_dt(to_date)
+    return [
+        line for line, intervals in line_intervals
+        if any(row["start"] < end and row["end"] > start for row in intervals)
+    ]
+
+
 def _severity_for_component(code: str, contents_by_kit: dict[str, list[dict]], lines: list[dict]) -> str:
     for line in lines:
         if (line.get("item_code") or "").strip().upper() == code and line.get("shortage_severity"):
@@ -261,6 +272,7 @@ def roll_up_kit_shortages(rows: list[dict], lines: list[dict], contents_by_kit: 
         item = dict(row)
         if item.get("item_code") in parent_codes and float(item.get("shortage_qty") or 0) <= 0:
             item["shortage_qty"] = 1.0
+            item["shortage_incl_holds_qty"] = max(1.0, float(item.get("shortage_incl_holds_qty") or 0))
             item["shortage_reasons"] = ((item.get("shortage_reasons") or "") + ", kit component short").strip(", ")
         out.append(item)
     return out

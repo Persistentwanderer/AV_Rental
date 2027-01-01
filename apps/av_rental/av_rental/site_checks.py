@@ -265,6 +265,7 @@ def _roles_and_quotes(project, template, unit, uid, sku):
     project.primary_client_email = viewer
     project.contract_terms = "Original terms"
     project.save()
+    pickup_token = api.prepare_online_pickup(project.name)["pickup_token"]
     old_token = api.prepare_online_quote(project.name)["quote_token"]
     token = api.prepare_online_quote(project.name)["quote_token"]
     assert token != old_token
@@ -306,6 +307,9 @@ def _roles_and_quotes(project, template, unit, uid, sku):
         rows = api.equipment_availability(project.planned_start, project.planned_end, sku)["rows"]
         assert rows[0]["conflicting_projects"] == "Unavailable"
         _reject(lambda: api.project_six_hour_timeline(project.name), frappe.PermissionError)
+        _reject(lambda: api.get_online_pickup(project.name, "wrong"), frappe.PermissionError)
+        pickup = api.get_online_pickup(project.name, pickup_token)
+        assert "items" in pickup and not {"handover_rows", "fleet_suggestion", "customer"}.intersection(pickup)
         _reject(lambda: api.get_online_quote(project.name, old_token), frappe.PermissionError)
         frappe.set_user("Administrator")
         expiry = frappe.db.get_value("Rental Project", project.name, "quote_expires_at")
