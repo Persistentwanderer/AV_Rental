@@ -45,29 +45,51 @@ class RentalHouseDirectoryTest(unittest.TestCase):
     def test_priority_markets_are_present(self):
         counts = directory_counts(self.payload)
         minimums = {
-            "Ireland": 15,
-            "Northern Ireland": 8,
-            "United Kingdom": 25,
-            "France": 15,
-            "United States": 25,
-            "Hong Kong": 8,
-            "Spain": 4,
+            "Ireland": 20,
+            "Northern Ireland": 10,
+            "United Kingdom": 40,
+            "France": 22,
+            "United States": 45,
+            "Hong Kong": 12,
+            "Spain": 8,
             "Belgium": 5,
             "Netherlands": 5,
             "Germany": 5,
             "Italy": 5,
             "Singapore": 3,
-            "China": 3,
+            "China": 5,
             "Japan": 5,
             "Taiwan": 3,
             "United Arab Emirates": 4,
-            "Australia": 4,
+            "Australia": 6,
             "Macau": 2,
+            "Portugal": 2,
+            "Switzerland": 2,
+            "Austria": 1,
+            "Czech Republic": 3,
+            "Hungary": 2,
+            "Poland": 1,
+            "Malta": 2,
+            "Sweden": 2,
+            "Denmark": 2,
+            "Norway": 2,
+            "Finland": 1,
+            "Canada": 8,
+            "South Korea": 2,
+            "Thailand": 2,
+            "Malaysia": 2,
+            "Philippines": 2,
+            "Vietnam": 1,
+            "India": 2,
+            "South Africa": 2,
+            "Morocco": 2,
+            "Mexico": 2,
+            "New Zealand": 2,
         }
         for market, minimum in minimums.items():
             self.assertGreaterEqual(counts["houses_by_market"].get(market, 0), minimum, market)
-        self.assertGreaterEqual(counts["active_houses"], 120)
-        self.assertGreaterEqual(counts["active_branches"], 200)
+        self.assertGreaterEqual(counts["active_houses"], 220)
+        self.assertGreaterEqual(counts["active_branches"], 400)
 
     def test_country_filter_and_limit_are_idempotent_subsets(self):
         ireland = filter_houses(self.payload, ["Ireland"])
@@ -113,6 +135,12 @@ class RentalHouseDirectoryTest(unittest.TestCase):
         self.assertEqual(inactive["movietech-legacy"], "Merged")
         self.assertEqual(inactive["xl-video-legacy"], "Merged")
         self.assertEqual(inactive["mcr-group"], "Not a rental house")
+        self.assertEqual(inactive["transpa-lille-legacy"], "Closed")
+        self.assertEqual(inactive["lee-lighting-legacy"], "Rebranded")
+        self.assertEqual(inactive["psav-legacy"], "Rebranded")
+        self.assertEqual(inactive["movie-lighting-legacy"], "Unverified")
+        self.assertEqual(inactive["fast-forward-facilities-legacy"], "Unverified")
+        self.assertEqual(inactive["fame-hk-legacy"], "Not a rental house")
         self.assertNotIn("old-fashioned-camera", {h["id"] for h in self.payload["houses"] if h["status"] == "Active"})
 
     def test_registered_office_flags_are_recorded(self):
