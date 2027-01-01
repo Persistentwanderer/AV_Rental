@@ -12,6 +12,10 @@
       <b>{{ _("Floor Space") }}:</b> {{ pickup.floor_m2 }} m² &nbsp;|&nbsp;
       <b>{{ _("Load Metres") }}:</b> {{ pickup.load_metres }}
     </p>
+    <p>
+      <b>{{ _("Verified") }}:</b> {{ pickup.verified_qty }} &nbsp;|&nbsp;
+      <b>{{ _("Estimated") }}:</b> {{ pickup.estimated_qty }}
+    </p>
     {% if pickup.override_notes %}
       <p>{{ pickup.override_notes | e }}</p>
     {% endif %}
@@ -41,11 +45,12 @@
             <td>
               {% if item.dims_known %}
                 {{ item.packed_length_cm }} × {{ item.packed_width_cm }} × {{ item.packed_height_cm }} cm
+                <div class="text-muted">{{ item.size_label | e }}</div>
               {% else %}
                 {{ _("Packed size unknown") }}
               {% endif %}
             </td>
-            <td>{{ item.weight_kg }} kg</td>
+            <td>{{ item.weight_kg }} kg <span class="text-muted">{{ item.size_label | e }}</span></td>
             <td>{{ item.handling_notes | e }}</td>
           </tr>
         {% endfor %}

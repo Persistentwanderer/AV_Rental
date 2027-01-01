@@ -1337,3 +1337,15 @@ No photo,Pas de photo
 Packed size unknown,Taille emballée inconnue
 Handling notes,Notes de manutention
 Assumptions,Hypothèses
+Estimated,Estimé
+Estimated Basis,Base de l’estimation
+Estimated Packed Height (cm),Hauteur emballée estimée (cm)
+Estimated Packed Length (cm),Longueur emballée estimée (cm)
+Estimated Packed Weight (kg),Poids emballé estimé (kg)
+Estimated Packed Width (cm),Largeur emballée estimée (cm)
+Estimated Source Type,Type de source estimée
+Estimated Source URL,URL source estimée
+Packed Data Tier,Niveau des données emballées
+Unknown,Inconnu
+case_spec,spécification de caisse
+category_typical,typique de catégorie

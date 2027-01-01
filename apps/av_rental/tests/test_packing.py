@@ -81,9 +81,40 @@ class PackingHeuristicTest(unittest.TestCase):
         load = estimate_load([m18, stand, bags])
         self.assertGreater(load["total_weight_kg"], 14.9)
         self.assertIn("LT-ARRI-M18", [row["item_code"] for row in load["items"]])
-        self.assertTrue(load["recommendation"]["bring_at_least"].startswith("Bring at least") or "No seeded" in load["recommendation"]["bring_at_least"])
+        self.assertIn("estimated", load["recommendation"]["bring_at_least"].lower())
         defaults = handling_defaults(products["GR-STD-LONGJOHN"] if "GR-STD-LONGJOHN" in products else products["GR-AVG-B7038-LJ"])
         self.assertEqual(defaults["must_stay_upright"], 1)
+
+    def test_worked_example_picks_smallest_fitting_class(self):
+        products = product_map()
+        rows = [
+            item_load_row({"item_code": "LT-ARRI-M18", "qty": 1}, products["LT-ARRI-M18"]),
+            item_load_row({"item_code": "GR-AVG-A2030D", "qty": 2}, products["GR-AVG-A2030D"]),
+            item_load_row({"item_code": "GR-MAN-087NW", "qty": 1}, products["GR-MAN-087NW"]),
+            item_load_row({"item_code": "GR-KPO-SW10B", "qty": 4}, products["GR-KPO-SW10B"]),
+            item_load_row({"item_code": "PW-CBL-SCHUKO-10M", "qty": 2}, products["PW-CBL-SCHUKO-10M"]),
+        ]
+        load = estimate_load(rows)
+        self.assertEqual(load["recommendation"]["vehicle"]["class_code"], "SMALL-VAN")
+        self.assertTrue(all(row["dims_known"] for row in rows))
+        self.assertGreater(load["estimated_qty"], 0)
+        self.assertGreater(load["verified_qty"], 0)
+        car = next(row for row in load["recommendation"]["classes"] if row["class_code"] == "CAR-ESTATE")
+        self.assertIn("height", car["unchecked_dimensions"])
+        self.assertIn("payload", car["unchecked_dimensions"])
+        self.assertTrue(any("Car or estate" in note and "unpublished" in note for note in load["recommendation"]["assumptions"]))
+
+    def test_every_sku_has_estimated_or_verified_packed_size(self):
+        products = product_map()
+        missing = [
+            code
+            for code, product in products.items()
+            if not (
+                (product.get("packed_data_tier") == "Verified" and float(product.get("packed_length_cm") or 0) > 0)
+                or float(product.get("estimated_packed_length_cm") or 0) > 0
+            )
+        ]
+        self.assertEqual(missing, [])
 
     def test_portal_access_requires_customer_login_and_token(self):
         self.assertFalse(

@@ -1,7 +1,8 @@
 """Packed transport data, handling rules, and pickup load estimates.
 
-Packed dimensions and weights are filled only from published manufacturer
-sheets. Handling defaults are operational rules and stay editable per product.
+Verified packed dimensions and weights stay on the published manufacturer
+figures. Every other SKU gets a labelled estimated packed size and weight so
+the demo load planner can run end to end.
 """
 
 from __future__ import annotations
@@ -20,7 +21,126 @@ VERIFIED_PACKED = {
         "fragile": 1,
         "stackable": "No",
         "handling_notes": "Arri M18 head: do not stack, fragile. Packed size is the published lamphead case.",
+        "packed_data_tier": "Verified",
     },
+    "LT-ARRI-S60C": {
+        "packed_length_cm": 86.0,
+        "packed_width_cm": 47.0,
+        "packed_height_cm": 30.0,
+        "packed_weight_kg": 21.0,
+        "packed_dims_source_url": "https://www.arri.com/en/lighting/led-spotlights/discontinued/s60-c",
+        "packed_dims_unverified": 0,
+        "fragile": 1,
+        "stackable": "Only on top",
+        "handling_notes": "SkyPanel S60: do not stack under other gear. Packed size and weight are the published ARRI figures.",
+        "packed_data_tier": "Verified",
+    },
+}
+
+# Estimated packed sizes. These are never copied into the verified packed fields.
+SKU_ESTIMATES = {
+    "GR-AVG-A2030D": {
+        "estimated_packed_length_cm": 134.0,
+        "estimated_packed_width_cm": 25.0,
+        "estimated_packed_height_cm": 20.0,
+        "estimated_packed_weight_kg": 6.2,
+        "estimated_source_type": "category_typical",
+        "estimated_basis": "Manfrotto publishes 134 cm closed length and 6.2 kg. Width and height are estimated from the Avenger 3-stand trolley case of 128 x 40 x 28 cm, divided across nested stands.",
+        "estimated_source_url": "https://www.manfrotto.com/global-en/c-stand-30-with-detachable-base-a2030d/",
+    },
+    "GR-MAN-087NW": {
+        "estimated_packed_length_cm": 181.0,
+        "estimated_packed_width_cm": 35.0,
+        "estimated_packed_height_cm": 30.0,
+        "estimated_packed_weight_kg": 21.7,
+        "estimated_source_type": "category_typical",
+        "estimated_basis": "Manfrotto publishes 181 cm closed length and 21.7 kg. Folded width and height are a category typical for a wind-up stand bundle.",
+        "estimated_source_url": "https://www.manfrotto.com/global-en/steel-wind-up-stand-w-safety-release-cable-087nw/",
+    },
+}
+
+TYPE_ESTIMATES = {
+    "GR-STD-CSTAND": {
+        "estimated_packed_length_cm": 134.0,
+        "estimated_packed_width_cm": 25.0,
+        "estimated_packed_height_cm": 20.0,
+        "estimated_packed_weight_kg": 8.0,
+        "estimated_source_type": "category_typical",
+        "estimated_basis": "Typical 40 inch C-stand folded to the published 134 cm closed length, nested in a stand case.",
+        "estimated_source_url": "https://www.manfrotto.com/global-en/c-stand-30-with-detachable-base-a2030d/",
+    },
+    "GR-STD-CRANK": {
+        "estimated_packed_length_cm": 181.0,
+        "estimated_packed_width_cm": 35.0,
+        "estimated_packed_height_cm": 30.0,
+        "estimated_packed_weight_kg": 22.0,
+        "estimated_source_type": "category_typical",
+        "estimated_basis": "Typical wind-up stand using the published Manfrotto 087NW closed length of 181 cm.",
+        "estimated_source_url": "https://www.manfrotto.com/global-en/steel-wind-up-stand-w-safety-release-cable-087nw/",
+    },
+    "GR-STD-LONGJOHN": {
+        "estimated_packed_length_cm": 195.0,
+        "estimated_packed_width_cm": 70.0,
+        "estimated_packed_height_cm": 70.0,
+        "estimated_packed_weight_kg": 70.0,
+        "estimated_source_type": "category_typical",
+        "estimated_basis": "UK and Irish grip use 'long john' for a Long John Silver stand: a tall wheeled lighting stand, not a pole. Estimate uses the catalogue closed length and a wheeled-base footprint.",
+        "estimated_source_url": "https://www.manfrotto.com/global-en/long-john-silver-stand-with-foam-fill-wheels-b7057ff/",
+    },
+    "GR-SANDBAG": {
+        "estimated_packed_length_cm": 40.0,
+        "estimated_packed_width_cm": 22.0,
+        "estimated_packed_height_cm": 10.0,
+        "estimated_packed_weight_kg": 10.0,
+        "estimated_source_type": "category_typical",
+        "estimated_basis": "Kupo publishes empty saddle-bag size 40 x 22 x 10 cm for the medium bag. Filled weight uses the catalogue weight when present.",
+        "estimated_source_url": "https://kupogrip.com/",
+    },
+    "GR-APPLEBOX": {
+        "estimated_packed_length_cm": 51.0,
+        "estimated_packed_width_cm": 30.5,
+        "estimated_packed_height_cm": 20.3,
+        "estimated_packed_weight_kg": 4.3,
+        "estimated_source_type": "category_typical",
+        "estimated_basis": "Matthews publishes full apple box 51 x 30.5 x 20.3 cm and 4.3 kg. A nested set stacks to about 38 cm.",
+        "estimated_source_url": "https://www.matthewsgrip.com/",
+    },
+    "LT-FRESNEL-HMI": {
+        "estimated_packed_length_cm": 55.5,
+        "estimated_packed_width_cm": 51.0,
+        "estimated_packed_height_cm": 53.0,
+        "estimated_packed_weight_kg": 18.0,
+        "estimated_source_type": "category_typical",
+        "estimated_basis": "Typical 1.2-1.8 kW HMI head in a case, using the published ARRI M18 packed case as the category example.",
+        "estimated_source_url": "https://www.arri.com/en/lighting/daylight-tungsten/daylight/m-series/m18",
+    },
+    "LT-PANEL-2X1": {
+        "estimated_packed_length_cm": 86.0,
+        "estimated_packed_width_cm": 47.0,
+        "estimated_packed_height_cm": 30.0,
+        "estimated_packed_weight_kg": 21.0,
+        "estimated_source_type": "category_typical",
+        "estimated_basis": "Typical 2x1 LED panel case, using the published ARRI SkyPanel S60 packed size and 21 kg packed weight.",
+        "estimated_source_url": "https://www.arri.com/en/lighting/led-spotlights/discontinued/s60-c",
+    },
+    "PW-CABLE": {
+        "estimated_packed_length_cm": 40.0,
+        "estimated_packed_width_cm": 40.0,
+        "estimated_packed_height_cm": 15.0,
+        "estimated_packed_weight_kg": 4.0,
+        "estimated_source_type": "category_typical",
+        "estimated_basis": "Typical coiled power cable. A 10 m Schuko coil is about 40 x 40 x 15 cm; longer or heavier cables scale from catalogue length and weight.",
+        "estimated_source_url": "",
+    },
+}
+
+CLASS_RANK = {
+    "CAR-ESTATE": 1,
+    "SMALL-VAN": 2,
+    "LWB-SPRINTER": 3,
+    "LUTON-35": 4,
+    "TRUCK-75": 5,
+    "TRUCK-18": 6,
 }
 
 # Published closed / transport lengths. Width and height stay blank when unpublished.
@@ -67,6 +187,36 @@ HANDLING_BY_TYPE = {
         "stackable": "No",
         "fragile": 1,
         "handling_notes": "HMI heads: do not stack, fragile.",
+    },
+    "LT-PANEL-2X1": {
+        "stackable": "Only on top",
+        "fragile": 1,
+        "handling_notes": "SkyPanel and similar 2x1 panels: only on top, fragile.",
+    },
+    "LT-PANEL-1X1": {
+        "stackable": "Only on top",
+        "fragile": 1,
+        "handling_notes": "LED panels: only on top, fragile.",
+    },
+    "LT-PANEL-4X1": {
+        "stackable": "No",
+        "fragile": 1,
+        "handling_notes": "Large LED panels: do not stack, fragile.",
+    },
+    "PW-CABLE": {
+        "stackable": "Yes",
+        "can_lie_horizontal": 1,
+        "handling_notes": "Coiled cables and cable drums stack.",
+    },
+    "GR-APPLEBOX": {
+        "stackable": "Yes",
+        "handling_notes": "Apple boxes stack on their shared footprint.",
+    },
+    "GR-BOOM": {
+        "stackable": "No",
+        "can_lie_horizontal": 0,
+        "must_stay_upright": 1,
+        "handling_notes": "Long poles and booms: transport upright or flat-bed only.",
     },
 }
 
@@ -163,6 +313,14 @@ def handling_defaults(product: dict) -> dict:
         "packed_weight_kg": 0.0,
         "packed_dims_source_url": "",
         "packed_dims_unverified": 1,
+        "packed_data_tier": "Unknown",
+        "estimated_packed_length_cm": 0.0,
+        "estimated_packed_width_cm": 0.0,
+        "estimated_packed_height_cm": 0.0,
+        "estimated_packed_weight_kg": 0.0,
+        "estimated_source_type": "",
+        "estimated_basis": "",
+        "estimated_source_url": "",
     }
     defaults.update(HANDLING_BY_TYPE.get(item_type) or {})
     if "ARRIMAX" in name or "ARRI MAX" in name:
@@ -179,7 +337,49 @@ def handling_defaults(product: dict) -> dict:
         defaults["packed_dims_unverified"] = 1
     if code in VERIFIED_PACKED:
         defaults.update(VERIFIED_PACKED[code])
+        defaults["packed_data_tier"] = "Verified"
+        defaults["packed_dims_unverified"] = 0
+    estimate = dict(TYPE_ESTIMATES.get(item_type) or _fallback_estimate(product))
+    estimate.update(SKU_ESTIMATES.get(code) or {})
+    if float(product.get("weight_kg") or 0) > 0 and item_type in {"GR-SANDBAG", "PW-CABLE", "GR-APPLEBOX"}:
+        estimate["estimated_packed_weight_kg"] = float(product.get("weight_kg") or 0)
+    if item_type == "PW-CABLE":
+        length_m = float(product.get("cable_length_m") or 0)
+        section = float(product.get("conductor_section_mm2") or 0)
+        if length_m >= 25 or section >= 16:
+            estimate["estimated_packed_length_cm"] = 55.0
+            estimate["estimated_packed_width_cm"] = 55.0
+            estimate["estimated_packed_height_cm"] = 25.0
+            estimate["estimated_basis"] = "Typical coil for a 25 m 16 A cable or heavier. 63 A 25 m coils are estimated larger and heavier from catalogue length and weight."
+        if section >= 16 and length_m >= 25:
+            estimate["estimated_packed_weight_kg"] = float(product.get("weight_kg") or 12.0)
+    defaults.update(estimate)
+    if defaults.get("packed_data_tier") != "Verified":
+        defaults["packed_data_tier"] = "Estimated"
+    if "LONG JOHN" in name or "LONGJOHN" in name or item_type == "GR-STD-LONGJOHN":
+        defaults.update(
+            {
+                "stackable": "No",
+                "can_lie_horizontal": 0,
+                "must_stay_upright": 1,
+                "handling_notes": "Long johns are Long John Silver stands: transport upright or flat-bed only.",
+            }
+        )
     return defaults
+
+
+def _fallback_estimate(product: dict) -> dict:
+    weight = float(product.get("weight_kg") or 1.0)
+    side = 30.0 if weight < 8 else 45.0 if weight < 20 else 60.0
+    return {
+        "estimated_packed_length_cm": side,
+        "estimated_packed_width_cm": side,
+        "estimated_packed_height_cm": max(12.0, side * 0.6),
+        "estimated_packed_weight_kg": weight,
+        "estimated_source_type": "category_typical",
+        "estimated_basis": "Category typical case derived from catalogue weight when no item-level packed sheet is published.",
+        "estimated_source_url": product.get("product_url") or "",
+    }
 
 
 def apply_packing_fields(product: dict) -> dict:
@@ -201,13 +401,27 @@ def _num(value) -> float:
 def item_load_row(line: dict, product: dict | None = None) -> dict:
     product = apply_packing_fields(product or {})
     qty = _num(line.get("qty") or 1)
-    packed_l = _num(product.get("packed_length_cm"))
-    packed_w = _num(product.get("packed_width_cm"))
-    packed_h = _num(product.get("packed_height_cm"))
-    packed_weight = _num(product.get("packed_weight_kg"))
+    verified = (
+        _num(product.get("packed_length_cm")) > 0
+        and _num(product.get("packed_width_cm")) > 0
+        and _num(product.get("packed_height_cm")) > 0
+        and (product.get("packed_data_tier") or "") == "Verified"
+    )
+    if verified:
+        packed_l = _num(product.get("packed_length_cm"))
+        packed_w = _num(product.get("packed_width_cm"))
+        packed_h = _num(product.get("packed_height_cm"))
+        packed_weight = _num(product.get("packed_weight_kg"))
+        tier = "Verified"
+    else:
+        packed_l = _num(product.get("estimated_packed_length_cm"))
+        packed_w = _num(product.get("estimated_packed_width_cm"))
+        packed_h = _num(product.get("estimated_packed_height_cm"))
+        packed_weight = _num(product.get("estimated_packed_weight_kg"))
+        tier = "Estimated" if packed_l and packed_w and packed_h else "Unknown"
     catalogue_weight = _num(product.get("weight_kg") or line.get("unit_weight_kg"))
     weight_each = packed_weight or catalogue_weight
-    weight_known = packed_weight > 0
+    weight_known = packed_weight > 0 and tier == "Verified"
     dims_known = packed_l > 0 and packed_w > 0 and packed_h > 0
     long_len = _num(product.get("long_item_length_cm")) or packed_l
     return {
@@ -236,6 +450,10 @@ def item_load_row(line: dict, product: dict | None = None) -> dict:
         "two_person_lift": int(product.get("two_person_lift") or 0),
         "handling_notes": product.get("handling_notes") or "",
         "packed_dims_source_url": product.get("packed_dims_source_url") or "",
+        "packed_data_tier": tier,
+        "size_label": "verified" if tier == "Verified" else "estimated" if tier == "Estimated" else "unknown",
+        "estimated_basis": product.get("estimated_basis") or "",
+        "estimated_source_type": product.get("estimated_source_type") or "",
     }
 
 
@@ -266,8 +484,13 @@ def estimate_load(rows: list[dict], vehicles: list[dict] | None = None, override
         "Stackable items share one footprint per stack. Stack count uses packed height and max stack height when both are known.",
         "Upright-only items need standing floor space and their transport length as height.",
         f"Load-metres = floor footprint m² / {LOAD_METRE_WIDTH_M:g} m, the usual trailer-width conversion.",
-        "Missing packed sizes are left out of volume and footprint and listed as unknown. They are never guessed.",
+        "Verified packed sizes are used when published. Otherwise the labelled estimated packed size is used.",
+        "A vehicle dimension that is unpublished is skipped only for that check, and the assumption is shown.",
     ]
+    verified_qty = 0.0
+    estimated_qty = 0.0
+    verified_weight = 0.0
+    estimated_weight = 0.0
 
     for row in rows:
         qty = _num(row.get("qty") or 0)
@@ -275,6 +498,12 @@ def estimate_load(rows: list[dict], vehicles: list[dict] | None = None, override
             continue
         weight_each = _num(row.get("weight_kg"))
         total_weight += weight_each * qty
+        if (row.get("packed_data_tier") or "") == "Verified":
+            verified_qty += qty
+            verified_weight += weight_each * qty
+        else:
+            estimated_qty += qty
+            estimated_weight += weight_each * qty
         if not int(row.get("weight_is_packed") or 0):
             unknown_weights.append(row.get("item_code") or "")
         if row.get("handling_notes"):
@@ -309,12 +538,18 @@ def estimate_load(rows: list[dict], vehicles: list[dict] | None = None, override
             max_height = max(max_height, height)
 
     load_metres = footprint / LOAD_METRE_WIDTH_M if footprint else 0.0
+    total_qty = verified_qty + estimated_qty
     recommendation = recommend_vehicle(
         {
             "total_weight_kg": total_weight,
             "floor_m2": footprint,
             "max_height_cm": max_height,
             "unknown_dims": unknown_dims,
+            "verified_qty": verified_qty,
+            "estimated_qty": estimated_qty,
+            "verified_weight_kg": verified_weight,
+            "estimated_weight_kg": estimated_weight,
+            "estimated_share": (estimated_qty / total_qty) if total_qty else 0.0,
         },
         vehicles,
         override_class=override_class,
@@ -327,6 +562,11 @@ def estimate_load(rows: list[dict], vehicles: list[dict] | None = None, override
         "max_height_cm": round(max_height, 1),
         "unknown_packed_dims": [code for code in unknown_dims if code],
         "weights_not_packed": [code for code in unknown_weights if code],
+        "verified_qty": verified_qty,
+        "estimated_qty": estimated_qty,
+        "verified_weight_kg": round(verified_weight, 2),
+        "estimated_weight_kg": round(estimated_weight, 2),
+        "estimated_share": round((estimated_qty / total_qty) if total_qty else 0.0, 3),
         "handling_notes": notes,
         "assumptions": assumptions,
         "recommendation": recommendation,
@@ -337,6 +577,7 @@ def estimate_load(rows: list[dict], vehicles: list[dict] | None = None, override
 def recommend_vehicle(load: dict, vehicles: list[dict], override_class: str = "") -> dict:
     usable = []
     warnings = []
+    assumptions = []
     for vehicle in vehicles:
         length = _num(vehicle.get("internal_length_cm"))
         width = _num(vehicle.get("internal_width_cm"))
@@ -344,33 +585,63 @@ def recommend_vehicle(load: dict, vehicles: list[dict], override_class: str = ""
         payload = _num(vehicle.get("payload_kg"))
         floor = (length / 100.0) * (width / 100.0) if length and width else 0.0
         reasons = []
-        if int(vehicle.get("specs_unverified") or 0) and not (length and width and height and payload):
-            reasons.append("internal size or payload is not published")
-        if payload and load["total_weight_kg"] > payload:
-            reasons.append(f"payload {payload:g} kg is below {load['total_weight_kg']:g} kg")
-        if height and load["max_height_cm"] > height:
+        unchecked = []
+        if not length:
+            unchecked.append("length")
+        if not width:
+            unchecked.append("width")
+        if not height:
+            unchecked.append("height")
+        elif load["max_height_cm"] > height:
             reasons.append(f"internal height {height:g} cm is below {load['max_height_cm']:g} cm")
+        if not payload:
+            unchecked.append("payload")
+        elif load["total_weight_kg"] > payload:
+            reasons.append(f"payload {payload:g} kg is below {load['total_weight_kg']:g} kg")
+        if length and load.get("max_length_cm") and load["max_length_cm"] > length:
+            reasons.append(f"internal length {length:g} cm is below {load['max_length_cm']:g} cm")
         if floor and load["floor_m2"] > floor:
             reasons.append(f"floor {floor:.2f} m² is below {load['floor_m2']:.2f} m²")
-        fits = not reasons and bool(length and width and height and payload)
-        usable.append({**vehicle, "fits": fits, "reject_reasons": reasons, "floor_m2": round(floor, 3)})
+        if unchecked:
+            assumptions.append(
+                f"{vehicle.get('class_name')}: {', '.join(unchecked)} unpublished, so that check was skipped."
+            )
+        fits = not reasons and not unchecked
+        usable.append(
+            {
+                **vehicle,
+                "fits": fits,
+                "reject_reasons": reasons,
+                "unchecked_dimensions": unchecked,
+                "floor_m2": round(floor, 3),
+                "class_rank": CLASS_RANK.get(vehicle.get("class_code") or "", 99),
+            }
+        )
         if reasons:
             warnings.append(f"{vehicle.get('class_name')}: {'; '.join(reasons)}")
+        if unchecked:
+            warnings.append(f"{vehicle.get('class_name')}: skipped unpublished {', '.join(unchecked)}")
     chosen = None
     if override_class:
         chosen = next((row for row in usable if row.get("class_code") == override_class), None)
     if chosen is None:
         fitting = [row for row in usable if row["fits"]]
-        fitting.sort(key=lambda row: (_num(row.get("payload_kg")), _num(row.get("internal_length_cm"))))
+        fitting.sort(key=lambda row: (row.get("class_rank") or 99, _num(row.get("internal_length_cm"))))
         chosen = fitting[0] if fitting else None
     bring = f"Bring at least a {chosen['class_name']}." if chosen else "No seeded vehicle class fits the known load. Check the company fleet."
-    if load.get("unknown_dims"):
-        bring += " Some packed sizes are unknown, so the recommendation uses only published sizes."
+    estimated_share = float(load.get("estimated_share") or 0)
+    verified_share = 1.0 - estimated_share if (load.get("verified_qty") or load.get("estimated_qty")) else 0.0
+    bring += (
+        f" Load data: {verified_share:.0%} verified, {estimated_share:.0%} estimated."
+    )
+    if assumptions:
+        bring += " " + " ".join(assumptions)
     return {
         "bring_at_least": bring,
         "vehicle": chosen,
         "override_class": override_class or "",
         "warnings": warnings,
+        "assumptions": assumptions,
         "classes": usable,
     }
 

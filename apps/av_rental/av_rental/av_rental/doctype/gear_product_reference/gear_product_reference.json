@@ -54,6 +54,14 @@
   "long_item_length_cm",
   "two_person_lift",
   "handling_notes",
+  "packed_data_tier",
+  "estimated_packed_length_cm",
+  "estimated_packed_width_cm",
+  "estimated_packed_height_cm",
+  "estimated_packed_weight_kg",
+  "estimated_source_type",
+  "estimated_basis",
+  "estimated_source_url",
   "column_break_specs",
   "sensor_or_output",
   "max_payload_kg",
@@ -393,6 +401,54 @@
    "fieldname": "handling_notes",
    "fieldtype": "Small Text",
    "label": "Handling Notes"
+  },
+  {
+   "default": "Estimated",
+   "fieldname": "packed_data_tier",
+   "fieldtype": "Select",
+   "label": "Packed Data Tier",
+   "options": "Verified\nEstimated\nUnknown"
+  },
+  {
+   "fieldname": "estimated_packed_length_cm",
+   "fieldtype": "Float",
+   "label": "Estimated Packed Length (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "estimated_packed_width_cm",
+   "fieldtype": "Float",
+   "label": "Estimated Packed Width (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "estimated_packed_height_cm",
+   "fieldtype": "Float",
+   "label": "Estimated Packed Height (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "estimated_packed_weight_kg",
+   "fieldtype": "Float",
+   "label": "Estimated Packed Weight (kg)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "estimated_source_type",
+   "fieldtype": "Select",
+   "label": "Estimated Source Type",
+   "options": "\ncase_spec\ncategory_typical"
+  },
+  {
+   "fieldname": "estimated_basis",
+   "fieldtype": "Small Text",
+   "label": "Estimated Basis"
+  },
+  {
+   "fieldname": "estimated_source_url",
+   "fieldtype": "Data",
+   "label": "Estimated Source URL",
+   "length": 512
   },
   {
    "fieldname": "column_break_specs",
