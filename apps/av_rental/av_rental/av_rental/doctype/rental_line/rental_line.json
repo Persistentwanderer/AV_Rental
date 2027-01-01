@@ -12,6 +12,12 @@
   "gear_list",
   "rental_project",
   "parent_rental_line",
+  "kit_component",
+  "is_locked",
+  "show_on_customer_documents",
+  "returnable",
+  "allow_removal",
+  "shortage_severity",
   "line_type",
   "kit_source",
   "added_in_warehouse",
@@ -67,6 +73,43 @@
    "options": "Gear List",
    "reqd": 1,
    "search_index": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "kit_component",
+   "fieldtype": "Check",
+   "label": "Kit Component"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_locked",
+   "fieldtype": "Check",
+   "label": "Locked Kit Component"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_on_customer_documents",
+   "fieldtype": "Check",
+   "label": "Show on Customer Documents"
+  },
+  {
+   "default": "1",
+   "fieldname": "returnable",
+   "fieldtype": "Check",
+   "label": "Returnable"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_removal",
+   "fieldtype": "Check",
+   "label": "Removable"
+  },
+  {
+   "default": "Blocking",
+   "fieldname": "shortage_severity",
+   "fieldtype": "Select",
+   "label": "Shortage Severity",
+   "options": "Blocking\nWarning"
   },
   {
    "fetch_from": "gear_list.rental_project",

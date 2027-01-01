@@ -1387,3 +1387,199 @@ The customer can update the same form,Le client peut mettre à jour le même for
 Trading Name,Nom commercial
 VAT Number,Numéro de TVA
 Reply Link Expiry,Expiration du lien de réponse
+Accessory,Accessoire
+Cable,Câble
+Case / Foam,Valise / mousse
+Component Name,Nom du composant
+Component Product,Produit composant
+Default Set Contents,Contenu par défaut du kit
+Gear Product Set Content,Contenu du kit produit
+Gear Product Spare Part,Pièce de rechange produit
+Is Combination / Kit,Est une combinaison / un kit
+Lamp,Lampe
+Mount / Clamp,Fixation / pince
+Optic / Diffusion,Optique / diffusion
+Part Number Source URL,URL source du numéro de pièce
+Part Number Unverified,Numéro de pièce non vérifié
+Power,Alimentation
+Replacement,Remplacement
+Set Contents,Contenu du kit
+Spare / Replacement Parts,Pièces de rechange
+Compatible With,Compatible avec
+Typical Replacement,Remplacement courant
+Spare Kind,Type de pièce
+Spare Part Name,Nom de la pièce
+Spare Parts,Pièces de rechange
+Rental House Reference URL,URL de référence maison de location
+Power Connectors,Connecteurs d'alimentation
+Inlet Connector,Connecteur d'entrée
+Outlet Connector,Connecteur de sortie
+Cable Length (m),Longueur de câble (m)
+Conductor Section (mm²),Section du conducteur (mm²)
+Conductor AWG,AWG du conducteur
+Current Rating (A),Intensité nominale (A)
+Breaker Rating (A),Calibre du disjoncteur (A)
+CEE / P17 / Ceeform 16A 230V 3-pin blue 6h,CEE / P17 / Ceeform 16A 230V 3-pin blue 6h
+CEE / P17 / Ceeform 16A 400V 5-pin red 6h,CEE / P17 / Ceeform 16A 400V 5-pin red 6h
+CEE / P17 / Ceeform 32A 230V 3-pin blue 6h,CEE / P17 / Ceeform 32A 230V 3-pin blue 6h
+CEE / P17 / Ceeform 32A 400V 5-pin red 6h,CEE / P17 / Ceeform 32A 400V 5-pin red 6h
+CEE / P17 / Ceeform 63A 400V 5-pin red 6h,CEE / P17 / Ceeform 63A 400V 5-pin red 6h
+CEE / P17 / Ceeform 125A 400V 5-pin red 6h,CEE / P17 / Ceeform 125A 400V 5-pin red 6h
+Maréchal DSN1 20A 3P+N+E,Maréchal DSN1 20A 3P+N+E
+Maréchal DS1 30A 3P+N+E,Maréchal DS1 30A 3P+N+E
+Maréchal DSN3 32A 3P+N+E,Maréchal DSN3 32A 3P+N+E
+Maréchal DS3 50A 3P+N+E,Maréchal DS3 50A 3P+N+E
+Maréchal DSN6 63A 3P+N+E,Maréchal DSN6 63A 3P+N+E
+Maréchal DS6 90A 3P+N+E,Maréchal DS6 90A 3P+N+E
+Maréchal DS9 150A 3P+N+E,Maréchal DS9 150A 3P+N+E
+Maréchal DS2 250A 3P+E,Maréchal DS2 250A 3P+E
+Powerlock 400A L1,Powerlock 400A L1
+Powerlock 400A L2,Powerlock 400A L2
+Powerlock 400A L3,Powerlock 400A L3
+Powerlock 400A N,Powerlock 400A N
+Powerlock 400A E,Powerlock 400A E
+Powerlock 400A L1/L2/L3/N/E set,Powerlock 400A L1/L2/L3/N/E set
+Powerlock 660A L1/L2/L3/N/E set,Powerlock 660A L1/L2/L3/N/E set
+Camlok 16-series L1/L2/L3/N/E set,Camlok 16-series L1/L2/L3/N/E set
+Socapex 19-pin,Socapex 19-pin
+Harting Han 16-pin,Harting Han 16-pin
+powerCON 20A,powerCON 20A
+powerCON TRUE1 / TRUE1 TOP,powerCON TRUE1 / TRUE1 TOP
+Schuko CEE 7/4,Schuko CEE 7/4
+French/Belgian CEE 7/5 Type E,French/Belgian CEE 7/5 Type E
+UK BS 1363,UK BS 1363
+BS 546 15A round pin,BS 546 15A round pin
+BS 546 5A round pin,BS 546 5A round pin
+Bates stage pin 20A,Bates stage pin 20A
+Bates stage pin 60A,Bates stage pin 60A
+Bates stage pin 100A,Bates stage pin 100A
+NEMA L6-30,NEMA L6-30
+NEMA L21-30,NEMA L21-30
+NEMA L14-30,NEMA L14-30
+NEMA 5-20,NEMA 5-20
+Wieland GST18,Wieland GST18
+Hubbell locking,Hubbell locking
+Hard-wired tails / lugs,Hard-wired tails / lugs
+Busbar / bolted lugs,Busbar / bolted lugs
+Current at 230 V (A),Courant à 230 V (A)
+Current at 120 V (A),Courant à 120 V (A)
+Power Draw Source URL,URL source de la puissance
+Inlet Connector Override,Surcharge du connecteur d'entrée
+Default Inlet Connector,Connecteur d'entrée par défaut
+Default Feeder Cable,Câble d'alimentation par défaut
+Power Connector Standard,Norme de connecteur d'alimentation
+Power Profile,Profil d'alimentation
+Power Profile Confirmed,Profil d'alimentation confirmé
+Long Run Standard,Norme des grandes longueurs
+Domestic Connector,Connecteur domestique
+Domestic Band Max Watts,Puissance max. de la bande domestique
+16 A Band Max Watts,Puissance max. de la bande 16 A
+32 A Band Max Watts,Puissance max. de la bande 32 A
+France/EU,France/UE
+Ireland/UK,Irlande/Royaume-Uni
+US,États-Unis
+P17,P17
+Marechal,Maréchal
+Kit Component,Composant de kit
+Locked,Verrouillé
+Locked Kit Component,Composant de kit verrouillé
+Mandatory,Obligatoire
+Returnable,À retourner
+Show on Customer Documents,Afficher sur les documents client
+Auto-add Sandbags with Stands,Ajouter automatiquement des sacs de sable avec les pieds
+Blocking,Bloquant
+Crew Add-ons,Accessoires équipe
+Default Sandbag Product,Produit sac de sable par défaut
+Default Shortage Severity,Gravité de pénurie par défaut
+No minor shortages to source.,Aucune pénurie mineure à sourcer.
+Removable,Amovible
+Sandbags per Stand,Sacs de sable par pied
+Shortage Severity,Gravité de pénurie
+To buy or source before prep,À acheter ou sourcer avant la prep
+Warning,Avertissement
+Staff Warning,Avertissement interne
+Can Lie Horizontal,Peut être couché
+Class Code,Code de classe
+Class Name,Nom de classe
+Floor Space,Surface au sol
+Fragile,Fragile
+Handling Notes,Notes de manutention
+Internal Height (cm),Hauteur intérieure (cm)
+Internal Length (cm),Longueur intérieure (cm)
+Internal Width (cm),Largeur intérieure (cm)
+Load Metres,Mètres de chargement
+Long Item Length (cm),Longueur article long (cm)
+Max Stack Height (cm),Hauteur max d’empilage (cm)
+Max Weight on Top (kg),Poids max au-dessus (kg)
+Must Stay Upright,Doit rester vertical
+Nesting Factor,Facteur d’emboîtement
+Nests with Same Item,S’emboîte avec le même article
+No,Non
+Only on top,Uniquement au-dessus
+Packed Dims Source URL,URL source des dimensions emballées
+Packed Dims Unverified,Dimensions emballées non vérifiées
+Packed Height (cm),Hauteur emballée (cm)
+Packed Length (cm),Longueur emballée (cm)
+Packed Transport and Handling,Transport emballé et manutention
+Packed Volume,Volume emballé
+Packed Weight (kg),Poids emballé (kg)
+Packed Width (cm),Largeur emballée (cm)
+Payload (kg),Charge utile (kg)
+Pickup Load Notes,Notes de chargement pickup
+Pickup Token,Jeton de pickup
+Pickup Vehicle Override,Véhicule de pickup forcé
+Pickup load,Chargement pickup
+Pickup page,Page de pickup
+Prepare pickup page,Préparer la page de pickup
+Specs Unverified,Spécifications non vérifiées
+Stackable,Empilable
+Total Weight,Poids total
+Two-Person Lift or Heavy,Levage à deux ou lourd
+Vehicle Class,Classe de véhicule
+Yes,Oui
+Pickup Load,Chargement pickup
+Photo,Photo
+Packed Size,Taille emballée
+Weight,Poids
+Handling,Manutention
+No photo,Pas de photo
+Packed size unknown,Taille emballée inconnue
+Handling notes,Notes de manutention
+Assumptions,Hypothèses
+Estimated,Estimé
+Estimated Basis,Base de l’estimation
+Estimated Packed Height (cm),Hauteur emballée estimée (cm)
+Estimated Packed Length (cm),Longueur emballée estimée (cm)
+Estimated Packed Weight (kg),Poids emballé estimé (kg)
+Estimated Packed Width (cm),Largeur emballée estimée (cm)
+Estimated Source Type,Type de source estimée
+Estimated Source URL,URL source estimée
+Packed Data Tier,Niveau des données emballées
+Unknown,Inconnu
+case_spec,spécification de caisse
+category_typical,typique de catégorie
+Cable kg per metre,kg de câble par mètre
+Calculated,Calculé
+Calculated Weight (kg),Poids calculé (kg)
+Connector End A (kg),Connecteur extrémité A (kg)
+Connector End B (kg),Connecteur extrémité B (kg)
+Datasheet URL,URL de la fiche technique
+Dimensions Source URL,URL source des dimensions
+IP Rating,Indice IP
+Weight Data Tier,Niveau des données de poids
+Weight Formula,Formule de poids
+Weight Formula Sources,Sources de la formule de poids
+Weight Source URL,URL source du poids
+Fleet suggestion,Suggestion de flotte
+Floor and Volume Margin (%),Marge de surface et de volume (%)
+Height Clearance (cm),Garde au toit (cm)
+Length Reduction (cm),Réduction de longueur (cm)
+Load rating,Cotation de charge
+Load-Metre Margin (%),Marge de mètres de charge (%)
+Pickup Load Margins,Marges de charge de retrait
+Step Up Within Limit (%),Monter de classe près de la limite (%)
+Usable Payload (%),Charge utile utilisable (%)
+Weight Margin (%),Marge de poids (%)
+margin-adjusted,après marge
+Image source URL,URL source de l’image
+Product page URL,URL de la page produit

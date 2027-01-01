@@ -77,6 +77,9 @@
   "section_break_online_quote",
   "contract_status",
   "quote_token",
+  "pickup_token",
+  "pickup_vehicle_override",
+  "pickup_load_notes",
   "quote_expires_at",
   "quote_require_deposit",
   "quote_show_line_prices",
@@ -535,6 +538,23 @@
    "fieldtype": "Data",
    "label": "Quote Token",
    "read_only": 1
+  },
+  {
+   "fieldname": "pickup_token",
+   "fieldtype": "Data",
+   "label": "Pickup Token",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pickup_vehicle_override",
+   "fieldtype": "Link",
+   "label": "Pickup Vehicle Override",
+   "options": "Vehicle Class"
+  },
+  {
+   "fieldname": "pickup_load_notes",
+   "fieldtype": "Small Text",
+   "label": "Pickup Load Notes"
   },
   {
    "fieldname": "quote_expires_at",

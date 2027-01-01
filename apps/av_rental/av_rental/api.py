@@ -63,6 +63,12 @@ LINE_COLUMNS = [
     "gear_list",
     "rental_project",
     "parent_rental_line",
+    "kit_component",
+    "is_locked",
+    "show_on_customer_documents",
+    "returnable",
+    "allow_removal",
+    "shortage_severity",
     "line_type",
     "kit_source",
     "external_remarks",
@@ -315,8 +321,302 @@ def warehouse_pull_sheet(
         public["assigned_frankenstein_note"] = (
             (line_match.get("assigned_frankenstein_note") or "") if line_match else ""
         )
+        severity = (line_match or {}).get("shortage_severity") or ""
+        stock = float(public.get("warehouse_stock_qty") or 0)
+        planned = float(public.get("planned_qty") or 0)
+        if severity == "Warning" and planned > stock:
+            public["staff_warning"] = "Source, buy, or sub-hire before prep"
+        rows.append(public)
+    from av_rental.catalog_kit_visibility import source_before_prep_list
+
+    warnings = [
+        {
+            "item_code": row["item_code"],
+            "qty_short": max(float(row.get("planned_qty") or 0) - float(row.get("warehouse_stock_qty") or 0), 0),
+            "planned_out": row.get("planned_out") or "",
+            "action": row.get("staff_warning"),
+        }
+        for row in rows
+        if row.get("staff_warning")
+    ]
+    return {
+        "columns": _t_cols(PULL_SHEET_COLUMNS + [{"label": "Staff Warning", "fieldname": "staff_warning", "fieldtype": "Data", "width": 220}]),
+        "rows": rows,
+        "source_before_prep": source_before_prep_list(warnings),
+        "pickup_load": project_pickup_load(rental_project, gear_list),
+    }
+
+
+@frappe.whitelist()
+def customer_handover_sheet(rental_project: str, gear_list: str | None = None):
+    """Customer pickup and return list: every returnable component, including locked kit parts."""
+    from av_rental.catalog_kit_visibility import handover_lines
+
+    gear_lists, lines, events = _snapshot(rental_project)
+    if gear_list:
+        allowed = set(domain.subtree_names(gear_lists, gear_list))
+        lines = [line for line in lines if line["gear_list"] in allowed]
+    rows = []
+    for row in domain.pull_sheet_rows(gear_lists, handover_lines(lines), events):
+        public = dict(row)
+        public["planned_out"] = _stamp_public(public.get("planned_out"))
         rows.append(public)
     return {"columns": _t_cols(PULL_SHEET_COLUMNS), "rows": rows}
+
+
+def _vehicle_classes() -> list[dict]:
+    from av_rental.catalog_packing import VEHICLE_CLASSES
+
+    if frappe.db.exists("DocType", "Vehicle Class"):
+        rows = frappe.get_all(
+            "Vehicle Class",
+            filters={"disabled": 0},
+            fields=[
+                "class_code",
+                "class_name",
+                "internal_length_cm",
+                "internal_width_cm",
+                "internal_height_cm",
+                "payload_kg",
+                "length_reduction_cm",
+                "source_url",
+                "specs_unverified",
+                "notes",
+            ],
+        )
+        if rows:
+            return rows
+    return [dict(row) for row in VEHICLE_CLASSES]
+
+
+def _load_margins() -> dict:
+    from av_rental.catalog_packing import DEFAULT_MARGINS
+
+    margins = dict(DEFAULT_MARGINS)
+    if not frappe.db.exists("DocType", "AV Rental Settings"):
+        return margins
+    settings = frappe.get_single("AV Rental Settings")
+    mapping = {
+        "floor_margin_pct": "load_floor_margin_pct",
+        "load_metre_margin_pct": "load_metre_margin_pct",
+        "weight_margin_pct": "load_weight_margin_pct",
+        "usable_payload_pct": "load_usable_payload_pct",
+        "height_clearance_cm": "load_height_clearance_cm",
+        "near_limit_pct": "load_near_limit_pct",
+    }
+    for key, field in mapping.items():
+        if settings.get(field) not in (None, ""):
+            margins[key] = float(settings.get(field))
+    return margins
+
+
+def _fleet_suggestion(proj, estimate: dict) -> dict:
+    from av_rental.catalog_packing import suggest_fleet_vehicles
+
+    if not frappe.db.exists("DocType", "Rental Vehicle"):
+        return suggest_fleet_vehicles(estimate, [], [], proj.planned_start, proj.planned_end, proj.name)
+    fleet = frappe.get_all(
+        "Rental Vehicle",
+        fields=[
+            "name",
+            "plate",
+            "vehicle_name",
+            "max_payload_kg",
+            "vehicle_class",
+            "internal_length_cm",
+            "internal_width_cm",
+            "internal_height_cm",
+            "disabled",
+        ],
+    )
+    for row in fleet:
+        row["plate"] = row.get("plate") or row.get("name")
+    bookings = []
+    if frappe.db.exists("DocType", "Gear List"):
+        for row in frappe.get_all(
+            "Gear List",
+            filters={"fleet_vehicle": ["is", "set"]},
+            fields=["fleet_vehicle", "planned_out", "planned_in", "rental_project"],
+        ):
+            bookings.append(
+                {
+                    "fleet_vehicle": row.get("fleet_vehicle"),
+                    "start": row.get("planned_out"),
+                    "end": row.get("planned_in"),
+                    "rental_project": row.get("rental_project"),
+                }
+            )
+    if frappe.db.exists("DocType", "Sub Hire Order"):
+        for row in frappe.get_all(
+            "Sub Hire Order",
+            filters={"fleet_vehicle": ["is", "set"], "status": ["not in", ["Cancelled", "Returned to Supplier"]]},
+            fields=["fleet_vehicle", "pickup_window_start", "pickup_window_end", "needed_from", "needed_until", "rental_project"],
+        ):
+            bookings.append(
+                {
+                    "fleet_vehicle": row.get("fleet_vehicle"),
+                    "start": row.get("pickup_window_start") or row.get("needed_from"),
+                    "end": row.get("pickup_window_end") or row.get("needed_until"),
+                    "rental_project": row.get("rental_project"),
+                }
+            )
+    return suggest_fleet_vehicles(
+        estimate,
+        fleet,
+        bookings,
+        proj.planned_start,
+        proj.planned_end,
+        proj.name,
+    )
+
+
+def _pickup_load_payload(proj, gear_list: str | None = None) -> dict:
+    from av_rental.catalog_kit_visibility import handover_lines
+    from av_rental.catalog_packing import estimate_load, item_load_row
+    from av_rental.catalog_products import product_map
+
+    gear_lists, lines, events = _load_project_rows(proj.name)
+    if gear_list:
+        allowed = set(domain.subtree_names(gear_lists, gear_list))
+        lines = [line for line in lines if line["gear_list"] in allowed]
+    products = product_map()
+    items = []
+    for line in handover_lines(lines):
+        if domain.is_comment_line(line) or not line.get("item_code"):
+            continue
+        product = products.get(line["item_code"]) or {}
+        if frappe.db.exists("Gear Product Reference", line["item_code"]):
+            stored = frappe.db.get_value(
+                "Gear Product Reference",
+                line["item_code"],
+                [
+                    "packed_length_cm",
+                    "packed_width_cm",
+                    "packed_height_cm",
+                    "packed_weight_kg",
+                    "packed_dims_source_url",
+                    "packed_dims_unverified",
+                    "stackable",
+                    "max_stack_height_cm",
+                    "max_stack_weight_kg",
+                    "can_lie_horizontal",
+                    "must_stay_upright",
+                    "fragile",
+                    "nests_with_same_item",
+                    "nesting_factor",
+                    "long_item_length_cm",
+                    "two_person_lift",
+                    "handling_notes",
+                    "packed_data_tier",
+                    "estimated_packed_length_cm",
+                    "estimated_packed_width_cm",
+                    "estimated_packed_height_cm",
+                    "estimated_packed_weight_kg",
+                    "estimated_source_type",
+                    "estimated_basis",
+                    "estimated_source_url",
+                    "image",
+                    "photo_status",
+                    "weight_kg",
+                    "product_name",
+                    "item_type",
+                ],
+                as_dict=True,
+            ) or {}
+            product = {**product, **{k: v for k, v in stored.items() if v not in (None, "")}}
+        items.append(item_load_row(line, product))
+    estimate = estimate_load(
+        items,
+        _vehicle_classes(),
+        override_class=proj.get("pickup_vehicle_override") or "",
+        margins=_load_margins(),
+    )
+    estimate["project"] = proj.name
+    estimate["project_title"] = proj.project_title
+    estimate["customer"] = proj.customer
+    estimate["override_notes"] = proj.get("pickup_load_notes") or ""
+    estimate["fleet_suggestion"] = _fleet_suggestion(proj, estimate)
+    estimate["handover_rows"] = domain.pull_sheet_rows(gear_lists, handover_lines(lines), events)
+    return estimate
+
+
+@frappe.whitelist()
+def project_pickup_load(rental_project: str, gear_list: str | None = None):
+    """Staff pickup load estimate: weight, packed volume, floor space, and vehicle class."""
+    _require_perm("Rental Project", "read", rental_project)
+    proj = frappe.get_doc("Rental Project", rental_project)
+    return _pickup_load_payload(proj, gear_list)
+
+
+@frappe.whitelist()
+def override_pickup_vehicle(rental_project: str, vehicle_class: str = "", notes: str = ""):
+    """Staff override of the recommended pickup vehicle."""
+    _require_perm("Rental Project", "write", rental_project)
+    frappe.db.set_value(
+        "Rental Project",
+        rental_project,
+        {"pickup_vehicle_override": vehicle_class or None, "pickup_load_notes": notes or ""},
+    )
+    return project_pickup_load(rental_project)
+
+
+@frappe.whitelist()
+def prepare_online_pickup(rental_project: str):
+    """Create or refresh the tokenised customer pickup page."""
+    _require_perm("Rental Project", "write", rental_project)
+    proj = frappe.get_doc("Rental Project", rental_project)
+    if not proj.get("pickup_token"):
+        proj.pickup_token = quotes.generate_quote_token()
+        proj.save()
+    return {
+        "rental_project": proj.name,
+        "pickup_token": proj.pickup_token,
+        "portal_url": f"/online_pickup?project={proj.name}&token={proj.pickup_token}",
+    }
+
+
+def _require_pickup_recipient(proj, token):
+    from av_rental.catalog_packing import pickup_access_allowed
+
+    email = (frappe.db.get_value("User", frappe.session.user, "email") or "").strip().lower()
+    staff = frappe.session.user == "Administrator" or bool(
+        set(frappe.get_roles()) & {"System Manager", "Rental Manager", "Warehouse Technician", "Sales User"}
+    )
+    if staff and not token:
+        _require_perm("Rental Project", "read", proj.name)
+        return email
+    if not pickup_access_allowed(
+        session_user=frappe.session.user,
+        session_email=email,
+        token=token or "",
+        project_token=proj.get("pickup_token") or "",
+        customer_email=proj.primary_client_email or "",
+        staff=False,
+    ):
+        frappe.throw("Pickup unavailable for this account", frappe.PermissionError)
+    return email
+
+
+@frappe.whitelist()
+def get_online_pickup(rental_project: str | None = None, pickup_token: str | None = None):
+    """Customer pickup view: returnable items, photos, packed sizes, and vehicle recommendation."""
+    target = rental_project or (
+        pickup_token and frappe.db.get_value("Rental Project", {"pickup_token": pickup_token}, "name")
+    )
+    if not target:
+        frappe.throw("Pickup unavailable", frappe.PermissionError)
+    proj = frappe.get_doc("Rental Project", target)
+    if pickup_token:
+        _require_pickup_recipient(proj, pickup_token)
+    else:
+        _require_perm("Rental Project", "read", target)
+    payload = _pickup_load_payload(proj)
+    staff = frappe.session.user == "Administrator" or bool(
+        set(frappe.get_roles()) & {"System Manager", "Rental Manager", "Warehouse Technician", "Sales User"}
+    )
+    if pickup_token and not staff:
+        payload.pop("fleet_suggestion", None)
+    return payload
 
 
 def _active_holds_snapshot(item_code: str | None = None, warehouse: str | None = None) -> list[dict]:
@@ -472,10 +772,17 @@ def _availability_context(
     )
     bookings = []
     at = now_datetime()
-    for line in lines:
+    from av_rental.catalog_kit_visibility import expand_kit_demand
+    from av_rental.catalog_set_contents import set_contents_for
+
+    kit_codes = {(line.get("item_code") or "").strip().upper() for line in lines}
+    contents_by_kit = {code: set_contents_for(code) for code in kit_codes if code}
+    demand_lines = expand_kit_demand(lines, contents_by_kit)
+    for line in demand_lines:
         proj = proj_map[line["rental_project"]]
+        line_events = events_by_line.get(line["name"], [])
         bookings.extend(availability.reservation_intervals(
-            line, events_by_line[line["name"]], proj, at, blocked.get(line.get("item_code"), ()),
+            line, line_events, proj, at, blocked.get(line.get("item_code"), ()),
         ))
 
     active_holds = (
@@ -568,14 +875,38 @@ def equipment_availability(
     except domain.DomainError as exc:
         _raise_domain(exc)
 
+    from av_rental.catalog_kit_visibility import (
+        expand_kit_demand,
+        kit_shortage_warnings,
+        roll_up_kit_shortages,
+        source_before_prep_list,
+    )
+    from av_rental.catalog_set_contents import set_contents_for
+
+    booked_lines = frappe.get_all(
+        "Rental Line",
+        fields=["name", "item_code", "parent_rental_line", "qty", "gear_list", "planned_out", "shortage_severity"],
+    )
+    kit_codes = {(line.get("item_code") or "").strip().upper() for line in booked_lines}
+    contents_by_kit = {code: set_contents_for(code) for code in kit_codes if code}
+    demand = expand_kit_demand(booked_lines, contents_by_kit)
+    warnings = kit_shortage_warnings(rows, demand, contents_by_kit)
+    rows = roll_up_kit_shortages(rows, demand, contents_by_kit)
+    if int(shortages_only or 0):
+        rows = [row for row in rows if float(row.get("shortage_incl_holds_qty") or row.get("shortage_qty") or 0) > 0]
     can_view = frappe.session.user == "Administrator" or bool(roles & {"System Manager", "Rental Manager"})
+    staff = can_view or bool(roles & {"Warehouse Technician", "Service Technician", "Sales User"})
     if not can_view:
         # Keep all competing demand, even when the viewer cannot see the bookings.
         rows = availability.redact_availability_rows(rows)
     for row in rows:
         row["peak_at"] = _stamp_public(row.get("peak_at"))
         row["category"] = category_by_item.get(row["item_code"], "")
-    return {"columns": _t_cols(AVAILABILITY_COLUMNS), "rows": rows}
+    payload = {"columns": _t_cols(AVAILABILITY_COLUMNS), "rows": rows}
+    if staff:
+        payload["component_warnings"] = warnings
+        payload["source_before_prep"] = source_before_prep_list(warnings)
+    return payload
 
 
 @frappe.whitelist()
@@ -680,8 +1011,10 @@ def _financials(rental_project, lines, events):
         if frappe.db.exists("DocType", "Gear Maintenance Ticket")
         else []
     )
+    from av_rental.catalog_kit_visibility import commercial_billing_lines
+
     summary = pricing.project_financials(
-        lines,
+        commercial_billing_lines(lines),
         events,
         tickets,
         profile=profile,
@@ -1059,6 +1392,12 @@ def add_kit_to_gear_list(gear_list: str, gear_kit: str, multiplier: float = 1, i
             "unit_weight_kg": item["unit_weight_kg"],
             "unit_power_watts": item["unit_power_watts"],
             "description": item["description"],
+            "kit_component": 0 if item["is_primary"] else 1,
+            "show_on_customer_documents": item.get("show_on_customer_documents", 1),
+            "returnable": item.get("returnable", 1),
+            "is_locked": item.get("is_locked", 0 if item["is_primary"] else 1),
+            "allow_removal": item.get("allow_removal", 0),
+            "shortage_severity": item.get("shortage_severity") or "Blocking",
         }
         if not item["is_primary"] and primary_line_name:
             doc_data["parent_rental_line"] = primary_line_name
@@ -1085,6 +1424,8 @@ def create_quotation_from_project(rental_project: str):
     items = []
     for line in sorted(lines, key=lambda l: (domain.list_path(l["gear_list"], lists_by_name), l.get("item_code") or "")):
         if domain.is_comment_line(line) or not line.get("item_code"):
+            continue
+        if line.get("kit_component") and not int(line.get("show_on_customer_documents") or 0):
             continue
         path = domain.list_path(line["gear_list"], lists_by_name)
         charge_days = prices[line["name"]]["charge_days"]
@@ -1457,6 +1798,7 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
         "AV Lighting",
         "Catering & Craft",
         "Location & Production",
+        "Power & Distribution",
     ):
         if frappe.db.exists("DocType", "Item Group") and not frappe.db.exists("Item Group", group_name):
             frappe.get_doc(
@@ -1521,13 +1863,18 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                 group_name = product.get("default_item_group")
                 doc_data = {
                     "doctype": "Gear Product Reference",
-                    **{k: v for k, v in product.items() if k != "companions"},
+                    **{
+                        k: v
+                        for k, v in product.items()
+                        if k not in {"companions", "set_contents", "spare_parts", "assembly_components"}
+                    },
                     "default_item_group": (
                         group_name
                         if group_name and frappe.db.exists("Item Group", group_name)
                         else None
                     ),
-                    "companions": [dict(c) for c in product.get("companions", ())],
+                    # Companion product links are written after every product exists.
+                    "companions": [],
                 }
                 if has_photo_fields:
                     doc_data["image"] = photo["image"] or None
@@ -1538,19 +1885,105 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                     doc_data["is_composite_unit"] = 1 if asm else 0
                     if asm:
                         doc_data["assembly_components"] = [dict(a) for a in asm]
+                if prod_meta.has_field("rental_reference_url"):
+                    doc_data["rental_reference_url"] = (
+                        product.get("rental_reference_url")
+                        or catalog_products.product_map().get(code, {}).get("rental_reference_url")
+                        or ""
+                    )
+                if prod_meta.has_field("set_contents"):
+                    # Child links are written after every product exists.
+                    doc_data["is_combination"] = 0
+                    doc_data["set_contents"] = []
+                if prod_meta.has_field("default_shortage_severity"):
+                    doc_data["default_shortage_severity"] = (
+                        catalog_products.product_map().get(code, {}).get("default_shortage_severity") or "Blocking"
+                    )
+                if prod_meta.has_field("spare_parts"):
+                    category = catalog.item_type_map().get(product.get("item_type"), {}).get("category") or ""
+                    doc_data["spare_parts"] = catalog_products.spare_parts_for(product, category)
                 frappe.get_doc(doc_data).insert(ignore_permissions=True)
                 counts["product_references_created"] += 1
-            elif has_photo_fields and photo["image"]:
+            else:
+                if prod_meta.has_field("default_shortage_severity"):
+                    current = frappe.db.get_value("Gear Product Reference", code, "default_shortage_severity")
+                    wanted = catalog_products.product_map().get(code, {}).get("default_shortage_severity") or "Blocking"
+                    if current != wanted:
+                        frappe.db.set_value(
+                            "Gear Product Reference",
+                            code,
+                            "default_shortage_severity",
+                            wanted,
+                            update_modified=False,
+                        )
+            if frappe.db.exists("Gear Product Reference", code) and prod_meta.has_field("packed_dims_unverified"):
+                packed = catalog_products.product_map().get(code) or {}
+                updates = {}
+                for field in (
+                    "packed_length_cm",
+                    "packed_width_cm",
+                    "packed_height_cm",
+                    "packed_weight_kg",
+                    "packed_dims_source_url",
+                    "packed_dims_unverified",
+                    "stackable",
+                    "can_lie_horizontal",
+                    "must_stay_upright",
+                    "fragile",
+                    "nests_with_same_item",
+                    "nesting_factor",
+                    "long_item_length_cm",
+                    "two_person_lift",
+                    "handling_notes",
+                    "packed_data_tier",
+                    "estimated_packed_length_cm",
+                    "estimated_packed_width_cm",
+                    "estimated_packed_height_cm",
+                    "estimated_packed_weight_kg",
+                    "estimated_source_type",
+                    "estimated_basis",
+                    "estimated_source_url",
+                    "datasheet_url",
+                    "weight_data_tier",
+                    "weight_source_url",
+                    "dimensions_source_url",
+                    "calculated_weight_kg",
+                    "cable_kg_per_m",
+                    "connector_end_a_kg",
+                    "connector_end_b_kg",
+                    "weight_formula",
+                    "weight_formula_sources",
+                    "ip_rating",
+                    "weight_kg",
+                    "dimensions_cm",
+                    "manual_url",
+                    "product_url",
+                    "power_watts",
+                    "voltage_input",
+                    "mount_standard",
+                    "color_temp_range",
+                    "key_specs",
+                ):
+                    if prod_meta.has_field(field) and packed.get(field) not in (None, ""):
+                        updates[field] = packed.get(field)
+                if updates:
+                    frappe.db.set_value("Gear Product Reference", code, updates, update_modified=False)
+            if frappe.db.exists("Gear Product Reference", code) and has_photo_fields:
                 existing_img = frappe.db.get_value("Gear Product Reference", code, "image")
-                if not existing_img:
+                photo_updates = {}
+                if photo["photo_source_url"]:
+                    photo_updates["photo_source_url"] = photo["photo_source_url"]
+                if photo["image"] and not existing_img:
+                    photo_updates["image"] = photo["image"]
+                    photo_updates["photo_status"] = photo["photo_status"]
+                elif photo["image"] and str(photo["image"]).startswith("/assets/av_rental/product_images/"):
+                    photo_updates["image"] = photo["image"]
+                    photo_updates["photo_status"] = photo["photo_status"]
+                if photo_updates:
                     frappe.db.set_value(
                         "Gear Product Reference",
                         code,
-                        {
-                            "image": photo["image"],
-                            "photo_source_url": photo["photo_source_url"],
-                            "photo_status": photo["photo_status"],
-                        },
+                        photo_updates,
                         update_modified=False,
                     )
 
@@ -1560,6 +1993,102 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                     res = create_item_from_product_reference(code)
                     if not res.get("existing"):
                         counts["items_created"] += 1
+                    linked = frappe.db.get_value("Gear Product Reference", code, "linked_item")
+                if linked and frappe.db.exists("Item", linked):
+                    item_meta = frappe.get_meta("Item")
+                    item_updates = {}
+                    if item_meta.has_field("av_product_url"):
+                        item_updates["av_product_url"] = (catalog_products.product_map().get(code) or {}).get("product_url") or ""
+                    if item_meta.has_field("av_image_source_url") and photo.get("photo_source_url"):
+                        item_updates["av_image_source_url"] = photo["photo_source_url"]
+                    if photo.get("image") and item_meta.has_field("image"):
+                        current_image = frappe.db.get_value("Item", linked, "image") or ""
+                        if (not current_image) or str(photo["image"]).startswith("/assets/av_rental/product_images/"):
+                            item_updates["image"] = photo["image"]
+                    if item_updates:
+                        frappe.db.set_value("Item", linked, item_updates, update_modified=False)
+
+        if prod_meta.has_field("companions"):
+            addon_suggestions = __import__(
+                "av_rental.catalog_kit_visibility", fromlist=["default_addon_suggestions"]
+            ).default_addon_suggestions
+            for product in catalog_products.GEAR_PRODUCTS:
+                code = product["product_code"]
+                if not frappe.db.exists("Gear Product Reference", code):
+                    continue
+                rows = [dict(c) for c in product.get("companions", ())] or [
+                    dict(c) for c in addon_suggestions(catalog_products.product_map().get(code) or product)
+                ]
+                if not rows:
+                    continue
+                doc = frappe.get_doc("Gear Product Reference", code)
+                if doc.get("companions"):
+                    continue
+                for row in rows:
+                    ref = (row.get("companion_product") or "").strip()
+                    if ref and not frappe.db.exists("Gear Product Reference", ref):
+                        row["companion_product"] = None
+                    doc.append("companions", row)
+                doc.save(ignore_permissions=True)
+
+        if prod_meta.has_field("set_contents"):
+            for product in catalog_products.GEAR_PRODUCTS:
+                code = product["product_code"]
+                contents = catalog_products.set_contents_for(code)
+                if not contents or not frappe.db.exists("Gear Product Reference", code):
+                    continue
+                doc = frappe.get_doc("Gear Product Reference", code)
+                doc.is_combination = 1
+                doc.set("set_contents", [])
+                for row in contents:
+                    doc.append("set_contents", dict(row))
+                if prod_meta.has_field("default_shortage_severity"):
+                    product = catalog_products.product_map().get(code) or {}
+                    doc.default_shortage_severity = product.get("default_shortage_severity") or "Blocking"
+                doc.save(ignore_permissions=True)
+
+        if frappe.db.exists("DocType", "Gear Kit"):
+            from av_rental.catalog_products_power import POWER_KITS, POWER_SET_CONTENTS
+
+            counts["power_kits_created"] = 0
+            for kit in POWER_KITS:
+                if frappe.db.exists("Gear Kit", kit["kit_code"]):
+                    continue
+                kit_items = []
+                missing_item = False
+                from av_rental.catalog_set_contents import set_contents_for
+
+                for row in set_contents_for(kit["package_product"]):
+                    item_code = row["component_product"]
+                    if not frappe.db.exists("Item", item_code):
+                        missing_item = True
+                        break
+                    kit_items.append(
+                        {
+                            "item_code": item_code,
+                            "qty": row["qty"],
+                            "is_primary": row.get("is_primary") or 0,
+                            "notes": row.get("notes") or "",
+                            "show_on_customer_documents": int(row.get("show_on_customer_documents") or 0),
+                            "returnable": int(row.get("returnable") or 0),
+                            "is_locked": int(row.get("is_locked") or 0),
+                            "allow_removal": int(row.get("allow_removal") or 0),
+                            "shortage_severity": row.get("shortage_severity") or "Blocking",
+                        }
+                    )
+                if missing_item or not kit_items:
+                    continue
+                frappe.get_doc(
+                    {
+                        "doctype": "Gear Kit",
+                        "kit_code": kit["kit_code"],
+                        "kit_name": kit["kit_name"],
+                        "category": kit["category"],
+                        "description": kit["description"],
+                        "items": kit_items,
+                    }
+                ).insert(ignore_permissions=True)
+                counts["power_kits_created"] += 1
 
     return counts
 
@@ -1587,6 +2116,7 @@ def create_item_from_product_reference(product_code: str, item_group: str | None
             "av_product_reference",
             "av_manufacturer_part_no",
             "av_product_url",
+            "av_image_source_url",
             "av_power_watts",
             "av_mount_type",
         ):
@@ -2634,6 +3164,21 @@ def commit_scan_batch(gear_list: str, mode: str, scans, reason: str = "", reques
     specs.extend({"rental_line": line, "qty": q} for line, q in bulk.items())
     if not specs:
         frappe.throw("No scanned items to commit")
+    if mode == "return":
+        from av_rental.catalog_kit_visibility import missing_returnables
+
+        scanned = {
+            frappe.db.get_value("Rental Line", spec["rental_line"], "item_code")
+            for spec in specs
+        }
+        expected = frappe.get_all(
+            "Rental Line",
+            filters={"gear_list": gear_list, "returnable": 1},
+            fields=["item_code", "returnable"],
+        )
+        missing = missing_returnables(expected, {code for code in scanned if code})
+        if missing:
+            frappe.msgprint("Missing returnable kit components: " + ", ".join(missing), indicator="orange", alert=True)
     try:
         key = str(UUID(request_id)) if request_id else None
     except ValueError:
@@ -3427,6 +3972,55 @@ def get_workshop_settings():
 
 
 @frappe.whitelist()
+def apply_power_profile(profile: str, long_run_standard: str = "P17", domestic_max_watts: float = 2300, band_16_max_watts: float = 3680, band_32_max_watts: float = 7360):
+    """Save the power-standard profile and load-band thresholds used for cable suggestions."""
+    _require_roles({"System Manager", "Rental Manager"}, "Your role does not permit this operation")
+    from av_rental.catalog_power_profiles import PROFILES
+
+    if profile not in PROFILES:
+        frappe.throw("Unknown power profile")
+    if long_run_standard not in {"P17", "Marechal"}:
+        frappe.throw("Long-run standard must be P17 or Marechal")
+    doc = frappe.get_single("AV Rental Settings")
+    doc.power_profile = profile
+    doc.long_run_standard = long_run_standard
+    doc.domestic_max_watts = float(domestic_max_watts)
+    doc.band_16_max_watts = float(band_16_max_watts)
+    doc.band_32_max_watts = float(band_32_max_watts)
+    doc.power_profile_confirmed = 1
+    doc.save()
+    return {"power_profile": profile, "long_run_standard": long_run_standard}
+
+
+@frappe.whitelist()
+def suggest_fixture_feeder(product_code: str, long_run: int = 0):
+    """Return the default inlet and feeder cable for a fixture under the active power profile."""
+    _require_perm("Gear Product Reference", "read", product_code)
+    from av_rental.catalog_power_profiles import connector_for_watts, feeder_for_watts
+    from av_rental.catalog_connectors import connector_label
+
+    product = frappe.get_doc("Gear Product Reference", product_code)
+    settings = frappe.get_single("AV Rental Settings")
+    bands = {
+        "domestic_max_watts": settings.domestic_max_watts,
+        "band_16_max_watts": settings.band_16_max_watts,
+        "band_32_max_watts": settings.band_32_max_watts,
+    }
+    long_run_flag = bool(int(long_run or 0)) and (settings.long_run_standard == "Marechal")
+    watts = float(product.power_watts or 0)
+    override = (product.get("inlet_connector_override") or "").strip()
+    inlet = override or connector_label(
+        connector_for_watts(watts, settings.power_profile or "France/EU", long_run_flag, bands)
+    )
+    return {
+        "product_code": product_code,
+        "inlet_connector": inlet,
+        "feeder_cable": feeder_for_watts(watts, settings.power_profile or "France/EU", long_run_flag, bands),
+        "overridden": bool(override),
+    }
+
+
+@frappe.whitelist()
 def apply_workshop_preset(preset: str):
     """Stock a curated starter set of Master Library SKUs into the workshop (Admin / Rental Manager only)."""
     _require_roles({"System Manager", "Rental Manager"}, "Your role does not permit this operation")
@@ -3737,6 +4331,18 @@ def get_operational_alerts():
             "title": f"Pending Bench QC at {dr.dock_bay}",
             "detail": f"{dr.name} ({dr.cases_received} case(s))",
         })
+    try:
+        prep = source_before_prep()
+        for group in prep.get("source_before_prep") or []:
+            for item in group.get("items") or []:
+                alerts.append({
+                    "severity": "warning",
+                    "category": "source_before_prep",
+                    "title": f"Source {item.get('item_code')} before prep",
+                    "detail": f"{group.get('date')}: {item.get('action') or 'Source, buy, or sub-hire before prep'}",
+                })
+    except Exception:
+        pass
     return {"count": len(alerts), "alerts": alerts}
 
 
@@ -3831,6 +4437,31 @@ def get_smart_suggestions(gear_list: str):
             }
         )
 
+    from av_rental.catalog_kit_visibility import default_addon_suggestions
+    from av_rental.catalog_products import product_map
+
+    products = product_map()
+    for item_code, prod_code in prod_by_item.items():
+        if by_prod.get(prod_code):
+            continue
+        product = products.get(prod_code) or {}
+        extras = []
+        for comp in default_addon_suggestions(product):
+            extras.append(
+                {
+                    "companion_type": comp.get("companion_type") or "",
+                    "companion_product": comp.get("companion_product") or "",
+                    "companion_item_code": comp.get("companion_product") or "",
+                    "companion_item_name": (products.get(comp.get("companion_product") or "") or {}).get("product_name")
+                    or comp.get("companion_type")
+                    or "",
+                    "qty": comp.get("qty") or 1,
+                    "is_required": comp.get("is_required") or 0,
+                    "notes": comp.get("notes") or "",
+                }
+            )
+        if extras:
+            by_prod[prod_code] = extras
     companions_by_item = {ic: by_prod.get(pc, []) for ic, pc in prod_by_item.items()}
     return {
         "gear_list": gear_list,
@@ -4007,7 +4638,71 @@ def get_warehouse_day_board(target_date: str | None = None, wh_filter: str | Non
         turnaround_hours_by_item=turn_map,
     )
     board["allocations"] = planning.day_allocations(t_date, gear_lists, sub_hires, shifts)
+    from av_rental.catalog_kit_visibility import source_before_prep_list
+
+    stock_map = _stock_by_item([line["item_code"] for line in lines if line.get("item_code")])
+    warnings = []
+    for line in lines:
+        if (line.get("shortage_severity") or "") != "Warning":
+            continue
+        stock = float(stock_map.get(line.get("item_code")) or 0)
+        planned = float(line.get("qty") or 0)
+        if planned > stock:
+            warnings.append(
+                {
+                    "item_code": line.get("item_code"),
+                    "qty_short": planned - stock,
+                    "gear_list": line.get("gear_list"),
+                    "planned_out": line.get("planned_out") or t_date,
+                    "action": "Source, buy, or sub-hire before prep",
+                }
+            )
+    board["source_before_prep"] = source_before_prep_list(warnings)
+    load_ratings = []
+    seen_projects = []
+    for gear in gear_lists:
+        project_name = gear.get("rental_project")
+        if project_name and project_name not in seen_projects:
+            seen_projects.append(project_name)
+    for project_name in seen_projects[:12]:
+        try:
+            load = project_pickup_load(project_name)
+        except Exception:
+            continue
+        rec = load.get("recommendation") or {}
+        fleet = load.get("fleet_suggestion") or {}
+        load_ratings.append(
+            {
+                "rental_project": project_name,
+                "raw_m3": load.get("total_packed_volume_m3"),
+                "adjusted_m3": load.get("adjusted_volume_m3"),
+                "weight_kg": load.get("total_weight_kg"),
+                "floor_m2": load.get("floor_m2"),
+                "load_metres": load.get("load_metres"),
+                "class_rating": rec.get("class_rating") or rec.get("bring_at_least") or "",
+                "fleet_summary": fleet.get("summary") or "",
+            }
+        )
+    board["load_ratings"] = load_ratings
     return board
+
+
+@frappe.whitelist()
+def source_before_prep(from_date: str | None = None, to_date: str | None = None, warehouse: str | None = None):
+    """Staff list of Warning-severity shortages to buy or source before prep, grouped by date."""
+    _require_roles(
+        {"System Manager", "Rental Manager", "Warehouse Technician", "Service Technician", "Sales User"},
+        "Your role does not permit this operation",
+    )
+    start = from_date or nowdate()
+    end = to_date or start
+    payload = equipment_availability(start, end, warehouse=warehouse, shortages_only=0)
+    return {
+        "from_date": start,
+        "to_date": end,
+        "source_before_prep": payload.get("source_before_prep") or [],
+        "component_warnings": payload.get("component_warnings") or [],
+    }
 
 
 @frappe.whitelist()

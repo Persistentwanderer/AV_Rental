@@ -1,5 +1,53 @@
 frappe.ui.form.on("AV Rental Settings", {
 	refresh(frm) {
+		if (!frm.doc.power_profile_confirmed) {
+			frappe.prompt(
+				[
+					{
+						fieldname: "profile",
+						fieldtype: "Select",
+						label: __("Power Profile"),
+						options: "France/EU\nIreland/UK\nUS",
+						default: frm.doc.power_profile || "France/EU",
+						reqd: 1,
+					},
+					{
+						fieldname: "long_run_standard",
+						fieldtype: "Select",
+						label: __("Long Run Standard"),
+						options: "P17\nMarechal",
+						default: frm.doc.long_run_standard || "P17",
+						reqd: 1,
+					},
+					{
+						fieldname: "domestic_max_watts",
+						fieldtype: "Float",
+						label: __("Domestic Band Max Watts"),
+						default: frm.doc.domestic_max_watts || 2300,
+					},
+					{
+						fieldname: "band_16_max_watts",
+						fieldtype: "Float",
+						label: __("16 A Band Max Watts"),
+						default: frm.doc.band_16_max_watts || 3680,
+					},
+					{
+						fieldname: "band_32_max_watts",
+						fieldtype: "Float",
+						label: __("32 A Band Max Watts"),
+						default: frm.doc.band_32_max_watts || 7360,
+					},
+				],
+				(values) => {
+					frappe.call({
+						method: "av_rental.api.apply_power_profile",
+						args: values,
+						callback: () => frm.reload_doc(),
+					});
+				},
+				__("Power Connector Standard"),
+			);
+		}
 		frm.add_custom_button(__("Stock Starter Preset"), () => {
 			frappe.prompt(
 				[

@@ -260,7 +260,7 @@ BRAND_EXPANSION_PRODUCTS = (
        "https://www.lifetime.com/tables", "Location & Production", "Folding Steel/HDPE", 56.0, 0.0, 32.0, 340.0,
        "Four 6ft UV-protected blow-molded folding tables for production office, catering, and DIT tents."),
     _p("LOC-LFT-CHAIR20PK", "Lifetime Commercial Folding Chairs 20-Pack", "Lifetime", "LOC-TABLES-CHAIRS", "80388-20PK",
-       "https://www.lifetime.com/chairs", "Location & Production", "Stacking / Cart", 94.0, 0.0, 48.0, 760.0,
+       "https://www.lifetime.com/lifetime-2802G-classic-folding-chair-commercial", "Location & Production", "Stacking / Cart", 94.0, 0.0, 48.0, 760.0,
        "Twenty heavy-duty indoor/outdoor contoured folding chairs for crew dining and client holding."),
     # LiteGear (2)
     _p("LT-LTG-LMSPEC4", "LiteGear LiteMat Spectrum 4 2x4ft RGBWW Kit", "LiteGear", "LT-FLEX-120X60", "LM-SPEC-4-KIT",

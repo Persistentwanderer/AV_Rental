@@ -107,6 +107,9 @@ def build_quote_payload(
 
     quote_lines = []
     prices = {r["rental_line"]: r for r in financials.get("baseline_rows", [])}
+    from av_rental.catalog_kit_visibility import commercial_quote_lines
+
+    lines = commercial_quote_lines(lines)
     for line in sorted(
         lines,
         key=lambda l: (
@@ -134,6 +137,8 @@ def build_quote_payload(
         }
         if not is_comment and line.get("external_remarks"):
             row["external_remarks"] = line["external_remarks"]
+        if line.get("includes"):
+            row["includes"] = list(line["includes"])
         if show_prices and not is_comment:
             row["daily_rate"] = round(float(line.get("daily_rate") or 0), 2)
             row["charge_days"] = round(float(line.get("charge_days") or 1), 4)

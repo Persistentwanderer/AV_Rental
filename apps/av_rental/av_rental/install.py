@@ -104,15 +104,22 @@ ITEM_CUSTOM_FIELDS = (
     {
         "fieldname": "av_product_url",
         "fieldtype": "Data",
-        "label": "Official Spec URL",
+        "label": "Product page URL",
         "options": "URL",
         "insert_after": "av_manufacturer_part_no",
+    },
+    {
+        "fieldname": "av_image_source_url",
+        "fieldtype": "Data",
+        "label": "Image source URL",
+        "options": "URL",
+        "insert_after": "av_product_url",
     },
     {
         "fieldname": "av_is_composite_unit",
         "fieldtype": "Check",
         "label": "Composite Sub-Assembly Unit",
-        "insert_after": "av_product_url",
+        "insert_after": "av_image_source_url",
     },
     {
         "fieldname": "av_is_internal_component",
@@ -241,6 +248,7 @@ ROLE_MATRIX = {
         "Supplier Lease Agreement": ("read", "write", "create", "delete", "report", "export", "print"),
         "Studio Venue": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Pickup Pass": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Vehicle Class": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Dropoff Receipt": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Shipment": ("read", "write", "create", "delete", "report", "export", "print"),
         "Bench QC Template": ("read", "write", "create", "delete", "report", "export", "print"),
@@ -271,6 +279,7 @@ ROLE_MATRIX = {
         "Gear Brand Template": ("read", "report"),
         "Gear Product Reference": ("read", "report"),
         "Rental Unit": ("read", "write", "report", "export", "print"),
+        "Vehicle Class": ("read", "report"),
         "Rental Factor Group": ("read",),
         "Rental Discount Group": ("read",),
         "Rental Invoice Moment Template": ("read",),
@@ -322,6 +331,7 @@ ROLE_MATRIX = {
         "Gear Brand Template": ("read", "report"),
         "Gear Product Reference": ("read", "report"),
         "Rental Unit": ("read", "report"),
+        "Vehicle Class": ("read", "report"),
         "Rental Factor Group": ("read", "report"),
         "Rental Discount Group": ("read", "report"),
         "Rental Invoice Moment Template": ("read", "report"),
@@ -471,6 +481,36 @@ def seed_defaults():
             s.append("turnaround_rules", {"scope_type": "Category", "category": "Lighting", "turnaround_hours": 24})
             s.append("turnaround_rules", {"scope_type": "Category", "category": "Grip & Support", "turnaround_hours": 24})
             s.save(ignore_permissions=True)
+        if not s.get("power_profile"):
+            from av_rental.catalog_power_profiles import DEFAULT_BANDS, DEFAULT_PROFILE
+
+            s.power_profile = DEFAULT_PROFILE
+            s.long_run_standard = "P17"
+            s.domestic_connector = "Schuko CEE 7/4"
+            s.domestic_max_watts = DEFAULT_BANDS["domestic_max_watts"]
+            s.band_16_max_watts = DEFAULT_BANDS["band_16_max_watts"]
+            s.band_32_max_watts = DEFAULT_BANDS["band_32_max_watts"]
+            s.save(ignore_permissions=True)
+        if s.get("load_floor_margin_pct") in (None, "", 0):
+            s.load_floor_margin_pct = 25
+            s.load_metre_margin_pct = 25
+            s.load_weight_margin_pct = 20
+            s.load_usable_payload_pct = 80
+            s.load_height_clearance_cm = 10
+            s.load_near_limit_pct = 15
+            s.save(ignore_permissions=True)
+        if s.get("sandbags_per_stand") in (None, "", 0):
+            s.auto_add_stand_sandbags = 1
+            s.sandbags_per_stand = 2
+            s.default_sandbag_product = "GR-KPO-SW10B"
+            s.save(ignore_permissions=True)
+        if frappe.db.exists("DocType", "Vehicle Class"):
+            from av_rental.catalog_packing import VEHICLE_CLASSES
+
+            for row in VEHICLE_CLASSES:
+                if frappe.db.exists("Vehicle Class", row["class_code"]):
+                    continue
+                frappe.get_doc({"doctype": "Vehicle Class", **row}).insert(ignore_permissions=True)
         if not s.get("warehouse_statuses"):
             from av_rental import warehouse
 
@@ -536,6 +576,12 @@ def ensure_item_custom_fields():
     for spec in ITEM_CUSTOM_FIELDS:
         name = f"Item-{spec['fieldname']}"
         if frappe.db.exists("Custom Field", name):
+            frappe.db.set_value(
+                "Custom Field",
+                name,
+                {"label": spec.get("label"), "insert_after": spec.get("insert_after")},
+                update_modified=False,
+            )
             continue
         payload = {"doctype": "Custom Field", "dt": "Item", **spec}
         frappe.get_doc(payload).insert(ignore_permissions=True)
