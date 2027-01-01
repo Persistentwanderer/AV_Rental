@@ -1201,3 +1201,54 @@ Spare Kind,Type de pièce
 Spare Part Name,Nom de la pièce
 Spare Parts,Pièces de rechange
 Rental House Reference URL,URL de référence maison de location
+
+Power Connectors,Connecteurs d'alimentation
+Inlet Connector,Connecteur d'entrée
+Outlet Connector,Connecteur de sortie
+Cable Length (m),Longueur de câble (m)
+Conductor Section (mm²),Section du conducteur (mm²)
+Conductor AWG,AWG du conducteur
+Current Rating (A),Intensité nominale (A)
+Breaker Rating (A),Calibre du disjoncteur (A)
+CEE / P17 / Ceeform 16A 230V 3-pin blue 6h,CEE / P17 / Ceeform 16A 230V 3-pin blue 6h
+CEE / P17 / Ceeform 16A 400V 5-pin red 6h,CEE / P17 / Ceeform 16A 400V 5-pin red 6h
+CEE / P17 / Ceeform 32A 230V 3-pin blue 6h,CEE / P17 / Ceeform 32A 230V 3-pin blue 6h
+CEE / P17 / Ceeform 32A 400V 5-pin red 6h,CEE / P17 / Ceeform 32A 400V 5-pin red 6h
+CEE / P17 / Ceeform 63A 400V 5-pin red 6h,CEE / P17 / Ceeform 63A 400V 5-pin red 6h
+CEE / P17 / Ceeform 125A 400V 5-pin red 6h,CEE / P17 / Ceeform 125A 400V 5-pin red 6h
+Maréchal DSN1 20A 3P+N+E,Maréchal DSN1 20A 3P+N+E
+Maréchal DS1 30A 3P+N+E,Maréchal DS1 30A 3P+N+E
+Maréchal DSN3 32A 3P+N+E,Maréchal DSN3 32A 3P+N+E
+Maréchal DS3 50A 3P+N+E,Maréchal DS3 50A 3P+N+E
+Maréchal DSN6 63A 3P+N+E,Maréchal DSN6 63A 3P+N+E
+Maréchal DS6 90A 3P+N+E,Maréchal DS6 90A 3P+N+E
+Maréchal DS9 150A 3P+N+E,Maréchal DS9 150A 3P+N+E
+Maréchal DS2 250A 3P+E,Maréchal DS2 250A 3P+E
+Powerlock 400A L1,Powerlock 400A L1
+Powerlock 400A L2,Powerlock 400A L2
+Powerlock 400A L3,Powerlock 400A L3
+Powerlock 400A N,Powerlock 400A N
+Powerlock 400A E,Powerlock 400A E
+Powerlock 400A L1/L2/L3/N/E set,Powerlock 400A L1/L2/L3/N/E set
+Powerlock 660A L1/L2/L3/N/E set,Powerlock 660A L1/L2/L3/N/E set
+Camlok 16-series L1/L2/L3/N/E set,Camlok 16-series L1/L2/L3/N/E set
+Socapex 19-pin,Socapex 19-pin
+Harting Han 16-pin,Harting Han 16-pin
+powerCON 20A,powerCON 20A
+powerCON TRUE1 / TRUE1 TOP,powerCON TRUE1 / TRUE1 TOP
+Schuko CEE 7/4,Schuko CEE 7/4
+French/Belgian CEE 7/5 Type E,French/Belgian CEE 7/5 Type E
+UK BS 1363,UK BS 1363
+BS 546 15A round pin,BS 546 15A round pin
+BS 546 5A round pin,BS 546 5A round pin
+Bates stage pin 20A,Bates stage pin 20A
+Bates stage pin 60A,Bates stage pin 60A
+Bates stage pin 100A,Bates stage pin 100A
+NEMA L6-30,NEMA L6-30
+NEMA L21-30,NEMA L21-30
+NEMA L14-30,NEMA L14-30
+NEMA 5-20,NEMA 5-20
+Wieland GST18,Wieland GST18
+Hubbell locking,Hubbell locking
+Hard-wired tails / lugs,Hard-wired tails / lugs
+Busbar / bolted lugs,Busbar / bolted lugs

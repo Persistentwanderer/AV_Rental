@@ -13,7 +13,9 @@ from pathlib import Path
 from av_rental import catalog
 from av_rental.catalog_products_brands import BRAND_EXPANSION_COMPOSITES, BRAND_EXPANSION_PRODUCTS
 from av_rental.catalog_products_expand import EXPAND_COMPOSITE_ASSEMBLIES, EXPAND_GEAR_PRODUCTS
+from av_rental.catalog_connectors import CONNECTOR_LABELS, POWER_CONNECTOR_TYPES, apply_connector_fields, connector_label
 from av_rental.catalog_products_grip import GRIP_GEAR_PRODUCTS
+from av_rental.catalog_products_power import EXISTING_CONNECTORS, POWER_GEAR_PRODUCTS, POWER_SET_CONTENTS
 from av_rental.catalog_products_legacy import LEGACY_GEAR_PRODUCTS
 from av_rental.catalog_products_rental import RENTAL_GEAR_PRODUCTS
 from av_rental.catalog_products_sets import SET_COMPONENT_PRODUCTS
@@ -4923,7 +4925,26 @@ GEAR_PRODUCTS = (
     + RENTAL_GEAR_PRODUCTS
     + LEGACY_GEAR_PRODUCTS
     + GRIP_GEAR_PRODUCTS
+    + POWER_GEAR_PRODUCTS
 )
+
+
+def _apply_power_connectors(products: tuple[dict, ...]) -> tuple[dict, ...]:
+    types = catalog.item_type_map()
+    filled = []
+    for product in products:
+        row = dict(product)
+        preset = EXISTING_CONNECTORS.get(row["product_code"])
+        if preset:
+            row["inlet_connector"] = connector_label(preset[0])
+            row["outlet_connector"] = connector_label(preset[1])
+        category = types.get(row.get("item_type"), {}).get("category") or ""
+        filled.append(apply_connector_fields(row, category))
+    return tuple(filled)
+
+
+GEAR_PRODUCTS = _apply_power_connectors(GEAR_PRODUCTS)
+
 COMPOSITE_ASSEMBLIES.update(EXTRA_COMPOSITE_ASSEMBLIES)
 COMPOSITE_ASSEMBLIES.update(BRAND_EXPANSION_COMPOSITES)
 COMPOSITE_ASSEMBLIES.update(EXPAND_COMPOSITE_ASSEMBLIES)
@@ -5123,6 +5144,16 @@ def validate_products(manifest_path: Path | None = None, public_dir: Path | None
         rental_url = (entry.get("rental_reference_url") or rental_reference_for(code) or "").strip()
         if rental_url and not rental_url.startswith("https://"):
             errors.append(f"{code}: rental_reference_url must start with https://")
+        item_type = entry.get("item_type") or ""
+        if item_type in POWER_CONNECTOR_TYPES:
+            for end in ("inlet_connector", "outlet_connector"):
+                value = (entry.get(end) or "").strip()
+                if value not in CONNECTOR_LABELS:
+                    errors.append(f"{code}: {end} must be a structured connector, got {value!r}")
+        for end in ("inlet_connector", "outlet_connector"):
+            value = (entry.get(end) or "").strip()
+            if value and value not in CONNECTOR_LABELS:
+                errors.append(f"{code}: {end} is not a known connector ({value!r})")
         for field in ("weight_kg", "power_watts", "daily_rate", "replacement_value", "max_payload_kg", "max_height_cm"):
             if float(entry.get(field) or 0) < 0:
                 errors.append(f"{code}: {field} cannot be negative")

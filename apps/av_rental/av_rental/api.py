@@ -1313,6 +1313,7 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
         "AV Lighting",
         "Catering & Craft",
         "Location & Production",
+        "Power & Distribution",
     ):
         if frappe.db.exists("DocType", "Item Group") and not frappe.db.exists("Item Group", group_name):
             frappe.get_doc(
@@ -1448,6 +1449,42 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                 for row in contents:
                     doc.append("set_contents", dict(row))
                 doc.save(ignore_permissions=True)
+
+        if frappe.db.exists("DocType", "Gear Kit"):
+            from av_rental.catalog_products_power import POWER_KITS, POWER_SET_CONTENTS
+
+            counts["power_kits_created"] = 0
+            for kit in POWER_KITS:
+                if frappe.db.exists("Gear Kit", kit["kit_code"]):
+                    continue
+                kit_items = []
+                missing_item = False
+                for row in POWER_SET_CONTENTS[kit["package_product"]]:
+                    item_code = row["component_product"]
+                    if not frappe.db.exists("Item", item_code):
+                        missing_item = True
+                        break
+                    kit_items.append(
+                        {
+                            "item_code": item_code,
+                            "qty": row["qty"],
+                            "is_primary": row.get("is_primary") or 0,
+                            "notes": row.get("notes") or "",
+                        }
+                    )
+                if missing_item or not kit_items:
+                    continue
+                frappe.get_doc(
+                    {
+                        "doctype": "Gear Kit",
+                        "kit_code": kit["kit_code"],
+                        "kit_name": kit["kit_name"],
+                        "category": kit["category"],
+                        "description": kit["description"],
+                        "items": kit_items,
+                    }
+                ).insert(ignore_permissions=True)
+                counts["power_kits_created"] += 1
 
     return counts
 

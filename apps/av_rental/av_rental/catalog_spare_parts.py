@@ -286,6 +286,7 @@ def spare_parts_for(product: dict, category: str | None = None) -> list[dict]:
     from av_rental.catalog_spare_parts_deep import DEEP_SPARES
     from av_rental.catalog_spare_parts_grip import GRIP_SPARES
     from av_rental.catalog_spare_parts_legacy import LEGACY_SPARES
+    from av_rental.catalog_spare_parts_power import POWER_SPARES
 
     code = (product.get("product_code") or "").strip().upper()
     rows = (
@@ -293,6 +294,7 @@ def spare_parts_for(product: dict, category: str | None = None) -> list[dict]:
         + tuple(LEGACY_SPARES.get(code) or ())
         + tuple(DEEP_SPARES.get(code) or ())
         + tuple(GRIP_SPARES.get(code) or ())
+        + tuple(POWER_SPARES.get(code) or ())
     )
     if not rows:
         return []

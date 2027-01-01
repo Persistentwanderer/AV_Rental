@@ -495,3 +495,8 @@ NOT_COMBINATIONS: dict[str, str] = {
 
 def set_contents_for(product_code: str) -> list[dict]:
     return [dict(row) for row in SET_CONTENTS.get((product_code or "").strip().upper(), ())]
+
+
+from av_rental.catalog_products_power import POWER_SET_CONTENTS
+
+SET_CONTENTS.update(POWER_SET_CONTENTS)

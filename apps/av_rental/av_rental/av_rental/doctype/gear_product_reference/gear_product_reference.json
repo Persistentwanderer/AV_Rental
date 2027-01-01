@@ -38,6 +38,15 @@
   "max_payload_kg",
   "max_height_cm",
   "color_temp_range",
+  "section_break_connectors",
+  "inlet_connector",
+  "outlet_connector",
+  "cable_length_m",
+  "conductor_section_mm2",
+  "column_break_connectors",
+  "conductor_awg",
+  "current_rating_a",
+  "breaker_rating_a",
   "section_break_key_specs",
   "key_specs",
   "internal_remarks",
@@ -258,6 +267,66 @@
    "fieldname": "color_temp_range",
    "fieldtype": "Data",
    "label": "Color Temp / T-Stop / ISO"
+  },
+  {
+   "fieldname": "section_break_connectors",
+   "fieldtype": "Section Break",
+   "label": "Power Connectors"
+  },
+  {
+   "fieldname": "inlet_connector",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Inlet Connector",
+   "options": "\nCEE / P17 / Ceeform 16A 230V 3-pin blue 6h\nCEE / P17 / Ceeform 16A 400V 5-pin red 6h\nCEE / P17 / Ceeform 32A 230V 3-pin blue 6h\nCEE / P17 / Ceeform 32A 400V 5-pin red 6h\nCEE / P17 / Ceeform 63A 400V 5-pin red 6h\nCEE / P17 / Ceeform 125A 400V 5-pin red 6h\nMaréchal DSN1 20A 3P+N+E\nMaréchal DS1 30A 3P+N+E\nMaréchal DSN3 32A 3P+N+E\nMaréchal DS3 50A 3P+N+E\nMaréchal DSN6 63A 3P+N+E\nMaréchal DS6 90A 3P+N+E\nMaréchal DS9 150A 3P+N+E\nMaréchal DS2 250A 3P+E\nPowerlock 400A L1\nPowerlock 400A L2\nPowerlock 400A L3\nPowerlock 400A N\nPowerlock 400A E\nPowerlock 400A L1/L2/L3/N/E set\nPowerlock 660A L1/L2/L3/N/E set\nCamlok 16-series L1/L2/L3/N/E set\nSocapex 19-pin\nHarting Han 16-pin\npowerCON 20A\npowerCON TRUE1 / TRUE1 TOP\nSchuko CEE 7/4\nFrench/Belgian CEE 7/5 Type E\nUK BS 1363\nBS 546 15A round pin\nBS 546 5A round pin\nBates stage pin 20A\nBates stage pin 60A\nBates stage pin 100A\nNEMA L6-30\nNEMA L21-30\nNEMA L14-30\nNEMA 5-20\nWieland GST18\nHubbell locking\nHard-wired tails / lugs\nBusbar / bolted lugs"
+  },
+  {
+   "fieldname": "outlet_connector",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Outlet Connector",
+   "options": "\nCEE / P17 / Ceeform 16A 230V 3-pin blue 6h\nCEE / P17 / Ceeform 16A 400V 5-pin red 6h\nCEE / P17 / Ceeform 32A 230V 3-pin blue 6h\nCEE / P17 / Ceeform 32A 400V 5-pin red 6h\nCEE / P17 / Ceeform 63A 400V 5-pin red 6h\nCEE / P17 / Ceeform 125A 400V 5-pin red 6h\nMaréchal DSN1 20A 3P+N+E\nMaréchal DS1 30A 3P+N+E\nMaréchal DSN3 32A 3P+N+E\nMaréchal DS3 50A 3P+N+E\nMaréchal DSN6 63A 3P+N+E\nMaréchal DS6 90A 3P+N+E\nMaréchal DS9 150A 3P+N+E\nMaréchal DS2 250A 3P+E\nPowerlock 400A L1\nPowerlock 400A L2\nPowerlock 400A L3\nPowerlock 400A N\nPowerlock 400A E\nPowerlock 400A L1/L2/L3/N/E set\nPowerlock 660A L1/L2/L3/N/E set\nCamlok 16-series L1/L2/L3/N/E set\nSocapex 19-pin\nHarting Han 16-pin\npowerCON 20A\npowerCON TRUE1 / TRUE1 TOP\nSchuko CEE 7/4\nFrench/Belgian CEE 7/5 Type E\nUK BS 1363\nBS 546 15A round pin\nBS 546 5A round pin\nBates stage pin 20A\nBates stage pin 60A\nBates stage pin 100A\nNEMA L6-30\nNEMA L21-30\nNEMA L14-30\nNEMA 5-20\nWieland GST18\nHubbell locking\nHard-wired tails / lugs\nBusbar / bolted lugs"
+  },
+  {
+   "default": "0",
+   "fieldname": "cable_length_m",
+   "fieldtype": "Float",
+   "label": "Cable Length (m)",
+   "non_negative": 1,
+   "precision": "1"
+  },
+  {
+   "default": "0",
+   "fieldname": "conductor_section_mm2",
+   "fieldtype": "Float",
+   "label": "Conductor Section (mm²)",
+   "non_negative": 1,
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_connectors",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "conductor_awg",
+   "fieldtype": "Data",
+   "label": "Conductor AWG"
+  },
+  {
+   "default": "0",
+   "fieldname": "current_rating_a",
+   "fieldtype": "Float",
+   "label": "Current Rating (A)",
+   "non_negative": 1,
+   "precision": "1"
+  },
+  {
+   "default": "0",
+   "fieldname": "breaker_rating_a",
+   "fieldtype": "Float",
+   "label": "Breaker Rating (A)",
+   "non_negative": 1,
+   "precision": "1"
   },
   {
    "fieldname": "section_break_key_specs",
