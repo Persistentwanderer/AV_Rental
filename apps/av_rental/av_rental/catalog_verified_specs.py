@@ -167,6 +167,16 @@ VERIFIED_SPECS["SUP-SACH-FLOWTECH100"] = {
     "weight_data_tier": "Verified",
 }
 
+CODEX_DRIVE = "https://codex.online/us/products/compact-drive"
+VERIFIED_SPECS["MED-CODEX-2TB"] = {
+    "product_url": CODEX_DRIVE,
+    "weight_kg": 0.085,
+    "weight_source_url": CODEX_DRIVE,
+    "weight_data_tier": "Verified",
+    "dimensions_cm": "4.5 x 7.7 x 1.0",
+    "dimensions_source_url": CODEX_DRIVE,
+}
+
 
 def load_collected_specs() -> dict:
     if not COLLECTED_PATH.exists():
