@@ -20,6 +20,41 @@ frappe.ui.form.on("Rental Project", {
 				rental_project: frm.doc.name,
 			});
 		}, reports);
+		frm.add_custom_button(__("Pickup load"), () => {
+			frappe.call({
+				method: "av_rental.api.project_pickup_load",
+				args: { rental_project: frm.doc.name },
+				freeze: true,
+				callback(res) {
+					if (res.exc || !res.message) return;
+					const esc = frappe.utils.escape_html;
+					const rec = res.message.recommendation || {};
+					frappe.msgprint({
+						title: __("Pickup load"),
+						wide: true,
+						message: `<p><b>${esc(rec.bring_at_least || "")}</b></p>
+							<p>${__("Total Weight")}: ${res.message.total_weight_kg} kg ·
+							${__("Packed Volume")}: ${res.message.total_packed_volume_m3} m³ ·
+							${__("Floor Space")}: ${res.message.floor_m2} m² ·
+							${__("Load Metres")}: ${res.message.load_metres}</p>`,
+					});
+				},
+			});
+		}, reports);
+		frm.add_custom_button(__("Prepare pickup page"), () => {
+			frappe.call({
+				method: "av_rental.api.prepare_online_pickup",
+				args: { rental_project: frm.doc.name },
+				freeze: true,
+				callback(res) {
+					if (res.exc || !res.message) return;
+					frappe.msgprint({
+						title: __("Pickup page"),
+						message: `<a href="${frappe.utils.escape_html(res.message.portal_url)}" target="_blank">${frappe.utils.escape_html(res.message.portal_url)}</a>`,
+					});
+				},
+			});
+		}, reports);
 		frm.add_custom_button(__("Warehouse pull sheet"), () => {
 			frappe.set_route("query-report", "Warehouse Pull Sheet", {
 				rental_project: frm.doc.name,

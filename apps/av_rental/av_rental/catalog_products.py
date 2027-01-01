@@ -5112,6 +5112,13 @@ def _enrich_product(entry: dict, manifest: dict[str, dict]) -> dict:
         "default_shortage_severity": __import__(
             "av_rental.catalog_kit_visibility", fromlist=["classify_product_severity"]
         ).classify_product_severity(entry),
+        **{
+            key: value
+            for key, value in __import__(
+                "av_rental.catalog_packing", fromlist=["handling_defaults"]
+            ).handling_defaults(entry).items()
+            if key not in entry
+        },
         "part_number_unverified": int(entry.get("part_number_unverified") or 0),
         "rental_reference_url": (entry.get("rental_reference_url") or rental_reference_for(entry["product_code"])).strip(),
     }

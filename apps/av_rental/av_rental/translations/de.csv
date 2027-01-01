@@ -1289,3 +1289,51 @@ Shortage Severity,Engpassschwere
 To buy or source before prep,Vor der Prep kaufen oder beschaffen
 Warning,Warnung
 Staff Warning,Interne Warnung
+Can Lie Horizontal,Kann liegend transportiert werden
+Class Code,Klassencode
+Class Name,Klassenname
+Floor Space,Bodenfläche
+Fragile,Zerbrechlich
+Handling Notes,Handhabungshinweise
+Internal Height (cm),Innenhöhe (cm)
+Internal Length (cm),Innenlänge (cm)
+Internal Width (cm),Innenbreite (cm)
+Load Metres,Lademeter
+Long Item Length (cm),Länge langer Artikel (cm)
+Max Stack Height (cm),Max. Stapelhöhe (cm)
+Max Weight on Top (kg),Max. Gewicht oben (kg)
+Must Stay Upright,Muss aufrecht bleiben
+Nesting Factor,Schachtelungsfaktor
+Nests with Same Item,Schachtelt mit gleichem Artikel
+No,Nein
+Only on top,Nur oben
+Packed Dims Source URL,Quell-URL der Packmaße
+Packed Dims Unverified,Packmaße ungeprüft
+Packed Height (cm),Packhöhe (cm)
+Packed Length (cm),Packlänge (cm)
+Packed Transport and Handling,Verpackter Transport und Handhabung
+Packed Volume,Packvolumen
+Packed Weight (kg),Packgewicht (kg)
+Packed Width (cm),Packbreite (cm)
+Payload (kg),Nutzlast (kg)
+Pickup Load Notes,Hinweise zur Abholladung
+Pickup Token,Abhol-Token
+Pickup Vehicle Override,Abholfahrzeug überschreiben
+Pickup load,Abholladung
+Pickup page,Abholseite
+Prepare pickup page,Abholseite vorbereiten
+Specs Unverified,Daten ungeprüft
+Stackable,Stapelbar
+Total Weight,Gesamtgewicht
+Two-Person Lift or Heavy,Zwei-Personen-Heben oder schwer
+Vehicle Class,Fahrzeugklasse
+Yes,Ja
+Pickup Load,Abholladung
+Photo,Foto
+Packed Size,Packmaß
+Weight,Gewicht
+Handling,Handhabung
+No photo,Kein Foto
+Packed size unknown,Packmaß unbekannt
+Handling notes,Handhabungshinweise
+Assumptions,Annahmen

@@ -1289,3 +1289,51 @@ Shortage Severity,Gravité de pénurie
 To buy or source before prep,À acheter ou sourcer avant la prep
 Warning,Avertissement
 Staff Warning,Avertissement interne
+Can Lie Horizontal,Peut être couché
+Class Code,Code de classe
+Class Name,Nom de classe
+Floor Space,Surface au sol
+Fragile,Fragile
+Handling Notes,Notes de manutention
+Internal Height (cm),Hauteur intérieure (cm)
+Internal Length (cm),Longueur intérieure (cm)
+Internal Width (cm),Largeur intérieure (cm)
+Load Metres,Mètres de chargement
+Long Item Length (cm),Longueur article long (cm)
+Max Stack Height (cm),Hauteur max d’empilage (cm)
+Max Weight on Top (kg),Poids max au-dessus (kg)
+Must Stay Upright,Doit rester vertical
+Nesting Factor,Facteur d’emboîtement
+Nests with Same Item,S’emboîte avec le même article
+No,Non
+Only on top,Uniquement au-dessus
+Packed Dims Source URL,URL source des dimensions emballées
+Packed Dims Unverified,Dimensions emballées non vérifiées
+Packed Height (cm),Hauteur emballée (cm)
+Packed Length (cm),Longueur emballée (cm)
+Packed Transport and Handling,Transport emballé et manutention
+Packed Volume,Volume emballé
+Packed Weight (kg),Poids emballé (kg)
+Packed Width (cm),Largeur emballée (cm)
+Payload (kg),Charge utile (kg)
+Pickup Load Notes,Notes de chargement pickup
+Pickup Token,Jeton de pickup
+Pickup Vehicle Override,Véhicule de pickup forcé
+Pickup load,Chargement pickup
+Pickup page,Page de pickup
+Prepare pickup page,Préparer la page de pickup
+Specs Unverified,Spécifications non vérifiées
+Stackable,Empilable
+Total Weight,Poids total
+Two-Person Lift or Heavy,Levage à deux ou lourd
+Vehicle Class,Classe de véhicule
+Yes,Oui
+Pickup Load,Chargement pickup
+Photo,Photo
+Packed Size,Taille emballée
+Weight,Poids
+Handling,Manutention
+No photo,Pas de photo
+Packed size unknown,Taille emballée inconnue
+Handling notes,Notes de manutention
+Assumptions,Hypothèses

@@ -1,0 +1,68 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div style="max-width:960px;margin:24px auto;padding:16px;">
+  {% if error %}
+    <div class="alert alert-danger">{{ error | e }}</div>
+  {% elif pickup %}
+    <h2>{{ _("Pickup Load") }}: {{ pickup.project_title | e }}</h2>
+    <p><b>{{ pickup.recommendation.bring_at_least | e }}</b></p>
+    <p>
+      <b>{{ _("Total Weight") }}:</b> {{ pickup.total_weight_kg }} kg &nbsp;|&nbsp;
+      <b>{{ _("Packed Volume") }}:</b> {{ pickup.total_packed_volume_m3 }} m³ &nbsp;|&nbsp;
+      <b>{{ _("Floor Space") }}:</b> {{ pickup.floor_m2 }} m² &nbsp;|&nbsp;
+      <b>{{ _("Load Metres") }}:</b> {{ pickup.load_metres }}
+    </p>
+    {% if pickup.override_notes %}
+      <p>{{ pickup.override_notes | e }}</p>
+    {% endif %}
+    <table class="table table-bordered table-sm">
+      <thead>
+        <tr>
+          <th>{{ _("Photo") }}</th>
+          <th>{{ _("Item") }}</th>
+          <th>{{ _("Qty") }}</th>
+          <th>{{ _("Packed Size") }}</th>
+          <th>{{ _("Weight") }}</th>
+          <th>{{ _("Handling") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in pickup["items"] %}
+          <tr>
+            <td>
+              {% if item.image %}
+                <img src="{{ item.image | e }}" alt="{{ item.item_name | e }}" style="max-width:72px;max-height:72px;">
+              {% else %}
+                <span class="text-muted">{{ _("No photo") }}</span>
+              {% endif %}
+            </td>
+            <td>{{ item.item_name | e }}<div class="text-muted">{{ item.item_code | e }}</div></td>
+            <td>{{ item.qty }}</td>
+            <td>
+              {% if item.dims_known %}
+                {{ item.packed_length_cm }} × {{ item.packed_width_cm }} × {{ item.packed_height_cm }} cm
+              {% else %}
+                {{ _("Packed size unknown") }}
+              {% endif %}
+            </td>
+            <td>{{ item.weight_kg }} kg</td>
+            <td>{{ item.handling_notes | e }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <h4>{{ _("Handling notes") }}</h4>
+    <ul>
+      {% for note in pickup.handling_notes %}
+        <li>{{ note | e }}</li>
+      {% endfor %}
+    </ul>
+    <h4>{{ _("Assumptions") }}</h4>
+    <ul>
+      {% for note in pickup.assumptions %}
+        <li>{{ note | e }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>
+{% endblock %}

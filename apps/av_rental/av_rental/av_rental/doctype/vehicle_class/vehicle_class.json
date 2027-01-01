@@ -1,0 +1,122 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:class_code",
+ "creation": "2027-01-01 11:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "class_code",
+  "class_name",
+  "internal_length_cm",
+  "internal_width_cm",
+  "internal_height_cm",
+  "payload_kg",
+  "source_url",
+  "specs_unverified",
+  "notes",
+  "disabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "class_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Class Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "class_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Class Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "internal_length_cm",
+   "fieldtype": "Float",
+   "label": "Internal Length (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "internal_width_cm",
+   "fieldtype": "Float",
+   "label": "Internal Width (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "internal_height_cm",
+   "fieldtype": "Float",
+   "label": "Internal Height (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "payload_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Payload (kg)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "source_url",
+   "fieldtype": "Data",
+   "label": "Source URL",
+   "length": 512
+  },
+  {
+   "default": "0",
+   "fieldname": "specs_unverified",
+   "fieldtype": "Check",
+   "label": "Specs Unverified"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "default": "0",
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-01 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Vehicle Class",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Rental Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Warehouse Technician"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Sales User"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

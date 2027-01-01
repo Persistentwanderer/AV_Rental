@@ -362,6 +362,159 @@ def customer_handover_sheet(rental_project: str, gear_list: str | None = None):
     return {"columns": _t_cols(PULL_SHEET_COLUMNS), "rows": rows}
 
 
+def _vehicle_classes() -> list[dict]:
+    from av_rental.catalog_packing import VEHICLE_CLASSES
+
+    if frappe.db.exists("DocType", "Vehicle Class"):
+        rows = frappe.get_all(
+            "Vehicle Class",
+            filters={"disabled": 0},
+            fields=[
+                "class_code",
+                "class_name",
+                "internal_length_cm",
+                "internal_width_cm",
+                "internal_height_cm",
+                "payload_kg",
+                "source_url",
+                "specs_unverified",
+                "notes",
+            ],
+        )
+        if rows:
+            return rows
+    return [dict(row) for row in VEHICLE_CLASSES]
+
+
+def _pickup_load_payload(proj, gear_list: str | None = None) -> dict:
+    from av_rental.catalog_kit_visibility import handover_lines
+    from av_rental.catalog_packing import estimate_load, item_load_row
+    from av_rental.catalog_products import product_map
+
+    gear_lists, lines, events = _load_project_rows(proj.name)
+    if gear_list:
+        allowed = set(domain.subtree_names(gear_lists, gear_list))
+        lines = [line for line in lines if line["gear_list"] in allowed]
+    products = product_map()
+    items = []
+    for line in handover_lines(lines):
+        if domain.is_comment_line(line) or not line.get("item_code"):
+            continue
+        product = products.get(line["item_code"]) or {}
+        if frappe.db.exists("Gear Product Reference", line["item_code"]):
+            stored = frappe.db.get_value(
+                "Gear Product Reference",
+                line["item_code"],
+                [
+                    "packed_length_cm",
+                    "packed_width_cm",
+                    "packed_height_cm",
+                    "packed_weight_kg",
+                    "packed_dims_source_url",
+                    "packed_dims_unverified",
+                    "stackable",
+                    "max_stack_height_cm",
+                    "max_stack_weight_kg",
+                    "can_lie_horizontal",
+                    "must_stay_upright",
+                    "fragile",
+                    "nests_with_same_item",
+                    "nesting_factor",
+                    "long_item_length_cm",
+                    "two_person_lift",
+                    "handling_notes",
+                    "image",
+                    "photo_status",
+                    "weight_kg",
+                    "product_name",
+                    "item_type",
+                ],
+                as_dict=True,
+            ) or {}
+            product = {**product, **{k: v for k, v in stored.items() if v not in (None, "")}}
+        items.append(item_load_row(line, product))
+    estimate = estimate_load(items, _vehicle_classes(), override_class=proj.get("pickup_vehicle_override") or "")
+    estimate["project"] = proj.name
+    estimate["project_title"] = proj.project_title
+    estimate["customer"] = proj.customer
+    estimate["override_notes"] = proj.get("pickup_load_notes") or ""
+    estimate["handover_rows"] = domain.pull_sheet_rows(gear_lists, handover_lines(lines), events)
+    return estimate
+
+
+@frappe.whitelist()
+def project_pickup_load(rental_project: str, gear_list: str | None = None):
+    """Staff pickup load estimate: weight, packed volume, floor space, and vehicle class."""
+    _require_perm("Rental Project", "read", rental_project)
+    proj = frappe.get_doc("Rental Project", rental_project)
+    return _pickup_load_payload(proj, gear_list)
+
+
+@frappe.whitelist()
+def override_pickup_vehicle(rental_project: str, vehicle_class: str = "", notes: str = ""):
+    """Staff override of the recommended pickup vehicle."""
+    _require_perm("Rental Project", "write", rental_project)
+    frappe.db.set_value(
+        "Rental Project",
+        rental_project,
+        {"pickup_vehicle_override": vehicle_class or None, "pickup_load_notes": notes or ""},
+    )
+    return project_pickup_load(rental_project)
+
+
+@frappe.whitelist()
+def prepare_online_pickup(rental_project: str):
+    """Create or refresh the tokenised customer pickup page."""
+    _require_perm("Rental Project", "write", rental_project)
+    proj = frappe.get_doc("Rental Project", rental_project)
+    if not proj.get("pickup_token"):
+        proj.pickup_token = quotes.generate_quote_token()
+        proj.save()
+    return {
+        "rental_project": proj.name,
+        "pickup_token": proj.pickup_token,
+        "portal_url": f"/online_pickup?project={proj.name}&token={proj.pickup_token}",
+    }
+
+
+def _require_pickup_recipient(proj, token):
+    from av_rental.catalog_packing import pickup_access_allowed
+
+    email = (frappe.db.get_value("User", frappe.session.user, "email") or "").strip().lower()
+    staff = frappe.session.user == "Administrator" or bool(
+        set(frappe.get_roles()) & {"System Manager", "Rental Manager", "Warehouse Technician", "Sales User"}
+    )
+    if staff and not token:
+        _require_perm("Rental Project", "read", proj.name)
+        return email
+    if not pickup_access_allowed(
+        session_user=frappe.session.user,
+        session_email=email,
+        token=token or "",
+        project_token=proj.get("pickup_token") or "",
+        customer_email=proj.primary_client_email or "",
+        staff=False,
+    ):
+        frappe.throw("Pickup unavailable for this account", frappe.PermissionError)
+    return email
+
+
+@frappe.whitelist()
+def get_online_pickup(rental_project: str | None = None, pickup_token: str | None = None):
+    """Customer pickup view: returnable items, photos, packed sizes, and vehicle recommendation."""
+    target = rental_project or (
+        pickup_token and frappe.db.get_value("Rental Project", {"pickup_token": pickup_token}, "name")
+    )
+    if not target:
+        frappe.throw("Pickup unavailable", frappe.PermissionError)
+    proj = frappe.get_doc("Rental Project", target)
+    if pickup_token:
+        _require_pickup_recipient(proj, pickup_token)
+    else:
+        _require_perm("Rental Project", "read", target)
+    return _pickup_load_payload(proj)
+
+
 def _active_holds_snapshot(item_code: str | None = None, warehouse: str | None = None) -> list[dict]:
     """Load open 1st Holds with their child item rows for availability & conflict checks."""
     if not frappe.db.exists("DocType", "Rental Hold"):
@@ -1521,6 +1674,30 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                             wanted,
                             update_modified=False,
                         )
+            if frappe.db.exists("Gear Product Reference", code) and prod_meta.has_field("packed_dims_unverified"):
+                packed = catalog_products.product_map().get(code) or {}
+                updates = {}
+                for field in (
+                    "packed_length_cm",
+                    "packed_width_cm",
+                    "packed_height_cm",
+                    "packed_weight_kg",
+                    "packed_dims_source_url",
+                    "packed_dims_unverified",
+                    "stackable",
+                    "can_lie_horizontal",
+                    "must_stay_upright",
+                    "fragile",
+                    "nests_with_same_item",
+                    "nesting_factor",
+                    "long_item_length_cm",
+                    "two_person_lift",
+                    "handling_notes",
+                ):
+                    if prod_meta.has_field(field) and packed.get(field) not in (None, ""):
+                        updates[field] = packed.get(field)
+                if updates:
+                    frappe.db.set_value("Gear Product Reference", code, updates, update_modified=False)
             if frappe.db.exists("Gear Product Reference", code) and has_photo_fields and photo["image"]:
                 existing_img = frappe.db.get_value("Gear Product Reference", code, "image")
                 if not existing_img:

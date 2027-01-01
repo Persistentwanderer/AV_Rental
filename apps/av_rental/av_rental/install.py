@@ -191,6 +191,7 @@ ROLE_MATRIX = {
         "AV Rental Settings": ("read", "write", "print"),
         "Partner Rental House": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Pickup Pass": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Vehicle Class": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Dropoff Receipt": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Shipment": ("read", "write", "create", "delete", "report", "export", "print"),
         "Bench QC Template": ("read", "write", "create", "delete", "report", "export", "print"),
@@ -215,6 +216,7 @@ ROLE_MATRIX = {
         "Gear Brand Template": ("read", "report"),
         "Gear Product Reference": ("read", "report"),
         "Rental Unit": ("read", "write", "report", "export", "print"),
+        "Vehicle Class": ("read", "report"),
         "Rental Factor Group": ("read",),
         "Rental Discount Group": ("read",),
         "Rental Invoice Moment Template": ("read",),
@@ -260,6 +262,7 @@ ROLE_MATRIX = {
         "Gear Brand Template": ("read", "report"),
         "Gear Product Reference": ("read", "report"),
         "Rental Unit": ("read", "report"),
+        "Vehicle Class": ("read", "report"),
         "Rental Factor Group": ("read", "report"),
         "Rental Discount Group": ("read", "report"),
         "Rental Invoice Moment Template": ("read", "report"),
@@ -367,6 +370,13 @@ def seed_defaults():
             s.sandbags_per_stand = 2
             s.default_sandbag_product = "GR-KPO-SW10B"
             s.save(ignore_permissions=True)
+        if frappe.db.exists("DocType", "Vehicle Class"):
+            from av_rental.catalog_packing import VEHICLE_CLASSES
+
+            for row in VEHICLE_CLASSES:
+                if frappe.db.exists("Vehicle Class", row["class_code"]):
+                    continue
+                frappe.get_doc({"doctype": "Vehicle Class", **row}).insert(ignore_permissions=True)
         if not s.get("warehouse_statuses"):
             from av_rental import warehouse
 

@@ -36,6 +36,24 @@
   "voltage_input",
   "dimensions_cm",
   "volume_m3",
+  "section_break_packing",
+  "packed_length_cm",
+  "packed_width_cm",
+  "packed_height_cm",
+  "packed_weight_kg",
+  "packed_dims_source_url",
+  "packed_dims_unverified",
+  "stackable",
+  "max_stack_height_cm",
+  "max_stack_weight_kg",
+  "can_lie_horizontal",
+  "must_stay_upright",
+  "fragile",
+  "nests_with_same_item",
+  "nesting_factor",
+  "long_item_length_cm",
+  "two_person_lift",
+  "handling_notes",
   "column_break_specs",
   "sensor_or_output",
   "max_payload_kg",
@@ -267,6 +285,114 @@
    "fieldtype": "Float",
    "non_negative": 1,
    "precision": "6"
+  },
+  {
+   "fieldname": "section_break_packing",
+   "fieldtype": "Section Break",
+   "label": "Packed Transport and Handling"
+  },
+  {
+   "fieldname": "packed_length_cm",
+   "fieldtype": "Float",
+   "label": "Packed Length (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "packed_width_cm",
+   "fieldtype": "Float",
+   "label": "Packed Width (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "packed_height_cm",
+   "fieldtype": "Float",
+   "label": "Packed Height (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "packed_weight_kg",
+   "fieldtype": "Float",
+   "label": "Packed Weight (kg)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "packed_dims_source_url",
+   "fieldtype": "Data",
+   "label": "Packed Dims Source URL",
+   "length": 512
+  },
+  {
+   "default": "1",
+   "fieldname": "packed_dims_unverified",
+   "fieldtype": "Check",
+   "label": "Packed Dims Unverified"
+  },
+  {
+   "default": "Yes",
+   "fieldname": "stackable",
+   "fieldtype": "Select",
+   "label": "Stackable",
+   "options": "Yes\nNo\nOnly on top"
+  },
+  {
+   "fieldname": "max_stack_height_cm",
+   "fieldtype": "Float",
+   "label": "Max Stack Height (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "max_stack_weight_kg",
+   "fieldtype": "Float",
+   "label": "Max Weight on Top (kg)",
+   "non_negative": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "can_lie_horizontal",
+   "fieldtype": "Check",
+   "label": "Can Lie Horizontal"
+  },
+  {
+   "default": "0",
+   "fieldname": "must_stay_upright",
+   "fieldtype": "Check",
+   "label": "Must Stay Upright"
+  },
+  {
+   "default": "0",
+   "fieldname": "fragile",
+   "fieldtype": "Check",
+   "label": "Fragile"
+  },
+  {
+   "default": "0",
+   "fieldname": "nests_with_same_item",
+   "fieldtype": "Check",
+   "label": "Nests with Same Item"
+  },
+  {
+   "default": "1",
+   "fieldname": "nesting_factor",
+   "fieldtype": "Float",
+   "label": "Nesting Factor",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "long_item_length_cm",
+   "fieldtype": "Float",
+   "label": "Long Item Length (cm)",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "two_person_lift",
+   "fieldtype": "Check",
+   "label": "Two-Person Lift or Heavy"
+  },
+  {
+   "fieldname": "handling_notes",
+   "fieldtype": "Small Text",
+   "label": "Handling Notes"
   },
   {
    "fieldname": "column_break_specs",

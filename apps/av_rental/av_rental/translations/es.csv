@@ -1289,3 +1289,51 @@ Shortage Severity,Gravedad de faltante
 To buy or source before prep,Comprar o conseguir antes de la preparación
 Warning,Advertencia
 Staff Warning,Aviso interno
+Can Lie Horizontal,Puede ir horizontal
+Class Code,Código de clase
+Class Name,Nombre de clase
+Floor Space,Superficie de suelo
+Fragile,Frágil
+Handling Notes,Notas de manipulación
+Internal Height (cm),Altura interior (cm)
+Internal Length (cm),Longitud interior (cm)
+Internal Width (cm),Anchura interior (cm)
+Load Metres,Metros de carga
+Long Item Length (cm),Longitud de artículo largo (cm)
+Max Stack Height (cm),Altura máxima de apilado (cm)
+Max Weight on Top (kg),Peso máximo encima (kg)
+Must Stay Upright,Debe ir vertical
+Nesting Factor,Factor de anidado
+Nests with Same Item,Se anida con el mismo artículo
+No,No
+Only on top,Solo encima
+Packed Dims Source URL,URL de origen de medidas embaladas
+Packed Dims Unverified,Medidas embaladas no verificadas
+Packed Height (cm),Altura embalada (cm)
+Packed Length (cm),Longitud embalada (cm)
+Packed Transport and Handling,Transporte embalado y manipulación
+Packed Volume,Volumen embalado
+Packed Weight (kg),Peso embalado (kg)
+Packed Width (cm),Anchura embalada (cm)
+Payload (kg),Carga útil (kg)
+Pickup Load Notes,Notas de carga de recogida
+Pickup Token,Token de recogida
+Pickup Vehicle Override,Vehículo de recogida forzado
+Pickup load,Carga de recogida
+Pickup page,Página de recogida
+Prepare pickup page,Preparar página de recogida
+Specs Unverified,Especificaciones no verificadas
+Stackable,Apilable
+Total Weight,Peso total
+Two-Person Lift or Heavy,Elevación entre dos o pesado
+Vehicle Class,Clase de vehículo
+Yes,Sí
+Pickup Load,Carga de recogida
+Photo,Foto
+Packed Size,Tamaño embalado
+Weight,Peso
+Handling,Manipulación
+No photo,Sin foto
+Packed size unknown,Tamaño embalado desconocido
+Handling notes,Notas de manipulación
+Assumptions,Supuestos
