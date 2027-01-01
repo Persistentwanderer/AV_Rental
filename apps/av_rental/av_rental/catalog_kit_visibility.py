@@ -180,6 +180,16 @@ def handover_lines(lines: list[dict]) -> list[dict]:
     return rows
 
 
+def scaled_component_quantity(component_qty, old_parent_qty, new_parent_qty):
+    """Keep the original booking ratio even if catalogue defaults have changed."""
+    from av_rental.domain import DomainError, qty
+
+    old, new, child = qty(old_parent_qty), qty(new_parent_qty), qty(component_qty)
+    if min(old, new, child) <= 0:
+        raise DomainError("Kit and component quantities must be positive")
+    return qty(child * new / old)
+
+
 def locked_component_removal_blocked(line: dict) -> bool:
     return bool(
         line.get("kit_component")

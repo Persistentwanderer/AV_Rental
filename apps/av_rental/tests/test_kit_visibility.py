@@ -21,6 +21,7 @@ from av_rental.catalog_kit_visibility import (
     missing_returnables,
     roll_up_kit_shortages,
     sandbag_addon_for_line,
+    scaled_component_quantity,
     source_before_prep_list,
 )
 from av_rental.catalog_products import product_map
@@ -67,6 +68,17 @@ def _generator_job():
 
 
 class KitVisibilityTest(unittest.TestCase):
+    def test_resize_uses_the_booked_component_ratio(self):
+        self.assertEqual(scaled_component_quantity(8, 2, 3), 12)
+        self.assertEqual(scaled_component_quantity(12, 3, 1), 4)
+        self.assertEqual(scaled_component_quantity(2, 1, 5), 10)
+
+    def test_component_totals_are_not_counted_twice(self):
+        parent = {"name": "K1", "item_code": "SET", "qty": 2}
+        child = {"name": "C1", "parent_rental_line": "K1", "item_code": "LENS", "qty": 6}
+        contents = {"SET": [{"component_product": "LENS", "qty": 3, "is_mandatory": 1}]}
+        self.assertEqual(expand_kit_demand([parent, child], contents), [parent, child])
+
     def test_locked_earth_kit_cannot_be_removed(self):
         _parent, children, contents = _generator_job()
         self.assertEqual({row["component_product"] for row in contents}, {"PW-ETH-ROD", "PW-ETH-LEAD", "PW-ETH-CLAMP"})

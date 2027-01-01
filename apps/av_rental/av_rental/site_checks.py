@@ -50,7 +50,38 @@ def _fixture(qty=2):
     return project, gl, line, uid
 
 
+def _planned_kit():
+    from av_rental.catalog_set_contents import SET_CONTENTS
+
+    # Use the demo stock items so the check needs no catalogue import.
+    component = {"component_product": "SAFETY-BOND", "qty": 2, "is_locked": 1, "allow_removal": 0}
+    with patch.dict(SET_CONTENTS, {"CONSOLE-GMA": (component,)}):
+        project, gl, parent, _ = _fixture(qty=1)
+        children = frappe.get_all("Rental Line", filters={"parent_rental_line": parent.name}, pluck="name")
+        assert len(children) == 1
+        child = frappe.get_doc("Rental Line", children[0])
+        assert child.qty == 2 and child.kit_component and child.is_locked
+        parent.reload()
+        parent.qty = 3
+        parent.planned_in = add_days(nowdate(), 4)
+        parent.save()
+        child.reload()
+        assert child.qty == 6 and str(child.planned_in)[:10] == str(parent.planned_in)[:10]
+        child.qty = 1
+        _reject(child.save)
+        _reject(lambda: frappe.delete_doc("Rental Line", child.name))
+        parent.reload()
+        parent.qty = 2
+        parent.save()
+        assert frappe.db.get_value("Rental Line", child.name, "qty") == 4
+        frappe.delete_doc("Rental Line", parent.name)
+        assert not frappe.db.exists("Rental Line", child.name)
+
+
 def _run():
+    frappe.db.savepoint("kit_fixture")
+    _planned_kit()
+    frappe.db.rollback(save_point="kit_fixture")
     project, gl, line, uid = _fixture()
     sku = line.item_code
     initial_holds = api._availability_context(sku, project.warehouse)[2].get(sku, 0)

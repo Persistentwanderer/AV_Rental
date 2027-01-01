@@ -1401,6 +1401,15 @@ def add_kit_to_gear_list(gear_list: str, gear_kit: str, multiplier: float = 1, i
         }
         if not item["is_primary"] and primary_line_name:
             doc_data["parent_rental_line"] = primary_line_name
+            # A catalogue combination may have already reserved this accessory.
+            existing = frappe.db.get_value("Rental Line", {
+                "parent_rental_line": primary_line_name, "item_code": item["item_code"], "kit_component": 1,
+            }, ["name", "qty"], as_dict=True)
+            if existing:
+                if domain.qty(existing.qty) != domain.qty(item["qty"]):
+                    frappe.throw("Kit template and catalogue quantities differ for " + item["item_code"])
+                created.append(existing.name)
+                continue
         line_doc = frappe.get_doc(doc_data)
         line_doc.insert()
         created.append(line_doc.name)
@@ -1854,6 +1863,7 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
 
     if int(seed_products or 0) and frappe.db.exists("DocType", "Gear Product Reference"):
         photo_manifest = catalog_products.load_photo_manifest()
+        products_by_code = catalog_products.product_map(manifest=photo_manifest)
         prod_meta = frappe.get_meta("Gear Product Reference")
         has_photo_fields = prod_meta.has_field("photo_status")
         for product in catalog_products.GEAR_PRODUCTS:
@@ -1888,7 +1898,7 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                 if prod_meta.has_field("rental_reference_url"):
                     doc_data["rental_reference_url"] = (
                         product.get("rental_reference_url")
-                        or catalog_products.product_map().get(code, {}).get("rental_reference_url")
+                        or products_by_code.get(code, {}).get("rental_reference_url")
                         or ""
                     )
                 if prod_meta.has_field("set_contents"):
@@ -1897,7 +1907,7 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                     doc_data["set_contents"] = []
                 if prod_meta.has_field("default_shortage_severity"):
                     doc_data["default_shortage_severity"] = (
-                        catalog_products.product_map().get(code, {}).get("default_shortage_severity") or "Blocking"
+                        products_by_code.get(code, {}).get("default_shortage_severity") or "Blocking"
                     )
                 if prod_meta.has_field("spare_parts"):
                     category = catalog.item_type_map().get(product.get("item_type"), {}).get("category") or ""
@@ -1907,7 +1917,7 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
             else:
                 if prod_meta.has_field("default_shortage_severity"):
                     current = frappe.db.get_value("Gear Product Reference", code, "default_shortage_severity")
-                    wanted = catalog_products.product_map().get(code, {}).get("default_shortage_severity") or "Blocking"
+                    wanted = products_by_code.get(code, {}).get("default_shortage_severity") or "Blocking"
                     if current != wanted:
                         frappe.db.set_value(
                             "Gear Product Reference",
@@ -1917,7 +1927,7 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                             update_modified=False,
                         )
             if frappe.db.exists("Gear Product Reference", code) and prod_meta.has_field("packed_dims_unverified"):
-                packed = catalog_products.product_map().get(code) or {}
+                packed = products_by_code.get(code) or {}
                 updates = {}
                 for field in (
                     "packed_length_cm",
@@ -1998,7 +2008,7 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                     item_meta = frappe.get_meta("Item")
                     item_updates = {}
                     if item_meta.has_field("av_product_url"):
-                        item_updates["av_product_url"] = (catalog_products.product_map().get(code) or {}).get("product_url") or ""
+                        item_updates["av_product_url"] = (products_by_code.get(code) or {}).get("product_url") or ""
                     if item_meta.has_field("av_image_source_url") and photo.get("photo_source_url"):
                         item_updates["av_image_source_url"] = photo["photo_source_url"]
                     if photo.get("image") and item_meta.has_field("image"):
@@ -2017,7 +2027,7 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                 if not frappe.db.exists("Gear Product Reference", code):
                     continue
                 rows = [dict(c) for c in product.get("companions", ())] or [
-                    dict(c) for c in addon_suggestions(catalog_products.product_map().get(code) or product)
+                    dict(c) for c in addon_suggestions(products_by_code.get(code) or product)
                 ]
                 if not rows:
                     continue
@@ -2043,7 +2053,7 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                 for row in contents:
                     doc.append("set_contents", dict(row))
                 if prod_meta.has_field("default_shortage_severity"):
-                    product = catalog_products.product_map().get(code) or {}
+                    product = products_by_code.get(code) or {}
                     doc.default_shortage_severity = product.get("default_shortage_severity") or "Blocking"
                 doc.save(ignore_permissions=True)
 

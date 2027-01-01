@@ -497,6 +497,9 @@ NOT_COMBINATIONS: dict[str, str] = {
 def set_contents_for(product_code: str) -> list[dict]:
     from av_rental.catalog_kit_visibility import enrich_content_row
 
+    code = (product_code or "").strip().upper()
+    if code not in SET_CONTENTS:
+        return []
     products = {}
     try:
         from av_rental.catalog_products import GEAR_PRODUCTS
@@ -506,7 +509,7 @@ def set_contents_for(product_code: str) -> list[dict]:
         products = {}
     return [
         enrich_content_row(row, products.get(row.get("component_product") or ""))
-        for row in SET_CONTENTS.get((product_code or "").strip().upper(), ())
+        for row in SET_CONTENTS[code]
     ]
 
 

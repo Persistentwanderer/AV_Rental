@@ -40,6 +40,7 @@ class RentalLine(Document):
             self.warehouse = gear.warehouse
 
         self._apply_linked_schedule()
+        self._check_kit_edit()
 
         try:
             domain.load_weight(self.unit_weight_kg)
@@ -224,7 +225,51 @@ class RentalLine(Document):
             if not self.planned_in:
                 self.planned_in = sched.end_datetime
 
+    def _check_kit_edit(self):
+        before = self.get_doc_before_save()
+        if not before or self.flags.get("kit_sync") is VALIDATED_INSERT:
+            return
+        if before.kit_component and before.is_locked:
+            protected = ("parent_rental_line", "kit_component", "is_locked", "allow_removal",
+                         "gear_list", "item_code", "line_type", "qty", "warehouse", "planned_out", "planned_in")
+            if any(self.has_value_changed(field) for field in protected):
+                frappe.throw("Edit the parent kit to change its locked components")
+        if self.has_value_changed("item_code") or self.has_value_changed("line_type"):
+            if frappe.db.exists("Rental Line", {"parent_rental_line": self.name, "kit_component": 1}):
+                frappe.throw("Remove the planned kit and book the replacement as a new line")
+        if self.has_value_changed("planned_out") or self.has_value_changed("planned_in"):
+            if not self.has_value_changed("charge_days"):
+                self.charge_days = None
+
+    def on_update(self):
+        before = self.get_doc_before_save()
+        if not before or self.parent_rental_line or self.flags.get("kit_sync") is VALIDATED_INSERT:
+            return
+        fields = ("gear_list", "warehouse", "planned_out", "planned_in")
+        changed = [key for key in fields if self.has_value_changed(key)]
+        resize = self.has_value_changed("qty")
+        if not changed and not resize:
+            return
+        from av_rental.catalog_kit_visibility import scaled_component_quantity
+
+        for name in frappe.get_all("Rental Line", filters={
+            "parent_rental_line": self.name, "kit_component": 1, "is_locked": 1,
+        }, pluck="name", order_by="name asc"):
+            child = frappe.get_doc("Rental Line", name, for_update=True)
+            if child.parent_rental_line != self.name:
+                frappe.throw("Kit contents changed. Reload the booking and try again.")
+            if resize:
+                child.qty = scaled_component_quantity(child.qty, before.qty, self.qty)
+            for key in changed:
+                child.set(key, self.get(key))
+            if "planned_in" in changed or "planned_out" in changed:
+                child.charge_days = None
+            child.flags.kit_sync = VALIDATED_INSERT
+            child.save()  # Includes event-history guards. Any failure rolls back the entire edit.
+
     def after_insert(self):
+        if self.flags.get("restore_kit_snapshot") is VALIDATED_INSERT:
+            return
         self._reserve_locked_kit_components()
         self._auto_add_stand_sandbags()
 
@@ -285,10 +330,11 @@ class RentalLine(Document):
         if not int(settings.get("auto_add_stand_sandbags") if settings.get("auto_add_stand_sandbags") is not None else 1):
             return
         from av_rental.catalog_kit_visibility import DEFAULT_SANDBAG_PRODUCT, sandbag_addon_for_line
-        from av_rental.catalog_products import product_map
+        from av_rental.catalog_products import GEAR_PRODUCTS
         from av_rental.catalog_set_contents import set_contents_for
 
-        products = product_map()
+        # Do not enrich 1,200+ products with images, packing and spares on each insert.
+        products = {p["product_code"]: p for p in GEAR_PRODUCTS}
         addon = sandbag_addon_for_line(
             self.as_dict(),
             set_contents_for(self.item_code),
@@ -353,6 +399,19 @@ class RentalLine(Document):
     def on_trash(self):
         from av_rental.catalog_kit_visibility import locked_component_removal_blocked
 
+        reject_delete_with_events(self, "this rental line")
+        deleting = frappe.flags.get("av_deleting_kit")
+        if self.parent_rental_line and deleting == (VALIDATED_INSERT, self.parent_rental_line):
+            return
         if locked_component_removal_blocked(self.as_dict()):
             frappe.throw("This kit component is locked and cannot be removed from the job")
-        reject_delete_with_events(self, "this rental line")
+        if self.parent_rental_line:
+            return
+        try:
+            frappe.flags.av_deleting_kit = (VALIDATED_INSERT, self.name)
+            for name in frappe.get_all("Rental Line", filters={
+                "parent_rental_line": self.name, "kit_component": 1,
+            }, pluck="name", order_by="name asc"):
+                frappe.delete_doc("Rental Line", name)
+        finally:
+            frappe.flags.av_deleting_kit = deleting
