@@ -200,10 +200,13 @@ class CatalogTest(unittest.TestCase):
                 item_payload = catalog_products.build_erpnext_item_from_product({**prod, **meta})
                 self.assertEqual(item_payload["image"], meta["image"])
             else:
-                self.assertEqual(meta["image"], "")
                 self.assertIn(f"**{code}**", todo_text, f"Missing SKU {code} must appear in TODO list")
                 item_payload = catalog_products.build_erpnext_item_from_product({**prod, **meta})
-                self.assertNotIn("image", item_payload)
+                if meta["image"]:
+                    self.assertTrue(meta["image"].startswith("https://"))
+                    self.assertEqual(item_payload["image"], meta["image"])
+                else:
+                    self.assertNotIn("image", item_payload)
         self.assertEqual(len(manifest) + len(missing), len(catalog_products.GEAR_PRODUCTS))
 
     def test_build_item_payload_generates_sku_and_inherits_defaults(self):

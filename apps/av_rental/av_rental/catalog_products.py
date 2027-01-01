@@ -31,6 +31,8 @@ PHOTO_STATUS_TODO = "TODO - Missing Manufacturer Photo"
 ALLOWED_RASTER_EXTS = (".jpg", ".jpeg", ".png", ".webp")
 PHOTO_MANIFEST_PATH = Path(__file__).resolve().parent / "product_photos_manifest.json"
 PRODUCTS_PUBLIC_DIR = Path(__file__).resolve().parent / "public" / "images" / "products"
+PRODUCT_IMAGES_DIR = Path(__file__).resolve().parent / "public" / "product_images"
+IMAGE_SOURCES_PATH = Path(__file__).resolve().parent / "data" / "product_image_sources.csv"
 
 GEAR_PRODUCTS = (
     # --- Camera Bodies ---
@@ -5079,15 +5081,51 @@ def load_photo_manifest(manifest_path: Path | None = None) -> dict[str, dict]:
     return data if isinstance(data, dict) else {}
 
 
+def load_image_sources(path: Path | None = None) -> dict[str, dict]:
+    """Load official manufacturer image URLs keyed by SKU."""
+    source = path or IMAGE_SOURCES_PATH
+    if not source.exists():
+        return {}
+    import csv
+
+    rows = {}
+    with source.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            code = (row.get("sku") or "").strip()
+            if code:
+                rows[code] = row
+    return rows
+
+
 def photo_metadata(product_code: str, manifest: dict[str, dict] | None = None) -> dict[str, str]:
-    """Return manufacturer photo metadata for a SKU without generating placeholders."""
+    """Return manufacturer photo metadata for a SKU without generating placeholders.
+
+    A resized JPEG in public/product_images wins. Otherwise a verified local
+    catalogue photo is used. The official image URL is the fallback.
+    """
+    local = PRODUCT_IMAGES_DIR / f"{product_code}.jpg"
+    sources = load_image_sources()
+    source = sources.get(product_code) or {}
+    source_url = (source.get("image_url") or "").strip()
+    if local.exists() and local.stat().st_size > 0:
+        return {
+            "image": f"/assets/av_rental/product_images/{product_code}.jpg",
+            "photo_source_url": source_url,
+            "photo_status": PHOTO_STATUS_VERIFIED,
+        }
     entries = load_photo_manifest() if manifest is None else manifest
     entry = entries.get(product_code)
     if isinstance(entry, dict) and (entry.get("image") or "").strip():
         return {
             "image": entry["image"].strip(),
-            "photo_source_url": (entry.get("photo_source_url") or "").strip(),
+            "photo_source_url": (entry.get("photo_source_url") or source_url).strip(),
             "photo_status": PHOTO_STATUS_VERIFIED,
+        }
+    if source_url.startswith("https://"):
+        return {
+            "image": source_url,
+            "photo_source_url": source_url,
+            "photo_status": PHOTO_STATUS_TODO,
         }
     return {
         "image": "",
