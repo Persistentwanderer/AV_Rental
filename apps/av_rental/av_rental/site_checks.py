@@ -60,7 +60,8 @@ def _planned_kit():
         children = frappe.get_all("Rental Line", filters={"parent_rental_line": parent.name}, pluck="name")
         assert len(children) == 1
         child = frappe.get_doc("Rental Line", children[0])
-        assert child.qty == 2 and child.kit_component and child.is_locked
+        assert child.qty == 2, child.qty
+        assert child.kit_component and child.get("is_locked"), (child.kit_component, child.get("is_locked"))
         parent.reload()
         parent.qty = 3
         parent.planned_in = add_days(nowdate(), 4)

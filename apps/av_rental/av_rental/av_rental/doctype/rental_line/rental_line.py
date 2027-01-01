@@ -229,7 +229,8 @@ class RentalLine(Document):
         before = self.get_doc_before_save()
         if not before or self.flags.get("kit_sync") is VALIDATED_INSERT:
             return
-        if before.kit_component and before.is_locked:
+        # Document.is_locked reports Frappe's background job lock, not the kit field.
+        if before.kit_component and before.get("is_locked"):
             protected = ("parent_rental_line", "kit_component", "is_locked", "allow_removal",
                          "gear_list", "item_code", "line_type", "qty", "warehouse", "planned_out", "planned_in")
             if any(self.has_value_changed(field) for field in protected):
