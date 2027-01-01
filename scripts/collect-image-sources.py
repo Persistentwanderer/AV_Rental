@@ -134,7 +134,7 @@ def main() -> int:
                 break
             except urllib.error.HTTPError as exc:
                 if exc.code == 429 and attempt < 2:
-                    time.sleep(4 * (attempt + 1))
+                    time.sleep(8 * (attempt + 1))
                     continue
                 print(f"[SKIP] {code}: {exc}", flush=True)
                 break
@@ -170,7 +170,7 @@ def main() -> int:
         print(f"[OK] {code}", flush=True)
         if added % 15 == 0:
             write_rows(rows)
-        time.sleep(0.25)
+        time.sleep(0.8)
     write_rows(rows)
     print(f"Wrote {len(rows)} rows, {added} new", flush=True)
     return 0
