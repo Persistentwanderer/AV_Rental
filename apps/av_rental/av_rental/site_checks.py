@@ -79,6 +79,11 @@ def _planned_kit():
 
 
 def _run():
+    item_meta = frappe.get_meta("Item")
+    for field in ("av_product_url", "av_image_source_url"):
+        assert int(item_meta.get_field(field).length) >= 512
+    source = frappe.db.get_value("Gear Product Reference", "LT-ARRI-S60C", "photo_source_url")
+    assert source and frappe.db.get_value("Item", "LT-ARRI-S60C", "av_image_source_url") == source
     frappe.db.savepoint("kit_fixture")
     _planned_kit()
     frappe.db.rollback(save_point="kit_fixture")

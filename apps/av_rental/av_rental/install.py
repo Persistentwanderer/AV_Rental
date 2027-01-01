@@ -103,6 +103,7 @@ ITEM_CUSTOM_FIELDS = (
     },
     {
         "fieldname": "av_product_url",
+        "length": 512,
         "fieldtype": "Data",
         "label": "Product page URL",
         "options": "URL",
@@ -110,6 +111,7 @@ ITEM_CUSTOM_FIELDS = (
     },
     {
         "fieldname": "av_image_source_url",
+        "length": 512,
         "fieldtype": "Data",
         "label": "Image source URL",
         "options": "URL",
@@ -576,6 +578,12 @@ def ensure_item_custom_fields():
     for spec in ITEM_CUSTOM_FIELDS:
         name = f"Item-{spec['fieldname']}"
         if frappe.db.exists("Custom Field", name):
+            if spec.get("length"):
+                # Save through Frappe to widen the SQL column on existing sites.
+                field = frappe.get_doc("Custom Field", name)
+                if field.fieldtype == "Data" and int(field.length or 0) < spec["length"]:
+                    field.length = spec["length"]
+                    field.save(ignore_permissions=True)
             frappe.db.set_value(
                 "Custom Field",
                 name,
