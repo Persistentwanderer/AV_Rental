@@ -105,8 +105,13 @@ def shortages(page, data):
     methods.select_option("transfer")
     for field in ("source", "target"):
         entry = page.locator(f'.modal:visible input[data-fieldname="{field}"]').first
+        # Select the actual Link result. Tabbing before the asynchronous
+        # lookup completes can leave its menu covering Continue.
         entry.fill(data[field])
-        entry.press("Tab")
+        option = page.locator(".modal:visible p[title]:visible").and_(page.get_by_title(data[field], exact=True))
+        option.first.click()
+        expect(entry).to_have_value(data[field])
+        expect(option).to_have_count(0)
     page.get_by_role("button", name="Continue", exact=True).click()
     page.wait_for_url("**/stock-entry/**")
     expect(page.locator('.frappe-control[data-fieldname="items"]:visible').first).to_contain_text(code)
