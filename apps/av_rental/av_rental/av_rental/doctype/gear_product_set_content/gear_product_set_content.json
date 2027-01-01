@@ -9,6 +9,10 @@
   "component_name",
   "qty",
   "is_primary",
+  "show_on_customer_documents",
+  "returnable",
+  "is_mandatory",
+  "is_locked",
   "notes"
  ],
  "fields": [
@@ -43,6 +47,32 @@
    "fieldtype": "Check",
    "in_list_view": 1,
    "label": "Primary"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_on_customer_documents",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Show on Customer Documents"
+  },
+  {
+   "default": "1",
+   "fieldname": "returnable",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Returnable"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_mandatory",
+   "fieldtype": "Check",
+   "label": "Mandatory"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_locked",
+   "fieldtype": "Check",
+   "label": "Locked"
   },
   {
    "fieldname": "notes",

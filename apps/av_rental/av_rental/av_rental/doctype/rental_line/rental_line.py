@@ -60,7 +60,6 @@ class RentalLine(Document):
 
         if self.line_type == domain.LINE_TYPE_CATALOG and not self.item_code:
             frappe.throw("Item is required for Catalog Item lines")
-        self._warn_missing_generator_earth()
         if self.line_type == domain.LINE_TYPE_TEMP and not (self.item_name or self.description):
             frappe.throw("Temporary Equipment requires a name or description")
 
@@ -160,6 +159,8 @@ class RentalLine(Document):
                 "usage_end": self.usage_end,
             }
         )
+        if int(self.kit_component or 0):
+            self.daily_rate = 0
         charge = pricing.line_charge(
             self.qty,
             self.daily_rate,
@@ -205,20 +206,46 @@ class RentalLine(Document):
             if not self.planned_in:
                 self.planned_in = sched.end_datetime
 
-    def _warn_missing_generator_earth(self):
-        from av_rental.catalog_power_profiles import grounding_kit_warnings
+    def after_insert(self):
+        self._reserve_locked_kit_components()
 
-        codes = [self.item_code] if self.item_code else []
-        if self.gear_list:
-            codes.extend(
-                frappe.get_all(
-                    "Rental Line",
-                    filters={"gear_list": self.gear_list, "name": ["!=", self.name or ""]},
-                    pluck="item_code",
-                )
-            )
-        for warning in grounding_kit_warnings(codes):
-            frappe.msgprint(warning, indicator="orange", alert=True)
+    def _reserve_locked_kit_components(self):
+        if self.parent_rental_line or not self.item_code:
+            return
+        from av_rental.catalog_set_contents import set_contents_for
+
+        contents = set_contents_for(self.item_code)
+        if not contents:
+            return
+        for row in contents:
+            if not int(row.get("is_mandatory") or 0):
+                continue
+            child_code = row["component_product"]
+            if not frappe.db.exists("Item", child_code):
+                frappe.throw(f"Kit component {child_code} has no Item, so {self.item_code} cannot be booked")
+            if frappe.db.exists(
+                "Rental Line",
+                {"parent_rental_line": self.name, "item_code": child_code},
+            ):
+                continue
+            frappe.get_doc(
+                {
+                    "doctype": "Rental Line",
+                    "gear_list": self.gear_list,
+                    "parent_rental_line": self.name,
+                    "item_code": child_code,
+                    "qty": float(self.qty or 0) * float(row.get("qty") or 0),
+                    "daily_rate": 0,
+                    "line_total": 0,
+                    "kit_component": 1,
+                    "is_locked": int(row.get("is_locked") or 0),
+                    "show_on_customer_documents": int(row.get("show_on_customer_documents") or 0),
+                    "returnable": int(row.get("returnable") or 0),
+                    "planned_out": self.planned_out,
+                    "planned_in": self.planned_in,
+                    "warehouse": self.warehouse,
+                }
+            ).insert(ignore_permissions=True)
 
     def _load_factor_curve(self, factor_group_name: str | None):
         if not factor_group_name or not frappe.db.exists("DocType", "Rental Factor Group"):
@@ -248,4 +275,8 @@ class RentalLine(Document):
         return {"default_discount_pct": float(default_pct), "rules": rules}
 
     def on_trash(self):
+        from av_rental.catalog_kit_visibility import locked_component_removal_blocked
+
+        if locked_component_removal_blocked(self.as_dict()):
+            frappe.throw("This kit component is locked and cannot be removed from the job")
         reject_delete_with_events(self, "this rental line")

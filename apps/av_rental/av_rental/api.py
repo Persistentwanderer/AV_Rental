@@ -62,6 +62,10 @@ LINE_COLUMNS = [
     "gear_list",
     "rental_project",
     "parent_rental_line",
+    "kit_component",
+    "is_locked",
+    "show_on_customer_documents",
+    "returnable",
     "line_type",
     "kit_source",
     "external_remarks",
@@ -318,6 +322,23 @@ def warehouse_pull_sheet(
     return {"columns": _t_cols(PULL_SHEET_COLUMNS), "rows": rows}
 
 
+@frappe.whitelist()
+def customer_handover_sheet(rental_project: str, gear_list: str | None = None):
+    """Customer pickup and return list: every returnable component, including locked kit parts."""
+    from av_rental.catalog_kit_visibility import handover_lines
+
+    gear_lists, lines, events = _snapshot(rental_project)
+    if gear_list:
+        allowed = set(domain.subtree_names(gear_lists, gear_list))
+        lines = [line for line in lines if line["gear_list"] in allowed]
+    rows = []
+    for row in domain.pull_sheet_rows(gear_lists, handover_lines(lines), events):
+        public = dict(row)
+        public["planned_out"] = _stamp_public(public.get("planned_out"))
+        rows.append(public)
+    return {"columns": _t_cols(PULL_SHEET_COLUMNS), "rows": rows}
+
+
 def _active_holds_snapshot(item_code: str | None = None, warehouse: str | None = None) -> list[dict]:
     """Load open 1st Holds with their child item rows for availability & conflict checks."""
     if not frappe.db.exists("DocType", "Rental Hold"):
@@ -440,10 +461,17 @@ def _availability_context(
     )
     bookings = []
     at = now_datetime()
-    for line in lines:
+    from av_rental.catalog_kit_visibility import expand_kit_demand
+    from av_rental.catalog_set_contents import set_contents_for
+
+    kit_codes = {(line.get("item_code") or "").strip().upper() for line in lines}
+    contents_by_kit = {code: set_contents_for(code) for code in kit_codes if code}
+    demand_lines = expand_kit_demand(lines, contents_by_kit)
+    for line in demand_lines:
         proj = proj_map[line["rental_project"]]
+        line_events = events_by_line.get(line["name"], [])
         bookings.extend(availability.reservation_intervals(
-            line, events_by_line[line["name"]], proj, at, blocked.get(line.get("item_code"), ()),
+            line, line_events, proj, at, blocked.get(line.get("item_code"), ()),
         ))
 
     active_holds = (
@@ -536,6 +564,18 @@ def equipment_availability(
     except domain.DomainError as exc:
         _raise_domain(exc)
 
+    from av_rental.catalog_kit_visibility import expand_kit_demand, roll_up_kit_shortages
+    from av_rental.catalog_set_contents import set_contents_for
+
+    booked_lines = frappe.get_all(
+        "Rental Line",
+        fields=["name", "item_code", "parent_rental_line", "qty"],
+    )
+    kit_codes = {(line.get("item_code") or "").strip().upper() for line in booked_lines}
+    contents_by_kit = {code: set_contents_for(code) for code in kit_codes if code}
+    rows = roll_up_kit_shortages(rows, expand_kit_demand(booked_lines, contents_by_kit), contents_by_kit)
+    if int(shortages_only or 0):
+        rows = [row for row in rows if float(row.get("shortage_incl_holds_qty") or row.get("shortage_qty") or 0) > 0]
     can_view = frappe.session.user == "Administrator" or bool(roles & {"System Manager", "Rental Manager"})
     if not can_view:
         # Keep all competing demand, even when the viewer cannot see the bookings.
@@ -1053,6 +1093,8 @@ def create_quotation_from_project(rental_project: str):
     items = []
     for line in sorted(lines, key=lambda l: (domain.list_path(l["gear_list"], lists_by_name), l.get("item_code") or "")):
         if domain.is_comment_line(line) or not line.get("item_code"):
+            continue
+        if line.get("kit_component") and not int(line.get("show_on_customer_documents") or 0):
             continue
         path = domain.list_path(line["gear_list"], lists_by_name)
         charge_days = prices[line["name"]]["charge_days"]
