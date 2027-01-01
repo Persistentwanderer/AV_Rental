@@ -2601,6 +2601,21 @@ def commit_scan_batch(gear_list: str, mode: str, scans, reason: str = "", reques
     specs.extend({"rental_line": line, "qty": q} for line, q in bulk.items())
     if not specs:
         frappe.throw("No scanned items to commit")
+    if mode == "return":
+        from av_rental.catalog_kit_visibility import missing_returnables
+
+        scanned = {
+            frappe.db.get_value("Rental Line", spec["rental_line"], "item_code")
+            for spec in specs
+        }
+        expected = frappe.get_all(
+            "Rental Line",
+            filters={"gear_list": gear_list, "returnable": 1},
+            fields=["item_code", "returnable"],
+        )
+        missing = missing_returnables(expected, {code for code in scanned if code})
+        if missing:
+            frappe.msgprint("Missing returnable kit components: " + ", ".join(missing), indicator="orange", alert=True)
     try:
         key = str(UUID(request_id)) if request_id else None
     except ValueError:
