@@ -49,7 +49,8 @@ class RentalHouseDirectoryTest(unittest.TestCase):
             "Northern Ireland": 10,
             "United Kingdom": 40,
             "France": 22,
-            "United States": 45,
+            "United States": 140,
+            "Puerto Rico": 2,
             "Hong Kong": 12,
             "Spain": 8,
             "Belgium": 5,
@@ -88,8 +89,8 @@ class RentalHouseDirectoryTest(unittest.TestCase):
         }
         for market, minimum in minimums.items():
             self.assertGreaterEqual(counts["houses_by_market"].get(market, 0), minimum, market)
-        self.assertGreaterEqual(counts["active_houses"], 220)
-        self.assertGreaterEqual(counts["active_branches"], 400)
+        self.assertGreaterEqual(counts["active_houses"], 340)
+        self.assertGreaterEqual(counts["active_branches"], 580)
 
     def test_country_filter_and_limit_are_idempotent_subsets(self):
         ireland = filter_houses(self.payload, ["Ireland"])

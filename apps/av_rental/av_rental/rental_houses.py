@@ -57,6 +57,7 @@ KNOWN_COUNTRIES = {
     "Morocco",
     "Mexico",
     "New Zealand",
+    "Puerto Rico",
 }
 KNOWN_CATEGORIES = {
     "Camera",
