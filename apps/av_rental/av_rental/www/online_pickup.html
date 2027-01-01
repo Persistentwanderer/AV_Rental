@@ -14,6 +14,7 @@
     </p>
     <p>
       <b>{{ _("Verified") }}:</b> {{ pickup.verified_qty }} &nbsp;|&nbsp;
+      <b>{{ _("Calculated") }}:</b> {{ pickup.calculated_qty }} &nbsp;|&nbsp;
       <b>{{ _("Estimated") }}:</b> {{ pickup.estimated_qty }}
     </p>
     {% if pickup.override_notes %}
@@ -50,7 +51,7 @@
                 {{ _("Packed size unknown") }}
               {% endif %}
             </td>
-            <td>{{ item.weight_kg }} kg <span class="text-muted">{{ item.size_label | e }}</span></td>
+            <td>{{ item.weight_kg }} kg <span class="text-muted">{{ item.weight_label | e }}</span></td>
             <td>{{ item.handling_notes | e }}</td>
           </tr>
         {% endfor %}

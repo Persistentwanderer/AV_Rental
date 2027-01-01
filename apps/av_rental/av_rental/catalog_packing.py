@@ -420,8 +420,23 @@ def item_load_row(line: dict, product: dict | None = None) -> dict:
         packed_weight = _num(product.get("estimated_packed_weight_kg"))
         tier = "Estimated" if packed_l and packed_w and packed_h else "Unknown"
     catalogue_weight = _num(product.get("weight_kg") or line.get("unit_weight_kg"))
-    weight_each = packed_weight or catalogue_weight
-    weight_known = packed_weight > 0 and tier == "Verified"
+    weight_tier = product.get("weight_data_tier") or ""
+    if tier == "Verified" and packed_weight > 0:
+        weight_each = packed_weight
+        weight_label = "verified"
+        weight_known = True
+    elif weight_tier == "Verified" and catalogue_weight > 0:
+        weight_each = catalogue_weight
+        weight_label = "verified"
+        weight_known = True
+    elif weight_tier == "Calculated" and _num(product.get("calculated_weight_kg")) > 0:
+        weight_each = _num(product.get("calculated_weight_kg"))
+        weight_label = "calculated"
+        weight_known = True
+    else:
+        weight_each = packed_weight or catalogue_weight
+        weight_label = "estimated" if weight_each else "unknown"
+        weight_known = False
     dims_known = packed_l > 0 and packed_w > 0 and packed_h > 0
     long_len = _num(product.get("long_item_length_cm")) or packed_l
     return {
@@ -451,7 +466,10 @@ def item_load_row(line: dict, product: dict | None = None) -> dict:
         "handling_notes": product.get("handling_notes") or "",
         "packed_dims_source_url": product.get("packed_dims_source_url") or "",
         "packed_data_tier": tier,
+        "weight_data_tier": weight_label.title() if weight_label != "unknown" else "Unknown",
         "size_label": "verified" if tier == "Verified" else "estimated" if tier == "Estimated" else "unknown",
+        "weight_label": weight_label,
+        "weight_formula": product.get("weight_formula") or "",
         "estimated_basis": product.get("estimated_basis") or "",
         "estimated_source_type": product.get("estimated_source_type") or "",
     }
@@ -488,8 +506,10 @@ def estimate_load(rows: list[dict], vehicles: list[dict] | None = None, override
         "A vehicle dimension that is unpublished is skipped only for that check, and the assumption is shown.",
     ]
     verified_qty = 0.0
+    calculated_qty = 0.0
     estimated_qty = 0.0
     verified_weight = 0.0
+    calculated_weight = 0.0
     estimated_weight = 0.0
 
     for row in rows:
@@ -498,9 +518,13 @@ def estimate_load(rows: list[dict], vehicles: list[dict] | None = None, override
             continue
         weight_each = _num(row.get("weight_kg"))
         total_weight += weight_each * qty
-        if (row.get("packed_data_tier") or "") == "Verified":
+        weight_tier = row.get("weight_data_tier") or row.get("packed_data_tier") or ""
+        if weight_tier == "Verified" or (row.get("packed_data_tier") or "") == "Verified":
             verified_qty += qty
             verified_weight += weight_each * qty
+        elif weight_tier == "Calculated":
+            calculated_qty += qty
+            calculated_weight += weight_each * qty
         else:
             estimated_qty += qty
             estimated_weight += weight_each * qty
@@ -538,7 +562,7 @@ def estimate_load(rows: list[dict], vehicles: list[dict] | None = None, override
             max_height = max(max_height, height)
 
     load_metres = footprint / LOAD_METRE_WIDTH_M if footprint else 0.0
-    total_qty = verified_qty + estimated_qty
+    total_qty = verified_qty + calculated_qty + estimated_qty
     recommendation = recommend_vehicle(
         {
             "total_weight_kg": total_weight,
@@ -546,10 +570,13 @@ def estimate_load(rows: list[dict], vehicles: list[dict] | None = None, override
             "max_height_cm": max_height,
             "unknown_dims": unknown_dims,
             "verified_qty": verified_qty,
+            "calculated_qty": calculated_qty,
             "estimated_qty": estimated_qty,
             "verified_weight_kg": verified_weight,
+            "calculated_weight_kg": calculated_weight,
             "estimated_weight_kg": estimated_weight,
             "estimated_share": (estimated_qty / total_qty) if total_qty else 0.0,
+            "calculated_share": (calculated_qty / total_qty) if total_qty else 0.0,
         },
         vehicles,
         override_class=override_class,
@@ -563,10 +590,13 @@ def estimate_load(rows: list[dict], vehicles: list[dict] | None = None, override
         "unknown_packed_dims": [code for code in unknown_dims if code],
         "weights_not_packed": [code for code in unknown_weights if code],
         "verified_qty": verified_qty,
+        "calculated_qty": calculated_qty,
         "estimated_qty": estimated_qty,
         "verified_weight_kg": round(verified_weight, 2),
+        "calculated_weight_kg": round(calculated_weight, 2),
         "estimated_weight_kg": round(estimated_weight, 2),
         "estimated_share": round((estimated_qty / total_qty) if total_qty else 0.0, 3),
+        "calculated_share": round((calculated_qty / total_qty) if total_qty else 0.0, 3),
         "handling_notes": notes,
         "assumptions": assumptions,
         "recommendation": recommendation,
@@ -629,10 +659,12 @@ def recommend_vehicle(load: dict, vehicles: list[dict], override_class: str = ""
         fitting.sort(key=lambda row: (row.get("class_rank") or 99, _num(row.get("internal_length_cm"))))
         chosen = fitting[0] if fitting else None
     bring = f"Bring at least a {chosen['class_name']}." if chosen else "No seeded vehicle class fits the known load. Check the company fleet."
+    total_share_qty = float(load.get("verified_qty") or 0) + float(load.get("calculated_qty") or 0) + float(load.get("estimated_qty") or 0)
+    verified_share = (float(load.get("verified_qty") or 0) / total_share_qty) if total_share_qty else 0.0
+    calculated_share = float(load.get("calculated_share") or 0)
     estimated_share = float(load.get("estimated_share") or 0)
-    verified_share = 1.0 - estimated_share if (load.get("verified_qty") or load.get("estimated_qty")) else 0.0
     bring += (
-        f" Load data: {verified_share:.0%} verified, {estimated_share:.0%} estimated."
+        f" Load data: {verified_share:.0%} verified, {calculated_share:.0%} calculated, {estimated_share:.0%} estimated."
     )
     if assumptions:
         bring += " " + " ".join(assumptions)

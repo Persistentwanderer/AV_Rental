@@ -1349,3 +1349,15 @@ Packed Data Tier,Packdatenstufe
 Unknown,Unbekannt
 case_spec,Case-Spezifikation
 category_typical,kategorietypisch
+Cable kg per metre,Kabel-kg pro Meter
+Calculated,Berechnet
+Calculated Weight (kg),Berechnetes Gewicht (kg)
+Connector End A (kg),Steckverbinder Ende A (kg)
+Connector End B (kg),Steckverbinder Ende B (kg)
+Datasheet URL,Datenblatt-URL
+Dimensions Source URL,Quell-URL der Abmessungen
+IP Rating,IP-Schutzart
+Weight Data Tier,Gewichtsdatenstufe
+Weight Formula,Gewichtsformel
+Weight Formula Sources,Quellen der Gewichtsformel
+Weight Source URL,Quell-URL des Gewichts

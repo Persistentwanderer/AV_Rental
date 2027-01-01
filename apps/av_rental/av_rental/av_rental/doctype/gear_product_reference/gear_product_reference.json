@@ -25,16 +25,27 @@
   "linked_item",
   "product_url",
   "manual_url",
+  "datasheet_url",
   "rental_reference_url",
   "section_break_specs",
   "mount_standard",
   "weight_kg",
+  "weight_data_tier",
+  "weight_source_url",
+  "calculated_weight_kg",
+  "cable_kg_per_m",
+  "connector_end_a_kg",
+  "connector_end_b_kg",
+  "weight_formula",
+  "weight_formula_sources",
   "power_watts",
   "current_230v_a",
   "current_120v_a",
   "power_draw_source_url",
   "voltage_input",
   "dimensions_cm",
+  "dimensions_source_url",
+  "ip_rating",
   "volume_m3",
   "section_break_packing",
   "packed_length_cm",
@@ -222,6 +233,13 @@
    "options": "URL"
   },
   {
+   "fieldname": "datasheet_url",
+   "fieldtype": "Data",
+   "label": "Datasheet URL",
+   "length": 512,
+   "options": "URL"
+  },
+  {
    "fieldname": "rental_reference_url",
    "fieldtype": "Data",
    "label": "Rental House Reference URL",
@@ -245,6 +263,69 @@
    "label": "Weight (kg)",
    "non_negative": 1,
    "precision": "2"
+  },
+  {
+   "fieldname": "weight_data_tier",
+   "fieldtype": "Select",
+   "label": "Weight Data Tier",
+   "options": "Verified\nCalculated\nEstimated\nUnknown"
+  },
+  {
+   "fieldname": "weight_source_url",
+   "fieldtype": "Data",
+   "label": "Weight Source URL",
+   "length": 512,
+   "options": "URL"
+  },
+  {
+   "fieldname": "dimensions_source_url",
+   "fieldtype": "Data",
+   "label": "Dimensions Source URL",
+   "length": 512,
+   "options": "URL"
+  },
+  {
+   "fieldname": "calculated_weight_kg",
+   "fieldtype": "Float",
+   "label": "Calculated Weight (kg)",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "cable_kg_per_m",
+   "fieldtype": "Float",
+   "label": "Cable kg per metre",
+   "non_negative": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "connector_end_a_kg",
+   "fieldtype": "Float",
+   "label": "Connector End A (kg)",
+   "non_negative": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "connector_end_b_kg",
+   "fieldtype": "Float",
+   "label": "Connector End B (kg)",
+   "non_negative": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "weight_formula",
+   "fieldtype": "Small Text",
+   "label": "Weight Formula"
+  },
+  {
+   "fieldname": "weight_formula_sources",
+   "fieldtype": "Small Text",
+   "label": "Weight Formula Sources"
+  },
+  {
+   "fieldname": "ip_rating",
+   "fieldtype": "Data",
+   "label": "IP Rating"
   },
   {
    "default": "0",
@@ -407,7 +488,7 @@
    "fieldname": "packed_data_tier",
    "fieldtype": "Select",
    "label": "Packed Data Tier",
-   "options": "Verified\nEstimated\nUnknown"
+   "options": "Verified\nCalculated\nEstimated\nUnknown"
   },
   {
    "fieldname": "estimated_packed_length_cm",

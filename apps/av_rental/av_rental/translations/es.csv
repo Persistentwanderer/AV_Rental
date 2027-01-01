@@ -1349,3 +1349,15 @@ Packed Data Tier,Nivel de datos embalados
 Unknown,Desconocido
 case_spec,especificación de caja
 category_typical,típico de categoría
+Cable kg per metre,kg de cable por metro
+Calculated,Calculado
+Calculated Weight (kg),Peso calculado (kg)
+Connector End A (kg),Conector extremo A (kg)
+Connector End B (kg),Conector extremo B (kg)
+Datasheet URL,URL de la ficha técnica
+Dimensions Source URL,URL de origen de las dimensiones
+IP Rating,Grado IP
+Weight Data Tier,Nivel de datos de peso
+Weight Formula,Fórmula de peso
+Weight Formula Sources,Fuentes de la fórmula de peso
+Weight Source URL,URL de origen del peso

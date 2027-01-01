@@ -5101,7 +5101,7 @@ def _enrich_product(entry: dict, manifest: dict[str, dict]) -> dict:
     contents = set_contents_for(entry["product_code"])
     types = catalog.item_type_map()
     category = types.get(entry.get("item_type"), {}).get("category") or ""
-    return {
+    enriched = {
         **entry,
         **photo_metadata(entry["product_code"], manifest=manifest),
         "is_composite_unit": 1 if components else 0,
@@ -5122,6 +5122,17 @@ def _enrich_product(entry: dict, manifest: dict[str, dict]) -> dict:
         "part_number_unverified": int(entry.get("part_number_unverified") or 0),
         "rental_reference_url": (entry.get("rental_reference_url") or rental_reference_for(entry["product_code"])).strip(),
     }
+    verified = __import__(
+        "av_rental.catalog_verified_specs", fromlist=["apply_verified_specs"]
+    ).apply_verified_specs(enriched)
+    calculated = __import__(
+        "av_rental.catalog_cable_weights", fromlist=["calculated_cable_weight"]
+    ).calculated_cable_weight(verified)
+    if calculated and verified.get("weight_data_tier") != "Verified":
+        verified.update(calculated)
+    elif not verified.get("weight_data_tier"):
+        verified["weight_data_tier"] = "Estimated" if float(verified.get("weight_kg") or 0) > 0 else "Unknown"
+    return verified
 
 
 def missing_photo_products(manifest: dict[str, dict] | None = None) -> list[dict]:
