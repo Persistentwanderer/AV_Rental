@@ -5097,14 +5097,15 @@ def load_image_sources(path: Path | None = None) -> dict[str, dict]:
     return rows
 
 
-def photo_metadata(product_code: str, manifest: dict[str, dict] | None = None) -> dict[str, str]:
+def photo_metadata(product_code: str, manifest: dict[str, dict] | None = None, *, sources=None) -> dict[str, str]:
     """Return manufacturer photo metadata for a SKU without generating placeholders.
 
     A resized JPEG in public/product_images wins. Otherwise a verified local
     catalogue photo is used. The official image URL is the fallback.
     """
     local = PRODUCT_IMAGES_DIR / f"{product_code}.jpg"
-    sources = load_image_sources()
+    if sources is None:
+        sources = load_image_sources()
     source = sources.get(product_code) or {}
     source_url = (source.get("image_url") or "").strip()
     entries = load_photo_manifest() if manifest is None else manifest
@@ -5138,14 +5139,14 @@ def photo_metadata(product_code: str, manifest: dict[str, dict] | None = None) -
     }
 
 
-def _enrich_product(entry: dict, manifest: dict[str, dict]) -> dict:
+def _enrich_product(entry: dict, manifest: dict[str, dict], *, sources=None) -> dict:
     components = assembly_template(entry["product_code"])
     contents = set_contents_for(entry["product_code"])
     types = catalog.item_type_map()
     category = types.get(entry.get("item_type"), {}).get("category") or ""
     enriched = {
         **entry,
-        **photo_metadata(entry["product_code"], manifest=manifest),
+        **photo_metadata(entry["product_code"], manifest=manifest, sources=sources),
         "is_composite_unit": 1 if components else 0,
         "assembly_components": components,
         "is_combination": 1 if contents else 0,
@@ -5187,9 +5188,16 @@ def missing_photo_products(manifest: dict[str, dict] | None = None) -> list[dict
     ]
 
 
-def product_map(manifest: dict[str, dict] | None = None) -> dict[str, dict]:
+def product_map(manifest: dict[str, dict] | None = None, *, codes=None) -> dict[str, dict]:
+    """Enrich only the requested SKUs and read the image source index once per batch."""
+    wanted = None if codes is None else set(codes)
     entries = load_photo_manifest() if manifest is None else manifest
-    return {entry["product_code"]: _enrich_product(entry, entries) for entry in GEAR_PRODUCTS}
+    sources = load_image_sources()
+    return {
+        entry["product_code"]: _enrich_product(entry, entries, sources=sources)
+        for entry in GEAR_PRODUCTS
+        if wanted is None or entry["product_code"] in wanted
+    }
 
 
 def products_by_category(category: str | None = None, manifest: dict[str, dict] | None = None) -> list[dict]:

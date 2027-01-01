@@ -14,6 +14,18 @@ from av_rental import catalog, catalog_products
 
 
 class CatalogTest(unittest.TestCase):
+    def test_load_lookup_only_enriches_requested_products(self):
+        from unittest.mock import patch
+
+        codes = {entry["product_code"] for entry in catalog_products.GEAR_PRODUCTS[:2]}
+        with patch.object(catalog_products, "load_image_sources", wraps=catalog_products.load_image_sources) as sources:
+            products = catalog_products.product_map(codes=codes)
+            sources.assert_called_once_with()
+        self.assertEqual(set(products), codes)
+        self.assertEqual(catalog_products.product_map(codes=[]), {})
+        for code in codes:
+            self.assertEqual(products[code]["image"], catalog_products.photo_metadata(code)["image"])
+
     def test_catalog_has_zero_integrity_errors(self):
         self.assertEqual(catalog.validate_catalog(), [])
 

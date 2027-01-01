@@ -479,9 +479,10 @@ def _pickup_load_payload(proj, gear_list: str | None = None, *, customer_view=Fa
     if gear_list:
         allowed = set(domain.subtree_names(gear_lists, gear_list))
         lines = [line for line in lines if line["gear_list"] in allowed]
-    products = product_map()
+    returnables = handover_lines(lines)
+    products = product_map(codes={line.get("item_code") for line in returnables})
     items = []
-    for line in handover_lines(lines):
+    for line in returnables:
         if domain.is_comment_line(line) or not line.get("item_code"):
             continue
         product = products.get(line["item_code"]) or {}
@@ -537,7 +538,7 @@ def _pickup_load_payload(proj, gear_list: str | None = None, *, customer_view=Fa
     if not customer_view:
         estimate["customer"] = proj.customer
         estimate["fleet_suggestion"] = _fleet_suggestion(proj, estimate)
-        estimate["handover_rows"] = domain.pull_sheet_rows(gear_lists, handover_lines(lines), events)
+        estimate["handover_rows"] = domain.pull_sheet_rows(gear_lists, returnables, events)
     return estimate
 
 
@@ -1866,7 +1867,7 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
         has_photo_fields = prod_meta.has_field("photo_status")
         for product in catalog_products.GEAR_PRODUCTS:
             code = product["product_code"]
-            photo = catalog_products.photo_metadata(code, manifest=photo_manifest)
+            photo = products_by_code[code]
             if not frappe.db.exists("Gear Product Reference", code):
                 group_name = product.get("default_item_group")
                 doc_data = {
@@ -4648,9 +4649,13 @@ def get_warehouse_day_board(target_date: str | None = None, wh_filter: str | Non
     board["allocations"] = planning.day_allocations(t_date, gear_lists, sub_hires, shifts)
     from av_rental.catalog_kit_visibility import source_before_prep_list
 
-    stock_map = _stock_by_item([line["item_code"] for line in lines if line.get("item_code")])
+    # Only today's visible cards contribute to prep warnings and load ratings.
+    cards = [card for column in board["columns"] for card in column["cards"]]
+    active_lists = {card["gear_list"] for card in cards}
+    day_lines = [line for line in lines if line.get("gear_list") in active_lists]
+    stock_map = _stock_by_item([line["item_code"] for line in day_lines if line.get("item_code")], warehouse=wh_filter)
     warnings = []
-    for line in lines:
+    for line in day_lines:
         if (line.get("shortage_severity") or "") != "Warning":
             continue
         stock = float(stock_map.get(line.get("item_code")) or 0)
@@ -4667,12 +4672,8 @@ def get_warehouse_day_board(target_date: str | None = None, wh_filter: str | Non
             )
     board["source_before_prep"] = source_before_prep_list(warnings)
     load_ratings = []
-    seen_projects = []
-    for gear in gear_lists:
-        project_name = gear.get("rental_project")
-        if project_name and project_name not in seen_projects:
-            seen_projects.append(project_name)
-    for project_name in seen_projects[:12]:
+    projects = dict.fromkeys(card["rental_project"] for card in cards if card.get("rental_project"))
+    for project_name in list(projects)[:12]:
         try:
             load = project_pickup_load(project_name)
         except Exception:
