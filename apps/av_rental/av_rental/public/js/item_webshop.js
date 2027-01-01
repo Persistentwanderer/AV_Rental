@@ -1,6 +1,14 @@
 // {% include "av_rental/public/js/qr_labels.js" %}
 frappe.ui.form.on("Item", {
 	refresh(frm) {
+		const refs = [];
+		if (frm.doc.av_product_url) {
+			refs.push(`<a href="${frappe.utils.escape_html(frm.doc.av_product_url)}" target="_blank" rel="noopener">${__("Product page URL")}</a>`);
+		}
+		if (frm.doc.av_image_source_url) {
+			refs.push(`<a href="${frappe.utils.escape_html(frm.doc.av_image_source_url)}" target="_blank" rel="noopener">${__("Image source URL")}</a>`);
+		}
+		if (refs.length) frm.dashboard.set_headline_alert(refs.join(" &nbsp;|&nbsp; "), "blue");
 		if (!frm.is_new()) frm.add_custom_button(__("QR Labels"), () => rental_qr_labels(frm.doctype, [frm.doc.name]));
 		if (!frm.is_new()) frm.add_custom_button(__("Zebra Labels"), () => {
 			frappe.call("av_rental.desk_tools.zebra_labels", {doctype:frm.doctype, name:frm.doc.name}).then(r => {

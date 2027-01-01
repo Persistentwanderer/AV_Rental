@@ -1824,17 +1824,22 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                         updates[field] = packed.get(field)
                 if updates:
                     frappe.db.set_value("Gear Product Reference", code, updates, update_modified=False)
-            if frappe.db.exists("Gear Product Reference", code) and has_photo_fields and photo["image"]:
+            if frappe.db.exists("Gear Product Reference", code) and has_photo_fields:
                 existing_img = frappe.db.get_value("Gear Product Reference", code, "image")
-                if not existing_img:
+                photo_updates = {}
+                if photo["photo_source_url"]:
+                    photo_updates["photo_source_url"] = photo["photo_source_url"]
+                if photo["image"] and not existing_img:
+                    photo_updates["image"] = photo["image"]
+                    photo_updates["photo_status"] = photo["photo_status"]
+                elif photo["image"] and str(photo["image"]).startswith("/assets/av_rental/product_images/"):
+                    photo_updates["image"] = photo["image"]
+                    photo_updates["photo_status"] = photo["photo_status"]
+                if photo_updates:
                     frappe.db.set_value(
                         "Gear Product Reference",
                         code,
-                        {
-                            "image": photo["image"],
-                            "photo_source_url": photo["photo_source_url"],
-                            "photo_status": photo["photo_status"],
-                        },
+                        photo_updates,
                         update_modified=False,
                     )
 
@@ -1844,6 +1849,20 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                     res = create_item_from_product_reference(code)
                     if not res.get("existing"):
                         counts["items_created"] += 1
+                    linked = frappe.db.get_value("Gear Product Reference", code, "linked_item")
+                if linked and frappe.db.exists("Item", linked):
+                    item_meta = frappe.get_meta("Item")
+                    item_updates = {}
+                    if item_meta.has_field("av_product_url"):
+                        item_updates["av_product_url"] = (catalog_products.product_map().get(code) or {}).get("product_url") or ""
+                    if item_meta.has_field("av_image_source_url") and photo.get("photo_source_url"):
+                        item_updates["av_image_source_url"] = photo["photo_source_url"]
+                    if photo.get("image") and item_meta.has_field("image"):
+                        current_image = frappe.db.get_value("Item", linked, "image") or ""
+                        if (not current_image) or str(photo["image"]).startswith("/assets/av_rental/product_images/"):
+                            item_updates["image"] = photo["image"]
+                    if item_updates:
+                        frappe.db.set_value("Item", linked, item_updates, update_modified=False)
 
         if prod_meta.has_field("companions"):
             addon_suggestions = __import__(
@@ -1953,6 +1972,7 @@ def create_item_from_product_reference(product_code: str, item_group: str | None
             "av_product_reference",
             "av_manufacturer_part_no",
             "av_product_url",
+            "av_image_source_url",
             "av_power_watts",
             "av_mount_type",
         ):

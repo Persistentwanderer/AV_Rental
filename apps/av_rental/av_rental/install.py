@@ -100,15 +100,22 @@ ITEM_CUSTOM_FIELDS = (
     {
         "fieldname": "av_product_url",
         "fieldtype": "Data",
-        "label": "Official Spec URL",
+        "label": "Product page URL",
         "options": "URL",
         "insert_after": "av_manufacturer_part_no",
+    },
+    {
+        "fieldname": "av_image_source_url",
+        "fieldtype": "Data",
+        "label": "Image source URL",
+        "options": "URL",
+        "insert_after": "av_product_url",
     },
     {
         "fieldname": "av_is_composite_unit",
         "fieldtype": "Check",
         "label": "Composite Sub-Assembly Unit",
-        "insert_after": "av_product_url",
+        "insert_after": "av_image_source_url",
     },
     {
         "fieldname": "av_is_internal_component",
@@ -450,6 +457,12 @@ def ensure_item_custom_fields():
     for spec in ITEM_CUSTOM_FIELDS:
         name = f"Item-{spec['fieldname']}"
         if frappe.db.exists("Custom Field", name):
+            frappe.db.set_value(
+                "Custom Field",
+                name,
+                {"label": spec.get("label"), "insert_after": spec.get("insert_after")},
+                update_modified=False,
+            )
             continue
         payload = {"doctype": "Custom Field", "dt": "Item", **spec}
         frappe.get_doc(payload).insert(ignore_permissions=True)

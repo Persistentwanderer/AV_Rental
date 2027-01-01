@@ -5107,14 +5107,18 @@ def photo_metadata(product_code: str, manifest: dict[str, dict] | None = None) -
     sources = load_image_sources()
     source = sources.get(product_code) or {}
     source_url = (source.get("image_url") or "").strip()
+    entries = load_photo_manifest() if manifest is None else manifest
+    entry = entries.get(product_code)
+    manifest_url = ""
+    if isinstance(entry, dict):
+        manifest_url = (entry.get("photo_source_url") or "").strip()
+    reference_url = source_url or manifest_url
     if local.exists() and local.stat().st_size > 0:
         return {
             "image": f"/assets/av_rental/product_images/{product_code}.jpg",
-            "photo_source_url": source_url,
+            "photo_source_url": reference_url,
             "photo_status": PHOTO_STATUS_VERIFIED,
         }
-    entries = load_photo_manifest() if manifest is None else manifest
-    entry = entries.get(product_code)
     if isinstance(entry, dict) and (entry.get("image") or "").strip():
         return {
             "image": entry["image"].strip(),
@@ -5235,6 +5239,7 @@ def build_erpnext_item_from_product(product_ref: dict, item_group: str | None = 
         "av_product_reference": code,
         "av_manufacturer_part_no": product_ref.get("manufacturer_part_no") or "",
         "av_product_url": product_ref.get("product_url") or "",
+        "av_image_source_url": product_ref.get("photo_source_url") or "",
         "av_power_watts": float(product_ref.get("power_watts") or 0),
         "av_mount_type": product_ref.get("mount_standard") or "",
     }

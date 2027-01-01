@@ -221,6 +221,15 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(payload["standard_rate"], 28.0)
         self.assertEqual(payload["weight_per_unit"], 22.0)
 
+        sources = catalog_products.load_image_sources()
+        self.assertTrue(sources)
+        sample = next(iter(sources))
+        meta = catalog_products.photo_metadata(sample)
+        self.assertEqual(meta["photo_source_url"], sources[sample]["image_url"])
+        item = catalog_products.build_erpnext_item_from_product(catalog_products.product_map()[sample])
+        self.assertEqual(item["av_image_source_url"], sources[sample]["image_url"])
+        self.assertTrue(item["av_product_url"].startswith("https://"))
+
         arri = next(t for t in catalog.GEAR_BRAND_TEMPLATES if t["brand"] == "ARRI")
         pnl_row = next(r for r in arri["supported_types"] if r["item_type"] == "LT-PANEL-2X1")
         custom = catalog.build_item_payload(arri, pnl_row, "SkyPanel S60-C", item_code="ARRI-S60C-01")
