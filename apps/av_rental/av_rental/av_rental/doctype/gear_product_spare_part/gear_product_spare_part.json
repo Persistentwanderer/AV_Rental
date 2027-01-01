@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "creation": "2026-12-31 11:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "part_name",
+  "manufacturer_part_no",
+  "part_number_unverified",
+  "source_url",
+  "qty",
+  "spare_kind",
+  "compatible_with",
+  "typical_replacement",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "part_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Spare Part Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "manufacturer_part_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Manufacturer Part No (MPN)"
+  },
+  {
+   "default": "0",
+   "fieldname": "part_number_unverified",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Part Number Unverified"
+  },
+  {
+   "fieldname": "source_url",
+   "fieldtype": "Data",
+   "label": "Source URL",
+   "length": 512,
+   "options": "URL"
+  },
+  {
+   "default": "1",
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "spare_kind",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Spare Kind",
+   "options": "Replacement\nConsumable\nAccessory\nCase / Foam\nCable\nPower\nMount / Clamp\nOptic / Diffusion\nLamp"
+  },
+  {
+   "fieldname": "compatible_with",
+   "fieldtype": "Data",
+   "label": "Compatible With",
+   "length": 512
+  },
+  {
+   "default": "0",
+   "fieldname": "typical_replacement",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Typical Replacement"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Data",
+   "label": "Notes"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-31 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Gear Product Spare Part",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "idx",
+ "sort_order": "ASC",
+ "states": []
+}

@@ -14,6 +14,18 @@ from av_rental import catalog, catalog_products
 
 
 class CatalogTest(unittest.TestCase):
+    def test_load_lookup_only_enriches_requested_products(self):
+        from unittest.mock import patch
+
+        codes = {entry["product_code"] for entry in catalog_products.GEAR_PRODUCTS[:2]}
+        with patch.object(catalog_products, "load_image_sources", wraps=catalog_products.load_image_sources) as sources:
+            products = catalog_products.product_map(codes=codes)
+            sources.assert_called_once_with()
+        self.assertEqual(set(products), codes)
+        self.assertEqual(catalog_products.product_map(codes=[]), {})
+        for code in codes:
+            self.assertEqual(products[code]["image"], catalog_products.photo_metadata(code)["image"])
+
     def test_catalog_has_zero_integrity_errors(self):
         self.assertEqual(catalog.validate_catalog(), [])
 
@@ -150,7 +162,7 @@ class CatalogTest(unittest.TestCase):
         ):
             self.assertIn(dept, catalog.CATEGORIES)
             self.assertGreaterEqual(len(catalog_products.products_by_category(dept)), 5)
-        self.assertGreaterEqual(len(catalog_products.GEAR_PRODUCTS), 459)
+        self.assertGreaterEqual(len(catalog_products.GEAR_PRODUCTS), 569)
         pmap_all = catalog_products.product_map()
         for lamp_code in ("LT-OSR-HMI18000", "LT-OSR-HMI4000", "LT-OSR-HPL750", "LT-USH-UMI4000", "LT-USH-HPL575"):
             self.assertIn(lamp_code, pmap_all, f"Missing expected lamp SKU: {lamp_code}")
@@ -194,16 +206,24 @@ class CatalogTest(unittest.TestCase):
             code = prod["product_code"]
             meta = catalog_products.photo_metadata(code, manifest=manifest)
             if meta["photo_status"] == catalog_products.PHOTO_STATUS_VERIFIED:
-                filename = meta["image"].removeprefix("/assets/av_rental/images/products/")
-                self.assertTrue(filename.lower().endswith(catalog_products.ALLOWED_RASTER_EXTS))
-                self.assertTrue((img_dir / filename).exists(), f"Missing verified photo file for {code}")
+                image = meta["image"]
+                self.assertTrue(image.lower().endswith(catalog_products.ALLOWED_RASTER_EXTS))
+                if image.startswith("/assets/av_rental/product_images/"):
+                    photo_path = catalog_products.PRODUCT_IMAGES_DIR / image.rsplit("/", 1)[-1]
+                else:
+                    filename = image.removeprefix("/assets/av_rental/images/products/")
+                    photo_path = img_dir / filename
+                self.assertTrue(photo_path.exists(), f"Missing verified photo file for {code}")
                 item_payload = catalog_products.build_erpnext_item_from_product({**prod, **meta})
                 self.assertEqual(item_payload["image"], meta["image"])
             else:
-                self.assertEqual(meta["image"], "")
                 self.assertIn(f"**{code}**", todo_text, f"Missing SKU {code} must appear in TODO list")
                 item_payload = catalog_products.build_erpnext_item_from_product({**prod, **meta})
-                self.assertNotIn("image", item_payload)
+                if meta["image"]:
+                    self.assertTrue(meta["image"].startswith("https://"))
+                    self.assertEqual(item_payload["image"], meta["image"])
+                else:
+                    self.assertNotIn("image", item_payload)
         self.assertEqual(len(manifest) + len(missing), len(catalog_products.GEAR_PRODUCTS))
 
     def test_build_item_payload_generates_sku_and_inherits_defaults(self):
@@ -217,6 +237,15 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(payload["item_group"], "Grip & Support")
         self.assertEqual(payload["standard_rate"], 28.0)
         self.assertEqual(payload["weight_per_unit"], 22.0)
+
+        sources = catalog_products.load_image_sources()
+        self.assertTrue(sources)
+        sample = next(iter(sources))
+        meta = catalog_products.photo_metadata(sample)
+        self.assertEqual(meta["photo_source_url"], sources[sample]["image_url"])
+        item = catalog_products.build_erpnext_item_from_product(catalog_products.product_map()[sample])
+        self.assertEqual(item["av_image_source_url"], sources[sample]["image_url"])
+        self.assertTrue(item["av_product_url"].startswith("https://"))
 
         arri = next(t for t in catalog.GEAR_BRAND_TEMPLATES if t["brand"] == "ARRI")
         pnl_row = next(r for r in arri["supported_types"] if r["item_type"] == "LT-PANEL-2X1")
@@ -257,9 +286,105 @@ class CatalogTest(unittest.TestCase):
             low = src.lower()
             for term in suspect_terms:
                 self.assertNotIn(term, low, f"{code} uses suspect non-product photo URL: {src}")
-            if src:
-                self.assertNotIn(src, seen_urls, f"{code} duplicates photo URL of {seen_urls.get(src)}: {src}")
+            if src and src in seen_urls:
+                previous = seen_urls[src]
+                self.assertNotEqual(
+                    manifest[code].get("image"),
+                    manifest[previous].get("image"),
+                    f"{code} duplicates photo URL and file of {previous}: {src}",
+                )
+            elif src:
                 seen_urls[src] = code
+
+    def test_sets_are_atomised_and_spare_parts_are_model_specific(self):
+        pmap = catalog_products.product_map()
+        signature = pmap["LNS-ARRI-SIGP-SET6"]
+        self.assertEqual(signature["is_combination"], 1)
+        child_codes = {row["component_product"] for row in signature["set_contents"]}
+        self.assertTrue(
+            {
+                "LNS-ARRI-SIGP-18",
+                "LNS-ARRI-SIGP-25",
+                "LNS-ARRI-SIGP-35",
+                "LNS-ARRI-SIGP-47",
+                "LNS-ARRI-SIGP-75",
+                "LNS-ARRI-SIGP-125",
+            }.issubset(child_codes)
+        )
+        kit = pmap["PW-AB-DIONICXT-KIT"]
+        kit_children = {row["component_product"]: row["qty"] for row in kit["set_contents"]}
+        self.assertEqual(kit_children.get("PW-AB-XT150V"), 4)
+        self.assertEqual(kit_children.get("PW-AB-LP4VM"), 1)
+        titan = pmap["LT-AST-TITAN-KIT8"]
+        self.assertEqual(titan["set_contents"][0]["component_product"], "LT-AST-TITAN-FP1")
+        self.assertEqual(titan["set_contents"][0]["qty"], 8)
+
+        irnd = {row["component_product"] for row in pmap["FLT-TIF-IRND-SET6"]["set_contents"]}
+        self.assertEqual(
+            irnd,
+            {
+                "FLT-TIF-IRND-03",
+                "FLT-TIF-IRND-06",
+                "FLT-TIF-IRND-09",
+                "FLT-TIF-IRND-12",
+                "FLT-TIF-IRND-15",
+                "FLT-TIF-IRND-18",
+            },
+        )
+        bebop = {row["component_product"]: row["qty"] for row in pmap["PW-BEB-B290-KIT"]["set_contents"]}
+        self.assertEqual(bebop.get("PW-BEB-B290CINE"), 4)
+        self.assertEqual(bebop.get("PW-BEB-BS4"), 1)
+
+        snap = pmap["LT-ARRI-S60-SNAP"]
+        self.assertTrue(snap["rental_reference_url"].startswith("https://"))
+        snap_children = {row["component_product"] for row in snap["set_contents"]}
+        self.assertEqual(snap_children, {"LT-ARRI-S60C", "LC-DOP-SBS60", "LC-DOP-SGS60"})
+        cp3 = {row["component_product"] for row in pmap["LNS-ZEISS-CP3-SET6"]["set_contents"]}
+        self.assertEqual(
+            cp3,
+            {
+                "LNS-ZEISS-CP3-18",
+                "LNS-ZEISS-CP3-25",
+                "LNS-ZEISS-CP3-35",
+                "LNS-ZEISS-CP3-50",
+                "LNS-ZEISS-CP3-85",
+                "LNS-ZEISS-CP3-135",
+            },
+        )
+        self.assertEqual(pmap["LT-AST-AX5-KIT8"]["set_contents"][0]["qty"], 8)
+
+        from av_rental.catalog_set_contents import NOT_COMBINATIONS, SET_CONTENTS
+
+        keys = ("set", "kit", "combo", "package", "pack", "family")
+        for prod in catalog_products.GEAR_PRODUCTS:
+            blob = f"{prod['product_code']} {prod['product_name']}".lower()
+            if not any(token in blob for token in keys):
+                continue
+            code = prod["product_code"]
+            if code in SET_CONTENTS:
+                self.assertTrue(pmap[code]["set_contents"], code)
+                self.assertEqual(pmap[code]["is_combination"], 1)
+            else:
+                self.assertIn(code, NOT_COMBINATIONS, f"{code} looks like a set but is neither atomised nor classified")
+
+        stats = catalog_products.spare_part_stats(catalog_products.GEAR_PRODUCTS)
+        self.assertGreater(stats["verified_part_numbers"], 48)
+        self.assertEqual(stats["unverified_part_numbers"], 0)
+        s60 = {row["manufacturer_part_no"] for row in pmap["LT-ARRI-S60C"]["spare_parts"]}
+        self.assertIn("L2.0012492", s60)
+        self.assertIn("L2.0003345", s60)
+        placeholder_bits = ("protective cap / cover", "mounting hardware / fastener", "flightcase foam insert")
+        for prod in catalog_products.GEAR_PRODUCTS:
+            for spare in pmap[prod["product_code"]]["spare_parts"]:
+                name = (spare.get("part_name") or "").lower()
+                for bit in placeholder_bits:
+                    self.assertNotIn(bit, name, prod["product_code"])
+                self.assertTrue((spare.get("manufacturer_part_no") or "").strip(), spare)
+                self.assertTrue((spare.get("source_url") or "").startswith("https://"), spare)
+            if int(prod.get("part_number_unverified") or 0):
+                self.assertFalse((prod.get("manufacturer_part_no") or "").strip())
+            else:
+                self.assertTrue((prod.get("manufacturer_part_no") or "").strip())
 
 
 if __name__ == "__main__":

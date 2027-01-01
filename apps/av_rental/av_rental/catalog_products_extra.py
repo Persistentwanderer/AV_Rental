@@ -356,7 +356,7 @@ EXTRA_GEAR_PRODUCTS = (
        "https://coreswx.com/product/fleet-q4a/", "Camera Media & Power", "4x V-Mount", 3.1, 300.0, 28.0, 999.0,
        "Simultaneous 4-bay 3A fast charger with Fleet Micro health telemetry."),
     _p("PW-AB-TITON240-KIT", "Anton/Bauer Titon 240Wh Gold-Mount 4-Kit", "Anton/Bauer", "PW-CAM-VMOUNT", "8675-0132-KIT4",
-       "https://www.antonbauer.com/en/product/titon-240-gm/", "Camera Media & Power", "Gold-Mount", 5.8, 0.0, 76.0, 3290.0,
+       "https://www.antonbauer.com/en/product/titon-240-gold-mount-battery/", "Camera Media & Power", "Gold-Mount", 5.8, 0.0, 76.0, 3290.0,
        "High-draw 10A continuous 238Wh lithium packs with LCD runtime gauge and LP4 quad charger."),
     _p("PW-BEB-V290RM-KIT", "Bebob V290RM-Cine V-Mount 4-Pack + Charger", "Bebob", "PW-CAM-VMOUNT", "V290RM-CINE-KIT4",
        "https://bebob.de/en/v290rm-cine.html", "Camera Media & Power", "V-Mount", 6.5, 0.0, 88.0, 4100.0,

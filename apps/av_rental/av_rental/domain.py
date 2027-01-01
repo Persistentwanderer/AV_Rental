@@ -522,6 +522,11 @@ def expand_kit(kit_items, multiplier: float, gear_list_meta: dict, include_optio
                 "unit_weight_kg": float(item.get("unit_weight_kg") or 0),
                 "unit_power_watts": float(item.get("unit_power_watts") or 0),
                 "description": item.get("notes") or "",
+                "show_on_customer_documents": int(item.get("show_on_customer_documents") if item.get("show_on_customer_documents") is not None else 1),
+                "returnable": int(item.get("returnable") if item.get("returnable") is not None else 1),
+                "is_locked": int(item.get("is_locked") if item.get("is_locked") is not None else (0 if item.get("is_optional") else 1)),
+                "allow_removal": int(item.get("allow_removal") or 0),
+                "shortage_severity": item.get("shortage_severity") or "Blocking",
             }
         )
     if not payloads:

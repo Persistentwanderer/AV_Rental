@@ -13,6 +13,8 @@ function open_rental_scanner(gear_list, list_name, on_commit) {
 	const dialog = new frappe.ui.Dialog({
 		title: __("Scan Checkout / Check-In — {0}", [list_name]),
 		size: "large",
+		// The default delayed focus on the mode selector can interrupt a scan.
+		no_focus_on_show: true,
 		fields: [
 			{
 				fieldname: "mode",
@@ -22,12 +24,7 @@ function open_rental_scanner(gear_list, list_name, on_commit) {
 				default: "issue",
 				reqd: 1,
 			},
-			{
-				fieldname: "scan_input",
-				fieldtype: "Data",
-				label: __("Scan Barcode / Serial / Item (USB Scanner or Enter)"),
-				description: __("Works with USB/Bluetooth keyboard-wedge scanners or click Camera Scan below."),
-			},
+			{ fieldname: "scan_buffer", fieldtype: "HTML" },
 			{ fieldname:"sound", fieldtype:"Check", label:__("Scan sounds"), default:Number(sound) },
 			{ fieldname:"rfid", fieldtype:"Button", label:__("Read RFID tags"), hidden:!rfid },
 			{ fieldname: "camera_btn", fieldtype: "Button", label: __("Camera QR / Barcode Scan") },
@@ -166,12 +163,23 @@ function open_rental_scanner(gear_list, list_name, on_commit) {
 				},
 			}), __("Read RFID tags"), __("Review"));
 	});
-	dialog.fields_dict.scan_input.$input.on("keydown", (evt) => {
+	// A keyboard wedge can start the next barcode immediately after Enter.
+	// Keep the transient buffer out of Frappe's asynchronous Data control updates.
+	const buffer = dialog.fields_dict.scan_buffer.$wrapper;
+	const inputId = "av-scan-" + requestId;
+	$("<label>").attr("for", inputId).text(__("Scan Barcode / Serial / Item (USB Scanner or Enter)")).appendTo(buffer);
+	const input = $("<input>", {
+		id: inputId, type: "text", class: "form-control", autocomplete: "off",
+		"data-fieldname": "scan_input", spellcheck: false,
+	}).appendTo(buffer);
+	$("<div>").addClass("help-box small text-muted")
+		.text(__("Works with USB/Bluetooth keyboard-wedge scanners or click Camera Scan below.")).appendTo(buffer);
+	input.on("keydown", (evt) => {
 		if (evt.key === "Enter") {
 			evt.preventDefault();
 			evt.stopPropagation();
 			const code = evt.currentTarget.value;
-			dialog.set_value("scan_input", "");
+			evt.currentTarget.value = "";
 			handle_scan(code);
 		}
 	});
@@ -205,9 +213,11 @@ function open_rental_scanner(gear_list, list_name, on_commit) {
 		});
 	}
 	render();
+	dialog.$wrapper.one("shown.bs.modal", () => {
+		input[0].focus();
+	});
 	dialog.show();
 	presence(false);
 	const heartbeat = setInterval(() => presence(false), 5000);
 	dialog.$wrapper.one("hide.bs.modal", () => { clearInterval(heartbeat); presence(true); });
-	setTimeout(() => dialog.fields_dict.scan_input.$input.focus(), 200);
 }

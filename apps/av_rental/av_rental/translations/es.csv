@@ -1175,3 +1175,411 @@ Showing {0} of {1} findings,Se muestran {0} de {1} resultados
 "UBL 2.1 schema, EN 16931 and Peppol billing rules","Esquema UBL 2.1, EN 16931 y reglas de facturación de Peppol"
 Validation unavailable,Validación no disponible
 Warnings,Advertencias
+Branch Name,Nombre de sucursal
+Brands,Marcas
+Categories,Categorías
+Delivery Area,Zona de entrega
+Demo,Demo
+Directory Status,Estado del directorio
+Hire Desk,Mostrador de alquiler
+Hire Desk Email,Correo del mostrador de alquiler
+Languages,Idiomas
+Market,Mercado
+Merged,Fusionado
+No rental houses match these filters.,Ninguna casa de alquiler coincide con estos filtros.
+Not a rental house,No es una casa de alquiler
+Open Directory Report,Abrir el informe del directorio
+Opening Hours,Horario de apertura
+Pick Rental House,Elegir casa de alquiler
+Postcode,Código postal
+Rebranded,Renombrado
+Region,Región
+Rental House Directory,Directorio de casas de alquiler
+Search,Buscar
+Source URL,URL de origen
+Street,Calle
+Unverified,No verificado
+Unverified Fields,Campos no verificados
+Verified On,Verificado el
+Billing Period,Periodo de facturación
+Buyout Amount,Importe de compra
+Buyout Option,Opción de compra
+Commercial Terms,Condiciones comerciales
+Create Period Purchase Order,Crear pedido del periodo
+Deposit,Depósito
+End Date,Fecha de fin
+Estimated Term Cost,Coste estimado del plazo
+Four-weekly,Cada cuatro semanas
+Insurance,Seguro
+Insurance Certificate Required,Certificado de seguro obligatorio
+Insurance Certificate on File,Certificado de seguro archivado
+Insurance Requirements,Requisitos de seguro
+Last Reminder On,Último recordatorio el
+Latest Purchase Order,Último pedido de compra
+Lease Source,Fuente de las condiciones de alquiler
+Lease Terms,Condiciones de alquiler a largo plazo
+Lease Terms Source URL,URL de origen de las condiciones
+Leased Equipment,Equipo alquilado
+Minimum Term,Plazo mínimo
+Minimum Term (days),Plazo mínimo (días)
+Monthly,Mensual
+Open Ended,Sin fecha de fin
+Published Delivery and Support,Entrega y soporte publicados
+Published Deposit,Depósito publicado
+Published Insurance Requirements,Requisitos de seguro publicados
+Published Minimum Term,Plazo mínimo publicado
+Published Rate Basis,Base tarifaria publicada
+Published Show or Season Rates,Tarifas de show o temporada publicadas
+Rate Basis,Base tarifaria
+Rate per Period,Tarifa por periodo
+Receiving Warehouse,Almacén de recepción
+Reminders,Recordatorios
+Renewal Reminder Days,Días antes del recordatorio de renovación
+Renewal Reminder On,Recordatorio de renovación el
+Return Due On,Devolución prevista el
+Returned At,Devuelto el
+Show or season,Show o temporada
+Start Date,Fecha de inicio
+Supplier Lease Agreement,Contrato de alquiler de proveedor
+Supplier Lease Item,Línea de alquiler de proveedor
+Supplier Types,Tipos de proveedor
+Unverified Lease Fields,Campos de alquiler no verificados
+Weekly,Semanal
+Access Notes,Notas de acceso
+Area (m2),Superficie (m2)
+Area (sq ft),Superficie (pies cuadrados)
+Bookings Email,Correo de reservas
+Clear Height,Altura libre
+Cyc,Ciclorama
+Delivery Address,Dirección de entrega
+Delivery address is ready for a job or route.,La dirección de entrega está lista para un trabajo o una ruta.
+Gate or Entrance,Puerta o entrada
+LED Volume,Volumen LED
+Largest Stage (m2),Plató más grande (m2)
+Largest Stage m2,Plató más grande m2
+Lighting Grid,Parrilla de iluminación
+Loading Dock or Door,Muelle o puerta de carga
+Loading Times,Horarios de carga
+Minimum Stage m2,Plató mínimo m2
+Not a studio,No es un estudio
+On-site Suppliers,Proveedores en el estudio
+Operator,Operador
+Parking and Unit Base,Aparcamiento y base de unidades
+Power Supply,Suministro eléctrico
+Rental House ID,ID de casa de alquiler
+Soundproof,Insonorizado
+Stage Name,Nombre del plató
+Stages,Platós
+Studio,Estudio
+Studio Directory,Directorio de estudios
+Studio Name,Nombre del estudio
+Studio Onsite Supplier,Proveedor en el estudio
+Studio Stage,Plató de estudio
+Studio Type,Tipo de estudio
+Studio Types,Tipos de estudio
+Studio Venue,Estudio o sede
+Workshops,Talleres
+14 days,14 días
+30 days,30 días
+7 days,7 días
+AI API Key,Clave API de IA
+AI Base URL,URL base de IA
+AI Intake Log,Registro de admisión IA
+AI Model,Modelo de IA
+AI draft,Borrador de IA
+AI-Assisted Intake,Admisión asistida por IA
+Accounts Contact,Contacto de cuentas
+Accounts Email,Correo de cuentas
+Accounts Phone,Teléfono de cuentas
+Apply For Credit Account,Solicitar cuenta de crédito
+Approve Intake,Aprobar admisión
+Approved,Aprobado
+Approved Credit Limit,Límite de crédito aprobado
+Billing Address,Dirección de facturación
+Billing Address Line 1,Dirección de facturación línea 1
+Billing Address Line 2,Dirección de facturación línea 2
+Billing City,Ciudad de facturación
+Billing Country,País de facturación
+Billing County,Condado de facturación
+Billing Eircode,Eircode de facturación
+COI Certificate File,Archivo del certificado de seguro
+COI Cover Amount,Importe de cobertura COI
+CRO Company Number,Número CRO
+Company Name,Nombre de la empresa
+Confirm AI Draft,Confirmar borrador de IA
+Contact Email,Correo del contacto
+Credit Account,Cuenta de crédito
+Credit Account Approved,Cuenta de crédito aprobada
+Credit Account Document,Documento de cuenta de crédito
+Credit account,Cuenta de crédito
+Crew,Equipo
+Crew Notes,Notas de equipo
+Customer Intake,Admisión de cliente
+Customer Intake Contact,Contacto de admisión de cliente
+Customer Intake Settings,Ajustes de admisión de cliente
+Customer intake approved,Admisión de cliente aprobada
+Delivery Address Line 1,Dirección de entrega línea 1
+Delivery Address Line 2,Dirección de entrega línea 2
+Delivery City,Ciudad de entrega
+Delivery Country,País de entrega
+Delivery County,Condado de entrega
+Delivery Eircode,Eircode de entrega
+Delivery Same As Billing,Entrega igual que facturación
+Enable AI-Assisted Intake,Activar admisión asistida por IA
+Endpoint Host,Host del endpoint
+Enquiry Token,Token de consulta
+Enquiry Type,Tipo de consulta
+Equipment Notes,Notas de equipo
+Extract With AI,Extraer con IA
+Festival or event,Festival o evento
+GDPR Consent,Consentimiento RGPD
+GDPR Consent At,Consentimiento RGPD el
+GDPR Consent Text,Texto de consentimiento RGPD
+How They Heard About Us,Cómo nos conocieron
+ID Document,Documento de identidad
+Insurance Certificate,Certificado de seguro
+Intake Retention Days,Días de retención de admisión
+Intake Token,Token de admisión
+Job Details,Detalles del trabajo
+Job Enquiry,Consulta de trabajo
+Legal Name,Razón social
+Link Customer,Vincular cliente
+Linked,Vinculado
+Linked Records,Registros vinculados
+Matched Customer,Cliente coincidente
+Needs Info Message,Mensaje de información pendiente
+Needs info,Falta información
+No intake draft was created,No se creó ningún borrador de admisión
+Open the signed-in rental request form to continue the quote,Abra el formulario de solicitud con sesión iniciada para continuar el presupuesto
+Outcome,Resultado
+PDF,PDF
+PO Requirements,Requisitos de pedido
+Paste enquiry or email,Pegar consulta o correo
+Payment Terms Requested,Condiciones de pago solicitadas
+Prepay,Prepago
+Privacy,Privacidad
+Production Contacts,Contactos de producción
+Prompt Excerpt,Extracto del prompt
+Public Form Rate Limit Per Hour,Límite por hora del formulario público
+Public Intake Enabled,Admisión pública activada
+Public form,Formulario público
+Purchase Order Required,Pedido requerido
+Redact AI Logs,Ocultar registros de IA
+Redacted,Oculto
+Referral,Recomendación
+Reject Intake,Rechazar admisión
+Rental,Alquiler
+Rental and crew,Alquiler y equipo
+Repeat customer,Cliente habitual
+Request More Info,Solicitar más información
+Requested Credit Limit,Límite de crédito solicitado
+Response Excerpt,Extracto de la respuesta
+Retention Note,Nota de retención
+Retention Until,Retención hasta
+Reviewed At,Revisado el
+Reviewed By,Revisado por
+Source Kind,Tipo de fuente
+Staff,Personal
+Staff Notes,Notas internas
+Submitted,Enviado
+Text,Texto
+The customer can update the same form,El cliente puede actualizar el mismo formulario
+Trading Name,Nombre comercial
+VAT Number,Número de IVA
+Reply Link Expiry,Caducidad del enlace de respuesta
+Accessory,Accesorio
+Cable,Cable
+Case / Foam,Estuche / espuma
+Component Name,Nombre del componente
+Component Product,Producto componente
+Default Set Contents,Contenido predeterminado del kit
+Gear Product Set Content,Contenido del kit de producto
+Gear Product Spare Part,Repuesto de producto
+Is Combination / Kit,Es una combinación / kit
+Lamp,Lámpara
+Mount / Clamp,Soporte / pinza
+Optic / Diffusion,Óptica / difusión
+Part Number Source URL,URL de origen del número de pieza
+Part Number Unverified,Número de pieza no verificado
+Power,Alimentación
+Replacement,Repuesto
+Set Contents,Contenido del kit
+Spare / Replacement Parts,Piezas de recambio
+Compatible With,Compatible con
+Typical Replacement,Sustitución habitual
+Spare Kind,Tipo de recambio
+Spare Part Name,Nombre del recambio
+Spare Parts,Piezas de recambio
+Rental House Reference URL,URL de referencia de casa de alquiler
+Power Connectors,Conectores de alimentación
+Inlet Connector,Conector de entrada
+Outlet Connector,Conector de salida
+Cable Length (m),Longitud del cable (m)
+Conductor Section (mm²),Sección del conductor (mm²)
+Conductor AWG,AWG del conductor
+Current Rating (A),Corriente nominal (A)
+Breaker Rating (A),Calibre del interruptor (A)
+CEE / P17 / Ceeform 16A 230V 3-pin blue 6h,CEE / P17 / Ceeform 16A 230V 3-pin blue 6h
+CEE / P17 / Ceeform 16A 400V 5-pin red 6h,CEE / P17 / Ceeform 16A 400V 5-pin red 6h
+CEE / P17 / Ceeform 32A 230V 3-pin blue 6h,CEE / P17 / Ceeform 32A 230V 3-pin blue 6h
+CEE / P17 / Ceeform 32A 400V 5-pin red 6h,CEE / P17 / Ceeform 32A 400V 5-pin red 6h
+CEE / P17 / Ceeform 63A 400V 5-pin red 6h,CEE / P17 / Ceeform 63A 400V 5-pin red 6h
+CEE / P17 / Ceeform 125A 400V 5-pin red 6h,CEE / P17 / Ceeform 125A 400V 5-pin red 6h
+Maréchal DSN1 20A 3P+N+E,Maréchal DSN1 20A 3P+N+E
+Maréchal DS1 30A 3P+N+E,Maréchal DS1 30A 3P+N+E
+Maréchal DSN3 32A 3P+N+E,Maréchal DSN3 32A 3P+N+E
+Maréchal DS3 50A 3P+N+E,Maréchal DS3 50A 3P+N+E
+Maréchal DSN6 63A 3P+N+E,Maréchal DSN6 63A 3P+N+E
+Maréchal DS6 90A 3P+N+E,Maréchal DS6 90A 3P+N+E
+Maréchal DS9 150A 3P+N+E,Maréchal DS9 150A 3P+N+E
+Maréchal DS2 250A 3P+E,Maréchal DS2 250A 3P+E
+Powerlock 400A L1,Powerlock 400A L1
+Powerlock 400A L2,Powerlock 400A L2
+Powerlock 400A L3,Powerlock 400A L3
+Powerlock 400A N,Powerlock 400A N
+Powerlock 400A E,Powerlock 400A E
+Powerlock 400A L1/L2/L3/N/E set,Powerlock 400A L1/L2/L3/N/E set
+Powerlock 660A L1/L2/L3/N/E set,Powerlock 660A L1/L2/L3/N/E set
+Camlok 16-series L1/L2/L3/N/E set,Camlok 16-series L1/L2/L3/N/E set
+Socapex 19-pin,Socapex 19-pin
+Harting Han 16-pin,Harting Han 16-pin
+powerCON 20A,powerCON 20A
+powerCON TRUE1 / TRUE1 TOP,powerCON TRUE1 / TRUE1 TOP
+Schuko CEE 7/4,Schuko CEE 7/4
+French/Belgian CEE 7/5 Type E,French/Belgian CEE 7/5 Type E
+UK BS 1363,UK BS 1363
+BS 546 15A round pin,BS 546 15A round pin
+BS 546 5A round pin,BS 546 5A round pin
+Bates stage pin 20A,Bates stage pin 20A
+Bates stage pin 60A,Bates stage pin 60A
+Bates stage pin 100A,Bates stage pin 100A
+NEMA L6-30,NEMA L6-30
+NEMA L21-30,NEMA L21-30
+NEMA L14-30,NEMA L14-30
+NEMA 5-20,NEMA 5-20
+Wieland GST18,Wieland GST18
+Hubbell locking,Hubbell locking
+Hard-wired tails / lugs,Hard-wired tails / lugs
+Busbar / bolted lugs,Busbar / bolted lugs
+Current at 230 V (A),Corriente a 230 V (A)
+Current at 120 V (A),Corriente a 120 V (A)
+Power Draw Source URL,URL de fuente de potencia
+Inlet Connector Override,Anulación del conector de entrada
+Default Inlet Connector,Conector de entrada predeterminado
+Default Feeder Cable,Cable de alimentación predeterminado
+Power Connector Standard,Norma de conector de alimentación
+Power Profile,Perfil de alimentación
+Power Profile Confirmed,Perfil de alimentación confirmado
+Long Run Standard,Norma de tiradas largas
+Domestic Connector,Conector doméstico
+Domestic Band Max Watts,Vatios máx. de la banda doméstica
+16 A Band Max Watts,Vatios máx. de la banda de 16 A
+32 A Band Max Watts,Vatios máx. de la banda de 32 A
+France/EU,Francia/UE
+Ireland/UK,Irlanda/Reino Unido
+US,EE. UU.
+P17,P17
+Marechal,Maréchal
+Kit Component,Componente del kit
+Locked,Bloqueado
+Locked Kit Component,Componente de kit bloqueado
+Mandatory,Obligatorio
+Returnable,Retornable
+Show on Customer Documents,Mostrar en documentos del cliente
+Auto-add Sandbags with Stands,Añadir sacos de arena automáticamente con los pies
+Blocking,Bloqueante
+Crew Add-ons,Complementos de equipo
+Default Sandbag Product,Producto de saco de arena predeterminado
+Default Shortage Severity,Gravedad de faltante predeterminada
+No minor shortages to source.,No hay faltantes menores que conseguir.
+Removable,Extraíble
+Sandbags per Stand,Sacos de arena por pie
+Shortage Severity,Gravedad de faltante
+To buy or source before prep,Comprar o conseguir antes de la preparación
+Warning,Advertencia
+Staff Warning,Aviso interno
+Can Lie Horizontal,Puede ir horizontal
+Class Code,Código de clase
+Class Name,Nombre de clase
+Floor Space,Superficie de suelo
+Fragile,Frágil
+Handling Notes,Notas de manipulación
+Internal Height (cm),Altura interior (cm)
+Internal Length (cm),Longitud interior (cm)
+Internal Width (cm),Anchura interior (cm)
+Load Metres,Metros de carga
+Long Item Length (cm),Longitud de artículo largo (cm)
+Max Stack Height (cm),Altura máxima de apilado (cm)
+Max Weight on Top (kg),Peso máximo encima (kg)
+Must Stay Upright,Debe ir vertical
+Nesting Factor,Factor de anidado
+Nests with Same Item,Se anida con el mismo artículo
+No,No
+Only on top,Solo encima
+Packed Dims Source URL,URL de origen de medidas embaladas
+Packed Dims Unverified,Medidas embaladas no verificadas
+Packed Height (cm),Altura embalada (cm)
+Packed Length (cm),Longitud embalada (cm)
+Packed Transport and Handling,Transporte embalado y manipulación
+Packed Volume,Volumen embalado
+Packed Weight (kg),Peso embalado (kg)
+Packed Width (cm),Anchura embalada (cm)
+Payload (kg),Carga útil (kg)
+Pickup Load Notes,Notas de carga de recogida
+Pickup Token,Token de recogida
+Pickup Vehicle Override,Vehículo de recogida forzado
+Pickup load,Carga de recogida
+Pickup page,Página de recogida
+Prepare pickup page,Preparar página de recogida
+Specs Unverified,Especificaciones no verificadas
+Stackable,Apilable
+Total Weight,Peso total
+Two-Person Lift or Heavy,Elevación entre dos o pesado
+Vehicle Class,Clase de vehículo
+Yes,Sí
+Pickup Load,Carga de recogida
+Photo,Foto
+Packed Size,Tamaño embalado
+Weight,Peso
+Handling,Manipulación
+No photo,Sin foto
+Packed size unknown,Tamaño embalado desconocido
+Handling notes,Notas de manipulación
+Assumptions,Supuestos
+Estimated,Estimado
+Estimated Basis,Base de la estimación
+Estimated Packed Height (cm),Altura embalada estimada (cm)
+Estimated Packed Length (cm),Longitud embalada estimada (cm)
+Estimated Packed Weight (kg),Peso embalado estimado (kg)
+Estimated Packed Width (cm),Anchura embalada estimada (cm)
+Estimated Source Type,Tipo de fuente estimada
+Estimated Source URL,URL de fuente estimada
+Packed Data Tier,Nivel de datos embalados
+Unknown,Desconocido
+case_spec,especificación de caja
+category_typical,típico de categoría
+Cable kg per metre,kg de cable por metro
+Calculated,Calculado
+Calculated Weight (kg),Peso calculado (kg)
+Connector End A (kg),Conector extremo A (kg)
+Connector End B (kg),Conector extremo B (kg)
+Datasheet URL,URL de la ficha técnica
+Dimensions Source URL,URL de origen de las dimensiones
+IP Rating,Grado IP
+Weight Data Tier,Nivel de datos de peso
+Weight Formula,Fórmula de peso
+Weight Formula Sources,Fuentes de la fórmula de peso
+Weight Source URL,URL de origen del peso
+Fleet suggestion,Sugerencia de flota
+Floor and Volume Margin (%),Margen de suelo y volumen (%)
+Height Clearance (cm),Holgura de altura (cm)
+Length Reduction (cm),Reducción de longitud (cm)
+Load rating,Clasificación de carga
+Load-Metre Margin (%),Margen de metros de carga (%)
+Pickup Load Margins,Márgenes de carga de recogida
+Step Up Within Limit (%),Subir de clase cerca del límite (%)
+Usable Payload (%),Carga útil utilizable (%)
+Weight Margin (%),Margen de peso (%)
+margin-adjusted,con margen
+Image source URL,URL de origen de la imagen
+Product page URL,URL de la página del producto

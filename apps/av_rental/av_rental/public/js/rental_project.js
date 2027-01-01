@@ -1,4 +1,24 @@
 frappe.ui.form.on("Rental Project", {
+	studio_venue(frm) {
+		if (!frm.doc.studio_venue) {
+			return;
+		}
+		frappe.db.get_value(
+			"Studio Venue",
+			frm.doc.studio_venue,
+			["studio_name", "delivery_address", "phone"],
+			(r) => {
+				if (!r) {
+					return;
+				}
+				frm.set_value("venue_name", r.studio_name);
+				frm.set_value("venue_address", r.delivery_address);
+				if (r.phone && !frm.doc.site_phone) {
+					frm.set_value("site_phone", r.phone);
+				}
+			},
+		);
+	},
 	refresh(frm) {
 		if (frm.is_new()) {
 			return;
@@ -20,6 +40,48 @@ frappe.ui.form.on("Rental Project", {
 				rental_project: frm.doc.name,
 			});
 		}, reports);
+		frm.add_custom_button(__("Pickup load"), () => {
+			frappe.call({
+				method: "av_rental.api.project_pickup_load",
+				args: { rental_project: frm.doc.name },
+				freeze: true,
+				callback(res) {
+					if (res.exc || !res.message) return;
+					const esc = frappe.utils.escape_html;
+					const rec = res.message.recommendation || {};
+					const fleet = res.message.fleet_suggestion || {};
+					const classes = (rec.classes || []).map((row) =>
+						`<div>${esc(row.class_name)}: ${row.usable_m3 || 0} m³ usable, ${row.margin_adjusted_capacity_m3 || 0} m³ after margin, ${row.usable_payload_kg || 0} kg</div>`
+					).join("");
+					frappe.msgprint({
+						title: __("Pickup load"),
+						wide: true,
+						message: `<p><b>${esc(rec.class_rating || rec.bring_at_least || "")}</b></p>
+							<p>${esc(rec.bring_at_least || "")}</p>
+							<p>${__("Load rating")}: ${res.message.total_packed_volume_m3} m³ raw, ${res.message.adjusted_volume_m3} m³ margin-adjusted ·
+							${__("Total Weight")}: ${res.message.total_weight_kg} kg (${res.message.adjusted_weight_kg} kg) ·
+							${__("Floor Space")}: ${res.message.floor_m2} m² (${res.message.adjusted_floor_m2} m²) ·
+							${__("Load Metres")}: ${res.message.load_metres} (${res.message.adjusted_load_metres})</p>
+							<p><b>${__("Fleet suggestion")}:</b> ${esc(fleet.summary || "")}</p>
+							${classes}`,
+					});
+				},
+			});
+		}, reports);
+		frm.add_custom_button(__("Prepare pickup page"), () => {
+			frappe.call({
+				method: "av_rental.api.prepare_online_pickup",
+				args: { rental_project: frm.doc.name },
+				freeze: true,
+				callback(res) {
+					if (res.exc || !res.message) return;
+					frappe.msgprint({
+						title: __("Pickup page"),
+						message: `<a href="${frappe.utils.escape_html(res.message.portal_url)}" target="_blank">${frappe.utils.escape_html(res.message.portal_url)}</a>`,
+					});
+				},
+			});
+		}, reports);
 		frm.add_custom_button(__("Warehouse pull sheet"), () => {
 			frappe.set_route("query-report", "Warehouse Pull Sheet", {
 				rental_project: frm.doc.name,
@@ -30,6 +92,31 @@ frappe.ui.form.on("Rental Project", {
 				from_date: frm.doc.planned_start,
 				to_date: frm.doc.planned_end,
 				warehouse: frm.doc.warehouse || "",
+			});
+		}, reports);
+		frm.add_custom_button(__("To buy or source before prep"), () => {
+			frappe.call({
+				method: "av_rental.api.source_before_prep",
+				args: {
+					from_date: frm.doc.planned_start,
+					to_date: frm.doc.planned_end,
+					warehouse: frm.doc.warehouse || null,
+				},
+				freeze: true,
+				callback(res) {
+					if (res.exc || !res.message) return;
+					const esc = frappe.utils.escape_html;
+					const groups = res.message.source_before_prep || [];
+					const html = groups.length
+						? groups.map((group) => {
+							const items = (group.items || []).map((item) =>
+								`<div><b>${esc(item.item_code)}</b> · ${esc(item.action || "")}</div>`
+							).join("");
+							return `<div style="margin-bottom:8px;"><b>${esc(group.date)}</b>${items}</div>`;
+						}).join("")
+						: `<p class="text-muted">${__("No minor shortages to source.")}</p>`;
+					frappe.msgprint({ title: __("To buy or source before prep"), message: html, wide: true });
+				},
 			});
 		}, reports);
 		frm.add_custom_button(__("Gear lists"), () => {

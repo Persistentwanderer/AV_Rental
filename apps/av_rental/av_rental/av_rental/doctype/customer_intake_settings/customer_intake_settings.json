@@ -1,0 +1,47 @@
+{
+ "actions": [],
+ "creation": "2026-12-31 12:00:00.000000",
+ "description": "Public intake, retention, and optional OpenAI-compatible extraction.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "public_intake_enabled",
+  "retention_days",
+  "rate_limit_per_hour",
+  "gdpr_consent_text",
+  "retention_note",
+  "sb_ai",
+  "enable_ai_intake",
+  "ai_base_url",
+  "ai_model",
+  "ai_api_key",
+  "ai_redact_logs"
+ ],
+ "fields": [
+  {"default": "0", "fieldname": "public_intake_enabled", "fieldtype": "Check", "label": "Public Intake Enabled"},
+  {"default": "730", "fieldname": "retention_days", "fieldtype": "Int", "label": "Intake Retention Days"},
+  {"default": "8", "fieldname": "rate_limit_per_hour", "fieldtype": "Int", "label": "Public Form Rate Limit Per Hour"},
+  {"fieldname": "gdpr_consent_text", "fieldtype": "Small Text", "label": "GDPR Consent Text"},
+  {"fieldname": "retention_note", "fieldtype": "Small Text", "label": "Retention Note"},
+  {"fieldname": "sb_ai", "fieldtype": "Section Break", "label": "AI-Assisted Intake"},
+  {"default": "0", "description": "Off by default. Staff still confirm every extracted draft.", "fieldname": "enable_ai_intake", "fieldtype": "Check", "label": "Enable AI-Assisted Intake"},
+  {"description": "OpenAI-compatible origin, for example http://127.0.0.1:11434/v1", "fieldname": "ai_base_url", "fieldtype": "Data", "label": "AI Base URL"},
+  {"fieldname": "ai_model", "fieldtype": "Data", "label": "AI Model"},
+  {"fieldname": "ai_api_key", "fieldtype": "Password", "label": "AI API Key"},
+  {"default": "1", "fieldname": "ai_redact_logs", "fieldtype": "Check", "label": "Redact AI Logs"}
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-31 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Customer Intake Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "role": "System Manager", "write": 1},
+  {"read": 1, "role": "Rental Manager"}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

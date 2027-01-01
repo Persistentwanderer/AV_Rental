@@ -95,6 +95,37 @@ class SecurityAuditTest(unittest.TestCase):
                 )
         self.assertGreaterEqual(len(whitelisted), 30)
 
+    def test_guest_whitelist_is_limited_to_public_intake_creates(self):
+        allowed = {
+            "get_intake_challenge",
+            "get_intake_form",
+            "submit_customer_intake",
+            "submit_job_enquiry",
+        }
+        found = set()
+        for py_file in (APP_ROOT / "av_rental").rglob("*.py"):
+            src = py_file.read_text(encoding="utf-8")
+            if "allow_guest=True" not in src:
+                continue
+            self.assertEqual(py_file.name, "customer_intake.py", f"Guest access is not allowed in {py_file}")
+            tree = ast.parse(src, filename=str(py_file))
+            for node in tree.body:
+                if not isinstance(node, ast.FunctionDef):
+                    continue
+                guest = False
+                for dec in node.decorator_list:
+                    if isinstance(dec, ast.Call) and isinstance(dec.func, ast.Attribute) and dec.func.attr == "whitelist":
+                        for kw in dec.keywords:
+                            if kw.arg == "allow_guest" and isinstance(kw.value, ast.Constant) and kw.value.value is True:
+                                guest = True
+                if guest:
+                    found.add(node.name)
+                    body_src = ast.get_source_segment(src, node) or ""
+                    self.assertNotIn("approve_customer_intake", body_src)
+                    self.assertNotIn('doctype": "Customer"', body_src)
+                    self.assertNotIn("doctype': 'Customer'", body_src)
+        self.assertEqual(found, allowed)
+
     def test_no_unparameterized_sql_interpolation(self):
         for py_file in (APP_ROOT / "av_rental").rglob("*.py"):
             src = py_file.read_text(encoding="utf-8")

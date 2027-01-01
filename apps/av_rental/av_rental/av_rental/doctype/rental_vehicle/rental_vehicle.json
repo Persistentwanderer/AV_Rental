@@ -31,6 +31,30 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "vehicle_class",
+   "fieldtype": "Link",
+   "label": "Vehicle Class",
+   "options": "Vehicle Class"
+  },
+  {
+   "fieldname": "internal_length_cm",
+   "fieldtype": "Float",
+   "label": "Internal Length (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "internal_width_cm",
+   "fieldtype": "Float",
+   "label": "Internal Width (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "internal_height_cm",
+   "fieldtype": "Float",
+   "label": "Internal Height (cm)",
+   "non_negative": 1
+  },
+  {
    "fieldname": "mot_due",
    "label": "MOT Due",
    "fieldtype": "Date",
@@ -52,6 +76,10 @@
   "plate",
   "vehicle_name",
   "max_payload_kg",
+  "vehicle_class",
+  "internal_length_cm",
+  "internal_width_cm",
+  "internal_height_cm",
   "mot_due",
   "service_due",
   "disabled"

@@ -12,7 +12,18 @@ from pathlib import Path
 
 from av_rental import catalog
 from av_rental.catalog_products_brands import BRAND_EXPANSION_COMPOSITES, BRAND_EXPANSION_PRODUCTS
+from av_rental.catalog_products_expand import EXPAND_COMPOSITE_ASSEMBLIES, EXPAND_GEAR_PRODUCTS
+from av_rental.catalog_connectors import CONNECTOR_LABELS, POWER_CONNECTOR_TYPES, apply_connector_fields, connector_label
+from av_rental.catalog_power_profiles import apply_fixture_power_defaults
+from av_rental.catalog_products_grip import GRIP_GEAR_PRODUCTS
+from av_rental.catalog_products_power import EXISTING_CONNECTORS, POWER_GEAR_PRODUCTS, POWER_SET_CONTENTS
+from av_rental.catalog_products_legacy import LEGACY_GEAR_PRODUCTS
+from av_rental.catalog_products_rental import RENTAL_GEAR_PRODUCTS
+from av_rental.catalog_products_sets import SET_COMPONENT_PRODUCTS
+from av_rental.catalog_rental_refs import rental_reference_for
 from av_rental.catalog_products_extra import EXTRA_COMPOSITE_ASSEMBLIES, EXTRA_GEAR_PRODUCTS
+from av_rental.catalog_set_contents import SET_CONTENTS, set_contents_for
+from av_rental.catalog_spare_parts import spare_part_stats, spare_parts_for
 
 SKU_RE = re.compile(r"^[A-Z0-9][A-Z0-9-]*$")
 PHOTO_STATUS_VERIFIED = "Verified Manufacturer Photo"
@@ -20,6 +31,8 @@ PHOTO_STATUS_TODO = "TODO - Missing Manufacturer Photo"
 ALLOWED_RASTER_EXTS = (".jpg", ".jpeg", ".png", ".webp")
 PHOTO_MANIFEST_PATH = Path(__file__).resolve().parent / "product_photos_manifest.json"
 PRODUCTS_PUBLIC_DIR = Path(__file__).resolve().parent / "public" / "images" / "products"
+PRODUCT_IMAGES_DIR = Path(__file__).resolve().parent / "public" / "product_images"
+IMAGE_SOURCES_PATH = Path(__file__).resolve().parent / "data" / "product_image_sources.csv"
 
 GEAR_PRODUCTS = (
     # --- Camera Bodies ---
@@ -377,7 +390,7 @@ GEAR_PRODUCTS = (
         "brand": "DZOFilm",
         "item_type": "LNS-PRIME-FF-SET",
         "manufacturer_part_no": "DZO-VV-SET6-PL",
-        "product_url": "https://www.dzofilm.com/product/vespid",
+        "product_url": "https://dzofilm.com/en/lens/prime/vespid-prime",
         "manual_url": "https://www.dzofilm.com/downloads",
         "default_item_group": "Cinema Lenses",
         "mount_standard": "PL / EF interchangeable",
@@ -456,7 +469,7 @@ GEAR_PRODUCTS = (
         "brand": "OConnor",
         "item_type": "SUP-HEAD-HEAVY",
         "manufacturer_part_no": "C1234-0001",
-        "product_url": "https://www.ocon.com/products/fluid-heads/ultimate-2575d/",
+        "product_url": "https://www.ocon.com/products/fluid-heads/2575d/",
         "manual_url": "https://www.ocon.com/support/",
         "default_item_group": "Camera Support",
         "mount_standard": "Mitchell / 150mm Bowl",
@@ -482,7 +495,7 @@ GEAR_PRODUCTS = (
         "brand": "OConnor",
         "item_type": "SUP-HEAD-MID",
         "manufacturer_part_no": "C1232-0001",
-        "product_url": "https://www.ocon.com/products/fluid-heads/ultimate-1030d/",
+        "product_url": "https://www.ocon.com/oconnor-ultimate-1030d-1030ds-fluid-heads/",
         "manual_url": "https://www.ocon.com/support/",
         "default_item_group": "Camera Support",
         "mount_standard": "100mm Bowl",
@@ -508,7 +521,7 @@ GEAR_PRODUCTS = (
         "brand": "Sachtler",
         "item_type": "SUP-LEGS-CARBON",
         "manufacturer_part_no": "5585",
-        "product_url": "https://www.sachtler.com/en/product/flowtech100-ms/",
+        "product_url": "https://www.sachtler.com/en/product/tripod-flowtech-100-ms/",
         "manual_url": "https://www.sachtler.com/en/support/",
         "default_item_group": "Camera Support",
         "mount_standard": "100mm Bowl",
@@ -735,7 +748,7 @@ GEAR_PRODUCTS = (
         "brand": "ARRI",
         "item_type": "FLT-MATTEBOX-CLIP",
         "manufacturer_part_no": "KK.0014830",
-        "product_url": "https://www.arri.com/en/camera-systems/pro-camera-accessories/matte-boxes/lmb-4x5",
+        "product_url": "https://www.arri.com/en/cine-systems/mechanical-accessories/matte-box/lmb-4x5",
         "manual_url": "https://www.arri.com/en/technical-service/downloads",
         "default_item_group": "Camera Accessories",
         "mount_standard": "114mm / 110mm / 95mm / 80mm",
@@ -834,7 +847,7 @@ GEAR_PRODUCTS = (
         "brand": "Codex",
         "item_type": "MED-CODEX-MAG",
         "manufacturer_part_no": "CX.0001007",
-        "product_url": "https://codex.online/products/capture-drives",
+        "product_url": "https://codex.online/us/products/compact-drive",
         "manual_url": "https://codex.online/support",
         "default_item_group": "Camera Accessories",
         "mount_standard": "ARRI Compact Drive",
@@ -884,7 +897,7 @@ GEAR_PRODUCTS = (
         "brand": "Anton/Bauer",
         "item_type": "PW-CAM-VMOUNT",
         "manufacturer_part_no": "8675-0136-KIT4",
-        "product_url": "https://www.antonbauer.com/en/product/dionic-xt-150-vm/",
+        "product_url": "https://www.antonbauer.com/en/product/dionic-xt-150-v-mount-battery/",
         "manual_url": "https://www.antonbauer.com/en/support/",
         "default_item_group": "Camera Accessories",
         "mount_standard": "V-Lock",
@@ -1197,13 +1210,13 @@ GEAR_PRODUCTS = (
         "brand": "ARRI",
         "item_type": "LT-PANEL-2X1",
         "manufacturer_part_no": "L0.0007067",
-        "product_url": "https://www.arri.com/en/lighting/led/skypanel/s60-c",
+        "product_url": "https://www.arri.com/en/lighting/led-spotlights/discontinued/s60-c",
         "manual_url": "https://www.arri.com/en/technical-service/downloads",
         "default_item_group": "AV Lighting",
         "mount_standard": "Junior 28mm Spigot",
-        "weight_kg": 13.5,
-        "power_watts": 450.0,
-        "voltage_input": "110-240V AC / 23-36V DC",
+        "weight_kg": 12.6,
+        "power_watts": 400.0,
+        "voltage_input": "48 V DC from the SkyPanel power supply",
         "dimensions_cm": "82.6 x 56.6 x 13.3",
         "sensor_or_output": "2800-10000K RGBWW, DMX/sACN",
         "max_payload_kg": 0.0,
@@ -1256,13 +1269,14 @@ GEAR_PRODUCTS = (
         "mount_standard": "Junior 28mm Spigot",
         "weight_kg": 15.0,
         "power_watts": 1800.0,
-        "voltage_input": "230V AC (16A max)",
+        "voltage_input": "Ballast input; lamp 1200/1800 W",
         "dimensions_cm": "39.0 x 39.0 x 47.0",
         "sensor_or_output": "1800W MAX lensless HMI, 20°-70°",
         "max_payload_kg": 0.0,
         "max_height_cm": 0.0,
         "color_temp_range": "5600K Daylight",
-        "key_specs": "Highest output HMI runnable on a standard domestic 13A/16A circuit.",
+        "key_specs": "ARRI datasheet: 1800 W, drawing less than 13 A at 230 V and less than 20 A at 120 V; designed to run on most domestic sockets without a generator.",
+        "power_draw_source_url": "https://www.arri.com/resource/blob/31486/159a5bdb453bde6aa20d8cdb132e196e/arri-m-series-m18-data-sheet-en-data.pdf",
         "daily_rate": 165.0,
         "replacement_value": 8500.0,
         "is_consumable": 0,
@@ -1890,7 +1904,7 @@ GEAR_PRODUCTS = (
         "brand": "ARRI",
         "item_type": "CAM-MEDIUM-FMT",
         "manufacturer_part_no": "K1.0052000",
-        "product_url": "https://www.arri.com/en/camera-systems/cameras/alexa-265",
+        "product_url": "https://www.arri.com/en/cine-systems/cine-cameras/alexa-265",
         "manual_url": "https://www.arri.com/en/technical-service/downloads",
         "default_item_group": "Camera Bodies",
         "mount_standard": "XPL (65mm)",
@@ -2168,7 +2182,7 @@ GEAR_PRODUCTS = (
         "brand": "ZEISS",
         "item_type": "LNS-PRIME-FF-SET",
         "manufacturer_part_no": "2220-001",
-        "product_url": "https://www.zeiss.com/consumer-products/int/cinematography/compact-prime-cp3-lenses.html",
+        "product_url": "https://www.zeiss.com/photonics-and-optics/en/cinematography/lenses/compact-prime-cp-3-lenses.html",
         "manual_url": "https://www.zeiss.com/consumer-products/int/cinematography/downloads.html",
         "default_item_group": "Cinema Lenses",
         "mount_standard": "PL / EF / E (eXtended Data)",
@@ -2192,7 +2206,7 @@ GEAR_PRODUCTS = (
         "brand": "ARRI",
         "item_type": "LNS-ADAPTER",
         "manufacturer_part_no": "K2.0016936",
-        "product_url": "https://www.arri.com/en/camera-systems/cine-lenses/lpl-mount",
+        "product_url": "https://www.arri.com/en/cine-systems/cine-camera-components/lens-mounts-and-adapters/lpl-mount",
         "manual_url": "https://www.arri.com/en/technical-service/downloads",
         "default_item_group": "Camera Accessories",
         "mount_standard": "LPL body to PL lens",
@@ -2240,7 +2254,7 @@ GEAR_PRODUCTS = (
         "brand": "DZOFilm",
         "item_type": "LNS-MACRO-PROBE",
         "manufacturer_part_no": "DZO-VV90T28M-PL",
-        "product_url": "https://www.dzofilm.com/product/vespid-macro",
+        "product_url": "https://dzofilm.com/en/lens/prime/vespid-prime-macro",
         "manual_url": "https://www.dzofilm.com/downloads",
         "default_item_group": "Cinema Lenses",
         "mount_standard": "PL / EF",
@@ -2532,7 +2546,7 @@ GEAR_PRODUCTS = (
         "brand": "Alan Gordon",
         "item_type": "EVF-DIRECTORS",
         "manufacturer_part_no": "AG-MVB",
-        "product_url": "https://www.alangordon.com/product/mark-vb-directors-viewfinder/",
+        "product_url": "https://www.alangordon.com/sales/our-products/mark-vb",
         "manual_url": "https://www.alangordon.com/support/",
         "default_item_group": "Camera Accessories",
         "mount_standard": "Handheld Optical",
@@ -2997,7 +3011,7 @@ GEAR_PRODUCTS = (
         "brand": "ARRI",
         "item_type": "LT-PANEL-2X1",
         "manufacturer_part_no": "L0.0046250",
-        "product_url": "https://www.arri.com/en/lighting/led/skypanel-x",
+        "product_url": "https://www.arri.com/en/lighting/led-panel-lights/skypanel-x",
         "manual_url": "https://www.arri.com/en/technical-service/downloads",
         "default_item_group": "AV Lighting",
         "mount_standard": "Junior 28mm / Quicklock",
@@ -4097,7 +4111,7 @@ GEAR_PRODUCTS = (
         "brand": "Lifetime",
         "item_type": "LOC-TABLES-CHAIRS",
         "manufacturer_part_no": "80160-6PK",
-        "product_url": "https://www.lifetime.com/lifetime-80160-6-foot-commercial-folding-table",
+        "product_url": "https://www.lifetime.com/lifetime-2901g-6-foot-folding-table-commercial",
         "manual_url": "https://www.lifetime.com/support",
         "default_item_group": "Location & Production",
         "mount_standard": "Rolling Cart / Stackable",
@@ -4906,9 +4920,115 @@ COMPOSITE_ASSEMBLIES: dict[str, tuple[dict, ...]] = {
     ),
 }
 
-GEAR_PRODUCTS = GEAR_PRODUCTS + EXTRA_GEAR_PRODUCTS + BRAND_EXPANSION_PRODUCTS
+GEAR_PRODUCTS = (
+    GEAR_PRODUCTS
+    + EXTRA_GEAR_PRODUCTS
+    + BRAND_EXPANSION_PRODUCTS
+    + EXPAND_GEAR_PRODUCTS
+    + SET_COMPONENT_PRODUCTS
+    + RENTAL_GEAR_PRODUCTS
+    + LEGACY_GEAR_PRODUCTS
+    + GRIP_GEAR_PRODUCTS
+    + POWER_GEAR_PRODUCTS
+    + (
+        {
+            "product_code": "GR-KPO-SPREAD",
+            "product_name": "Kupo stand spreader",
+            "brand": "Kupo",
+            "item_type": "GR-SPREADER",
+            "manufacturer_part_no": "",
+            "part_number_unverified": 1,
+            "product_url": "https://kupogrip.com/",
+            "manual_url": "https://kupogrip.com/support/",
+            "default_item_group": "Grip & Support",
+            "mount_standard": "Stand legs",
+            "weight_kg": 1.2,
+            "power_watts": 0.0,
+            "voltage_input": "N/A",
+            "dimensions_cm": "",
+            "sensor_or_output": "",
+            "max_payload_kg": 0.0,
+            "max_height_cm": 0.0,
+            "color_temp_range": "",
+            "key_specs": "Mid-level spreader hired with combo and crank stands.",
+            "daily_rate": 3.0,
+            "replacement_value": 45.0,
+            "is_consumable": 0,
+            "companions": (),
+        },
+        {
+            "product_code": "LC-ARRI-GELFRAME",
+            "product_name": "ARRI fixture gel frame",
+            "brand": "ARRI",
+            "item_type": "LC-GEL-FRAME",
+            "manufacturer_part_no": "",
+            "part_number_unverified": 1,
+            "product_url": "https://www.arri.com/en/lighting",
+            "manual_url": "https://www.arri.com/en/technical-service/downloads",
+            "default_item_group": "AV Lighting",
+            "mount_standard": "Fixture gel slot",
+            "weight_kg": 0.3,
+            "power_watts": 0.0,
+            "voltage_input": "N/A",
+            "dimensions_cm": "",
+            "sensor_or_output": "",
+            "max_payload_kg": 0.0,
+            "max_height_cm": 0.0,
+            "color_temp_range": "",
+            "key_specs": "Gel frame suggested with tungsten and HMI fixtures.",
+            "daily_rate": 2.0,
+            "replacement_value": 28.0,
+            "is_consumable": 0,
+            "companions": (),
+        },
+        {
+            "product_code": "LC-ARRI-SCRIMSET",
+            "product_name": "ARRI fixture scrim set",
+            "brand": "ARRI",
+            "item_type": "LC-SCRIM",
+            "manufacturer_part_no": "",
+            "part_number_unverified": 1,
+            "product_url": "https://www.arri.com/en/lighting",
+            "manual_url": "https://www.arri.com/en/technical-service/downloads",
+            "default_item_group": "AV Lighting",
+            "mount_standard": "Fixture scrim ring",
+            "weight_kg": 0.4,
+            "power_watts": 0.0,
+            "voltage_input": "N/A",
+            "dimensions_cm": "",
+            "sensor_or_output": "",
+            "max_payload_kg": 0.0,
+            "max_height_cm": 0.0,
+            "color_temp_range": "",
+            "key_specs": "Full and half scrims with bag, suggested with tungsten and HMI fixtures.",
+            "daily_rate": 4.0,
+            "replacement_value": 65.0,
+            "is_consumable": 0,
+            "companions": (),
+        },
+    )
+)
+
+
+def _apply_power_connectors(products: tuple[dict, ...]) -> tuple[dict, ...]:
+    types = catalog.item_type_map()
+    filled = []
+    for product in products:
+        row = dict(product)
+        preset = EXISTING_CONNECTORS.get(row["product_code"])
+        if preset:
+            row["inlet_connector"] = connector_label(preset[0])
+            row["outlet_connector"] = connector_label(preset[1])
+        category = types.get(row.get("item_type"), {}).get("category") or ""
+        filled.append(apply_fixture_power_defaults(apply_connector_fields(row, category), category))
+    return tuple(filled)
+
+
+GEAR_PRODUCTS = _apply_power_connectors(GEAR_PRODUCTS)
+
 COMPOSITE_ASSEMBLIES.update(EXTRA_COMPOSITE_ASSEMBLIES)
 COMPOSITE_ASSEMBLIES.update(BRAND_EXPANSION_COMPOSITES)
+COMPOSITE_ASSEMBLIES.update(EXPAND_COMPOSITE_ASSEMBLIES)
 
 
 def assembly_template(product_code: str) -> list[dict]:
@@ -4961,15 +5081,56 @@ def load_photo_manifest(manifest_path: Path | None = None) -> dict[str, dict]:
     return data if isinstance(data, dict) else {}
 
 
-def photo_metadata(product_code: str, manifest: dict[str, dict] | None = None) -> dict[str, str]:
-    """Return manufacturer photo metadata for a SKU without generating placeholders."""
+def load_image_sources(path: Path | None = None) -> dict[str, dict]:
+    """Load official manufacturer image URLs keyed by SKU."""
+    source = path or IMAGE_SOURCES_PATH
+    if not source.exists():
+        return {}
+    import csv
+
+    rows = {}
+    with source.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            code = (row.get("sku") or "").strip()
+            if code:
+                rows[code] = row
+    return rows
+
+
+def photo_metadata(product_code: str, manifest: dict[str, dict] | None = None, *, sources=None) -> dict[str, str]:
+    """Return manufacturer photo metadata for a SKU without generating placeholders.
+
+    A resized JPEG in public/product_images wins. Otherwise a verified local
+    catalogue photo is used. The official image URL is the fallback.
+    """
+    local = PRODUCT_IMAGES_DIR / f"{product_code}.jpg"
+    if sources is None:
+        sources = load_image_sources()
+    source = sources.get(product_code) or {}
+    source_url = (source.get("image_url") or "").strip()
     entries = load_photo_manifest() if manifest is None else manifest
     entry = entries.get(product_code)
+    manifest_url = ""
+    if isinstance(entry, dict):
+        manifest_url = (entry.get("photo_source_url") or "").strip()
+    reference_url = source_url or manifest_url
+    if local.exists() and local.stat().st_size > 0:
+        return {
+            "image": f"/assets/av_rental/product_images/{product_code}.jpg",
+            "photo_source_url": reference_url,
+            "photo_status": PHOTO_STATUS_VERIFIED,
+        }
     if isinstance(entry, dict) and (entry.get("image") or "").strip():
         return {
             "image": entry["image"].strip(),
-            "photo_source_url": (entry.get("photo_source_url") or "").strip(),
+            "photo_source_url": (entry.get("photo_source_url") or source_url).strip(),
             "photo_status": PHOTO_STATUS_VERIFIED,
+        }
+    if source_url.startswith("https://"):
+        return {
+            "image": source_url,
+            "photo_source_url": source_url,
+            "photo_status": PHOTO_STATUS_TODO,
         }
     return {
         "image": "",
@@ -4978,14 +5139,43 @@ def photo_metadata(product_code: str, manifest: dict[str, dict] | None = None) -
     }
 
 
-def _enrich_product(entry: dict, manifest: dict[str, dict]) -> dict:
+def _enrich_product(entry: dict, manifest: dict[str, dict], *, sources=None) -> dict:
     components = assembly_template(entry["product_code"])
-    return {
+    contents = set_contents_for(entry["product_code"])
+    types = catalog.item_type_map()
+    category = types.get(entry.get("item_type"), {}).get("category") or ""
+    enriched = {
         **entry,
-        **photo_metadata(entry["product_code"], manifest=manifest),
+        **photo_metadata(entry["product_code"], manifest=manifest, sources=sources),
         "is_composite_unit": 1 if components else 0,
         "assembly_components": components,
+        "is_combination": 1 if contents else 0,
+        "set_contents": contents,
+        "spare_parts": spare_parts_for(entry, category),
+        "default_shortage_severity": __import__(
+            "av_rental.catalog_kit_visibility", fromlist=["classify_product_severity"]
+        ).classify_product_severity(entry),
+        **{
+            key: value
+            for key, value in __import__(
+                "av_rental.catalog_packing", fromlist=["handling_defaults"]
+            ).handling_defaults(entry).items()
+            if key not in entry
+        },
+        "part_number_unverified": int(entry.get("part_number_unverified") or 0),
+        "rental_reference_url": (entry.get("rental_reference_url") or rental_reference_for(entry["product_code"])).strip(),
     }
+    verified = __import__(
+        "av_rental.catalog_verified_specs", fromlist=["apply_verified_specs"]
+    ).apply_verified_specs(enriched)
+    calculated = __import__(
+        "av_rental.catalog_cable_weights", fromlist=["calculated_cable_weight"]
+    ).calculated_cable_weight(verified)
+    if calculated and verified.get("weight_data_tier") != "Verified":
+        verified.update(calculated)
+    elif not verified.get("weight_data_tier"):
+        verified["weight_data_tier"] = "Estimated" if float(verified.get("weight_kg") or 0) > 0 else "Unknown"
+    return verified
 
 
 def missing_photo_products(manifest: dict[str, dict] | None = None) -> list[dict]:
@@ -4998,9 +5188,16 @@ def missing_photo_products(manifest: dict[str, dict] | None = None) -> list[dict
     ]
 
 
-def product_map(manifest: dict[str, dict] | None = None) -> dict[str, dict]:
+def product_map(manifest: dict[str, dict] | None = None, *, codes=None) -> dict[str, dict]:
+    """Enrich only the requested SKUs and read the image source index once per batch."""
+    wanted = None if codes is None else set(codes)
     entries = load_photo_manifest() if manifest is None else manifest
-    return {entry["product_code"]: _enrich_product(entry, entries) for entry in GEAR_PRODUCTS}
+    sources = load_image_sources()
+    return {
+        entry["product_code"]: _enrich_product(entry, entries, sources=sources)
+        for entry in GEAR_PRODUCTS
+        if wanted is None or entry["product_code"] in wanted
+    }
 
 
 def products_by_category(category: str | None = None, manifest: dict[str, dict] | None = None) -> list[dict]:
@@ -5050,6 +5247,7 @@ def build_erpnext_item_from_product(product_ref: dict, item_group: str | None = 
         "av_product_reference": code,
         "av_manufacturer_part_no": product_ref.get("manufacturer_part_no") or "",
         "av_product_url": product_ref.get("product_url") or "",
+        "av_image_source_url": product_ref.get("photo_source_url") or "",
         "av_power_watts": float(product_ref.get("power_watts") or 0),
         "av_mount_type": product_ref.get("mount_standard") or "",
     }
@@ -5079,14 +5277,34 @@ def validate_products(manifest_path: Path | None = None, public_dir: Path | None
             errors.append(f"{code}: unknown brand {entry.get('brand')!r}")
         if entry.get("item_type") not in known_types:
             errors.append(f"{code}: unknown item_type {entry.get('item_type')!r}")
-        if not (entry.get("manufacturer_part_no") or "").strip():
+        mpn = (entry.get("manufacturer_part_no") or "").strip()
+        unverified = int(entry.get("part_number_unverified") or 0)
+        if not mpn and not unverified:
             errors.append(f"{code}: missing manufacturer_part_no")
+        if mpn and unverified:
+            errors.append(f"{code}: manufacturer_part_no present but marked unverified")
+        source = (entry.get("part_number_source_url") or "").strip()
+        if source and not source.startswith("https://"):
+            errors.append(f"{code}: part_number_source_url must start with https://")
         url = entry.get("product_url") or ""
         if not url.startswith("https://"):
             errors.append(f"{code}: product_url must start with https:// (got {url!r})")
         manual_url = entry.get("manual_url") or ""
         if manual_url and not manual_url.startswith("https://"):
             errors.append(f"{code}: manual_url must start with https:// (got {manual_url!r})")
+        rental_url = (entry.get("rental_reference_url") or rental_reference_for(code) or "").strip()
+        if rental_url and not rental_url.startswith("https://"):
+            errors.append(f"{code}: rental_reference_url must start with https://")
+        item_type = entry.get("item_type") or ""
+        if item_type in POWER_CONNECTOR_TYPES:
+            for end in ("inlet_connector", "outlet_connector"):
+                value = (entry.get(end) or "").strip()
+                if value not in CONNECTOR_LABELS:
+                    errors.append(f"{code}: {end} must be a structured connector, got {value!r}")
+        for end in ("inlet_connector", "outlet_connector"):
+            value = (entry.get(end) or "").strip()
+            if value and value not in CONNECTOR_LABELS:
+                errors.append(f"{code}: {end} is not a known connector ({value!r})")
         for field in ("weight_kg", "power_watts", "daily_rate", "replacement_value", "max_payload_kg", "max_height_cm"):
             if float(entry.get(field) or 0) < 0:
                 errors.append(f"{code}: {field} cannot be negative")
@@ -5099,7 +5317,10 @@ def validate_products(manifest_path: Path | None = None, public_dir: Path | None
 
     manifest = load_photo_manifest(manifest_path)
     img_dir = public_dir or PRODUCTS_PUBLIC_DIR
-    prefix = "/assets/av_rental/images/products/"
+    prefixes = (
+        ("/assets/av_rental/product_images/", PRODUCT_IMAGES_DIR),
+        ("/assets/av_rental/images/products/", img_dir),
+    )
     for code, meta in manifest.items():
         if code not in seen_codes:
             errors.append(f"photo manifest references unknown product_code: {code}")
@@ -5108,16 +5329,20 @@ def validate_products(manifest_path: Path | None = None, public_dir: Path | None
             errors.append(f"photo manifest entry for {code} must be an object")
             continue
         image_path = (meta.get("image") or "").strip()
-        if not image_path.startswith(prefix):
-            errors.append(f"{code}: image path must start with {prefix} (got {image_path!r})")
+        matched = next(((prefix, folder) for prefix, folder in prefixes if image_path.startswith(prefix)), None)
+        if not matched:
+            errors.append(
+                f"{code}: image path must start with /assets/av_rental/product_images/ or /assets/av_rental/images/products/ (got {image_path!r})"
+            )
             continue
+        prefix, folder = matched
         filename = image_path[len(prefix):]
         if "/" in filename or not filename.lower().endswith(ALLOWED_RASTER_EXTS):
             errors.append(
                 f"{code}: photo must be a raster manufacturer image ({', '.join(ALLOWED_RASTER_EXTS)}), got {filename!r}"
             )
             continue
-        file_path = img_dir / filename
+        file_path = folder / filename
         if not file_path.exists() or file_path.stat().st_size == 0:
             errors.append(f"{code}: photo file missing or empty on disk: {file_path}")
 
@@ -5139,4 +5364,35 @@ def validate_products(manifest_path: Path | None = None, public_dir: Path | None
                 errors.append(f"{comp_sku}/{rcode}: missing component_role")
             if float(row.get("qty") or 0) <= 0:
                 errors.append(f"{comp_sku}/{rcode}: qty must be positive")
+
+    for set_sku, rows in SET_CONTENTS.items():
+        if set_sku not in seen_codes:
+            errors.append(f"SET_CONTENTS references unknown product_code: {set_sku}")
+            continue
+        if not rows:
+            errors.append(f"SET_CONTENTS[{set_sku}] must contain at least one component")
+        for row in rows:
+            child = (row.get("component_product") or "").strip().upper()
+            if child not in seen_codes:
+                errors.append(f"{set_sku}: set content references unknown product {child}")
+            if child == set_sku:
+                errors.append(f"{set_sku}: set cannot contain itself")
+            if float(row.get("qty") or 0) <= 0:
+                errors.append(f"{set_sku}/{child}: qty must be positive")
+
+    types = catalog.item_type_map()
+    for entry in GEAR_PRODUCTS:
+        code = entry.get("product_code", "")
+        category = types.get(entry.get("item_type"), {}).get("category") or ""
+        spares = spare_parts_for(entry, category)
+        for spare in spares:
+            spare_mpn = (spare.get("manufacturer_part_no") or "").strip()
+            spare_unverified = int(spare.get("part_number_unverified") or 0)
+            if not spare_mpn and not spare_unverified:
+                errors.append(f"{code}: spare {spare.get('part_name')!r} needs MPN or unverified flag")
+            src = (spare.get("source_url") or "").strip()
+            if spare_mpn and not src.startswith("https://"):
+                errors.append(f"{code}: verified spare {spare_mpn} needs https source_url")
+            if float(spare.get("qty") or 0) <= 0:
+                errors.append(f"{code}: spare qty must be positive")
     return errors

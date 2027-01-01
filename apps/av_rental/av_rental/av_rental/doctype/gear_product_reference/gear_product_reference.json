@@ -19,22 +19,77 @@
   "photo_status",
   "photo_source_url",
   "manufacturer_part_no",
+  "part_number_unverified",
+  "part_number_source_url",
   "default_item_group",
   "linked_item",
   "product_url",
   "manual_url",
+  "datasheet_url",
+  "rental_reference_url",
   "section_break_specs",
   "mount_standard",
   "weight_kg",
+  "weight_data_tier",
+  "weight_source_url",
+  "calculated_weight_kg",
+  "cable_kg_per_m",
+  "connector_end_a_kg",
+  "connector_end_b_kg",
+  "weight_formula",
+  "weight_formula_sources",
   "power_watts",
+  "current_230v_a",
+  "current_120v_a",
+  "power_draw_source_url",
   "voltage_input",
   "dimensions_cm",
+  "dimensions_source_url",
+  "ip_rating",
   "volume_m3",
+  "section_break_packing",
+  "packed_length_cm",
+  "packed_width_cm",
+  "packed_height_cm",
+  "packed_weight_kg",
+  "packed_dims_source_url",
+  "packed_dims_unverified",
+  "stackable",
+  "max_stack_height_cm",
+  "max_stack_weight_kg",
+  "can_lie_horizontal",
+  "must_stay_upright",
+  "fragile",
+  "nests_with_same_item",
+  "nesting_factor",
+  "long_item_length_cm",
+  "two_person_lift",
+  "handling_notes",
+  "packed_data_tier",
+  "estimated_packed_length_cm",
+  "estimated_packed_width_cm",
+  "estimated_packed_height_cm",
+  "estimated_packed_weight_kg",
+  "estimated_source_type",
+  "estimated_basis",
+  "estimated_source_url",
   "column_break_specs",
   "sensor_or_output",
   "max_payload_kg",
   "max_height_cm",
   "color_temp_range",
+  "section_break_connectors",
+  "inlet_connector",
+  "inlet_connector_override",
+  "default_inlet_connector",
+  "default_feeder_cable",
+  "outlet_connector",
+  "cable_length_m",
+  "conductor_section_mm2",
+  "column_break_connectors",
+  "conductor_awg",
+  "current_rating_a",
+  "breaker_rating_a",
   "section_break_key_specs",
   "key_specs",
   "internal_remarks",
@@ -43,8 +98,14 @@
   "daily_rate",
   "replacement_value",
   "is_consumable",
+  "default_shortage_severity",
   "section_break_companions",
   "companions",
+  "section_break_set_contents",
+  "is_combination",
+  "set_contents",
+  "section_break_spare_parts",
+  "spare_parts",
   "section_break_assembly",
   "is_composite_unit",
   "assembly_components",
@@ -131,6 +192,19 @@
    "label": "Manufacturer Part No (MPN)"
   },
   {
+   "default": "0",
+   "fieldname": "part_number_unverified",
+   "fieldtype": "Check",
+   "label": "Part Number Unverified"
+  },
+  {
+   "fieldname": "part_number_source_url",
+   "fieldtype": "Data",
+   "label": "Part Number Source URL",
+   "length": 512,
+   "options": "URL"
+  },
+  {
    "fieldname": "default_item_group",
    "fieldtype": "Link",
    "label": "Default Item Group",
@@ -148,12 +222,28 @@
    "fieldname": "product_url",
    "fieldtype": "Data",
    "label": "Official Product / Spec URL",
+   "length": 512,
    "options": "URL"
   },
   {
    "fieldname": "manual_url",
    "fieldtype": "Data",
    "label": "Manual / Support URL",
+   "length": 512,
+   "options": "URL"
+  },
+  {
+   "fieldname": "datasheet_url",
+   "fieldtype": "Data",
+   "label": "Datasheet URL",
+   "length": 512,
+   "options": "URL"
+  },
+  {
+   "fieldname": "rental_reference_url",
+   "fieldtype": "Data",
+   "label": "Rental House Reference URL",
+   "length": 512,
    "options": "URL"
   },
   {
@@ -175,12 +265,98 @@
    "precision": "2"
   },
   {
+   "fieldname": "weight_data_tier",
+   "fieldtype": "Select",
+   "label": "Weight Data Tier",
+   "options": "Verified\nCalculated\nEstimated\nUnknown"
+  },
+  {
+   "fieldname": "weight_source_url",
+   "fieldtype": "Data",
+   "label": "Weight Source URL",
+   "length": 512,
+   "options": "URL"
+  },
+  {
+   "fieldname": "dimensions_source_url",
+   "fieldtype": "Data",
+   "label": "Dimensions Source URL",
+   "length": 512,
+   "options": "URL"
+  },
+  {
+   "fieldname": "calculated_weight_kg",
+   "fieldtype": "Float",
+   "label": "Calculated Weight (kg)",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "cable_kg_per_m",
+   "fieldtype": "Float",
+   "label": "Cable kg per metre",
+   "non_negative": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "connector_end_a_kg",
+   "fieldtype": "Float",
+   "label": "Connector End A (kg)",
+   "non_negative": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "connector_end_b_kg",
+   "fieldtype": "Float",
+   "label": "Connector End B (kg)",
+   "non_negative": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "weight_formula",
+   "fieldtype": "Small Text",
+   "label": "Weight Formula"
+  },
+  {
+   "fieldname": "weight_formula_sources",
+   "fieldtype": "Small Text",
+   "label": "Weight Formula Sources"
+  },
+  {
+   "fieldname": "ip_rating",
+   "fieldtype": "Data",
+   "label": "IP Rating"
+  },
+  {
    "default": "0",
    "fieldname": "power_watts",
    "fieldtype": "Float",
    "label": "Power Draw (W)",
    "non_negative": 1,
    "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "current_230v_a",
+   "fieldtype": "Float",
+   "label": "Current at 230 V (A)",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "current_120v_a",
+   "fieldtype": "Float",
+   "label": "Current at 120 V (A)",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "power_draw_source_url",
+   "fieldtype": "Data",
+   "label": "Power Draw Source URL",
+   "length": 512,
+   "options": "URL"
   },
   {
    "fieldname": "voltage_input",
@@ -198,6 +374,162 @@
    "fieldtype": "Float",
    "non_negative": 1,
    "precision": "6"
+  },
+  {
+   "fieldname": "section_break_packing",
+   "fieldtype": "Section Break",
+   "label": "Packed Transport and Handling"
+  },
+  {
+   "fieldname": "packed_length_cm",
+   "fieldtype": "Float",
+   "label": "Packed Length (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "packed_width_cm",
+   "fieldtype": "Float",
+   "label": "Packed Width (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "packed_height_cm",
+   "fieldtype": "Float",
+   "label": "Packed Height (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "packed_weight_kg",
+   "fieldtype": "Float",
+   "label": "Packed Weight (kg)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "packed_dims_source_url",
+   "fieldtype": "Data",
+   "label": "Packed Dims Source URL",
+   "length": 512
+  },
+  {
+   "default": "1",
+   "fieldname": "packed_dims_unverified",
+   "fieldtype": "Check",
+   "label": "Packed Dims Unverified"
+  },
+  {
+   "default": "Yes",
+   "fieldname": "stackable",
+   "fieldtype": "Select",
+   "label": "Stackable",
+   "options": "Yes\nNo\nOnly on top"
+  },
+  {
+   "fieldname": "max_stack_height_cm",
+   "fieldtype": "Float",
+   "label": "Max Stack Height (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "max_stack_weight_kg",
+   "fieldtype": "Float",
+   "label": "Max Weight on Top (kg)",
+   "non_negative": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "can_lie_horizontal",
+   "fieldtype": "Check",
+   "label": "Can Lie Horizontal"
+  },
+  {
+   "default": "0",
+   "fieldname": "must_stay_upright",
+   "fieldtype": "Check",
+   "label": "Must Stay Upright"
+  },
+  {
+   "default": "0",
+   "fieldname": "fragile",
+   "fieldtype": "Check",
+   "label": "Fragile"
+  },
+  {
+   "default": "0",
+   "fieldname": "nests_with_same_item",
+   "fieldtype": "Check",
+   "label": "Nests with Same Item"
+  },
+  {
+   "default": "1",
+   "fieldname": "nesting_factor",
+   "fieldtype": "Float",
+   "label": "Nesting Factor",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "long_item_length_cm",
+   "fieldtype": "Float",
+   "label": "Long Item Length (cm)",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "two_person_lift",
+   "fieldtype": "Check",
+   "label": "Two-Person Lift or Heavy"
+  },
+  {
+   "fieldname": "handling_notes",
+   "fieldtype": "Small Text",
+   "label": "Handling Notes"
+  },
+  {
+   "default": "Estimated",
+   "fieldname": "packed_data_tier",
+   "fieldtype": "Select",
+   "label": "Packed Data Tier",
+   "options": "Verified\nCalculated\nEstimated\nUnknown"
+  },
+  {
+   "fieldname": "estimated_packed_length_cm",
+   "fieldtype": "Float",
+   "label": "Estimated Packed Length (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "estimated_packed_width_cm",
+   "fieldtype": "Float",
+   "label": "Estimated Packed Width (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "estimated_packed_height_cm",
+   "fieldtype": "Float",
+   "label": "Estimated Packed Height (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "estimated_packed_weight_kg",
+   "fieldtype": "Float",
+   "label": "Estimated Packed Weight (kg)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "estimated_source_type",
+   "fieldtype": "Select",
+   "label": "Estimated Source Type",
+   "options": "\ncase_spec\ncategory_typical"
+  },
+  {
+   "fieldname": "estimated_basis",
+   "fieldtype": "Small Text",
+   "label": "Estimated Basis"
+  },
+  {
+   "fieldname": "estimated_source_url",
+   "fieldtype": "Data",
+   "label": "Estimated Source URL",
+   "length": 512
   },
   {
    "fieldname": "column_break_specs",
@@ -228,6 +560,85 @@
    "fieldname": "color_temp_range",
    "fieldtype": "Data",
    "label": "Color Temp / T-Stop / ISO"
+  },
+  {
+   "fieldname": "section_break_connectors",
+   "fieldtype": "Section Break",
+   "label": "Power Connectors"
+  },
+  {
+   "fieldname": "inlet_connector",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Inlet Connector",
+   "description": "Active inlet. Leave the override blank to use the load-band default.",
+   "options": "\nCEE / P17 / Ceeform 16A 230V 3-pin blue 6h\nCEE / P17 / Ceeform 16A 400V 5-pin red 6h\nCEE / P17 / Ceeform 32A 230V 3-pin blue 6h\nCEE / P17 / Ceeform 32A 400V 5-pin red 6h\nCEE / P17 / Ceeform 63A 400V 5-pin red 6h\nCEE / P17 / Ceeform 125A 400V 5-pin red 6h\nMaréchal DSN1 20A 3P+N+E\nMaréchal DS1 30A 3P+N+E\nMaréchal DSN3 32A 3P+N+E\nMaréchal DS3 50A 3P+N+E\nMaréchal DSN6 63A 3P+N+E\nMaréchal DS6 90A 3P+N+E\nMaréchal DS9 150A 3P+N+E\nMaréchal DS2 250A 3P+E\nPowerlock 400A L1\nPowerlock 400A L2\nPowerlock 400A L3\nPowerlock 400A N\nPowerlock 400A E\nPowerlock 400A L1/L2/L3/N/E set\nPowerlock 660A L1/L2/L3/N/E set\nCamlok 16-series L1/L2/L3/N/E set\nSocapex 19-pin\nHarting Han 16-pin\npowerCON 20A\npowerCON TRUE1 / TRUE1 TOP\nSchuko CEE 7/4\nFrench/Belgian CEE 7/5 Type E\nUK BS 1363\nBS 546 15A round pin\nBS 546 5A round pin\nBates stage pin 20A\nBates stage pin 60A\nBates stage pin 100A\nNEMA L6-30\nNEMA L21-30\nNEMA L14-30\nNEMA 5-20\nWieland GST18\nHubbell locking\nHard-wired tails / lugs\nBusbar / bolted lugs"
+  },
+  {
+   "fieldname": "inlet_connector_override",
+   "fieldtype": "Select",
+   "label": "Inlet Connector Override",
+   "options": "\nCEE / P17 / Ceeform 16A 230V 3-pin blue 6h\nCEE / P17 / Ceeform 16A 400V 5-pin red 6h\nCEE / P17 / Ceeform 32A 230V 3-pin blue 6h\nCEE / P17 / Ceeform 32A 400V 5-pin red 6h\nCEE / P17 / Ceeform 63A 400V 5-pin red 6h\nCEE / P17 / Ceeform 125A 400V 5-pin red 6h\nMaréchal DSN1 20A 3P+N+E\nMaréchal DS1 30A 3P+N+E\nMaréchal DSN3 32A 3P+N+E\nMaréchal DS3 50A 3P+N+E\nMaréchal DSN6 63A 3P+N+E\nMaréchal DS6 90A 3P+N+E\nMaréchal DS9 150A 3P+N+E\nMaréchal DS2 250A 3P+E\nPowerlock 400A L1\nPowerlock 400A L2\nPowerlock 400A L3\nPowerlock 400A N\nPowerlock 400A E\nPowerlock 400A L1/L2/L3/N/E set\nPowerlock 660A L1/L2/L3/N/E set\nCamlok 16-series L1/L2/L3/N/E set\nSocapex 19-pin\nHarting Han 16-pin\npowerCON 20A\npowerCON TRUE1 / TRUE1 TOP\nSchuko CEE 7/4\nFrench/Belgian CEE 7/5 Type E\nUK BS 1363\nBS 546 15A round pin\nBS 546 5A round pin\nBates stage pin 20A\nBates stage pin 60A\nBates stage pin 100A\nNEMA L6-30\nNEMA L21-30\nNEMA L14-30\nNEMA 5-20\nWieland GST18\nHubbell locking\nHard-wired tails / lugs\nBusbar / bolted lugs"
+  },
+  {
+   "fieldname": "default_inlet_connector",
+   "fieldtype": "Data",
+   "label": "Default Inlet Connector",
+   "read_only": 1
+  },
+  {
+   "fieldname": "default_feeder_cable",
+   "fieldtype": "Data",
+   "label": "Default Feeder Cable",
+   "read_only": 1
+  },
+  {
+   "fieldname": "outlet_connector",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Outlet Connector",
+   "options": "\nCEE / P17 / Ceeform 16A 230V 3-pin blue 6h\nCEE / P17 / Ceeform 16A 400V 5-pin red 6h\nCEE / P17 / Ceeform 32A 230V 3-pin blue 6h\nCEE / P17 / Ceeform 32A 400V 5-pin red 6h\nCEE / P17 / Ceeform 63A 400V 5-pin red 6h\nCEE / P17 / Ceeform 125A 400V 5-pin red 6h\nMaréchal DSN1 20A 3P+N+E\nMaréchal DS1 30A 3P+N+E\nMaréchal DSN3 32A 3P+N+E\nMaréchal DS3 50A 3P+N+E\nMaréchal DSN6 63A 3P+N+E\nMaréchal DS6 90A 3P+N+E\nMaréchal DS9 150A 3P+N+E\nMaréchal DS2 250A 3P+E\nPowerlock 400A L1\nPowerlock 400A L2\nPowerlock 400A L3\nPowerlock 400A N\nPowerlock 400A E\nPowerlock 400A L1/L2/L3/N/E set\nPowerlock 660A L1/L2/L3/N/E set\nCamlok 16-series L1/L2/L3/N/E set\nSocapex 19-pin\nHarting Han 16-pin\npowerCON 20A\npowerCON TRUE1 / TRUE1 TOP\nSchuko CEE 7/4\nFrench/Belgian CEE 7/5 Type E\nUK BS 1363\nBS 546 15A round pin\nBS 546 5A round pin\nBates stage pin 20A\nBates stage pin 60A\nBates stage pin 100A\nNEMA L6-30\nNEMA L21-30\nNEMA L14-30\nNEMA 5-20\nWieland GST18\nHubbell locking\nHard-wired tails / lugs\nBusbar / bolted lugs"
+  },
+  {
+   "default": "0",
+   "fieldname": "cable_length_m",
+   "fieldtype": "Float",
+   "label": "Cable Length (m)",
+   "non_negative": 1,
+   "precision": "1"
+  },
+  {
+   "default": "0",
+   "fieldname": "conductor_section_mm2",
+   "fieldtype": "Float",
+   "label": "Conductor Section (mm²)",
+   "non_negative": 1,
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_connectors",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "conductor_awg",
+   "fieldtype": "Data",
+   "label": "Conductor AWG"
+  },
+  {
+   "default": "0",
+   "fieldname": "current_rating_a",
+   "fieldtype": "Float",
+   "label": "Current Rating (A)",
+   "non_negative": 1,
+   "precision": "1"
+  },
+  {
+   "default": "0",
+   "fieldname": "breaker_rating_a",
+   "fieldtype": "Float",
+   "label": "Breaker Rating (A)",
+   "non_negative": 1,
+   "precision": "1"
   },
   {
    "fieldname": "section_break_key_specs",
@@ -276,6 +687,14 @@
    "label": "Is Consumable"
   },
   {
+   "default": "Blocking",
+   "fieldname": "default_shortage_severity",
+   "fieldtype": "Select",
+   "label": "Default Shortage Severity",
+   "options": "Blocking\nWarning",
+   "description": "Warning shortages stay on the staff prep list and do not make a parent kit short."
+  },
+  {
    "fieldname": "section_break_companions",
    "fieldtype": "Section Break",
    "label": "Recommended / Required Companions"
@@ -285,6 +704,36 @@
    "fieldtype": "Table",
    "label": "Companions",
    "options": "Gear Product Companion"
+  },
+  {
+   "fieldname": "section_break_set_contents",
+   "fieldtype": "Section Break",
+   "label": "Default Set Contents"
+  },
+  {
+   "default": "0",
+   "description": "Tick when this SKU is a combination / kit whose default contents are listed below as catalogue items.",
+   "fieldname": "is_combination",
+   "fieldtype": "Check",
+   "label": "Is Combination / Kit"
+  },
+  {
+   "depends_on": "eval:doc.is_combination",
+   "fieldname": "set_contents",
+   "fieldtype": "Table",
+   "label": "Set Contents",
+   "options": "Gear Product Set Content"
+  },
+  {
+   "fieldname": "section_break_spare_parts",
+   "fieldtype": "Section Break",
+   "label": "Spare / Replacement Parts"
+  },
+  {
+   "fieldname": "spare_parts",
+   "fieldtype": "Table",
+   "label": "Spare Parts",
+   "options": "Gear Product Spare Part"
   },
   {
    "collapsible": 1,

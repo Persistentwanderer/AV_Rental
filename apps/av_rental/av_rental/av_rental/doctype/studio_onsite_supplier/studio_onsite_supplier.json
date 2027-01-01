@@ -1,0 +1,22 @@
+{
+ "actions": [],
+ "creation": "2027-01-01 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": ["rental_house_id", "partner_rental_house", "notes"],
+ "fields": [
+  {"fieldname": "rental_house_id", "fieldtype": "Data", "in_list_view": 1, "label": "Rental House ID"},
+  {"fieldname": "partner_rental_house", "fieldtype": "Link", "in_list_view": 1, "label": "Partner Rental House", "options": "Partner Rental House"},
+  {"fieldname": "notes", "fieldtype": "Small Text", "in_list_view": 1, "label": "Notes"}
+ ],
+ "istable": 1,
+ "modified": "2027-01-01 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Studio Onsite Supplier",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

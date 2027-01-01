@@ -50,7 +50,44 @@ def _fixture(qty=2):
     return project, gl, line, uid
 
 
+def _planned_kit():
+    from av_rental.catalog_set_contents import SET_CONTENTS
+
+    # Use the demo stock items so the check needs no catalogue import.
+    component = {"component_product": "SAFETY-BOND", "qty": 2, "is_locked": 1, "allow_removal": 0}
+    with patch.dict(SET_CONTENTS, {"CONSOLE-GMA": (component,)}):
+        project, gl, parent, _ = _fixture(qty=1)
+        children = frappe.get_all("Rental Line", filters={"parent_rental_line": parent.name}, pluck="name")
+        assert len(children) == 1
+        child = frappe.get_doc("Rental Line", children[0])
+        assert child.qty == 2, child.qty
+        assert child.kit_component and child.get("is_locked"), (child.kit_component, child.get("is_locked"))
+        parent.reload()
+        parent.qty = 3
+        parent.planned_in = add_days(nowdate(), 4)
+        parent.save()
+        child.reload()
+        assert child.qty == 6 and str(child.planned_in)[:10] == str(parent.planned_in)[:10]
+        child.qty = 1
+        _reject(child.save)
+        _reject(lambda: frappe.delete_doc("Rental Line", child.name))
+        parent.reload()
+        parent.qty = 2
+        parent.save()
+        assert frappe.db.get_value("Rental Line", child.name, "qty") == 4
+        frappe.delete_doc("Rental Line", parent.name)
+        assert not frappe.db.exists("Rental Line", child.name)
+
+
 def _run():
+    item_meta = frappe.get_meta("Item")
+    for field in ("av_product_url", "av_image_source_url"):
+        assert int(item_meta.get_field(field).length) >= 512
+    source = frappe.db.get_value("Gear Product Reference", "LT-ARRI-S60C", "photo_source_url")
+    assert source and frappe.db.get_value("Item", "LT-ARRI-S60C", "av_image_source_url") == source
+    frappe.db.savepoint("kit_fixture")
+    _planned_kit()
+    frappe.db.rollback(save_point="kit_fixture")
     project, gl, line, uid = _fixture()
     sku = line.item_code
     initial_holds = api._availability_context(sku, project.warehouse)[2].get(sku, 0)
@@ -234,6 +271,7 @@ def _roles_and_quotes(project, template, unit, uid, sku):
     project.primary_client_email = viewer
     project.contract_terms = "Original terms"
     project.save()
+    pickup_token = api.prepare_online_pickup(project.name)["pickup_token"]
     old_token = api.prepare_online_quote(project.name)["quote_token"]
     token = api.prepare_online_quote(project.name)["quote_token"]
     assert token != old_token
@@ -275,6 +313,9 @@ def _roles_and_quotes(project, template, unit, uid, sku):
         rows = api.equipment_availability(project.planned_start, project.planned_end, sku)["rows"]
         assert rows[0]["conflicting_projects"] == "Unavailable"
         _reject(lambda: api.project_six_hour_timeline(project.name), frappe.PermissionError)
+        _reject(lambda: api.get_online_pickup(project.name, "wrong"), frappe.PermissionError)
+        pickup = api.get_online_pickup(project.name, pickup_token)
+        assert "items" in pickup and not {"handover_rows", "fleet_suggestion", "customer"}.intersection(pickup)
         _reject(lambda: api.get_online_quote(project.name, old_token), frappe.PermissionError)
         frappe.set_user("Administrator")
         expiry = frappe.db.get_value("Rental Project", project.name, "quote_expires_at")
@@ -372,7 +413,7 @@ def _holds(project, gl):
     _reject(lambda: api.convert_hold_to_project(second))
 
 
-def _race(action, args):
+def _race(action, args, *, same_order=False):
     from concurrent.futures import ThreadPoolExecutor
     from threading import Barrier
 
@@ -387,9 +428,9 @@ def _race(action, args):
             frappe.db.get_value("Company", {}, "name")
             barrier.wait(timeout=20)
             try:
-                action(arg)
+                result = action(arg)
                 frappe.db.commit()
-                return True
+                return result if same_order else True
             except frappe.ValidationError:
                 frappe.db.rollback()
                 return False
@@ -398,8 +439,14 @@ def _race(action, args):
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         results = list(pool.map(worker, args))
-    assert sorted(results) == [False, True], results
     frappe.db.rollback()  # Refresh the caller's snapshot.
+    if same_order:
+        assert all(results), results
+        assert sorted(r["existing"] for r in results) == [False, True], results
+        assert results[0]["purchase_order"] == results[1]["purchase_order"]
+        assert frappe.db.get_value("Sub Hire Order", args[0], "purchase_order") == results[0]["purchase_order"]
+    else:
+        assert sorted(results) == [False, True], results
 
 
 def run_concurrently():
@@ -414,7 +461,8 @@ def run_concurrently():
     }).insert()
     start, end = add_days(nowdate(), 120), add_days(nowdate(), 122)
     sku = "SAFETY-BOND"
-    frappe.get_doc({
+    _setup_accounts(project)
+    subhire = frappe.get_doc({
         "doctype": "Sub Hire Order", "supplier": frappe.db.get_value("Sub Hire Order", {}, "supplier"),
         "company": project.company, "rental_project": project.name, "gear_list": gl.name,
         "item_code": sku, "qty": 1, "needed_from": start, "needed_until": end,
@@ -427,6 +475,9 @@ def run_concurrently():
         )["rental_hold"] for i in range(2)
     ]
     frappe.db.commit()
+    count = frappe.db.count("Purchase Order")
+    _race(api.create_purchase_order_from_sub_hire, [subhire.name, subhire.name], same_order=True)
+    assert frappe.db.count("Purchase Order") == count + 1
     scans = [{"rental_line": line.name, "serial_no": serial}]
     for mode, event in (("issue", "Issue"), ("return", "Partial Return")):
         _race(lambda key: api.commit_scan_batch(gl.name, mode, scans, request_id=key),

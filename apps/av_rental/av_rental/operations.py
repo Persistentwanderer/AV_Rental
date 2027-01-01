@@ -95,7 +95,8 @@ def save_template(project: str, template_name: str):
                   for row in lists],
         "lines": [_fields(row, "name gear_list parent_rental_line item_code item_name line_type qty is_consumable "
                         "daily_rate unit_weight_kg unit_power_watts replacement_value planned_out planned_in "
-                        "usage_start usage_end schedule_name") for row in lines],
+                        "usage_start usage_end schedule_name kit_component kit_source is_locked allow_removal "
+                        "show_on_customer_documents returnable shortage_severity") for row in lines],
         "schedules": [_fields(row, "schedule_name period_type start_datetime end_datetime is_usage_period linked_gear_list")
                       for row in doc.time_schedules],
     }
@@ -148,12 +149,17 @@ def apply_template(project: str, template: str):
         row["linked_gear_list"] = lists.get(row["linked_gear_list"])
         target.append("time_schedules", row)
     target.save()
+    # New templates snapshot the children. Re-expanding parents here would
+    # duplicate those reservations and restore intentionally removed add-ons.
+    snapshot_parents = {r["parent_rental_line"] for r in data["lines"] if r.get("kit_component")}
     for row in _ordered(data["lines"], "parent_rental_line"):
         old = row.pop("name")
         row["gear_list"] = lists[row["gear_list"]]
         row["parent_rental_line"] = lines.get(row["parent_rental_line"])
-        lines[old] = frappe.get_doc(dict(row, doctype="Rental Line", rental_project=project,
-                                         warehouse=target.warehouse)).insert().name
+        line = frappe.get_doc(dict(row, doctype="Rental Line", rental_project=project, warehouse=target.warehouse))
+        if old in snapshot_parents:
+            line.flags.restore_kit_snapshot = VALIDATED_INSERT
+        lines[old] = line.insert().name
     return {"lists": len(lists), "lines": len(lines)}
 
 

@@ -33,8 +33,21 @@ def install(destination, cache):
         source = cache / url.rsplit("/", 1)[-1]
         if not source.exists():
             print("Fetching", source.name, flush=True)
-            with urlopen(url, timeout=90) as response:
-                source.write_bytes(response.read())
+            last_error = None
+            for attempt in range(5):
+                try:
+                    with urlopen(url, timeout=90) as response:
+                        source.write_bytes(response.read())
+                    last_error = None
+                    break
+                except Exception as exc:
+                    last_error = exc
+                    if getattr(exc, "code", None) != 429 or attempt == 4:
+                        raise
+                    import time
+                    time.sleep(2 ** attempt)
+            if last_error:
+                raise last_error
         if sha256(source.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Unexpected digest for {source.name}")
         with ZipFile(source) as bundle:

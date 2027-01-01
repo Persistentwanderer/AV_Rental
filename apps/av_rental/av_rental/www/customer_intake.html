@@ -1,0 +1,187 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+{% if embedded %}<style>header,nav.navbar,footer {display:none}</style>{% endif %}
+<div style="max-width:860px;margin:24px auto;padding:16px;">
+  <h1>{{ _("Customer Intake") }}</h1>
+  {% if error %}
+    <div class="alert alert-danger">{{ error | e }}</div>
+  {% elif not form.enabled %}
+    <p>{{ _("Public intake is closed") }}</p>
+  {% elif record and not record.can_edit %}
+    <p>{{ _("This intake is") }} <strong>{{ record.status | e }}</strong>. {{ _("Reference") }} {{ record.name | e }}.</p>
+  {% else %}
+    {% if record and record.needs_info_message %}
+      <div class="alert alert-warning">{{ record.needs_info_message | e }}</div>
+    {% endif %}
+    <p>{{ _("Submit company details for a rental account. Staff review every intake before a Customer is created.") }}</p>
+    <form id="customer-intake-form">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      {% if token %}<input type="hidden" name="token" value="{{ token | e }}">{% endif %}
+      <div class="row">
+        <label class="col-sm-6">{{ _("Legal Name") }}<input class="form-control" name="legal_name" required maxlength="140" value="{{ (record.legal_name if record else '') | e }}"></label>
+        <label class="col-sm-6">{{ _("Trading Name") }}<input class="form-control" name="trading_name" maxlength="140" value="{{ (record.trading_name if record else '') | e }}"></label>
+      </div>
+      <div class="row">
+        <label class="col-sm-6">{{ _("CRO Company Number") }}<input class="form-control" name="cro_number" maxlength="12" value="{{ (record.cro_number if record else '') | e }}"></label>
+        <label class="col-sm-6">{{ _("VAT Number") }}<input class="form-control" name="vat_number" maxlength="20" placeholder="IE1234567T" value="{{ (record.vat_number if record else '') | e }}"></label>
+      </div>
+      <h3>{{ _("Billing Address") }}</h3>
+      <label class="w-100">{{ _("Billing Address Line 1") }}<input class="form-control" name="billing_line1" required maxlength="140" value="{{ (record.billing_line1 if record else '') | e }}"></label>
+      <label class="w-100">{{ _("Billing Address Line 2") }}<input class="form-control" name="billing_line2" maxlength="140" value="{{ (record.billing_line2 if record else '') | e }}"></label>
+      <div class="row">
+        <label class="col-sm-4">{{ _("Billing City") }}<input class="form-control" name="billing_city" required maxlength="140" value="{{ (record.billing_city if record else '') | e }}"></label>
+        <label class="col-sm-4">{{ _("Billing County") }}<input class="form-control" name="billing_county" maxlength="140" value="{{ (record.billing_county if record else '') | e }}"></label>
+        <label class="col-sm-4">{{ _("Billing Eircode") }}<input class="form-control" name="billing_postcode" maxlength="20" value="{{ (record.billing_postcode if record else '') | e }}"></label>
+      </div>
+      <label class="w-100">{{ _("Billing Country") }}<input class="form-control" name="billing_country" maxlength="140" value="{{ (record.billing_country if record else 'Ireland') | e }}"></label>
+      <label><input type="checkbox" name="delivery_same_as_billing" value="1" {% if not record or record.delivery_same_as_billing %}checked{% endif %}> {{ _("Delivery Same As Billing") }}</label>
+      <h3>{{ _("Delivery Address") }}</h3>
+      <label class="w-100">{{ _("Delivery Address Line 1") }}<input class="form-control" name="delivery_line1" maxlength="140" value="{{ (record.delivery_line1 if record else '') | e }}"></label>
+      <div class="row">
+        <label class="col-sm-4">{{ _("Delivery City") }}<input class="form-control" name="delivery_city" maxlength="140" value="{{ (record.delivery_city if record else '') | e }}"></label>
+        <label class="col-sm-4">{{ _("Delivery Eircode") }}<input class="form-control" name="delivery_postcode" maxlength="20" value="{{ (record.delivery_postcode if record else '') | e }}"></label>
+        <label class="col-sm-4">{{ _("Delivery Country") }}<input class="form-control" name="delivery_country" maxlength="140" value="{{ (record.delivery_country if record else 'Ireland') | e }}"></label>
+      </div>
+      <h3>{{ _("Accounts Contact") }}</h3>
+      <div class="row">
+        <label class="col-sm-4">{{ _("Accounts Contact") }}<input class="form-control" name="accounts_name" required maxlength="140" value="{{ (record.accounts_name if record else '') | e }}"></label>
+        <label class="col-sm-4">{{ _("Accounts Email") }}<input class="form-control" type="email" name="accounts_email" required maxlength="140" value="{{ (record.accounts_email if record else '') | e }}"></label>
+        <label class="col-sm-4">{{ _("Accounts Phone") }}<input class="form-control" name="accounts_phone" maxlength="40" value="{{ (record.accounts_phone if record else '') | e }}"></label>
+      </div>
+      <label><input type="checkbox" name="po_required" value="1" {% if record and record.po_required %}checked{% endif %}> {{ _("Purchase Order Required") }}</label>
+      <label class="w-100">{{ _("PO Requirements") }}<textarea class="form-control" name="po_notes" maxlength="2000">{{ (record.po_notes if record else '') | e }}</textarea></label>
+      <div class="row">
+        <label class="col-sm-6">{{ _("Payment Terms Requested") }}
+          <select class="form-control" name="payment_terms_requested">
+            {% for term in ["Prepay", "7 days", "14 days", "30 days", "Credit account"] %}
+            <option value="{{ term | e }}" {% if record and record.payment_terms_requested == term %}selected{% endif %}>{{ _(term) }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="col-sm-6">{{ _("How They Heard About Us") }}
+          <select class="form-control" name="heard_about">
+            {% for item in ["Search", "Referral", "Festival or event", "Repeat customer", "Other"] %}
+            <option value="{{ item | e }}" {% if record and record.heard_about == item %}selected{% endif %}>{{ _(item) }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+      <h3>{{ _("Production Contacts") }}</h3>
+      <div id="contact-rows"></div>
+      <button class="btn btn-secondary" type="button" id="add-contact">{{ _("Add Contact") }}</button>
+      <h3>{{ _("Credit Account") }}</h3>
+      <label><input type="checkbox" name="apply_for_credit" value="1" {% if record and record.apply_for_credit %}checked{% endif %}> {{ _("Apply For Credit Account") }}</label>
+      <label class="w-100">{{ _("Requested Credit Limit") }}<input class="form-control" type="number" min="0" step="0.01" name="requested_credit_limit" value="{{ (record.requested_credit_limit if record else '') | e }}"></label>
+      <h3>{{ _("Insurance Certificate") }}</h3>
+      <div class="row">
+        <label class="col-sm-6">{{ _("COI Insurer") }}<input class="form-control" name="coi_insurer" maxlength="140" value="{{ (record.coi_insurer if record else '') | e }}"></label>
+        <label class="col-sm-6">{{ _("COI Policy Number") }}<input class="form-control" name="coi_policy_number" maxlength="140" value="{{ (record.coi_policy_number if record else '') | e }}"></label>
+      </div>
+      <div class="row">
+        <label class="col-sm-6">{{ _("COI Cover Amount") }}<input class="form-control" type="number" min="0" step="0.01" name="coi_coverage_limit" value="{{ (record.coi_coverage_limit if record else '') | e }}"></label>
+        <label class="col-sm-6">{{ _("COI Expiry Date") }}<input class="form-control" type="date" name="coi_expiry_date" value="{{ (record.coi_expiry_date if record else '') | e }}"></label>
+      </div>
+      <label class="w-100">{{ _("COI Certificate File") }}<input class="form-control" type="file" name="coi_file" accept=".pdf,.jpg,.jpeg,.png,.webp"></label>
+      <label class="w-100">{{ _("ID Document") }}<input class="form-control" type="file" name="id_file" accept=".pdf,.jpg,.jpeg,.png,.webp"></label>
+      <label class="w-100">{{ _("Credit Account Document") }}<input class="form-control" type="file" name="credit_file" accept=".pdf,.jpg,.jpeg,.png,.webp"></label>
+      <label class="w-100">{{ _("Notes") }}<textarea class="form-control" name="notes" maxlength="2000">{{ (record.notes if record else '') | e }}</textarea></label>
+      <div class="alert alert-secondary" style="margin-top:16px;">
+        <p>{{ form.gdpr_consent_text | e }}</p>
+        <p>{{ form.retention_note | e }}</p>
+        <label><input type="checkbox" name="gdpr_consent" value="1" required> {{ _("GDPR Consent") }}</label>
+      </div>
+      <p id="captcha-question"></p>
+      <label>{{ _("Anti-spam answer") }}<input class="form-control" name="captcha_answer" required style="max-width:8rem"></label>
+      <input type="hidden" name="challenge_id">
+      <button class="btn btn-primary" type="submit" style="margin-top:12px;">{{ _("Submit Intake") }}</button>
+    </form>
+    <p id="intake-reference" role="status" hidden>{{ _("Request received") }} <strong></strong></p>
+  {% endif %}
+</div>
+<script>
+(function () {
+  const form = document.getElementById("customer-intake-form");
+  if (!form) return;
+  const contacts = {{ (record.production_contacts if record else []) | tojson }};
+  function addContact(row) {
+    const wrap = document.createElement("div");
+    wrap.className = "row";
+    [["contact_name", {{ _("Contact Name") | tojson }}], ["email", {{ _("Email") | tojson }}], ["phone", {{ _("Phone") | tojson }}]].forEach(function (pair) {
+      const label = document.createElement("label");
+      label.className = "col-sm-4";
+      label.textContent = pair[1];
+      const input = document.createElement("input");
+      input.className = "form-control";
+      input.dataset.contact = pair[0];
+      input.value = (row && row[pair[0]]) || "";
+      label.appendChild(input);
+      wrap.appendChild(label);
+    });
+    document.getElementById("contact-rows").appendChild(wrap);
+  }
+  (contacts.length ? contacts : [{}]).forEach(addContact);
+  document.getElementById("add-contact").addEventListener("click", function () { addContact({}); });
+  function filePayload(input) {
+    const file = input.files && input.files[0];
+    if (!file) return Promise.resolve(null);
+    if (file.size > 5 * 1024 * 1024) return Promise.reject(new Error("Each upload must be 5 MiB or smaller"));
+    return new Promise(function (resolve, reject) {
+      const reader = new FileReader();
+      reader.onload = function () {
+        const result = String(reader.result || "");
+        resolve({filename: file.name, content: result.split(",")[1] || ""});
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+  function loadCaptcha() {
+    frappe.call({
+      method: "av_rental.customer_intake.get_intake_challenge",
+      callback: function (r) {
+        if (!r.message) return;
+        form.challenge_id.value = r.message.challenge_id;
+        document.getElementById("captcha-question").textContent = r.message.question;
+      }
+    });
+  }
+  loadCaptcha();
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    const button = form.querySelector("button[type=submit]");
+    button.disabled = true;
+    try {
+      const payload = Object.fromEntries(new FormData(form));
+      payload.po_required = form.po_required.checked ? 1 : 0;
+      payload.apply_for_credit = form.apply_for_credit.checked ? 1 : 0;
+      payload.gdpr_consent = form.gdpr_consent.checked ? 1 : 0;
+      payload.delivery_same_as_billing = form.delivery_same_as_billing.checked ? 1 : 0;
+      payload.production_contacts = Array.from(document.querySelectorAll("#contact-rows .row")).map(function (row) {
+        const data = {};
+        row.querySelectorAll("[data-contact]").forEach(function (input) { data[input.dataset.contact] = input.value; });
+        data.production_role = "Production Manager";
+        return data;
+      }).filter(function (row) { return row.contact_name; });
+      payload.coi_file = await filePayload(form.coi_file);
+      payload.id_file = await filePayload(form.id_file);
+      payload.credit_file = await filePayload(form.credit_file);
+      frappe.call({
+        method: "av_rental.customer_intake.submit_customer_intake",
+        args: {payload: payload},
+        callback: function (response) {
+          if (!response.message) { loadCaptcha(); return; }
+          form.hidden = true;
+          const receipt = document.getElementById("intake-reference");
+          receipt.querySelector("strong").textContent = response.message.name;
+          receipt.hidden = false;
+        },
+        always: function () { button.disabled = false; }
+      });
+    } catch (err) {
+      button.disabled = false;
+      frappe.msgprint(err.message || String(err));
+    }
+  });
+})();
+</script>
+{% endblock %}

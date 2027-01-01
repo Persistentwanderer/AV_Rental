@@ -105,8 +105,18 @@ def shortages(page, data):
     methods.select_option("transfer")
     for field in ("source", "target"):
         entry = page.locator(f'.modal:visible input[data-fieldname="{field}"]').first
-        entry.fill(data[field])
-        entry.press("Tab")
+        # Select the actual Link result. Tabbing before the asynchronous
+        # lookup completes can leave its menu covering Continue.
+        # Wait for the dialog to settle, then search a prefix. A full value can
+        # validate and close the Link dropdown before the selection is made.
+        entry.click()
+        expect(entry).to_be_focused()
+        warehouse = data[field]
+        entry.fill(warehouse.rsplit(" - ", 1)[0])
+        option = page.locator(".modal:visible p[title]:visible").and_(page.get_by_title(warehouse, exact=True))
+        option.first.click()
+        expect(entry).to_have_value(warehouse)
+        expect(option).to_have_count(0)
     page.get_by_role("button", name="Continue", exact=True).click()
     page.wait_for_url("**/stock-entry/**")
     expect(page.locator('.frappe-control[data-fieldname="items"]:visible').first).to_contain_text(code)
@@ -166,17 +176,35 @@ def open_scanner(page, data):
     page.goto("/desk/gear-list/" + data["truck"])
     page.get_by_role("button", name="Warehouse", exact=True).first.click()
     page.get_by_text("Scan Checkout / Check-In", exact=True).filter(visible=True).first.click()
-    return page.locator('.modal:visible input[data-fieldname="scan_input"]')
+    scan = page.locator('.modal:visible input[data-fieldname="scan_input"]')
+    # Wait for the scanner to take focus after the opening transition. The
+    # keyboard wedge itself cannot refocus an input halfway through a scan.
+    expect(scan).to_be_focused()
+    return scan
 
 
 def scanner(page, data):
     path = "**/av_rental.api.commit_scan_batch"
     scan = open_scanner(page, data)
     expect(page.locator(".av-operator").first).to_contain_text(data["operator"])
-    for code in data["units"]:
-        scan.press_sequentially(code)
-        scan.press("Enter")
-    expect(page.locator(".modal:visible tbody tr")).to_have_count(2)
+    # No pause between barcodes. A keyboard wedge must not lose characters
+    # while the previous lookup or a dialog update is still pending.
+    sent = []
+
+    def record_lookup(request):
+        if request.url.endswith("/av_rental.api.resolve_scan"):
+            sent.append(request.post_data_json["code"])
+
+    page.on("request", record_lookup)
+    try:
+        for code in data["units"]:
+            page.keyboard.type(code)
+            page.keyboard.press("Enter")
+        expect(page.locator(".modal:visible tbody tr")).to_have_count(2)
+        assert sent == data["units"], sent
+        expect(scan).to_have_value("")
+    finally:
+        page.remove_listener("request", record_lookup)
     with page.expect_response(path) as blocked:
         page.get_by_role("button", name="Commit Scan Batch").click()
     assert blocked.value.status == 417 and "not ready" in blocked.value.json()["_server_messages"]

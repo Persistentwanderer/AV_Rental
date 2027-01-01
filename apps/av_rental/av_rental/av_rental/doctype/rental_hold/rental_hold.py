@@ -8,6 +8,8 @@ from av_rental.guards import require_validated_insert
 
 class RentalHold(Document):
     def validate(self):
+        if self.studio_venue and not self.venue_name:
+            self.venue_name = frappe.db.get_value("Studio Venue", self.studio_venue, "studio_name") or self.studio_venue
         if self.is_new() and (self.converted_project or self.status == holds.STATUS_CONVERTED):
             frappe.throw("Create an open hold before converting it")
         if not self.expires_at:
