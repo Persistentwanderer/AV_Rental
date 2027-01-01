@@ -27,6 +27,7 @@ from av_rental import (
     domain,
     holds,
     operations,
+    leases,
     planning,
     pricing,
     quotes,
@@ -424,6 +425,37 @@ def _availability_context(
             sh for sh in subhires
             if (depots.get(sh.get("gear_list")) or project_depots.get(sh.get("rental_project"))) == warehouse
         ]
+
+    if frappe.db.exists("DocType", "Supplier Lease Agreement"):
+        lease_filters = {"status": ["in", ["Confirmed", "Received"]]}
+        if warehouse:
+            lease_filters["warehouse"] = warehouse
+        agreements = frappe.get_all(
+            "Supplier Lease Agreement",
+            filters=lease_filters,
+            fields=["name", "status", "start_date", "end_date", "returned_at", "warehouse"],
+        )
+        if item_code and agreements:
+            linked = {
+                row.parent
+                for row in frappe.get_all(
+                    "Supplier Lease Item",
+                    filters={"parent": ["in", [row.name for row in agreements]], "item_code": item_code},
+                    fields=["parent"],
+                )
+            }
+            agreements = [row for row in agreements if row.name in linked]
+        lease_payload = []
+        for agreement in agreements:
+            items = frappe.get_all(
+                "Supplier Lease Item",
+                filters={"parent": agreement.name},
+                fields=["item_code", "qty", "serial_numbers"],
+            )
+            if item_code:
+                items = [row for row in items if row.item_code == item_code]
+            lease_payload.append({**agreement, "items": items})
+        subhires = list(subhires) + leases.supply_rows(lease_payload)
 
     asset_filters = {}
     if item_code:
@@ -1233,6 +1265,96 @@ def create_purchase_order_from_sub_hire(sub_hire_order: str):
     po.insert()
     frappe.db.set_value("Sub Hire Order", sub_hire_order, "purchase_order", po.name, update_modified=False)
     return {"purchase_order": po.name, "existing": False}
+
+
+@frappe.whitelist()
+def create_purchase_order_from_lease(lease_agreement: str, period_start: str | None = None):
+    """Create a draft Purchase Order for the next unbilled lease period.
+
+    ERPNext Subscription is customer billing. This lease is a supplier cost, so
+    each started period becomes a draft Purchase Order for accounts to review.
+    """
+    _require_perm("Supplier Lease Agreement", "write", lease_agreement)
+    _require_perm("Purchase Order", "create")
+    doc = frappe.get_doc("Supplier Lease Agreement", lease_agreement)
+    if doc.status not in ("Confirmed", "Received"):
+        frappe.throw("Confirm or receive the lease before posting a period cost")
+    periods = leases.billing_periods(
+        doc.start_date,
+        doc.end_date,
+        doc.billing_period,
+        doc.rate_per_period,
+        as_of=now_datetime(),
+    )
+    if not periods:
+        frappe.throw("No billing period has started")
+    chosen = periods[-1]
+    if period_start:
+        wanted = domain.parse_dt(period_start)
+        match = [row for row in periods if row["period_start"] == wanted]
+        if not match:
+            frappe.throw("That billing period has not started")
+        chosen = match[0]
+    schedule_date = chosen["period_start"].strftime("%Y-%m-%d")
+    total_qty = sum(domain.qty(row.qty) for row in doc.items) or 1
+    unit_rate = round(float(doc.rate_per_period or 0) / total_qty, 2)
+    items = []
+    for row in doc.items:
+        items.append(
+            {
+                "item_code": row.item_code,
+                "qty": domain.qty(row.qty),
+                "rate": unit_rate,
+                "schedule_date": schedule_date,
+                "description": (
+                    f"Lease {doc.name} {doc.billing_period} "
+                    f"{chosen['period_start']} to {chosen['period_end']}"
+                ),
+            }
+        )
+    po = frappe.get_doc(
+        {
+            "doctype": "Purchase Order",
+            "supplier": doc.supplier,
+            "company": doc.company,
+            "transaction_date": nowdate(),
+            "schedule_date": schedule_date,
+            "items": items,
+        }
+    )
+    po.insert()
+    frappe.db.set_value("Supplier Lease Agreement", lease_agreement, "purchase_order", po.name, update_modified=False)
+    return {"purchase_order": po.name, "period_start": schedule_date, "amount": chosen["amount"]}
+
+
+def remind_supplier_leases():
+    """Daily: flag leases whose renewal reminder or return due date has arrived."""
+    if not frappe.db.exists("DocType", "Supplier Lease Agreement"):
+        return
+    today = nowdate()
+    rows = frappe.get_all(
+        "Supplier Lease Agreement",
+        filters={"status": ["in", ["Confirmed", "Received"]]},
+        fields=["name", "renewal_reminder_on", "return_due_on", "last_reminder_on", "supplier"],
+    )
+    for row in rows:
+        due = False
+        for field in ("renewal_reminder_on", "return_due_on"):
+            stamp = row.get(field)
+            if stamp and str(stamp)[:10] <= today:
+                due = True
+        if not due or str(row.get("last_reminder_on") or "") == today:
+            continue
+        frappe.get_doc(
+            {
+                "doctype": "ToDo",
+                "description": f"Supplier lease {row.name} ({row.supplier}) needs renewal or return follow-up",
+                "reference_type": "Supplier Lease Agreement",
+                "reference_name": row.name,
+                "status": "Open",
+            }
+        ).insert()
+        frappe.db.set_value("Supplier Lease Agreement", row.name, "last_reminder_on", today, update_modified=False)
 
 
 @frappe.whitelist()

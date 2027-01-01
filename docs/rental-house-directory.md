@@ -8,6 +8,8 @@ Reviewable seed file: [`apps/av_rental/av_rental/data/rental_houses.json`](../ap
 
 Each house records trading name, website, categories, brands, status, source URL and the date contacts were checked. Multi-branch companies are one supplier with one Partner Rental House row per branch.
 
+Houses that publish a hire or lease offer also carry a `lease` block: supplier types, and any published minimum term, rate basis, show or season rates, insurance, deposit, and delivery or support. A blank term was not published and is listed in `lease.unverified_fields`. The source URL is the page those terms were checked against.
+
 Blank fields were not published or could not be verified. Personal staff emails and mobiles were omitted even when a directory named them.
 
 ## Load
@@ -29,6 +31,10 @@ The loader is idempotent: re-running updates the same Supplier, Contact, Address
 3. Filter by country, city, category or brand.
 4. Choose the nearest branch. The form fills **Partner Rental House** and **Supplier**.
 5. Confirm dates and raise the sub-hire as usual. Pickup routing still uses the partner address.
+
+For a multi-week or monthly supplier agreement, open **Supplier Lease Agreement** instead of a daily sub-hire. Set the supplier, start date, and either an end date or leave the end blank for an open lease. Enter the billing period, rate per period, minimum term, buyout, deposit and insurance certificate. Link each item and its serials. Confirming the agreement adds that quantity to availability until the return due date. **Create Period Purchase Order** raises a draft ERPNext Purchase Order for the current billing period. A daily job opens a ToDo when the renewal reminder or return due date arrives.
+
+ERPNext Subscription bills customers, so it is not used for gear leased in from a supplier. A Purchase Order alone does not keep leased serials in availability or remind staff to return them. The lease agreement owns the term; the Purchase Order remains the accounts document.
 
 The same rows are on **AV Rental → Rental House Directory**, with filters for country, city, category, brand and status.
 

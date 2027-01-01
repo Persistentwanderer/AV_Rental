@@ -43,6 +43,7 @@ flowchart TD
 | Gear Brand Template / Gear Brand Supported Type | Maps 97 ERPNext `Brand` records to supported `Gear Item Type` entries with SKU prefixes, typical models, and default specs. |
 | Gear Product Reference / Gear Product Companion | 164 standardised product SKUs with MPNs, official spec/manual URLs, technical specs, recommended/required companions, genuine manufacturer photos (`image` + `photo_status` + `photo_source_url`), 1:1 ERPNext `Item` linking, and one-click **Place Temporary Hold** booking (`create_hold_from_product_reference`). Missing photos are tracked in [missing-product-photos-todo.md](./missing-product-photos-todo.md). |
 | Sub Hire Order | Cross-rental order from an ERPNext `Supplier` covering shortages. `Confirmed` and `Received` orders add supply to availability; bridges to draft `Purchase Order`. |
+| Supplier Lease Agreement | Multi-week or monthly supplier lease. `Confirmed` and `Received` agreements add leased-in quantity to availability until the return due date. Each billing period can raise a draft `Purchase Order`. |
 | Gear Maintenance Ticket | Workshop repair & quarantine ticket. Open quarantined tickets subtract from available fleet; billable repair costs flow into `Sales Invoice` creation. |
 | Effective On Hire | Read-only Script Report (`av_rental.api.effective_on_hire`) showing issued, returned, damaged, missing, on-hire, line total, and effective expected return. |
 | Active Rental Holds | Read-only Script Report showing open/all temporary holds, hours remaining, priority, challenge details, and converted project links. |
@@ -80,6 +81,7 @@ Whitelisted bridges in `av_rental.api` create draft ERPNext documents without mo
 - `create_quotation_from_project` → draft `Quotation`
 - `create_sales_invoice_from_project` → draft `Sales Invoice` (hire + extensions + billable repairs)
 - `create_purchase_order_from_sub_hire` → draft `Purchase Order`
+- `create_purchase_order_from_lease` → draft `Purchase Order` for the current lease period
 - `create_stock_transfer_for_gear_list` → draft `Stock Entry` (`Material Transfer`)
 
 Read-only rollup updates (`refresh_logistics`) use `update_modified=False` so baseline `modified` timestamps on untouched `Rental Project` and `Gear List` documents remain unchanged.

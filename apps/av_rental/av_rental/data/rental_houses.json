@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked_on": "2027-01-01",
-  "notes": "Public business contacts only. Blank fields were not published or could not be verified. Personal staff emails and mobiles were omitted unless the company publishes them as the hire contact. Addresses that look like a registered office, suite or home address are flagged in branch notes. US pass checked on 2027-01-01.",
+  "notes": "Public business contacts only. Blank fields were not published or could not be verified. Personal staff emails and mobiles were omitted unless the company publishes them as the hire contact. Addresses that look like a registered office, suite or home address are flagged in branch notes. US pass checked on 2027-01-01. Lease pass checked on 2027-01-01. Unpublished lease terms are blank and listed in lease.unverified_fields.",
   "houses": [
     {
       "id": "panavision",
@@ -23,7 +23,7 @@
         "Panalux"
       ],
       "source_url": "https://www.panavision.com/global-directory",
-      "notes": "Multi-branch camera and optics rental. Lighting is hired through Panalux depots listed on the same directory. Panavision Alga is the former Paris trading name; current listing is Panavision Paris.",
+      "notes": "Multi-branch camera and optics rental. Lighting is hired through Panalux depots listed on the same directory. Panavision Alga is the former Paris trading name; current listing is Panavision Paris. The public camera page offers rental for television series. A published show-lease rate card was not found.",
       "branches": [
         {
           "id": "panavision-dublin",
@@ -379,7 +379,28 @@
       "verified_on": "2026-12-31",
       "unverified_fields": [],
       "status": "Active",
-      "delivery_area": ""
+      "delivery_area": "",
+      "lease": {
+        "supplier_types": [
+          "Dry hire",
+          "Show lease"
+        ],
+        "minimum_term": "",
+        "rate_basis": "",
+        "show_or_season_rates": "",
+        "damage_waiver_or_insurance": "",
+        "deposit": "",
+        "delivery_and_support": "",
+        "source_url": "https://www.panavision.com/camera-and-optics",
+        "unverified_fields": [
+          "minimum_term",
+          "rate_basis",
+          "show_or_season_rates",
+          "damage_waiver_or_insurance",
+          "deposit",
+          "delivery_and_support"
+        ]
+      }
     },
     {
       "id": "panalux",
@@ -400,7 +421,7 @@
         "ARRI"
       ],
       "source_url": "https://www.panavision.com/global-directory",
-      "notes": "Panavision lighting division. Treated as its own supplier so lighting hire desks stay distinct from camera branches.",
+      "notes": "Panavision lighting division. Treated as its own supplier so lighting hire desks stay distinct from camera branches. The public lighting page offers hire for television series. Published lease rates and insurance terms were not found.",
       "branches": [
         {
           "id": "panalux-belfast",
@@ -547,7 +568,28 @@
       "verified_on": "2026-12-31",
       "unverified_fields": [],
       "status": "Active",
-      "delivery_area": ""
+      "delivery_area": "",
+      "lease": {
+        "supplier_types": [
+          "Dry hire",
+          "Show lease"
+        ],
+        "minimum_term": "",
+        "rate_basis": "",
+        "show_or_season_rates": "",
+        "damage_waiver_or_insurance": "",
+        "deposit": "",
+        "delivery_and_support": "",
+        "source_url": "https://www.panavision.com/lighting",
+        "unverified_fields": [
+          "minimum_term",
+          "rate_basis",
+          "show_or_season_rates",
+          "damage_waiver_or_insurance",
+          "deposit",
+          "delivery_and_support"
+        ]
+      }
     },
     {
       "id": "arri-rental",
@@ -569,7 +611,7 @@
         "ARRI"
       ],
       "source_url": "https://www.arrirental.com/en/about/contact",
-      "notes": "No ARRI Rental branch is listed for Ireland, Hong Kong, or France on the official contact page. Dublin mentions on third-party fixer sites were not confirmed.",
+      "notes": "No ARRI Rental branch is listed for Ireland, Hong Kong, or France on the official contact page. Dublin mentions on third-party fixer sites were not confirmed. Official terms pages cover rental and fixed-term lease. A public long-term rate card was not published.",
       "unverified_fields": [],
       "branches": [
         {
@@ -763,7 +805,27 @@
       ],
       "verified_on": "2026-12-31",
       "status": "Active",
-      "delivery_area": ""
+      "delivery_area": "",
+      "lease": {
+        "supplier_types": [
+          "Dry hire",
+          "Long-term lease"
+        ],
+        "minimum_term": "",
+        "rate_basis": "",
+        "show_or_season_rates": "",
+        "damage_waiver_or_insurance": "ARRI Rental America terms require a certificate of insurance before the customer takes possession, with equipment insured for full replacement cost.",
+        "deposit": "",
+        "delivery_and_support": "",
+        "source_url": "https://www.arrirental.com/en/terms-conditions",
+        "unverified_fields": [
+          "minimum_term",
+          "rate_basis",
+          "show_or_season_rates",
+          "deposit",
+          "delivery_and_support"
+        ]
+      }
     },
     {
       "id": "film-equipment-hire",
@@ -1981,7 +2043,26 @@
       "verified_on": "2026-12-31",
       "unverified_fields": [],
       "status": "Active",
-      "delivery_area": ""
+      "delivery_area": "",
+      "lease": {
+        "supplier_types": [
+          "Dry hire",
+          "Long-term lease"
+        ],
+        "minimum_term": "",
+        "rate_basis": "The published equipment terms say an amendment for additional equipment states the monthly rental.",
+        "show_or_season_rates": "",
+        "damage_waiver_or_insurance": "Published terms require property insurance, vehicle insurance, workers compensation of at least $1,000,000, and commercial general liability.",
+        "deposit": "",
+        "delivery_and_support": "",
+        "source_url": "https://the-mbsgroup.com/wp-content/uploads/2026/08/MBSE-Equipment-Terms-Conditions-8.11.pdf",
+        "unverified_fields": [
+          "minimum_term",
+          "show_or_season_rates",
+          "deposit",
+          "delivery_and_support"
+        ]
+      }
     },
     {
       "id": "transpa",
@@ -3680,7 +3761,27 @@
       "notes": "",
       "status": "Active",
       "brands": [],
-      "delivery_area": ""
+      "delivery_area": "",
+      "lease": {
+        "supplier_types": [
+          "Dry hire"
+        ],
+        "minimum_term": "",
+        "rate_basis": "",
+        "show_or_season_rates": "",
+        "damage_waiver_or_insurance": "",
+        "deposit": "",
+        "delivery_and_support": "",
+        "source_url": "https://cinelease.com/services/lighting-grip/",
+        "unverified_fields": [
+          "minimum_term",
+          "rate_basis",
+          "show_or_season_rates",
+          "damage_waiver_or_insurance",
+          "deposit",
+          "delivery_and_support"
+        ]
+      }
     },
     {
       "id": "illumination-dynamics",
@@ -3977,7 +4078,24 @@
       "notes": "",
       "status": "Active",
       "brands": [],
-      "delivery_area": ""
+      "delivery_area": "",
+      "lease": {
+        "supplier_types": [
+          "Dry hire",
+          "Long-term lease"
+        ],
+        "minimum_term": "Unless the scope of work is a per-event agreement, the published agreement term is one year and renews for further one-year terms, up to three years.",
+        "rate_basis": "",
+        "show_or_season_rates": "",
+        "damage_waiver_or_insurance": "Client must insure equipment and provide certificates of insurance at least one week before release. Property cover is full new replacement cost.",
+        "deposit": "A security deposit may be required.",
+        "delivery_and_support": "The terms page publishes 24/7 service and support. Freight is paid by the client unless the invoice says otherwise.",
+        "source_url": "https://prggear.com/terms/",
+        "unverified_fields": [
+          "rate_basis",
+          "show_or_season_rates"
+        ]
+      }
     },
     {
       "id": "4wall",
@@ -24814,6 +24932,272 @@
       "branches": [],
       "verified_on": "2027-01-01",
       "delivery_area": ""
+    },
+    {
+      "id": "chapman-leonard",
+      "trading_name": "Chapman/Leonard Studio Equipment",
+      "legal_name": "Chapman/Leonard Studio Equipment, Inc.",
+      "website": "https://www.chapman-leonard.com",
+      "default_currency": "USD",
+      "languages": [
+        "English"
+      ],
+      "categories": [
+        "Grip",
+        "Camera"
+      ],
+      "brands": [
+        "Chapman",
+        "Leonard"
+      ],
+      "status": "Active",
+      "source_url": "https://www.chapman-leonard.com/contact-us/",
+      "verified_on": "2027-01-01",
+      "notes": "Manufacturer of dollies, cranes and camera bases. The contact page separates US leasing and rental desks and lists the facilities below. Branch emails were not published on that page. Regional phones other than the US and UK numbers were not published.",
+      "unverified_fields": [],
+      "lease": {
+        "supplier_types": [
+          "Dry hire",
+          "Long-term lease",
+          "Manufacturer direct"
+        ],
+        "minimum_term": "",
+        "rate_basis": "",
+        "show_or_season_rates": "",
+        "damage_waiver_or_insurance": "",
+        "deposit": "",
+        "delivery_and_support": "The contact page offers 24-hour support, on-site repairs and replacement parts.",
+        "source_url": "https://www.chapman-leonard.com/contact-us/",
+        "unverified_fields": [
+          "minimum_term",
+          "rate_basis",
+          "show_or_season_rates",
+          "damage_waiver_or_insurance",
+          "deposit"
+        ]
+      },
+      "branches": [
+        {
+          "id": "chapman-north-hollywood",
+          "branch_name": "North Hollywood",
+          "country": "United States",
+          "market": "United States",
+          "city": "North Hollywood",
+          "street": "12950 Raymer Street",
+          "region": "CA",
+          "postcode": "91605",
+          "phone": "+1 818 764-6726",
+          "email": "",
+          "source_url": "https://www.chapman-leonard.com/contact-us/",
+          "verified_on": "2027-01-01",
+          "unverified_fields": [
+            "email"
+          ],
+          "notes": "Facility headquarters on the contact page.",
+          "languages": [
+            "English"
+          ],
+          "currency": "USD"
+        },
+        {
+          "id": "chapman-fulton",
+          "branch_name": "Fulton Avenue",
+          "country": "United States",
+          "market": "United States",
+          "city": "North Hollywood",
+          "street": "7351 Fulton Ave",
+          "region": "CA",
+          "postcode": "91605",
+          "phone": "+1 818 764-6726",
+          "email": "",
+          "source_url": "https://www.chapman-leonard.com/contact-us/",
+          "verified_on": "2027-01-01",
+          "unverified_fields": [
+            "email"
+          ],
+          "notes": "Listed under Locations on the contact page. A 2025 company note describes this site as a training and rental support hub.",
+          "languages": [
+            "English"
+          ],
+          "currency": "USD"
+        },
+        {
+          "id": "chapman-orlando",
+          "branch_name": "Orlando",
+          "country": "United States",
+          "market": "United States",
+          "city": "Orlando",
+          "street": "9460 Delegates Dr",
+          "region": "FL",
+          "postcode": "32837",
+          "phone": "+1 818 764-6726",
+          "email": "",
+          "source_url": "https://www.chapman-leonard.com/contact-us/",
+          "verified_on": "2027-01-01",
+          "unverified_fields": [
+            "email"
+          ],
+          "notes": "Listed under Locations. A branch-specific phone was not on the current contact page, so the published US number is stored.",
+          "languages": [
+            "English"
+          ],
+          "currency": "USD"
+        },
+        {
+          "id": "chapman-alpharetta",
+          "branch_name": "Alpharetta",
+          "country": "United States",
+          "market": "United States",
+          "city": "Alpharetta",
+          "street": "1810 McFarland 400 Blvd",
+          "region": "GA",
+          "postcode": "30004",
+          "phone": "+1 818 764-6726",
+          "email": "",
+          "source_url": "https://www.chapman-leonard.com/contact-us/",
+          "verified_on": "2027-01-01",
+          "unverified_fields": [
+            "email"
+          ],
+          "notes": "Facility headquarters serving the Atlanta area, opened 2024.",
+          "languages": [
+            "English"
+          ],
+          "currency": "USD"
+        },
+        {
+          "id": "chapman-albuquerque",
+          "branch_name": "Albuquerque",
+          "country": "United States",
+          "market": "United States",
+          "city": "Albuquerque",
+          "street": "6203 Pan American Road NE, Ste A",
+          "region": "NM",
+          "postcode": "87109",
+          "phone": "+1 818 764-6726",
+          "email": "",
+          "source_url": "https://www.chapman-leonard.com/contact-us/",
+          "verified_on": "2027-01-01",
+          "unverified_fields": [
+            "email"
+          ],
+          "notes": "Contact page spells the city Alburquerque. A branch-specific phone was not published.",
+          "languages": [
+            "English"
+          ],
+          "currency": "USD"
+        },
+        {
+          "id": "chapman-weatherford",
+          "branch_name": "Weatherford",
+          "country": "United States",
+          "market": "United States",
+          "city": "Weatherford",
+          "street": "5973 Stacy Lane #101/102",
+          "region": "TX",
+          "postcode": "76087",
+          "phone": "+1 818 764-6726",
+          "email": "",
+          "source_url": "https://www.chapman-leonard.com/contact-us/",
+          "verified_on": "2027-01-01",
+          "unverified_fields": [
+            "email"
+          ],
+          "notes": "",
+          "languages": [
+            "English"
+          ],
+          "currency": "USD"
+        },
+        {
+          "id": "chapman-las-vegas",
+          "branch_name": "Las Vegas",
+          "country": "United States",
+          "market": "United States",
+          "city": "Las Vegas",
+          "street": "3995 W. Quail Avenue Ste D",
+          "region": "NV",
+          "postcode": "89118",
+          "phone": "+1 818 764-6726",
+          "email": "",
+          "source_url": "https://www.chapman-leonard.com/contact-us/",
+          "verified_on": "2027-01-01",
+          "unverified_fields": [
+            "email"
+          ],
+          "notes": "",
+          "languages": [
+            "English"
+          ],
+          "currency": "USD"
+        },
+        {
+          "id": "chapman-hillsboro",
+          "branch_name": "Hillsboro",
+          "country": "United States",
+          "market": "United States",
+          "city": "Hillsboro",
+          "street": "3155 SW 234th Avenue Suite C",
+          "region": "OR",
+          "postcode": "97123",
+          "phone": "+1 818 764-6726",
+          "email": "",
+          "source_url": "https://www.chapman-leonard.com/contact-us/",
+          "verified_on": "2027-01-01",
+          "unverified_fields": [
+            "email"
+          ],
+          "notes": "",
+          "languages": [
+            "English"
+          ],
+          "currency": "USD"
+        },
+        {
+          "id": "chapman-kenner",
+          "branch_name": "Kenner",
+          "country": "United States",
+          "market": "United States",
+          "city": "Kenner",
+          "street": "2200 Crestview Ave",
+          "region": "LA",
+          "postcode": "70062",
+          "phone": "+1 818 764-6726",
+          "email": "",
+          "source_url": "https://blog.chapman-leonard.com/procam-rentals-acquisition-2025",
+          "verified_on": "2027-01-01",
+          "unverified_fields": [
+            "email"
+          ],
+          "notes": "Published on the company blog footer as the New Orleans facility. Not repeated in the contact-page Locations list.",
+          "languages": [
+            "English"
+          ],
+          "currency": "USD"
+        },
+        {
+          "id": "chapman-st-albans",
+          "branch_name": "St Albans",
+          "country": "United Kingdom",
+          "market": "United Kingdom",
+          "city": "St Albans",
+          "street": "Unit 2 & 3, North Orbital Commercial Park, Napsbury Lane",
+          "region": "Hertfordshire",
+          "postcode": "AL1 1XB",
+          "phone": "+44 1727 838424",
+          "email": "",
+          "source_url": "https://www.chapman-leonard.com/contact-us/",
+          "verified_on": "2027-01-01",
+          "unverified_fields": [
+            "email"
+          ],
+          "notes": "UK facility headquarters.",
+          "languages": [
+            "English"
+          ],
+          "currency": "GBP"
+        }
+      ]
     }
   ]
 }

@@ -21,6 +21,7 @@ SCRIPTS = (
     ("Gear Brand Template", "gear_brand_template.js", "AV Rental Gear Brand Template"),
     ("Gear Product Reference", "gear_product_reference.js", "AV Rental Gear Product Reference"),
     ("Partner Rental House", "partner_rental_house.js", "AV Rental Partner Rental House"),
+    ("Supplier Lease Agreement", "supplier_lease_agreement.js", "AV Rental Supplier Lease Agreement"),
     ("AV Rental Settings", "av_rental_settings.js", "AV Rental Settings"),
 )
 
@@ -147,6 +148,15 @@ SUPPLIER_CUSTOM_FIELDS = (
     {"fieldname": "av_source_url", "fieldtype": "Data", "label": "Directory Source URL", "length": 512, "insert_after": "av_website"},
     {"fieldname": "av_verified_on", "fieldtype": "Date", "label": "Directory Verified On", "insert_after": "av_source_url"},
     {"fieldname": "av_unverified_fields", "fieldtype": "Small Text", "label": "Unverified Directory Fields", "insert_after": "av_verified_on"},
+    {"fieldname": "av_supplier_types", "fieldtype": "Data", "label": "Supplier Types", "insert_after": "av_unverified_fields"},
+    {"fieldname": "av_lease_minimum_term", "fieldtype": "Data", "label": "Published Minimum Lease Term", "insert_after": "av_supplier_types"},
+    {"fieldname": "av_lease_rate_basis", "fieldtype": "Data", "label": "Published Lease Rate Basis", "insert_after": "av_lease_minimum_term"},
+    {"fieldname": "av_lease_show_rates", "fieldtype": "Small Text", "label": "Published Show or Season Rates", "insert_after": "av_lease_rate_basis"},
+    {"fieldname": "av_lease_insurance", "fieldtype": "Small Text", "label": "Published Insurance Requirements", "insert_after": "av_lease_show_rates"},
+    {"fieldname": "av_lease_deposit", "fieldtype": "Data", "label": "Published Deposit Terms", "insert_after": "av_lease_insurance"},
+    {"fieldname": "av_lease_support", "fieldtype": "Small Text", "label": "Published Delivery and Support", "insert_after": "av_lease_deposit"},
+    {"fieldname": "av_lease_source_url", "fieldtype": "Data", "label": "Lease Terms Source URL", "length": 512, "insert_after": "av_lease_support"},
+    {"fieldname": "av_lease_unverified_fields", "fieldtype": "Small Text", "label": "Unverified Lease Fields", "insert_after": "av_lease_source_url"},
 )
 
 SERIAL_CUSTOM_FIELDS = (
@@ -201,6 +211,7 @@ ROLE_MATRIX = {
         "Rental Unit": ("read", "write", "create", "delete", "report", "export", "print"),
         "AV Rental Settings": ("read", "write", "print"),
         "Partner Rental House": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Supplier Lease Agreement": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Pickup Pass": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Dropoff Receipt": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Shipment": ("read", "write", "create", "delete", "report", "export", "print"),
@@ -221,6 +232,7 @@ ROLE_MATRIX = {
         "Rental Event": ("read", "create", "report", "export", "print"),
         "Gear Kit": ("read", "report", "print"),
         "Sub Hire Order": ("read", "write", "report"),
+        "Supplier Lease Agreement": ("read", "write", "report"),
         "Gear Maintenance Ticket": ("read", "create", "report"),
         "Gear Item Type": ("read", "report"),
         "Gear Brand Template": ("read", "report"),
@@ -238,6 +250,7 @@ ROLE_MATRIX = {
         "Rental Event": ("read", "report"),
         "Gear Kit": ("read",),
         "Sub Hire Order": ("read",),
+        "Supplier Lease Agreement": ("read",),
         "Gear Maintenance Ticket": ("read", "write", "create", "report", "export", "print"),
         "Gear Item Type": ("read", "report"),
         "Gear Brand Template": ("read", "report"),
@@ -252,6 +265,7 @@ ROLE_MATRIX = {
         "Rental Event": ("read", "create", "report", "export", "print"),
         "Gear Kit": ("read", "write", "create", "report", "export", "print"),
         "Sub Hire Order": ("read", "write", "create", "report", "export", "print"),
+        "Supplier Lease Agreement": ("read", "write", "create", "report", "export", "print"),
         "Gear Maintenance Ticket": ("read", "write", "create", "report", "export", "print"),
         "Gear Item Type": ("read", "report"),
         "Gear Brand Template": ("read", "report"),
@@ -266,6 +280,7 @@ ROLE_MATRIX = {
         "Rental Event": ("read", "create", "report", "export", "print"),
         "Gear Kit": ("read", "report", "print"),
         "Sub Hire Order": ("read", "create", "report"),
+        "Supplier Lease Agreement": ("read", "create", "report"),
         "Gear Maintenance Ticket": ("read", "report"),
         "Gear Item Type": ("read", "report"),
         "Gear Brand Template": ("read", "report"),

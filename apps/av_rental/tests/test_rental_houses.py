@@ -155,6 +155,33 @@ class RentalHouseDirectoryTest(unittest.TestCase):
         self.assertIn("loughlahan", blob)
         self.assertIn("beaconsfield", blob)
 
+    def test_lease_blocks_do_not_guess_unpublished_terms(self):
+        houses = {h["id"]: h for h in self.payload["houses"]}
+        self.assertIn("chapman-leonard", houses)
+        chapman = houses["chapman-leonard"]
+        self.assertEqual(chapman["status"], "Active")
+        cities = {b["city"] for b in chapman["branches"]}
+        for city in ("North Hollywood", "Orlando", "Alpharetta", "Albuquerque", "St Albans"):
+            self.assertIn(city, cities)
+        lease = chapman["lease"]
+        self.assertIn("Long-term lease", lease["supplier_types"])
+        self.assertIn("Manufacturer direct", lease["supplier_types"])
+        self.assertEqual(lease.get("minimum_term") or "", "")
+        self.assertIn("minimum_term", lease["unverified_fields"])
+        for house_id in ("arri-rental", "panavision", "panalux", "mbs-equipment", "cinelease", "prg"):
+            self.assertIn("lease", houses[house_id], house_id)
+            block = houses[house_id]["lease"]
+            for field in (
+                "minimum_term",
+                "rate_basis",
+                "show_or_season_rates",
+                "damage_waiver_or_insurance",
+                "deposit",
+                "delivery_and_support",
+            ):
+                if not (block.get(field) or "").strip():
+                    self.assertIn(field, block.get("unverified_fields") or [], f"{house_id} {field}")
+
 
 if __name__ == "__main__":
     unittest.main()

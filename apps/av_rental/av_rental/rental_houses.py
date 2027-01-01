@@ -73,6 +73,22 @@ KNOWN_CATEGORIES = {
     "Event Production",
 }
 SUPPLIER_GROUP = "Rental Houses"
+KNOWN_SUPPLIER_TYPES = {
+    "Dry hire",
+    "Sub-hire only",
+    "Long-term lease",
+    "Show lease",
+    "Manufacturer direct",
+    "Rent-to-own or finance",
+}
+LEASE_TERM_FIELDS = (
+    "minimum_term",
+    "rate_basis",
+    "show_or_season_rates",
+    "damage_waiver_or_insurance",
+    "deposit",
+    "delivery_and_support",
+)
 
 
 def load_directory(path: Path | None = None) -> dict:
@@ -130,6 +146,9 @@ def validate_directory(payload: dict | None = None) -> list[str]:
         for cat in house.get("categories") or []:
             if cat not in KNOWN_CATEGORIES:
                 errors.append(f"{hid}: unknown category {cat}")
+        lease = house.get("lease")
+        if lease:
+            errors.extend(_validate_lease(hid, lease))
         for branch in house.get("branches") or []:
             bid = (branch.get("id") or "").strip()
             if not bid:
@@ -167,6 +186,27 @@ def validate_directory(payload: dict | None = None) -> list[str]:
             if status == "Active" and not (branch.get("street") or "").strip():
                 if "street" not in (branch.get("unverified_fields") or []):
                     errors.append(f"{bid}: blank street must be flagged unverified")
+    return errors
+
+
+def _validate_lease(hid: str, lease: dict) -> list[str]:
+    errors = []
+    types = lease.get("supplier_types") or []
+    if not types:
+        errors.append(f"{hid}: lease block missing supplier_types")
+    for kind in types:
+        if kind not in KNOWN_SUPPLIER_TYPES:
+            errors.append(f"{hid}: unknown supplier type {kind}")
+    source = lease.get("source_url") or ""
+    if not source:
+        errors.append(f"{hid}: lease terms missing source_url")
+    elif len(source) > URL_MAX:
+        errors.append(f"{hid}: lease source_url exceeds {URL_MAX} characters")
+    flagged = set(lease.get("unverified_fields") or [])
+    for field in LEASE_TERM_FIELDS:
+        value = (lease.get(field) or "").strip()
+        if not value and field not in flagged:
+            errors.append(f"{hid}: blank lease {field} must be flagged unverified")
     return errors
 
 
@@ -412,6 +452,7 @@ def _set_supplier_custom_fields(doc, house: dict):
         "av_verified_on": house.get("verified_on") or "",
         "av_unverified_fields": ", ".join(house.get("unverified_fields") or []),
         "av_website": house.get("website") or "",
+        **_lease_supplier_values(house),
     }
     dirty = False
     for field, value in mapping.items():
@@ -421,6 +462,21 @@ def _set_supplier_custom_fields(doc, house: dict):
                 dirty = True
     if dirty:
         doc.save(ignore_permissions=True)
+
+
+def _lease_supplier_values(house: dict) -> dict:
+    lease = house.get("lease") or {}
+    return {
+        "av_supplier_types": ", ".join(lease.get("supplier_types") or []),
+        "av_lease_minimum_term": lease.get("minimum_term") or "",
+        "av_lease_rate_basis": lease.get("rate_basis") or "",
+        "av_lease_show_rates": lease.get("show_or_season_rates") or "",
+        "av_lease_insurance": lease.get("damage_waiver_or_insurance") or "",
+        "av_lease_deposit": lease.get("deposit") or "",
+        "av_lease_support": lease.get("delivery_and_support") or "",
+        "av_lease_source_url": lease.get("source_url") or "",
+        "av_lease_unverified_fields": ", ".join(lease.get("unverified_fields") or []),
+    }
 
 
 def _upsert_branch(house: dict, branch: dict, supplier_name: str):
@@ -454,6 +510,15 @@ def _upsert_branch(house: dict, branch: dict, supplier_name: str):
         "branch_name": branch.get("branch_name") or "",
         "specialties": ", ".join((house.get("categories") or [])[:4]),
         "notes": branch.get("notes") or house.get("notes") or "",
+        "supplier_types": ", ".join((house.get("lease") or {}).get("supplier_types") or []),
+        "lease_minimum_term": (house.get("lease") or {}).get("minimum_term") or "",
+        "lease_rate_basis": (house.get("lease") or {}).get("rate_basis") or "",
+        "lease_show_rates": (house.get("lease") or {}).get("show_or_season_rates") or "",
+        "lease_insurance": (house.get("lease") or {}).get("damage_waiver_or_insurance") or "",
+        "lease_deposit": (house.get("lease") or {}).get("deposit") or "",
+        "lease_support": (house.get("lease") or {}).get("delivery_and_support") or "",
+        "lease_terms_source_url": (house.get("lease") or {}).get("source_url") or "",
+        "lease_unverified_fields": ", ".join((house.get("lease") or {}).get("unverified_fields") or []),
         "pickup_open_time": "08:00",
         "pickup_close_time": "18:00",
     }
