@@ -25,7 +25,7 @@ from av_rental.catalog_products import GEAR_PRODUCTS  # noqa: E402
 
 OUT = APP / "av_rental" / "catalog_collected_specs.json"
 USER_AGENT = "AV-Rental-spec-collector/1.0 (catalogue research)"
-TIMEOUT = 20
+TIMEOUT = 12
 
 WEIGHT_RE = re.compile(
     r"(?:weight(?:\s+in\s+kg)?(?:\s+net)?|net weight|nettogewicht|poids)\s*[:\s]*?(?:approx\.?\s*)?(\d+(?:[.,]\d+)?)\s*(kg|g)\b",
@@ -146,12 +146,14 @@ def main() -> int:
         if found:
             existing[code] = found
             ok += 1
-            print(f"[OK] {code}: {', '.join(k for k in found if k != 'source_url')}")
+            print(f"[OK] {code}: {', '.join(k for k in found if k != 'source_url')}", flush=True)
         else:
-            print(f"[NONE] {code}")
+            print(f"[NONE] {code}", flush=True)
+        if ok and ok % 25 == 0:
+            OUT.write_text(json.dumps(existing, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         time.sleep(args.delay)
     OUT.write_text(json.dumps(existing, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Wrote {ok} newly parsed records, {len(existing)} total, to {OUT}")
+    print(f"Wrote {ok} newly parsed records, {len(existing)} total, to {OUT}", flush=True)
     return 0
 
 

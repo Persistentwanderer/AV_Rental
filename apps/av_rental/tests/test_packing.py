@@ -112,6 +112,9 @@ class PackingHeuristicTest(unittest.TestCase):
         self.assertEqual(schuko["weight_label"], "calculated")
         expected = round((0.195 * 10 + 0.068 + 0.093) * 1.10, 2)
         self.assertEqual(schuko["weight_kg"], expected)
+        cables = [product for product in products.values() if product.get("item_type") == "PW-CABLE"]
+        self.assertEqual(len(cables), 294)
+        self.assertTrue(all(product.get("weight_data_tier") == "Calculated" for product in cables))
         car = next(row for row in load["recommendation"]["classes"] if row["class_code"] == "CAR-ESTATE")
         self.assertIn("height", car["unchecked_dimensions"])
         self.assertIn("payload", car["unchecked_dimensions"])
