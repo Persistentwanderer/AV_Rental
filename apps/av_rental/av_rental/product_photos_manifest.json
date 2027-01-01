@@ -1,793 +1,1951 @@
 {
   "AU-DPA-4017B": {
-    "file_bytes": 28739,
-    "image": "/assets/av_rental/images/products/AU-DPA-4017B.jpg",
+    "file_bytes": 11921,
+    "image": "/assets/av_rental/product_images/AU-DPA-4017B.jpg",
     "photo_page_url": "https://www.dpamicrophones.com/shotgun/4017-shotgun-microphone",
     "photo_source_url": "https://www.dpamicrophones.com/media/tvjdbbo0/4017b-ddicate-4017b-shotgun-microphone.jpg?rmode=min&width=940&height=898&v=1dd6211139ee750&hmac=c1029a7c1902b60f02d75f2829537a08e5dec3fc9d6586b7d2f37faaab8b85e8"
   },
   "AU-DPA-4060KIT": {
-    "file_bytes": 100210,
-    "image": "/assets/av_rental/images/products/AU-DPA-4060KIT.jpg",
+    "file_bytes": 33695,
+    "image": "/assets/av_rental/product_images/AU-DPA-4060KIT.jpg",
     "photo_page_url": "https://www.dpamicrophones.com/lavalier/4060-series-miniature-omnidirectional-microphone",
     "photo_source_url": "https://www.dpamicrophones.com/media/i1ufk2xq/4060-lavalier-clip.jpg?rmode=max&width=1170&height=400&hmac=d248026c0b17ad02262de558308f180229a30b0d8312c4f65cf20c935cf2381b"
   },
+  "AU-DPA-4099": {
+    "file_bytes": 5928,
+    "image": "/assets/av_rental/product_images/AU-DPA-4099.jpg",
+    "photo_page_url": "https://www.dpamicrophones.com/microphones/instrument/4099",
+    "photo_source_url": "https://www.dpamicrophones.com/media/zkzn3do5/4099-dp-1.jpg"
+  },
   "AU-DPA-4099KIT": {
-    "file_bytes": 8107,
-    "image": "/assets/av_rental/images/products/AU-DPA-4099KIT.jpg",
+    "file_bytes": 6997,
+    "image": "/assets/av_rental/product_images/AU-DPA-4099KIT.jpg",
     "photo_page_url": "https://www.dpamicrophones.com/instrument/4099-core",
     "photo_source_url": "https://www.dpamicrophones.com/media/xkth3wm5/4066-oc-a-b-lh-dfine-core-4066-omni-headset-mic-black.jpg?rmode=pad&width=568&height=420&bgcolor=white&v=1dd62111895f5f0&hmac=4a4c0e31c14c0d443f490a6f605afff05580361f58b0c3476511013e66ff6b0a"
   },
   "AU-DTY-SMIC3": {
-    "file_bytes": 287823,
-    "image": "/assets/av_rental/images/products/AU-DTY-SMIC3.jpg",
+    "file_bytes": 43870,
+    "image": "/assets/av_rental/product_images/AU-DTY-SMIC3.jpg",
     "photo_page_url": "https://deitymic.com/products/s-mic-3/",
     "photo_source_url": "https://deitymic.com/wp-content/uploads/2023/09/Condenser-microphone-capsule-26mm-cooper-fram-golden-diaphragm-backplate-DIY-components-2048x2048.jpg"
   },
   "AU-DTY-THEOSKIT": {
-    "file_bytes": 59984,
-    "image": "/assets/av_rental/images/products/AU-DTY-THEOSKIT.png",
+    "file_bytes": 27861,
+    "image": "/assets/av_rental/product_images/AU-DTY-THEOSKIT.jpg",
     "photo_page_url": "https://deitymic.com/products/theos-digital-wireless/",
     "photo_source_url": "https://deitymic.com/wp-content/uploads/2023/04/Screenshot-2024-03-01-at-1.48.27-PM.png"
   },
   "AU-LAC-K2": {
-    "file_bytes": 190176,
-    "image": "/assets/av_rental/images/products/AU-LAC-K2.png",
+    "file_bytes": 40339,
+    "image": "/assets/av_rental/product_images/AU-LAC-K2.jpg",
     "photo_page_url": "https://www.l-acoustics.com/products/k2/",
     "photo_source_url": "https://www.l-acoustics.com/wp-content/uploads/2021/03/3DR_8xK2K2-BUMP_01.png"
   },
   "AU-LAC-KS28": {
-    "file_bytes": 254708,
-    "image": "/assets/av_rental/images/products/AU-LAC-KS28.png",
+    "file_bytes": 70843,
+    "image": "/assets/av_rental/product_images/AU-LAC-KS28.jpg",
     "photo_page_url": "https://www.l-acoustics.com/products/ks28/",
     "photo_source_url": "https://www.l-acoustics.com/wp-content/uploads/2021/03/3DR_KS28_Perspective_01.png"
   },
   "AU-LAC-X12": {
-    "file_bytes": 369159,
-    "image": "/assets/av_rental/images/products/AU-LAC-X12.png",
+    "file_bytes": 83008,
+    "image": "/assets/av_rental/product_images/AU-LAC-X12.jpg",
     "photo_page_url": "https://www.l-acoustics.com/products/x12/",
     "photo_source_url": "https://www.l-acoustics.com/wp-content/uploads/2020/12/3DR_X12_3_4_Avant_Catalogue_01.png"
   },
   "AU-QSC-K122": {
-    "file_bytes": 1801760,
-    "image": "/assets/av_rental/images/products/AU-QSC-K122.png",
+    "file_bytes": 21216,
+    "image": "/assets/av_rental/product_images/AU-QSC-K122.jpg",
     "photo_page_url": "https://www.qsc.com/products-solutions/loudspeakers/portable/powered/portable-pa/k2-series/k122/",
     "photo_source_url": "https://www.qsc.com/fileadmin/images/hero/rebrand2024/spk/k2/K12_2_Rear_Close_1250x615.png"
   },
   "AU-SCH-CMIT5U": {
-    "file_bytes": 282104,
-    "image": "/assets/av_rental/images/products/AU-SCH-CMIT5U.png",
+    "file_bytes": 38236,
+    "image": "/assets/av_rental/product_images/AU-SCH-CMIT5U.jpg",
     "photo_page_url": "https://schoeps.de/en/products/shotgun-microphones/cmit-series/cmit-5.html",
     "photo_source_url": "https://schoeps.de/fileadmin/user_upload/_processed_/8/d/csm_Schoeps-Super-CMIT_9650d6a89f.png"
   },
   "AU-SD-833": {
-    "file_bytes": 181405,
-    "image": "/assets/av_rental/images/products/AU-SD-833.png",
+    "file_bytes": 61590,
+    "image": "/assets/av_rental/product_images/AU-SD-833.jpg",
     "photo_page_url": "https://www.sounddevices.com/product/833/",
     "photo_source_url": "https://sounddevices-cdn.sfo2.digitaloceanspaces.com/New%20Site%20Build%20Media/Page%20Content/Products/Product%20Group%20-%20Mixer%20Recorders/833/Gallery/833-Stack-Panel.png"
   },
   "AU-SD-888": {
-    "file_bytes": 187053,
-    "image": "/assets/av_rental/images/products/AU-SD-888.png",
+    "file_bytes": 54998,
+    "image": "/assets/av_rental/product_images/AU-SD-888.jpg",
     "photo_page_url": "https://www.sounddevices.com/product/888/",
     "photo_source_url": "https://sounddevices-cdn.sfo2.digitaloceanspaces.com/New%20Site%20Build%20Media/Page%20Content/Products/Product%20Group%20-%20Mixer%20Recorders/888/Gallery/888-Stack.png"
   },
   "AU-SD-SCORPIO": {
-    "file_bytes": 191740,
-    "image": "/assets/av_rental/images/products/AU-SD-SCORPIO.png",
+    "file_bytes": 61492,
+    "image": "/assets/av_rental/product_images/AU-SD-SCORPIO.jpg",
     "photo_page_url": "https://www.sounddevices.com/product/scorpio/",
     "photo_source_url": "https://sounddevices-cdn.sfo2.digitaloceanspaces.com/New%20Site%20Build%20Media/Page%20Content/Products/Product%20Group%20-%20Mixer%20Recorders/Scorpio/Gallery/Scorpio-Stack.png"
   },
   "AU-SEN-MKH416": {
-    "file_bytes": 113774,
-    "image": "/assets/av_rental/images/products/AU-SEN-MKH416.png",
+    "file_bytes": 16042,
+    "image": "/assets/av_rental/product_images/AU-SEN-MKH416.jpg",
     "photo_page_url": "https://www.sennheiser.com/en-us/catalog/products/microphones/mkh-416-p48u3/mkh-416-p48u3-001511",
     "photo_source_url": "https://assets.sennheiser.com/assets/MKH_416_P_48_Product_shot_cutout.png.png/Zz05N2ZiMmYwZWU3YWYxMWYwOTllMjdhZWFhOWMzNzY0YQ=="
   },
+  "AU-SHU-AD1": {
+    "file_bytes": 33511,
+    "image": "/assets/av_rental/product_images/AU-SHU-AD1.jpg",
+    "photo_page_url": "https://www.shure.com/en-US/products/wireless-systems/axient_digital",
+    "photo_source_url": "https://products.shureweb.eu/shure_product_db/product_main_images/files/ab0/20f/34-/setcard/5dd3f03f31c345b6a9943f6c9cfce845.jpeg"
+  },
   "AU-SHU-AD1AD2": {
-    "file_bytes": 953772,
-    "image": "/assets/av_rental/images/products/AU-SHU-AD1AD2.png",
+    "file_bytes": 60812,
+    "image": "/assets/av_rental/product_images/AU-SHU-AD1AD2.jpg",
     "photo_page_url": "https://www.shure.com/en-US/products/wireless-systems/axient_digital",
     "photo_source_url": "https://products.shureweb.eu/shure_product_db/product_main_images/files/ab0/20f/34-/large_transparent/5dd3f03f31c345b6a9943f6c9cfce845.png"
   },
+  "AU-SHU-AD2": {
+    "file_bytes": 33511,
+    "image": "/assets/av_rental/product_images/AU-SHU-AD2.jpg",
+    "photo_page_url": "https://www.shure.com/en-US/products/wireless-systems/axient_digital",
+    "photo_source_url": "https://products.shureweb.eu/shure_product_db/product_main_images/files/ab0/20f/34-/setcard/5dd3f03f31c345b6a9943f6c9cfce845.jpeg"
+  },
   "AU-SHU-AD4D": {
-    "file_bytes": 299938,
-    "image": "/assets/av_rental/images/products/AU-SHU-AD4D.png",
+    "file_bytes": 30968,
+    "image": "/assets/av_rental/product_images/AU-SHU-AD4D.jpg",
     "photo_page_url": "https://www.shure.com/en-US/products/wireless-systems/axient_digital/ad4d",
     "photo_source_url": "https://products.shureweb.eu/shure_product_db/product_main_images/files/168/810/63-/large_transparent/a786a28224ec618d183a7bb97baa22ea.png"
   },
   "AU-SHU-ULXD4Q": {
-    "file_bytes": 155542,
-    "image": "/assets/av_rental/images/products/AU-SHU-ULXD4Q.png",
+    "file_bytes": 17179,
+    "image": "/assets/av_rental/product_images/AU-SHU-ULXD4Q.jpg",
     "photo_page_url": "https://www.shure.com/en-US/products/wireless-systems/ulx-d_digital_wireless/ulxd4q",
     "photo_source_url": "https://products.shureweb.eu/shure_product_db/product_main_images/files/8ed/a9e/17-/large_transparent/e5ed31006c35010746bf58406c28c521.png"
   },
   "AU-YAM-DM7C": {
-    "file_bytes": 121926,
-    "image": "/assets/av_rental/images/products/AU-YAM-DM7C.jpg",
+    "file_bytes": 90204,
+    "image": "/assets/av_rental/product_images/AU-YAM-DM7C.jpg",
     "photo_page_url": "https://usa.yamaha.com/products/proaudio/mixers/dm7/index.html",
     "photo_source_url": "https://usa.yamaha.com/files/DM7-Compact-front-4000_tcm152-2158329.jpg?impolicy=resize&imwid=735&imhei=735"
   },
+  "AU-YAM-QL5": {
+    "file_bytes": 73031,
+    "image": "/assets/av_rental/product_images/AU-YAM-QL5.jpg",
+    "photo_page_url": "https://usa.yamaha.com/products/proaudio/mixers/ql_series/index.html",
+    "photo_source_url": "https://usa.yamaha.com/files/lineup_mixers_ql_tcm152-1633234.jpg"
+  },
+  "AU-YAM-RIO3224": {
+    "file_bytes": 21687,
+    "image": "/assets/av_rental/product_images/AU-YAM-RIO3224.jpg",
+    "photo_page_url": "https://usa.yamaha.com/products/proaudio/interfaces/rio3224-d2_rio1608-d2/index.html",
+    "photo_source_url": "https://usa.yamaha.com/files/product_top_musici_735x245_tcm152-2050299.jpg?impolicy=resize&amp;imwid=735&amp;imhei=245"
+  },
+  "AU-ZOM-F6": {
+    "file_bytes": 69817,
+    "image": "/assets/av_rental/product_images/AU-ZOM-F6.jpg",
+    "photo_page_url": "https://zoomcorp.com/en/us/field-recorders/field-recorders/f6/",
+    "photo_source_url": "https://zoomcorp.com/media/images/F6_listImage_1.original.png"
+  },
+  "AU-ZOM-F8NPRO": {
+    "file_bytes": 53257,
+    "image": "/assets/av_rental/product_images/AU-ZOM-F8NPRO.jpg",
+    "photo_page_url": "https://zoomcorp.com/en/us/field-recorders/field-recorders/f8n-pro/",
+    "photo_source_url": "https://zoomcorp.com/media/images/F8nPro_ListImage_1.original.png"
+  },
+  "AU-ZOM-H6E": {
+    "file_bytes": 55237,
+    "image": "/assets/av_rental/product_images/AU-ZOM-H6E.jpg",
+    "photo_page_url": "https://zoomcorp.com/en/us/handheld-recorders/handheld-recorders/h6essential/",
+    "photo_source_url": "https://zoomcorp.com/media/images/H6e_listImg_1.original.png"
+  },
   "CAM-ARRI-ALEXA35": {
-    "file_bytes": 72596,
-    "image": "/assets/av_rental/images/products/CAM-ARRI-ALEXA35.jpg",
+    "file_bytes": 12371,
+    "image": "/assets/av_rental/product_images/CAM-ARRI-ALEXA35.jpg",
     "photo_page_url": "https://www.arri.com/en/camera-systems/cameras/alexa-35",
     "photo_source_url": "https://www.arri.com/resource/image/276608/landscape_ratio1x0_38/1920/737/5b3aaab91ff99ac3127db9680a0e003f/8A3E756C21D640943FDDB2465A608461/alexa-35.jpg"
   },
+  "CAM-ARRI-ALEXA35X": {
+    "file_bytes": 12371,
+    "image": "/assets/av_rental/product_images/CAM-ARRI-ALEXA35X.jpg",
+    "photo_page_url": "https://www.arri.com/en/camera-systems/cameras/alexa-35",
+    "photo_source_url": "https://www.arri.com/resource/image/276608/landscape_ratio1x0_38/1920/737/5b3aaab91ff99ac3127db9680a0e003f/8A3E756C21D640943FDDB2465A608461/alexa-35.jpg"
+  },
+  "CAM-ARRI-ALEXAMINI": {
+    "file_bytes": 14784,
+    "image": "/assets/av_rental/product_images/CAM-ARRI-ALEXAMINI.jpg",
+    "photo_page_url": "https://www.arri.com/en/camera-systems/cameras/alexa-mini",
+    "photo_source_url": "https://www.arri.com/resource/image/33868/landscape_ratio1x0_38/1920/737/36c2033e613a925c9926ae7d0e9c78bc/491247BFF21D65B50390A0C92651780E/alexa-mini-overview-freigestellt.jpg"
+  },
   "CAM-ARRI-AMIRA": {
-    "file_bytes": 14702,
-    "image": "/assets/av_rental/images/products/CAM-ARRI-AMIRA.jpg",
+    "file_bytes": 15067,
+    "image": "/assets/av_rental/product_images/CAM-ARRI-AMIRA.jpg",
     "photo_page_url": "https://www.arri.com/en/camera-systems/cameras/amira-live",
     "photo_source_url": "https://www.arri.com/resource/image/226148/landscape_ratio1x0_38/480/184/b6aa419685e8f3bedee052e05cfa0a54/0BB16362354502B3E69B6CC5BB675EBD/amira-live-keyvisual-1-beams.jpg"
   },
   "CAM-ARRI-MINILF": {
-    "file_bytes": 113765,
-    "image": "/assets/av_rental/images/products/CAM-ARRI-MINILF.jpg",
+    "file_bytes": 17418,
+    "image": "/assets/av_rental/product_images/CAM-ARRI-MINILF.jpg",
     "photo_page_url": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf",
     "photo_source_url": "https://www.arri.com/resource/image/83566/landscape_ratio1x0_38/1920/737/e0d0c3b14d8089ad5b4420cf2a17ca8d/B78BBB86B355C816619CB86FAA162A51/cr-2019-alexa-mini-lf-product-image-1920x833.jpg"
   },
   "CAM-BMD-PYXIS6K": {
-    "file_bytes": 170680,
-    "image": "/assets/av_rental/images/products/CAM-BMD-PYXIS6K.jpg",
+    "file_bytes": 51961,
+    "image": "/assets/av_rental/product_images/CAM-BMD-PYXIS6K.jpg",
     "photo_page_url": "https://www.blackmagicdesign.com/products/blackmagicpyxis",
     "photo_source_url": "https://images.blackmagicdesign.com/images/products/blackmagicpyxis/landing/hero/hero-sm@2x.jpg?_v=1743026411"
   },
   "CAM-BMD-URSABG2": {
-    "file_bytes": 227878,
-    "image": "/assets/av_rental/images/products/CAM-BMD-URSABG2.jpg",
+    "file_bytes": 60490,
+    "image": "/assets/av_rental/product_images/CAM-BMD-URSABG2.jpg",
     "photo_page_url": "https://www.blackmagicdesign.com/products/blackmagicursabroadcast",
     "photo_source_url": "https://images.blackmagicdesign.com/images/products/blackmagicursabroadcast/landing/hero/hero-sm@2x.jpg?_v=1636436501"
   },
   "CAM-BMD-URSACINE12K": {
-    "file_bytes": 22520,
-    "image": "/assets/av_rental/images/products/CAM-BMD-URSACINE12K.jpg",
+    "file_bytes": 17043,
+    "image": "/assets/av_rental/product_images/CAM-BMD-URSACINE12K.jpg",
     "photo_page_url": "https://www.blackmagicdesign.com/products/blackmagicursacine",
     "photo_source_url": "https://images.blackmagicdesign.com/images/products/blackmagicursacine/product-grid/blackmagic-ursa-cine-12k-lf-100g-body@2x.jpg?_v=1774820006"
   },
+  "CAM-CAN-C80": {
+    "file_bytes": 59990,
+    "image": "/assets/av_rental/product_images/CAM-CAN-C80.jpg",
+    "photo_page_url": "https://www.canon.co.uk/video-cameras/eos-c80/",
+    "photo_source_url": "https://cdn.media.amplience.net/i/canon/eos-c80_cn-r85mm-t1.3-l-f_range-page_082f351165ea457085d12af2bdfec77d"
+  },
   "CAM-DJI-RONIN4D8K": {
-    "file_bytes": 81145,
-    "image": "/assets/av_rental/images/products/CAM-DJI-RONIN4D8K.png",
+    "file_bytes": 15786,
+    "image": "/assets/av_rental/product_images/CAM-DJI-RONIN4D8K.jpg",
     "photo_page_url": "https://www.dji.com/ronin-4d",
     "photo_source_url": "https://www-cdn.djiits.com/cms/uploads/07cbb9145956a317b80d5242868350d3@374*374.png"
   },
   "CAM-PAN-AWUE160": {
-    "file_bytes": 141119,
-    "image": "/assets/av_rental/images/products/CAM-PAN-AWUE160.png",
+    "file_bytes": 20489,
+    "image": "/assets/av_rental/product_images/CAM-PAN-AWUE160.jpg",
     "photo_page_url": "https://pro-av.panasonic.net/en/products/aw-ue160/",
     "photo_source_url": "https://pro-av.panasonic.net/en/products/aw-ue160/img/index/main_product.png"
   },
+  "CAM-RED-KOMODO": {
+    "file_bytes": 38699,
+    "image": "/assets/av_rental/product_images/CAM-RED-KOMODO.jpg",
+    "photo_page_url": "https://www.red.com/komodo",
+    "photo_source_url": "https://images.reddigitalcinema.com/og/komodo.jpg"
+  },
   "CAM-RED-KOMODOX": {
-    "file_bytes": 88932,
-    "image": "/assets/av_rental/images/products/CAM-RED-KOMODOX.jpg",
+    "file_bytes": 38225,
+    "image": "/assets/av_rental/product_images/CAM-RED-KOMODOX.jpg",
     "photo_page_url": "https://www.red.com/komodo-x",
     "photo_source_url": "https://images.reddigitalcinema.com/og/komodo-x.jpg"
   },
+  "CAM-RED-VRAPTOR-S35": {
+    "file_bytes": 42441,
+    "image": "/assets/av_rental/product_images/CAM-RED-VRAPTOR-S35.jpg",
+    "photo_page_url": "https://www.red.com/v-raptor",
+    "photo_source_url": "https://images.reddigitalcinema.com/og/v-raptor.jpg"
+  },
   "CAM-RED-VRAPTOR-X": {
-    "file_bytes": 93795,
-    "image": "/assets/av_rental/images/products/CAM-RED-VRAPTOR-X.jpg",
+    "file_bytes": 42441,
+    "image": "/assets/av_rental/product_images/CAM-RED-VRAPTOR-X.jpg",
     "photo_page_url": "https://www.red.com/v-raptor-x",
     "photo_source_url": "https://images.reddigitalcinema.com/og/v-raptor.jpg"
   },
+  "CAT-BUNN-AXIOM": {
+    "file_bytes": 43096,
+    "image": "/assets/av_rental/product_images/CAT-BUNN-AXIOM.jpg",
+    "photo_page_url": "https://commercial.bunn.com/38700.0001",
+    "photo_source_url": "https://res.cloudinary.com/bunn-assets/image/upload/v1644848772/site-2/development/JPG/comm-lineup-new-mq.jpg"
+  },
   "CAT-BUNN-HW2": {
-    "file_bytes": 10735,
-    "image": "/assets/av_rental/images/products/CAT-BUNN-HW2.jpg",
+    "file_bytes": 7271,
+    "image": "/assets/av_rental/product_images/CAT-BUNN-HW2.jpg",
     "photo_page_url": "https://commercial.bunn.com/02500.0001",
     "photo_source_url": "https://res.cloudinary.com/bunn-assets/image/upload/c_scale,h_350/v1/site-2/development/JPG/02500.0001_HW2_1.jpg"
   },
   "CAT-BUNN-IICB": {
-    "file_bytes": 11183,
-    "image": "/assets/av_rental/images/products/CAT-BUNN-IICB.jpg",
+    "file_bytes": 7964,
+    "image": "/assets/av_rental/product_images/CAT-BUNN-IICB.jpg",
     "photo_page_url": "https://commercial.bunn.com/39600.0001",
     "photo_source_url": "https://res.cloudinary.com/bunn-assets/image/upload/c_scale,h_350/v1/site-2/development/JPG/39600.0001_TDO_N_3_5_1.jpg"
   },
   "CAT-CMB-CAMTAINER5": {
-    "file_bytes": 105205,
-    "image": "/assets/av_rental/images/products/CAT-CMB-CAMTAINER5.png",
+    "file_bytes": 15550,
+    "image": "/assets/av_rental/product_images/CAT-CMB-CAMTAINER5.jpg",
     "photo_page_url": "https://www.cambro.com/Products/insulated-food-transport/beverage-carriers/camtainers/",
     "photo_source_url": "https://cambro.widen.net/content/3wq6nkslej/webp/500LCD110_A1R0_0820_s03.webp?w=1200&h=630&crop=false&q=80"
   },
   "CAT-CMB-PREPCART": {
-    "file_bytes": 143224,
-    "image": "/assets/av_rental/images/products/CAT-CMB-PREPCART.png",
+    "file_bytes": 30509,
+    "image": "/assets/av_rental/product_images/CAT-CMB-PREPCART.jpg",
     "photo_page_url": "https://www.cambro.com/Products/shelving-and-carts/utility-carts/",
     "photo_source_url": "https://cambro.widen.net/content/7dwljajyep/webp/BC340KD110_A1R0_0718_S01.webp?w=640&h=640&crop=false&q=80&color=ffffff"
   },
   "CAT-CMB-UPC400": {
-    "file_bytes": 389207,
-    "image": "/assets/av_rental/images/products/CAT-CMB-UPC400.png",
+    "file_bytes": 26760,
+    "image": "/assets/av_rental/product_images/CAT-CMB-UPC400.jpg",
     "photo_page_url": "https://www.cambro.com/Products/insulated-food-transport/front-loading-food-pan-carriers/ultra-pan-carriers-s-series/",
     "photo_source_url": "https://cambro.widen.net/content/j3538wwhko/webp/UPCS400131_A1R0_0718_S01.webp?w=1200&h=630&crop=false&q=80"
   },
+  "CAT-DOM-CFX355IM": {
+    "file_bytes": 2309,
+    "image": "/assets/av_rental/product_images/CAT-DOM-CFX355IM.jpg",
+    "photo_page_url": "https://www.dometic.com/en-us/outdoor/coolers/electric-coolers/dometic-cfx3-55im-220585",
+    "photo_source_url": "https://www.dometic.com/en-us/opengraph-image"
+  },
+  "CAT-DOM-CFX375DZ": {
+    "file_bytes": 2309,
+    "image": "/assets/av_rental/product_images/CAT-DOM-CFX375DZ.jpg",
+    "photo_page_url": "https://www.dometic.com/en-us/outdoor/coolers/electric-coolers/dometic-cfx3-75dz-220588",
+    "photo_source_url": "https://www.dometic.com/en-us/opengraph-image"
+  },
   "CAT-ECF-DELTAPROU": {
-    "file_bytes": 370026,
-    "image": "/assets/av_rental/images/products/CAT-ECF-DELTAPROU.png",
+    "file_bytes": 16144,
+    "image": "/assets/av_rental/product_images/CAT-ECF-DELTAPROU.jpg",
     "photo_page_url": "https://www.ecoflow.com/us/delta-pro-ultra",
     "photo_source_url": "https://websiteoss.ecoflow.com/upload/image/1770546225197/KV-PC%20(1).png"
   },
   "CAT-LMZ-LINEAMINI": {
-    "file_bytes": 748947,
-    "image": "/assets/av_rental/images/products/CAT-LMZ-LINEAMINI.png",
+    "file_bytes": 42340,
+    "image": "/assets/av_rental/product_images/CAT-LMZ-LINEAMINI.jpg",
     "photo_page_url": "https://www.lamarzoccousa.com/product/linea-mini/",
     "photo_source_url": "https://www.lamarzoccousa.com/wp-content/uploads/2023/03/linea-mini-thumb-1.png"
   },
   "CAT-LMZ-LINEAPB": {
-    "file_bytes": 991356,
-    "image": "/assets/av_rental/images/products/CAT-LMZ-LINEAPB.png",
+    "file_bytes": 46112,
+    "image": "/assets/av_rental/product_images/CAT-LMZ-LINEAPB.jpg",
     "photo_page_url": "https://www.lamarzoccousa.com/product/linea-pb/",
     "photo_source_url": "https://www.lamarzoccousa.com/wp-content/uploads/2023/04/linea-pb_av_2-group_front_high-legs.png"
   },
   "CAT-YETI-TUNDRA110": {
-    "file_bytes": 27527,
-    "image": "/assets/av_rental/images/products/CAT-YETI-TUNDRA110.png",
+    "file_bytes": 12634,
+    "image": "/assets/av_rental/product_images/CAT-YETI-TUNDRA110.jpg",
     "photo_page_url": "https://www.yeti.com/coolers/hard-coolers/tundra/10110020000.html",
     "photo_source_url": "https://yeti-webmedia.imgix.net/asset/f3344473-0d1c-48a3-a9c9-2136b93e55e9/W/site_studio_cooler_capacity_Tundra_110_White_Front_3080_Primary_B_2400x2400.png?bg=0fff&auto=format,compress&w=846&h=846"
   },
   "CAT-YETI-TUNDRA65": {
-    "file_bytes": 147380,
-    "image": "/assets/av_rental/images/products/CAT-YETI-TUNDRA65.png",
+    "file_bytes": 26575,
+    "image": "/assets/av_rental/product_images/CAT-YETI-TUNDRA65.jpg",
     "photo_page_url": "https://www.yeti.com/coolers/hard-coolers/tundra-65.html",
     "photo_source_url": "https://yeti-webmedia.imgix.net/asset/ab36c887-5a31-440e-a96f-402a0fc89c76/W/Site_Studio_Hard_Coolers_Tundra_65_Seafoam_front_3331_Layers_F_B_2400x2400.png?bg=0fff&auto=format,compress&w=846&h=846"
   },
   "CS-ROS-CINEFOIL24": {
-    "file_bytes": 34310,
-    "image": "/assets/av_rental/images/products/CS-ROS-CINEFOIL24.jpg",
+    "file_bytes": 21566,
+    "image": "/assets/av_rental/product_images/CS-ROS-CINEFOIL24.jpg",
     "photo_page_url": "https://us.rosco.com/en/product/cinefoil",
     "photo_source_url": "https://us.rosco.com/sites/default/files/content/product/2023-07/1_rosco_blackwrap_foil_out_web_product.jpg"
   },
   "DIT-AJA-COLORBOX": {
-    "file_bytes": 387487,
-    "image": "/assets/av_rental/images/products/DIT-AJA-COLORBOX.png",
+    "file_bytes": 10540,
+    "image": "/assets/av_rental/product_images/DIT-AJA-COLORBOX.jpg",
     "photo_page_url": "https://www.aja.com/products/colorbox",
     "photo_source_url": "https://d26ddnfpy9hzf8.cloudfront.net/aja-web/public/assets/products/img/676/colorbox_3600px.png"
   },
   "DIT-AJA-FS4": {
-    "file_bytes": 39454,
-    "image": "/assets/av_rental/images/products/DIT-AJA-FS4.png",
+    "file_bytes": 36294,
+    "image": "/assets/av_rental/product_images/DIT-AJA-FS4.jpg",
     "photo_page_url": "https://www.aja.com/products/fs4",
     "photo_source_url": "https://d26ddnfpy9hzf8.cloudfront.net/aja-web/public/assets/images/products/142/1474-1474-1459-small_singlechannelR.png"
   },
   "DIT-BMD-HUB20X20": {
-    "file_bytes": 16817,
-    "image": "/assets/av_rental/images/products/DIT-BMD-HUB20X20.jpg",
+    "file_bytes": 13219,
+    "image": "/assets/av_rental/product_images/DIT-BMD-HUB20X20.jpg",
     "photo_page_url": "https://www.blackmagicdesign.com/products/smartvideohub",
     "photo_source_url": "https://images.blackmagicdesign.com/images/products/blackmagicvideohub/product-grid/blackmagic-videohub-20x20-12g@2x.jpg?_v=1679973790"
   },
   "DIT-BMD-US4KMINI": {
-    "file_bytes": 389056,
-    "image": "/assets/av_rental/images/products/DIT-BMD-US4KMINI.jpg",
+    "file_bytes": 60986,
+    "image": "/assets/av_rental/product_images/DIT-BMD-US4KMINI.jpg",
     "photo_page_url": "https://www.blackmagicdesign.com/products/ultrastudio",
     "photo_source_url": "https://images.blackmagicdesign.com/images/products/ultrastudio/landing/hero/hero-sm@2x.jpg?_v=1790805693"
   },
   "DIT-CLR-ARCADIA": {
-    "file_bytes": 268621,
-    "image": "/assets/av_rental/images/products/DIT-CLR-ARCADIA.jpg",
+    "file_bytes": 22093,
+    "image": "/assets/av_rental/product_images/DIT-CLR-ARCADIA.jpg",
     "photo_page_url": "https://www.clearcom.com/product/arcadia-central-station/",
     "photo_source_url": "https://www.clearcom.com/Portals/0/EasyGalleryImages/1/180/Arcadia-Station-left-straight-on_Optimized.jpg"
   },
   "DIT-CLR-HMS4X": {
-    "file_bytes": 272970,
-    "image": "/assets/av_rental/images/products/DIT-CLR-HMS4X.jpg",
+    "file_bytes": 19838,
+    "image": "/assets/av_rental/product_images/DIT-CLR-HMS4X.jpg",
     "photo_page_url": "https://www.clearcom.com/product/hms-4x/",
     "photo_source_url": "https://www.clearcom.com/Portals/0/EasyGalleryImages/1/81/HMS-4X---Front-w-Lights_Optimized.jpg"
   },
+  "DIT-DTY-TC1": {
+    "file_bytes": 12957,
+    "image": "/assets/av_rental/product_images/DIT-DTY-TC1.jpg",
+    "photo_page_url": "https://deitymic.com/products/tc-1-timecode-box/",
+    "photo_source_url": "https://deitymic.com/wp-content/uploads/2022/03/Picture3-e1651698493805.png"
+  },
   "DIT-DTY-TC1KIT": {
-    "file_bytes": 107243,
-    "image": "/assets/av_rental/images/products/DIT-DTY-TC1KIT.png",
+    "file_bytes": 12957,
+    "image": "/assets/av_rental/product_images/DIT-DTY-TC1KIT.jpg",
     "photo_page_url": "https://deitymic.com/products/tc-1-timecode-box/",
     "photo_source_url": "https://deitymic.com/wp-content/uploads/2022/03/Picture3-e1651698493805.png"
   },
   "DIT-FSI-BOXIO": {
-    "file_bytes": 115080,
-    "image": "/assets/av_rental/images/products/DIT-FSI-BOXIO.jpg",
+    "file_bytes": 27689,
+    "image": "/assets/av_rental/product_images/DIT-FSI-BOXIO.jpg",
     "photo_page_url": "https://www.flandersscientific.com/boxio/",
     "photo_source_url": "https://flandersscientific.com/uploads/products/6a04d2b241d3a_BoxIO-front.jpg"
   },
   "DIT-HOL-SOLIDCOMC1P": {
-    "file_bytes": 464592,
-    "image": "/assets/av_rental/images/products/DIT-HOL-SOLIDCOMC1P.jpg",
+    "file_bytes": 16404,
+    "image": "/assets/av_rental/product_images/DIT-HOL-SOLIDCOMC1P.jpg",
     "photo_page_url": "https://www.hollyland.com/product/solidcom-c1-pro",
     "photo_source_url": "https://cdn.hollyland.com/file/product/solidcom-c1-pro/Group200.jpg"
   },
   "DIT-RDL-BOLERO6": {
-    "file_bytes": 160224,
-    "image": "/assets/av_rental/images/products/DIT-RDL-BOLERO6.webp",
+    "file_bytes": 69776,
+    "image": "/assets/av_rental/product_images/DIT-RDL-BOLERO6.jpg",
     "photo_page_url": "https://www.riedel.net/en/products-solutions/intercom/bolero-wireless-intercom",
     "photo_source_url": "https://www.riedel.net/wp-content/uploads/2026/06/Riedel_Bolero_2026.webp"
   },
   "DIT-TENT-SYNCE2": {
-    "file_bytes": 85157,
-    "image": "/assets/av_rental/images/products/DIT-TENT-SYNCE2.jpg",
+    "file_bytes": 60963,
+    "image": "/assets/av_rental/product_images/DIT-TENT-SYNCE2.jpg",
     "photo_page_url": "https://tentaclesync.com/sync-e",
     "photo_source_url": "https://tentaclesync.com/_ipx/w_1040&f_jpeg&q_80/https://cms.tentaclesync.com/assets/main-products/sync-e/sync-e-on-bmpc.jpg"
   },
   "DIT-TENT-TIMEBAR": {
-    "file_bytes": 64216,
-    "image": "/assets/av_rental/images/products/DIT-TENT-TIMEBAR.jpg",
+    "file_bytes": 46235,
+    "image": "/assets/av_rental/product_images/DIT-TENT-TIMEBAR.jpg",
     "photo_page_url": "https://tentaclesync.com/timebar",
     "photo_source_url": "https://tentaclesync.com/_ipx/w_1040&f_jpeg&q_80/https://cms.tentaclesync.com/assets/main-products/timebar/tenacle-timebar-with-setup-app.jpg"
   },
   "DIT-TENT-TRACKE": {
-    "file_bytes": 86902,
-    "image": "/assets/av_rental/images/products/DIT-TENT-TRACKE.jpg",
+    "file_bytes": 57540,
+    "image": "/assets/av_rental/product_images/DIT-TENT-TRACKE.jpg",
     "photo_page_url": "https://tentaclesync.com/track-e",
     "photo_source_url": "https://tentaclesync.com/_ipx/w_1040&f_jpeg&q_80/https://cms.tentaclesync.com/assets/main-products/track-e/tentacle-track-e-mobile-audio-recorder.jpg"
   },
   "DRN-AUT-EVOMAX4N": {
-    "file_bytes": 265634,
-    "image": "/assets/av_rental/images/products/DRN-AUT-EVOMAX4N.png",
+    "file_bytes": 28292,
+    "image": "/assets/av_rental/product_images/DRN-AUT-EVOMAX4N.jpg",
     "photo_page_url": "https://www.autelrobotics.com/productdetail/evo-max-4n/",
-    "photo_source_url": "https://www.autelrobotics.com/wp-content/themes/autel/img/4n/box2-1.png"
+    "photo_source_url": "https://www.autelrobotics.com/wp-content/uploads/2025/04/EVO-Max-4N-fengmian-z.png"
   },
   "DRN-AUT-EVOMAX4T": {
-    "file_bytes": 90131,
-    "image": "/assets/av_rental/images/products/DRN-AUT-EVOMAX4T.png",
+    "file_bytes": 25740,
+    "image": "/assets/av_rental/product_images/DRN-AUT-EVOMAX4T.jpg",
     "photo_page_url": "https://www.autelrobotics.com/productdetail/evo-max-4t/",
     "photo_source_url": "https://www.autelrobotics.com/wp-content/uploads/2025/05/EVO-Max-4T-fengmian-z.png"
   },
   "DRN-DJI-AVATA2": {
-    "file_bytes": 38866,
-    "image": "/assets/av_rental/images/products/DRN-DJI-AVATA2.png",
+    "file_bytes": 9080,
+    "image": "/assets/av_rental/product_images/DRN-DJI-AVATA2.jpg",
     "photo_page_url": "https://www.dji.com/avata-2",
     "photo_source_url": "https://www-cdn.djiits.com/cms/uploads/ac5a1e8f3668952185dbaba1c36ae2e3@374*374.png"
   },
   "DRN-DJI-MAVIC3PCINE": {
-    "file_bytes": 28428,
-    "image": "/assets/av_rental/images/products/DRN-DJI-MAVIC3PCINE.png",
+    "file_bytes": 9578,
+    "image": "/assets/av_rental/product_images/DRN-DJI-MAVIC3PCINE.jpg",
     "photo_page_url": "https://www.dji.com/mavic-3-pro",
     "photo_source_url": "https://www-cdn.djiits.com/cms/uploads/ae5d8b9987be8d5ecdeb5d502a1e887c@374*374.png"
   },
   "DRN-DJI-RCPLUS": {
-    "file_bytes": 42359,
-    "image": "/assets/av_rental/images/products/DRN-DJI-RCPLUS.png",
+    "file_bytes": 13815,
+    "image": "/assets/av_rental/product_images/DRN-DJI-RCPLUS.jpg",
     "photo_page_url": "https://www.dji.com/inspire-3",
     "photo_source_url": "https://www-cdn.djiits.com/cms/uploads/133dbcbded142391e8ed57d0fcd57ac8@374*374.png"
   },
   "DRN-FRF-ALTAX": {
-    "file_bytes": 36324,
-    "image": "/assets/av_rental/images/products/DRN-FRF-ALTAX.jpg",
+    "file_bytes": 10274,
+    "image": "/assets/av_rental/product_images/DRN-FRF-ALTAX.jpg",
     "photo_page_url": "https://freeflysystems.com/alta-x",
     "photo_source_url": "https://freeflysystems.com/wp-content/uploads/2019/09/freefly-systems-alta-x-fb.jpg"
   },
   "DRN-FRF-ASTRO": {
-    "file_bytes": 308538,
-    "image": "/assets/av_rental/images/products/DRN-FRF-ASTRO.webp",
+    "file_bytes": 58470,
+    "image": "/assets/av_rental/product_images/DRN-FRF-ASTRO.jpg",
     "photo_page_url": "https://freeflysystems.com/astro",
     "photo_source_url": "https://cdn.shopify.com/s/files/1/0257/4181/files/astro-superlight-vortex-2.png"
   },
   "EVF-AG-MARKVB": {
-    "file_bytes": 209650,
-    "image": "/assets/av_rental/images/products/EVF-AG-MARKVB.jpg",
-    "photo_page_url": "https://www.alangordon.com/product/mark-vb-directors-viewfinder/",
-    "photo_source_url": "https://www.alangordon.com/product/mark-vb-directors-viewfinder/"
+    "file_bytes": 45458,
+    "image": "/assets/av_rental/product_images/EVF-AG-MARKVB.jpg",
+    "photo_page_url": "https://www.alangordon.com/sales/our-products/mark-vb",
+    "photo_source_url": "https://www.alangordon.com/wp-content/uploads/2013/01/mark-vb-directors-viewfinder.jpg"
+  },
+  "EVF-ARRI-EXT1": {
+    "file_bytes": 56338,
+    "image": "/assets/av_rental/product_images/EVF-ARRI-EXT1.jpg",
+    "photo_page_url": "https://www.arri.com/en/camera-systems/pro-camera-accessories",
+    "photo_source_url": "https://www.arri.com/resource/image/38742/landscape_ratio1x0_38/1920/737/f9175550c6cb4d3fc67d0fd6f796cc57/35D1456DCDA52552149C94984405D7BF/largeformat-video-loop-preview.png"
+  },
+  "EVF-ARRI-MVF2": {
+    "file_bytes": 17418,
+    "image": "/assets/av_rental/product_images/EVF-ARRI-MVF2.jpg",
+    "photo_page_url": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf",
+    "photo_source_url": "https://www.arri.com/resource/image/83566/landscape_ratio1x0_38/1920/737/e0d0c3b14d8089ad5b4420cf2a17ca8d/B78BBB86B355C816619CB86FAA162A51/cr-2019-alexa-mini-lf-product-image-1920x833.jpg"
+  },
+  "FIZ-ARRI-HI5": {
+    "file_bytes": 30338,
+    "image": "/assets/av_rental/product_images/FIZ-ARRI-HI5.jpg",
+    "photo_page_url": "https://www.arri.com/en/camera-systems/electronic-control-system/hi-5",
+    "photo_source_url": "https://www.arri.com/resource/image/312966/landscape_ratio1x0_38/1920/737/d0060729d3cbd08910a6a72b7954f40c/0F03C8CF800C83E1C1100266CC9F64FF/p1082830-hd-239-banderole-2.jpg"
+  },
+  "FIZ-ARRI-HI5-HU": {
+    "file_bytes": 30338,
+    "image": "/assets/av_rental/product_images/FIZ-ARRI-HI5-HU.jpg",
+    "photo_page_url": "https://www.arri.com/en/camera-systems/electronic-control-system/hi-5",
+    "photo_source_url": "https://www.arri.com/resource/image/312966/landscape_ratio1x0_38/1920/737/d0060729d3cbd08910a6a72b7954f40c/0F03C8CF800C83E1C1100266CC9F64FF/p1082830-hd-239-banderole-2.jpg"
+  },
+  "FIZ-ARRI-RIA1": {
+    "file_bytes": 30338,
+    "image": "/assets/av_rental/product_images/FIZ-ARRI-RIA1.jpg",
+    "photo_page_url": "https://www.arri.com/en/camera-systems/electronic-control-system/hi-5",
+    "photo_source_url": "https://www.arri.com/resource/image/312966/landscape_ratio1x0_38/1920/737/d0060729d3cbd08910a6a72b7954f40c/0F03C8CF800C83E1C1100266CC9F64FF/p1082830-hd-239-banderole-2.jpg"
   },
   "FIZ-PRESTON-HU4": {
-    "file_bytes": 453948,
-    "image": "/assets/av_rental/images/products/FIZ-PRESTON-HU4.png",
+    "file_bytes": 62009,
+    "image": "/assets/av_rental/product_images/FIZ-PRESTON-HU4.jpg",
+    "photo_page_url": "https://www.prestoncinema.com/products",
+    "photo_source_url": "https://prestoncinema.com/assets/img/hu4.png"
+  },
+  "FIZ-PRS-LR2": {
+    "file_bytes": 62009,
+    "image": "/assets/av_rental/product_images/FIZ-PRS-LR2.jpg",
+    "photo_page_url": "https://www.prestoncinema.com/products_lr2.html",
+    "photo_source_url": "https://prestoncinema.com/assets/img/hu4.png"
+  },
+  "FIZ-PRS-MDR4KIT": {
+    "file_bytes": 62009,
+    "image": "/assets/av_rental/product_images/FIZ-PRS-MDR4KIT.jpg",
     "photo_page_url": "https://www.prestoncinema.com/products",
     "photo_source_url": "https://prestoncinema.com/assets/img/hu4.png"
   },
   "FIZ-TILTA-NANO2": {
-    "file_bytes": 2776526,
-    "image": "/assets/av_rental/images/products/FIZ-TILTA-NANO2.png",
+    "file_bytes": 15971,
+    "image": "/assets/av_rental/product_images/FIZ-TILTA-NANO2.jpg",
     "photo_page_url": "https://tilta.com/shop/nucleus-nano-ii-wireless-lens-control-system/",
     "photo_source_url": "https://cdn.tilta.com/wp-content/uploads/2023/11/17100218/wlc-t05-basic-kit.jpg"
   },
+  "FIZ-TILTA-NUCLEUSM": {
+    "file_bytes": 20325,
+    "image": "/assets/av_rental/product_images/FIZ-TILTA-NUCLEUSM.jpg",
+    "photo_page_url": "https://tilta.com/shop/nucleus-m-wireless-follow-focus/",
+    "photo_source_url": "https://cdn.tilta.com/wp-content/uploads/2025/03/03155259/WLC-T06.pic_.jpg"
+  },
+  "FLT-ARRI-LMB-FRAME": {
+    "file_bytes": 41374,
+    "image": "/assets/av_rental/product_images/FLT-ARRI-LMB-FRAME.jpg",
+    "photo_page_url": "https://www.arri.com/en/cine-systems/mechanical-accessories/matte-box/lmb-4x5/lmb-4x5-accessory-and-upgrade-options",
+    "photo_source_url": "https://www.arri.com/resource/image/335866/landscape_ratio1x0_38/1920/737/a7aa12e3aee7b5135a447b3fbe25ec9f/D64AA41D51674B6F2C2D6216492BC5B7/lmb-4x5-advanced-accessory-options-teaser-image.png"
+  },
+  "FLT-ARRI-LMB4X5-BASIC": {
+    "file_bytes": 26952,
+    "image": "/assets/av_rental/product_images/FLT-ARRI-LMB4X5-BASIC.jpg",
+    "photo_page_url": "https://shop.arri.com/LMB-4x5-Pro-Set/KK.0015177",
+    "photo_source_url": "https://01b5-c-mcs1skc1swd-i6378snl-assets.s3.eu-central-1.amazonaws.com/media/c5/43/73/1764261480/PCA_MEC_KK.0015177.jpg?ts=1764261480"
+  },
+  "FLT-SCH-HBM-18": {
+    "file_bytes": 16517,
+    "image": "/assets/av_rental/product_images/FLT-SCH-HBM-18.jpg",
+    "photo_page_url": "https://www.filmtools.com/schneider-optics-4x5-65-hollywood-black-magic-1-8-68-091056.html",
+    "photo_source_url": "https://www.filmtools.com/media/catalog/product/1/2/12612.jpg?optimize=medium&amp;bg-color=255,255,255&amp;fit=bounds&amp;height=265&amp;width=265&amp;canvas=265:265"
+  },
+  "FLT-SCH-STREAK-BLU": {
+    "file_bytes": 35889,
+    "image": "/assets/av_rental/product_images/FLT-SCH-STREAK-BLU.jpg",
+    "photo_page_url": "https://schneiderkreuznach.com/en/cine-optics/filters/cine-filters/streak",
+    "photo_source_url": "https://schneiderkreuznach.com/application/files/7816/8915/3640/Skaters_Streak_1_mit_Copyright_1_1.jpg"
+  },
+  "FLT-SCH-STREAK-CLR": {
+    "file_bytes": 35889,
+    "image": "/assets/av_rental/product_images/FLT-SCH-STREAK-CLR.jpg",
+    "photo_page_url": "https://schneiderkreuznach.com/en/cine-optics/filters/cine-filters/streak",
+    "photo_source_url": "https://schneiderkreuznach.com/application/files/7816/8915/3640/Skaters_Streak_1_mit_Copyright_1_1.jpg"
+  },
   "FX-ROS-VAPOUR": {
-    "file_bytes": 266742,
-    "image": "/assets/av_rental/images/products/FX-ROS-VAPOUR.png",
+    "file_bytes": 33826,
+    "image": "/assets/av_rental/product_images/FX-ROS-VAPOUR.jpg",
     "photo_page_url": "https://us.rosco.com/en/product/vapour-fog-machine",
     "photo_source_url": "https://us.rosco.com/sites/default/files/Rosco_Vapour_Fog_Machine_0.png"
   },
+  "GR-AVG-CSTAND6": {
+    "file_bytes": 9242,
+    "image": "/assets/av_rental/product_images/GR-AVG-CSTAND6.jpg",
+    "photo_page_url": "https://vmi.tv/manufacturer/avenger/",
+    "photo_source_url": "https://vmi.tv/wp-content/uploads/sites/3/email-sig/post-19226.png"
+  },
+  "GR-GTR-F34100": {
+    "file_bytes": 47226,
+    "image": "/assets/av_rental/product_images/GR-GTR-F34100.jpg",
+    "photo_page_url": "https://globaltruss.de/en/F34-100cm/F34100",
+    "photo_source_url": "https://globaltruss.de/media/e4/ae/60/1743524016/8bc26c85018043399eb84c3739a55365.jpg?ts=1774660133"
+  },
+  "GR-GTR-F34200": {
+    "file_bytes": 43684,
+    "image": "/assets/av_rental/product_images/GR-GTR-F34200.jpg",
+    "photo_page_url": "https://globaltruss.de/en/F34-200cm/F34200",
+    "photo_source_url": "https://globaltruss.de/media/62/f2/9b/1743524108/bfbbf48c8a5b40c8b2618de8f3cac688.jpg?ts=1774660175"
+  },
+  "GR-GTR-F34300": {
+    "file_bytes": 39195,
+    "image": "/assets/av_rental/product_images/GR-GTR-F34300.jpg",
+    "photo_page_url": "https://globaltruss.de/en/F34-300cm/F34300",
+    "photo_source_url": "https://globaltruss.de/media/f4/30/11/1743524122/59de2458bc6948a795182b8511e7b088.jpg?ts=1774660209"
+  },
+  "GR-MAN-007BSU": {
+    "file_bytes": 39236,
+    "image": "/assets/av_rental/product_images/GR-MAN-007BSU.jpg",
+    "photo_page_url": "https://www.manfrotto.com/global/black-chrome-plated-3-section-steel-stand-007bsu/",
+    "photo_source_url": "https://www.manfrotto.com/media/catalog/product/v/i/video-tripod-with-heads-manfrotto-mkonec-500x-awards.png"
+  },
   "GR-MAN-032B": {
-    "file_bytes": 5547,
-    "image": "/assets/av_rental/images/products/GR-MAN-032B.jpg",
+    "file_bytes": 1569,
+    "image": "/assets/av_rental/product_images/GR-MAN-032B.jpg",
     "photo_page_url": "https://www.manfrotto.com/global/autopole-black-extends-from-210cm-to-370cm-032b/",
     "photo_source_url": "https://www.manfrotto.com/media/catalog/product/cache/5a5985fdfae405413b7f5ef4d3952566/a/u/autopole-system-manfrotto-autopole-032b.jpg"
   },
   "GR-MAN-087NW": {
-    "file_bytes": 9114,
-    "image": "/assets/av_rental/images/products/GR-MAN-087NW.jpg",
+    "file_bytes": 6003,
+    "image": "/assets/av_rental/product_images/GR-MAN-087NW.jpg",
     "photo_page_url": "https://www.manfrotto.com/global/steel-wind-up-stand-w-safety-release-cable-087nw/",
     "photo_source_url": "https://www.manfrotto.com/media/catalog/product/cache/5a5985fdfae405413b7f5ef4d3952566/m/a/manfrotto-geared-wind-up-stand-safety-release-chrome-087nw.jpg"
   },
   "GR-MAN-1004BAC": {
-    "file_bytes": 7242,
-    "image": "/assets/av_rental/images/products/GR-MAN-1004BAC.jpg",
+    "file_bytes": 4348,
+    "image": "/assets/av_rental/product_images/GR-MAN-1004BAC.jpg",
     "photo_page_url": "https://www.manfrotto.com/global/photo-master-stand-air-cushioned-1004bac/",
     "photo_source_url": "https://www.manfrotto.com/media/catalog/product/cache/5a5985fdfae405413b7f5ef4d3952566/1/0/1004bac-blk-alu-ac-master-stand.jpg"
   },
+  "GR-PLY-H30V-L100": {
+    "file_bytes": 42068,
+    "image": "/assets/av_rental/product_images/GR-PLY-H30V-L100.jpg",
+    "photo_page_url": "https://www.prolyte.com/products/aluminium-truss/square-truss/h30v-l100-square-30-length-100-cm",
+    "photo_source_url": "https://www.prolyte.com/Prolyte/media/static-media/67a58480-49f1-4902-9c1b-177af9de30d6@product-list.png"
+  },
+  "GR-PLY-H30V-L200": {
+    "file_bytes": 42068,
+    "image": "/assets/av_rental/product_images/GR-PLY-H30V-L200.jpg",
+    "photo_page_url": "https://www.prolyte.com/products/aluminium-truss/square-truss/h30v-l100-square-30-length-100-cm",
+    "photo_source_url": "https://www.prolyte.com/Prolyte/media/static-media/67a58480-49f1-4902-9c1b-177af9de30d6@product-list.png"
+  },
+  "GR-PLY-H30V-L300": {
+    "file_bytes": 42068,
+    "image": "/assets/av_rental/product_images/GR-PLY-H30V-L300.jpg",
+    "photo_page_url": "https://www.prolyte.com/products/aluminium-truss/square-truss/h30v-l100-square-30-length-100-cm",
+    "photo_source_url": "https://www.prolyte.com/Prolyte/media/static-media/67a58480-49f1-4902-9c1b-177af9de30d6@product-list.png"
+  },
   "GRP-MAN-420B": {
-    "file_bytes": 7431,
-    "image": "/assets/av_rental/images/products/GRP-MAN-420B.jpg",
+    "file_bytes": 4377,
+    "image": "/assets/av_rental/product_images/GRP-MAN-420B.jpg",
     "photo_page_url": "https://www.manfrotto.com/global/combi-boom-stand-black-aluminium-with-sandbag-420b/",
     "photo_source_url": "https://www.manfrotto.com/media/catalog/product/cache/5a5985fdfae405413b7f5ef4d3952566/4/2/420b-combi-boom-stand-black.jpg"
   },
+  "LC-ARRI-GELFRAME": {
+    "file_bytes": 49846,
+    "image": "/assets/av_rental/product_images/LC-ARRI-GELFRAME.jpg",
+    "photo_page_url": "https://www.arri.com/en/lighting",
+    "photo_source_url": "https://www.arri.com/resource/image/362802/landscape_ratio1x0_38/1920/737/4247f5ae9a148a0aa7878e9a327a314b/69F6D0FAFDF36FDC57A9F9EC48BBFD14/100-years-arri-lighting-m20-header.jpg"
+  },
+  "LC-ARRI-SCRIMSET": {
+    "file_bytes": 49846,
+    "image": "/assets/av_rental/product_images/LC-ARRI-SCRIMSET.jpg",
+    "photo_page_url": "https://www.arri.com/en/lighting",
+    "photo_source_url": "https://www.arri.com/resource/image/362802/landscape_ratio1x0_38/1920/737/4247f5ae9a148a0aa7878e9a327a314b/69F6D0FAFDF36FDC57A9F9EC48BBFD14/100-years-arri-lighting-m20-header.jpg"
+  },
+  "LC-ARRI-SKYREMOTE": {
+    "file_bytes": 49846,
+    "image": "/assets/av_rental/product_images/LC-ARRI-SKYREMOTE.jpg",
+    "photo_page_url": "https://www.arri.com/en/lighting",
+    "photo_source_url": "https://www.arri.com/resource/image/362802/landscape_ratio1x0_38/1920/737/4247f5ae9a148a0aa7878e9a327a314b/69F6D0FAFDF36FDC57A9F9EC48BBFD14/100-years-arri-lighting-m20-header.jpg"
+  },
+  "LC-CHM-MQ60": {
+    "file_bytes": 53131,
+    "image": "/assets/av_rental/product_images/LC-CHM-MQ60.jpg",
+    "photo_page_url": "https://chamsyslighting.com/product/magicq-mq60-compact-console/",
+    "photo_source_url": "https://chamsyslighting.com/wp-content/uploads/2020/07/MQ-60-FRONT.png"
+  },
+  "LC-CHM-MQ70": {
+    "file_bytes": 45122,
+    "image": "/assets/av_rental/product_images/LC-CHM-MQ70.jpg",
+    "photo_page_url": "https://chamsyslighting.com/product/magicq-mq70-compact-console",
+    "photo_source_url": "https://uk.chamsyslighting.com/wp-content/uploads/2024/03/MQ70-FRONT.png"
+  },
   "LC-DOP-SBS60": {
-    "file_bytes": 38159,
-    "image": "/assets/av_rental/images/products/LC-DOP-SBS60.jpg",
+    "file_bytes": 21874,
+    "image": "/assets/av_rental/product_images/LC-DOP-SBS60.jpg",
     "photo_page_url": "https://www.dopchoice.com/product/snapbag-for-arri-skypanel-s60/",
     "photo_source_url": "https://www.dopchoice.com/theme/dummy/navi-assets/softbox_snapbag_rect.jpg"
   },
   "LC-DOP-SGS60": {
-    "file_bytes": 117896,
-    "image": "/assets/av_rental/images/products/LC-DOP-SGS60.jpg",
+    "file_bytes": 67279,
+    "image": "/assets/av_rental/product_images/LC-DOP-SGS60.jpg",
     "photo_page_url": "https://www.dopchoice.com/product/snapgrid-40-for-arri-skypanel-s60-snapbag/",
     "photo_source_url": "https://www.dopchoice.com/theme/dummy/navi-assets/grid_snapgrid_gel_frost.jpg"
   },
   "LC-LUM-AURORA": {
-    "file_bytes": 355832,
-    "image": "/assets/av_rental/images/products/LC-LUM-AURORA.jpg",
+    "file_bytes": 27644,
+    "image": "/assets/av_rental/product_images/LC-LUM-AURORA.jpg",
     "photo_page_url": "https://lumenradio.com/products/aurora/",
     "photo_source_url": "https://lumenradio.com/wp-content/uploads/2021/09/Aurora_Lev-scaled.jpg"
   },
   "LC-LUM-LUNA": {
-    "file_bytes": 358794,
-    "image": "/assets/av_rental/images/products/LC-LUM-LUNA.jpg",
+    "file_bytes": 25657,
+    "image": "/assets/av_rental/product_images/LC-LUM-LUNA.jpg",
     "photo_page_url": "https://lumenradio.com/products/luna/",
     "photo_source_url": "https://lumenradio.com/wp-content/uploads/2021/09/Luna_Lev-scaled.jpg"
   },
   "LC-LUM-STARDUST": {
-    "file_bytes": 56494,
-    "image": "/assets/av_rental/images/products/LC-LUM-STARDUST.jpg",
+    "file_bytes": 38432,
+    "image": "/assets/av_rental/product_images/LC-LUM-STARDUST.jpg",
     "photo_page_url": "https://lumenradio.com/products/stardust/",
     "photo_source_url": "https://lumenradio.com/wp-content/uploads/2021/09/Stardust_Lev-scaled-e1651825534987-1024x807.jpg"
   },
   "LC-MA-GMA3-LIGHT": {
-    "file_bytes": 246354,
-    "image": "/assets/av_rental/images/products/LC-MA-GMA3-LIGHT.png",
+    "file_bytes": 21784,
+    "image": "/assets/av_rental/product_images/LC-MA-GMA3-LIGHT.jpg",
     "photo_page_url": "https://www.malighting.com/product/grandma3-light-4010506/",
     "photo_source_url": "https://xom.malighting.com/xom-rest/assets/638fb99e-3e23-4075-bcd1-ef96bbf30f77/preview?mimeType=image%2Fpng&width=1170&height=700"
   },
   "LC-MA-GMA3FULL": {
-    "file_bytes": 335723,
-    "image": "/assets/av_rental/images/products/LC-MA-GMA3FULL.png",
+    "file_bytes": 26513,
+    "image": "/assets/av_rental/product_images/LC-MA-GMA3FULL.jpg",
     "photo_page_url": "https://www.malighting.com/product/grandma3-full-size-4010501/",
     "photo_source_url": "https://xom.malighting.com/xom-rest/assets/e52fbcb8-1ce5-4bbe-bc07-1f77fcb4e5d4/preview?mimeType=image%2Fpng&width=1170&height=700"
   },
   "LC-RAT-CINT2": {
-    "file_bytes": 93570,
-    "image": "/assets/av_rental/images/products/LC-RAT-CINT2.jpg",
+    "file_bytes": 38865,
+    "image": "/assets/av_rental/product_images/LC-RAT-CINT2.jpg",
     "photo_page_url": "https://ratpaccontrols.com/products/cintenna-2/",
     "photo_source_url": "https://ratpaccontrols.com/products/cintenna-2/"
   },
   "LC-RAT-SATELLITE": {
-    "file_bytes": 69704,
-    "image": "/assets/av_rental/images/products/LC-RAT-SATELLITE.jpg",
+    "file_bytes": 37792,
+    "image": "/assets/av_rental/product_images/LC-RAT-SATELLITE.jpg",
     "photo_page_url": "https://ratpaccontrols.com/product/satellite/",
     "photo_source_url": "https://ratpaccontrols.com/wp-content/uploads/2021/10/Satelllite-Colors-1.jpg"
   },
+  "LNS-ARRI-MA-100": {
+    "file_bytes": 15797,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-MA-100.jpg",
+    "photo_page_url": "https://www.arri.com/en/camera-systems/cine-lenses/master-anamorphic-lenses",
+    "photo_source_url": "https://www.arri.com/resource/image/34204/landscape_ratio1x0_38/1920/737/6442e64458928f9f1066bfec590f4966/AE48F63C3E4DD89A4051559BCC5F342D/lenses-master-anamorphics-overview-image.jpg"
+  },
+  "LNS-ARRI-MA-35": {
+    "file_bytes": 15797,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-MA-35.jpg",
+    "photo_page_url": "https://www.arri.com/en/camera-systems/cine-lenses/master-anamorphic-lenses",
+    "photo_source_url": "https://www.arri.com/resource/image/34204/landscape_ratio1x0_38/1920/737/6442e64458928f9f1066bfec590f4966/AE48F63C3E4DD89A4051559BCC5F342D/lenses-master-anamorphics-overview-image.jpg"
+  },
+  "LNS-ARRI-MA-40": {
+    "file_bytes": 15797,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-MA-40.jpg",
+    "photo_page_url": "https://www.arri.com/en/camera-systems/cine-lenses/master-anamorphic-lenses",
+    "photo_source_url": "https://www.arri.com/resource/image/34204/landscape_ratio1x0_38/1920/737/6442e64458928f9f1066bfec590f4966/AE48F63C3E4DD89A4051559BCC5F342D/lenses-master-anamorphics-overview-image.jpg"
+  },
+  "LNS-ARRI-MA-50": {
+    "file_bytes": 15797,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-MA-50.jpg",
+    "photo_page_url": "https://www.arri.com/en/camera-systems/cine-lenses/master-anamorphic-lenses",
+    "photo_source_url": "https://www.arri.com/resource/image/34204/landscape_ratio1x0_38/1920/737/6442e64458928f9f1066bfec590f4966/AE48F63C3E4DD89A4051559BCC5F342D/lenses-master-anamorphics-overview-image.jpg"
+  },
+  "LNS-ARRI-MA-75": {
+    "file_bytes": 15797,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-MA-75.jpg",
+    "photo_page_url": "https://www.arri.com/en/camera-systems/cine-lenses/master-anamorphic-lenses",
+    "photo_source_url": "https://www.arri.com/resource/image/34204/landscape_ratio1x0_38/1920/737/6442e64458928f9f1066bfec590f4966/AE48F63C3E4DD89A4051559BCC5F342D/lenses-master-anamorphics-overview-image.jpg"
+  },
   "LNS-ARRI-MA-SET5": {
-    "file_bytes": 17949,
-    "image": "/assets/av_rental/images/products/LNS-ARRI-MA-SET5.jpg",
+    "file_bytes": 11192,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-MA-SET5.jpg",
     "photo_page_url": "https://www.arri.com/en/camera-systems/cine-lenses/master-anamorphic-lenses",
     "photo_source_url": "https://www.arri.com/resource/image/34204/landscape_ratio16x9/450/254/ebba9101f66b972b63943bd86fbc47ee/227D3B3FA7D36E82526D38176A952172/lenses-master-anamorphics-overview-image.jpg"
   },
+  "LNS-ARRI-MP-SET": {
+    "file_bytes": 3574,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-MP-SET.jpg",
+    "photo_page_url": "https://www.brownianmotion.co.uk/products/category/lenses?brand=array",
+    "photo_source_url": "https://brownianmotion-uploads.eu-central-1.linodeobjects.com/product-images/square/_xs11/Signature_Primes_11.jpg"
+  },
+  "LNS-ARRI-SIGP-125": {
+    "file_bytes": 39980,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-SIGP-125.jpg",
+    "photo_page_url": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes",
+    "photo_source_url": "https://www.arri.com/resource/image/195984/landscape_ratio1x0_38/1920/737/46d74a3b124da5eb656dbf1f74832e5e/2C91C039DEFBC623BF41CC6F99EDBE98/2020-02-17-signature-primes-rain-car-window-m20-header-final.jpg"
+  },
+  "LNS-ARRI-SIGP-18": {
+    "file_bytes": 39980,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-SIGP-18.jpg",
+    "photo_page_url": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes",
+    "photo_source_url": "https://www.arri.com/resource/image/195984/landscape_ratio1x0_38/1920/737/46d74a3b124da5eb656dbf1f74832e5e/2C91C039DEFBC623BF41CC6F99EDBE98/2020-02-17-signature-primes-rain-car-window-m20-header-final.jpg"
+  },
+  "LNS-ARRI-SIGP-25": {
+    "file_bytes": 39980,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-SIGP-25.jpg",
+    "photo_page_url": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes",
+    "photo_source_url": "https://www.arri.com/resource/image/195984/landscape_ratio1x0_38/1920/737/46d74a3b124da5eb656dbf1f74832e5e/2C91C039DEFBC623BF41CC6F99EDBE98/2020-02-17-signature-primes-rain-car-window-m20-header-final.jpg"
+  },
+  "LNS-ARRI-SIGP-35": {
+    "file_bytes": 39980,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-SIGP-35.jpg",
+    "photo_page_url": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes",
+    "photo_source_url": "https://www.arri.com/resource/image/195984/landscape_ratio1x0_38/1920/737/46d74a3b124da5eb656dbf1f74832e5e/2C91C039DEFBC623BF41CC6F99EDBE98/2020-02-17-signature-primes-rain-car-window-m20-header-final.jpg"
+  },
+  "LNS-ARRI-SIGP-47": {
+    "file_bytes": 39980,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-SIGP-47.jpg",
+    "photo_page_url": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes",
+    "photo_source_url": "https://www.arri.com/resource/image/195984/landscape_ratio1x0_38/1920/737/46d74a3b124da5eb656dbf1f74832e5e/2C91C039DEFBC623BF41CC6F99EDBE98/2020-02-17-signature-primes-rain-car-window-m20-header-final.jpg"
+  },
+  "LNS-ARRI-SIGP-75": {
+    "file_bytes": 39980,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-SIGP-75.jpg",
+    "photo_page_url": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes",
+    "photo_source_url": "https://www.arri.com/resource/image/195984/landscape_ratio1x0_38/1920/737/46d74a3b124da5eb656dbf1f74832e5e/2C91C039DEFBC623BF41CC6F99EDBE98/2020-02-17-signature-primes-rain-car-window-m20-header-final.jpg"
+  },
   "LNS-ARRI-SIGP-SET6": {
-    "file_bytes": 256389,
-    "image": "/assets/av_rental/images/products/LNS-ARRI-SIGP-SET6.jpg",
+    "file_bytes": 36924,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-SIGP-SET6.jpg",
     "photo_page_url": "https://www.arri.com/en/camera-systems/cine-lenses/signature-lenses",
     "photo_source_url": "https://www.arri.com/resource/image/33994/landscape_ratio1x0_38/1920/737/ab87b867e096d35dc54209de4094b608/9F43D5865ED1625B1680C90289F8B905/kk-0019105-arri-signature-prime-lens-47-t1-8-m-horizontally.jpg"
   },
-  "LNS-COOKE-ANA-SET5": {
-    "file_bytes": 184270,
-    "image": "/assets/av_rental/images/products/LNS-COOKE-ANA-SET5.webp",
+  "LNS-ARRI-SIGZ-45135": {
+    "file_bytes": 36924,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-SIGZ-45135.jpg",
+    "photo_page_url": "https://www.arri.com/en/camera-systems/cine-lenses/signature-lenses",
+    "photo_source_url": "https://www.arri.com/resource/image/33994/landscape_ratio1x0_38/1920/737/ab87b867e096d35dc54209de4094b608/9F43D5865ED1625B1680C90289F8B905/kk-0019105-arri-signature-prime-lens-47-t1-8-m-horizontally.jpg"
+  },
+  "LNS-ARRI-SIGZ-65300": {
+    "file_bytes": 36924,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-SIGZ-65300.jpg",
+    "photo_page_url": "https://www.arri.com/en/camera-systems/cine-lenses/signature-lenses",
+    "photo_source_url": "https://www.arri.com/resource/image/33994/landscape_ratio1x0_38/1920/737/ab87b867e096d35dc54209de4094b608/9F43D5865ED1625B1680C90289F8B905/kk-0019105-arri-signature-prime-lens-47-t1-8-m-horizontally.jpg"
+  },
+  "LNS-ARRI-UP-SET": {
+    "file_bytes": 3574,
+    "image": "/assets/av_rental/product_images/LNS-ARRI-UP-SET.jpg",
+    "photo_page_url": "https://www.brownianmotion.co.uk/products/category/lenses?brand=array",
+    "photo_source_url": "https://brownianmotion-uploads.eu-central-1.linodeobjects.com/product-images/square/_xs11/Signature_Primes_11.jpg"
+  },
+  "LNS-COOKE-ANA-100": {
+    "file_bytes": 21151,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-ANA-100.jpg",
     "photo_page_url": "https://cookeoptics.com/lens/anamorphic-i-full-frame-plus/",
     "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/Anamorphic-FF.jpg"
   },
+  "LNS-COOKE-ANA-32": {
+    "file_bytes": 21151,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-ANA-32.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/anamorphic-i-full-frame-plus/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/Anamorphic-FF.jpg"
+  },
+  "LNS-COOKE-ANA-40": {
+    "file_bytes": 21151,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-ANA-40.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/anamorphic-i-full-frame-plus/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/Anamorphic-FF.jpg"
+  },
+  "LNS-COOKE-ANA-50": {
+    "file_bytes": 21151,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-ANA-50.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/anamorphic-i-full-frame-plus/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/Anamorphic-FF.jpg"
+  },
+  "LNS-COOKE-ANA-75": {
+    "file_bytes": 21151,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-ANA-75.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/anamorphic-i-full-frame-plus/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/Anamorphic-FF.jpg"
+  },
+  "LNS-COOKE-ANA-SET5": {
+    "file_bytes": 21151,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-ANA-SET5.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/anamorphic-i-full-frame-plus/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/Anamorphic-FF.jpg"
+  },
+  "LNS-COOKE-PANCHRO-100": {
+    "file_bytes": 16811,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-PANCHRO-100.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/panchro-i-classic/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/Panchro-Classic-FF.jpg"
+  },
+  "LNS-COOKE-PANCHRO-18": {
+    "file_bytes": 16811,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-PANCHRO-18.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/panchro-i-classic/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/Panchro-Classic-FF.jpg"
+  },
+  "LNS-COOKE-PANCHRO-25": {
+    "file_bytes": 16811,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-PANCHRO-25.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/panchro-i-classic/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/Panchro-Classic-FF.jpg"
+  },
+  "LNS-COOKE-PANCHRO-32": {
+    "file_bytes": 20466,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-PANCHRO-32.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/panchro-i-classic/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/Panchro-Classic-FF.jpg"
+  },
+  "LNS-COOKE-PANCHRO-75": {
+    "file_bytes": 16811,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-PANCHRO-75.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/panchro-i-classic/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/Panchro-Classic-FF.jpg"
+  },
   "LNS-COOKE-PANCHRO-SET6": {
-    "file_bytes": 52982,
-    "image": "/assets/av_rental/images/products/LNS-COOKE-PANCHRO-SET6.jpg",
+    "file_bytes": 47123,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-PANCHRO-SET6.jpg",
     "photo_page_url": "https://cookeoptics.com/lens/panchro-i-classic/",
     "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/2-COOKE-21-PANCHRO-CLASSIC-1-800x450.jpg"
   },
+  "LNS-COOKE-S4I-100": {
+    "file_bytes": 17731,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-S4I-100.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/s4-i-prime/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2021/11/S4-Feature-image.jpg"
+  },
+  "LNS-COOKE-S4I-18": {
+    "file_bytes": 17731,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-S4I-18.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/s4-i-prime/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2021/11/S4-Feature-image.jpg"
+  },
+  "LNS-COOKE-S4I-25": {
+    "file_bytes": 39123,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-S4I-25.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/s4-i-prime/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2021/11/S4-Feature-image.jpg"
+  },
+  "LNS-COOKE-S4I-32": {
+    "file_bytes": 17731,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-S4I-32.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/s4-i-prime/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2021/11/S4-Feature-image.jpg"
+  },
+  "LNS-COOKE-S4I-50": {
+    "file_bytes": 17731,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-S4I-50.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/s4-i-prime/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2021/11/S4-Feature-image.jpg"
+  },
+  "LNS-COOKE-S4I-75": {
+    "file_bytes": 39123,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-S4I-75.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/s4-i-prime/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2021/11/S4-Feature-image.jpg"
+  },
   "LNS-COOKE-S4I-SET6": {
-    "file_bytes": 16406,
-    "image": "/assets/av_rental/images/products/LNS-COOKE-S4I-SET6.jpg",
+    "file_bytes": 15609,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-S4I-SET6.jpg",
     "photo_page_url": "https://cookeoptics.com/lens/s4-i/",
     "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2021/11/S4-Feature-image-768x512.jpg"
   },
+  "LNS-COOKE-S8I-100": {
+    "file_bytes": 17166,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-S8I-100.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/s8-i-ff/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/S8.jpg"
+  },
+  "LNS-COOKE-S8I-32": {
+    "file_bytes": 17166,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-S8I-32.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/s8-i-ff/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/S8.jpg"
+  },
+  "LNS-COOKE-S8I-50": {
+    "file_bytes": 17166,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-S8I-50.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/s8-i-ff/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/S8.jpg"
+  },
+  "LNS-COOKE-S8I-75": {
+    "file_bytes": 17166,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-S8I-75.jpg",
+    "photo_page_url": "https://cookeoptics.com/lens/s8-i-ff/",
+    "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/S8.jpg"
+  },
   "LNS-COOKE-S8I-SET5": {
-    "file_bytes": 158536,
-    "image": "/assets/av_rental/images/products/LNS-COOKE-S8I-SET5.webp",
+    "file_bytes": 17166,
+    "image": "/assets/av_rental/product_images/LNS-COOKE-S8I-SET5.jpg",
     "photo_page_url": "https://cookeoptics.com/lens/s8-i-ff/",
     "photo_source_url": "https://cookeoptics.com/wp-content/uploads/2022/10/S8.jpg"
   },
   "LNS-KIP-ADAPTA-PLE": {
-    "file_bytes": 143992,
-    "image": "/assets/av_rental/images/products/LNS-KIP-ADAPTA-PLE.webp",
+    "file_bytes": 67229,
+    "image": "/assets/av_rental/product_images/LNS-KIP-ADAPTA-PLE.jpg",
     "photo_page_url": "https://www.kippertie.com/",
     "photo_source_url": "https://www.kippertie.com/wp-content/uploads/2026/03/man-stood-by-orange-rocks-aiming-a-camera-up.jpg"
   },
   "LNS-LEITZ-PRIME-SET6": {
-    "file_bytes": 7847305,
-    "image": "/assets/av_rental/images/products/LNS-LEITZ-PRIME-SET6.png",
+    "file_bytes": 46060,
+    "image": "/assets/av_rental/product_images/LNS-LEITZ-PRIME-SET6.jpg",
     "photo_page_url": "https://www.leitz-cine.com/product/leitz-prime",
     "photo_source_url": "https://www.leitz-cine.com/fileadmin/_processed_/b/3/csm_Leitz_Prime_18mm_horizontal_left_00ace856eb.png"
   },
   "LNS-LEITZ-SLUX-SET6": {
-    "file_bytes": 589568,
-    "image": "/assets/av_rental/images/products/LNS-LEITZ-SLUX-SET6.png",
+    "file_bytes": 54902,
+    "image": "/assets/av_rental/product_images/LNS-LEITZ-SLUX-SET6.jpg",
     "photo_page_url": "https://www.leitz-cine.com/product/summilux-c",
     "photo_source_url": "https://www.leitz-cine.com/fileadmin/upload_media/products/summilux-c/Leitz-Summilux_Group.png"
   },
   "LNS-SIGMA-FF-SET5": {
-    "file_bytes": 217061,
-    "image": "/assets/av_rental/images/products/LNS-SIGMA-FF-SET5.png",
+    "file_bytes": 27939,
+    "image": "/assets/av_rental/product_images/LNS-SIGMA-FF-SET5.jpg",
     "photo_page_url": "https://www.sigma-global.com/en/cine-lenses/ff-high-speed-prime/",
     "photo_source_url": "https://www.sigma-global.com/cine-lenses/ff-high-speed-prime_14_2_product_img01.png"
   },
+  "LNS-ZEISS-CP3-SET6": {
+    "file_bytes": 2433,
+    "image": "/assets/av_rental/product_images/LNS-ZEISS-CP3-SET6.jpg",
+    "photo_page_url": "https://www.lensrentals.com/rent/zeiss-compact-prime-cp.3-cine-6-lens-set-pl",
+    "photo_source_url": "https://www.lensrentals.com/assets/cart-7b228d4cf630de4bf5cba9ce5ab70adf629e35b866379d2595fe5aa015f5ef42.png"
+  },
   "LNS-ZEISS-RADIANCE-SET6": {
-    "file_bytes": 219806,
-    "image": "/assets/av_rental/images/products/LNS-ZEISS-RADIANCE-SET6.jpg",
+    "file_bytes": 48357,
+    "image": "/assets/av_rental/product_images/LNS-ZEISS-RADIANCE-SET6.jpg",
     "photo_page_url": "https://www.zeiss.com/consumer-products/int/cinematography/supreme-prime-radiance-lenses.html",
     "photo_source_url": "https://www.zeiss.com/content/dam/pno/images/cinematography/products/supreme-prime-radiance-lenses/product-slideshow/zeiss-supreme-prime-radiance-lenses-product-03.jpg/_jcr_content/renditions/original.image_file.1920.1440.file/zeiss-supreme-prime-radiance-lenses-product-03.jpg"
   },
   "LNS-ZEISS-SUPREME-SET6": {
-    "file_bytes": 233284,
-    "image": "/assets/av_rental/images/products/LNS-ZEISS-SUPREME-SET6.jpg",
+    "file_bytes": 38312,
+    "image": "/assets/av_rental/product_images/LNS-ZEISS-SUPREME-SET6.jpg",
     "photo_page_url": "https://www.zeiss.com/consumer-products/int/cinematography/supreme-prime-lenses.html",
     "photo_source_url": "https://www.zeiss.com/content/dam/pno/images/cinematography/products/supreme-prime-lenses/product-slideshow/zeiss-supreme-prime-lenses-product-01.jpg/_jcr_content/renditions/original.image_file.1920.1440.file/zeiss-supreme-prime-lenses-product-01.jpg"
   },
   "LOC-LFT-CHAIR20PK": {
-    "file_bytes": 461847,
-    "image": "/assets/av_rental/images/products/LOC-LFT-CHAIR20PK.jpg",
-    "photo_page_url": "https://www.lifetime.com/chairs",
-    "photo_source_url": "https://www.lifetime.com/imageblocks/category/main/03fa626a-9372-469b-a4b9-93b04f934b91.jpg"
+    "file_bytes": 10089,
+    "image": "/assets/av_rental/product_images/LOC-LFT-CHAIR20PK.jpg",
+    "photo_page_url": "https://www.lifetime.com/lifetime-2802G-classic-folding-chair-commercial",
+    "photo_source_url": "https://www.lifetime.com/imageblocks/product/main/d56adcff-ce58-42ca-9572-687d3be6a519.jpg"
+  },
+  "LOC-LFT-TABLE6": {
+    "file_bytes": 9601,
+    "image": "/assets/av_rental/product_images/LOC-LFT-TABLE6.jpg",
+    "photo_page_url": "https://www.lifetime.com/lifetime-2901g-6-foot-folding-table-commercial",
+    "photo_source_url": "https://www.lifetime.com/imageblocks/product/main/86c4e92f-fd23-4456-9c71-cd80d66e84cf.jpg"
   },
   "LOC-LFT-TABLE6PACK": {
-    "file_bytes": 12360,
-    "image": "/assets/av_rental/images/products/LOC-LFT-TABLE6PACK.jpg",
-    "photo_page_url": "https://www.lifetime.com/lifetime-80160-6-foot-commercial-folding-table",
-    "photo_source_url": "https://www.lifetime.com/imageblocks/product/main/0ecd2420-689b-4830-a97e-3c8f988ffe23.jpg"
+    "file_bytes": 9601,
+    "image": "/assets/av_rental/product_images/LOC-LFT-TABLE6PACK.jpg",
+    "photo_page_url": "https://www.lifetime.com/lifetime-2901g-6-foot-folding-table-commercial",
+    "photo_source_url": "https://www.lifetime.com/imageblocks/product/main/86c4e92f-fd23-4456-9c71-cd80d66e84cf.jpg"
   },
   "LOC-PEL-1510": {
-    "file_bytes": 195975,
-    "image": "/assets/av_rental/images/products/LOC-PEL-1510.jpg",
+    "file_bytes": 57423,
+    "image": "/assets/av_rental/product_images/LOC-PEL-1510.jpg",
     "photo_page_url": "https://www.pelican.com/us/en/product/cases/carry-on-case/protector/1510",
     "photo_source_url": "https://pelicanweb-prod.s3.us-west-1.amazonaws.com/public/products/cases/1510/pelican-1510-black-protector-carry-on-case.jpg"
   },
   "LOC-PEL-1615AIR": {
-    "file_bytes": 208324,
-    "image": "/assets/av_rental/images/products/LOC-PEL-1615AIR.jpg",
+    "file_bytes": 50454,
+    "image": "/assets/av_rental/product_images/LOC-PEL-1615AIR.jpg",
     "photo_page_url": "https://www.pelican.com/us/en/product/cases/air/1615",
     "photo_source_url": "https://pelicanweb-prod.s3.us-west-1.amazonaws.com/public/products/cases/1615/pelican-1615nf-air-case-rolling-luggage-1615.jpg"
   },
   "LOC-PEL-1650": {
-    "file_bytes": 2897051,
-    "image": "/assets/av_rental/images/products/LOC-PEL-1650.png",
+    "file_bytes": 78239,
+    "image": "/assets/av_rental/product_images/LOC-PEL-1650.jpg",
     "photo_page_url": "https://www.pelican.com/us/en/product/cases/protector/1650",
     "photo_source_url": "https://pelicanweb-prod.s3.us-west-1.amazonaws.com/public/products/cases/1650/01_-_3_4_Open.png"
   },
   "LOC-PEP-MBXMINI": {
-    "file_bytes": 74153,
-    "image": "/assets/av_rental/images/products/LOC-PEP-MBXMINI.png",
+    "file_bytes": 23442,
+    "image": "/assets/av_rental/product_images/LOC-PEP-MBXMINI.jpg",
     "photo_page_url": "https://www.peplink.com/products/mbx-mini/",
     "photo_source_url": "https://imagedelivery.net/ELltIDciDa6C0z-Ffk6NgQ/collection.peplink.com/image/common/product-square-images/hd2-mbx.png/public"
   },
+  "LOC-SLK-FLATHP": {
+    "file_bytes": 63368,
+    "image": "/assets/av_rental/product_images/LOC-SLK-FLATHP.jpg",
+    "photo_page_url": "https://www.starlink.com/business",
+    "photo_source_url": "https://starlink.com/assets-new/images/landing/field/v4_night_sky.webp"
+  },
+  "LOC-SLK-GEN3": {
+    "file_bytes": 63368,
+    "image": "/assets/av_rental/product_images/LOC-SLK-GEN3.jpg",
+    "photo_page_url": "https://www.starlink.com/business",
+    "photo_source_url": "https://starlink.com/assets-new/images/landing/field/v4_night_sky.webp"
+  },
+  "LOC-SLK-MINI": {
+    "file_bytes": 63368,
+    "image": "/assets/av_rental/product_images/LOC-SLK-MINI.jpg",
+    "photo_page_url": "https://www.starlink.com/roam",
+    "photo_source_url": "https://starlink.com/assets-new/images/landing/field/v4_night_sky.webp"
+  },
+  "LOC-YJK-RAMP3CH": {
+    "file_bytes": 15360,
+    "image": "/assets/av_rental/product_images/LOC-YJK-RAMP3CH.jpg",
+    "photo_page_url": "https://www.checkers-safety.com/cable-protectors/yellow-jacket",
+    "photo_source_url": "https://checkers.justrite.com/media/wysiwyg/Checkers/Homepage/checkers-cps.jpg"
+  },
   "LOC-YJK-RAMP5CH": {
-    "file_bytes": 57631,
-    "image": "/assets/av_rental/images/products/LOC-YJK-RAMP5CH.jpg",
+    "file_bytes": 53619,
+    "image": "/assets/av_rental/product_images/LOC-YJK-RAMP5CH.jpg",
     "photo_page_url": "https://www.checkers-safety.com/yellow-jacket-heavy-duty-5-channel-cable-protector",
     "photo_source_url": "https://checkers.justrite.com/media/wysiwyg/YJ5-125-Y-B_checkers-yellow-jacket-cable-protector-5ch-ylw-blk-wheel-app-2.jpg"
   },
   "LOC-YJK-RAMPADA": {
-    "file_bytes": 86076,
-    "image": "/assets/av_rental/images/products/LOC-YJK-RAMPADA.jpg",
+    "file_bytes": 72541,
+    "image": "/assets/av_rental/product_images/LOC-YJK-RAMPADA.jpg",
     "photo_page_url": "https://www.checkers-safety.com/cable-protectors/yellow-jacket",
     "photo_source_url": "https://checkers.justrite.com/media/wysiwyg/WSA-125-KIT3-HS_checkers-yellow-jacket-cable-protector-ada-ams-ramp-kit-5ch-ylw-blk-event-app-3_1.jpg"
   },
+  "LT-ALD-FABRIC4": {
+    "file_bytes": 24806,
+    "image": "/assets/av_rental/product_images/LT-ALD-FABRIC4.jpg",
+    "photo_page_url": "https://aladdin-lights.com/bi-fabric4/",
+    "photo_source_url": "https://aladdin-lights.com/wp-content/uploads/2024/05/Aladdin-Tube-Light-Long.jpg"
+  },
   "LT-APU-STORM1200X": {
-    "file_bytes": 252252,
-    "image": "/assets/av_rental/images/products/LT-APU-STORM1200X.png",
+    "file_bytes": 39771,
+    "image": "/assets/av_rental/product_images/LT-APU-STORM1200X.jpg",
     "photo_page_url": "https://www.aputure.com/products/storm-1200x/",
     "photo_source_url": "https://cdn.shopify.com/s/files/1/1343/1935/files/Storm1200x_121e4cdc-728d-4739-afd0-8669a428ae31.png?v=1774336290"
   },
   "LT-APU-XT26": {
-    "file_bytes": 158897,
-    "image": "/assets/av_rental/images/products/LT-APU-XT26.png",
+    "file_bytes": 36589,
+    "image": "/assets/av_rental/product_images/LT-APU-XT26.jpg",
     "photo_page_url": "https://www.aputure.com/products/electro-storm-xt26/",
     "photo_source_url": "https://cdn.shopify.com/s/files/1/1343/1935/files/XT26_Meuium_Barndoor-5.png?v=1703558287"
   },
+  "LT-ARRI-300P": {
+    "file_bytes": 37803,
+    "image": "/assets/av_rental/product_images/LT-ARRI-300P.jpg",
+    "photo_page_url": "https://www.arri.com/en/lighting/daylight-tungsten/tungsten/arri-junior/arri-300-plus",
+    "photo_source_url": "https://www.arri.com/resource/image/77612/landscape_ratio1x0_38/1920/737/b635215de85cb0f4e2179fa6231ac94c/BE20BEA1E710D28EEFB0A2EFC85BEDFB/arri-300-plus-productseriesnavigation.jpg"
+  },
+  "LT-ARRI-650P": {
+    "file_bytes": 41463,
+    "image": "/assets/av_rental/product_images/LT-ARRI-650P.jpg",
+    "photo_page_url": "https://www.arri.com/en/lighting/daylight-tungsten/tungsten/arri-junior/arri-650-plus",
+    "photo_source_url": "https://www.arri.com/resource/image/77614/landscape_ratio1x0_38/1920/737/296380a910748f3c53ffb5f4d6598ba2/DB48C2D91068DCC89603C548DC2D78B3/arri-650-plus-productseriesnavigation.jpg"
+  },
+  "LT-ARRI-L7CPLUS": {
+    "file_bytes": 49846,
+    "image": "/assets/av_rental/product_images/LT-ARRI-L7CPLUS.jpg",
+    "photo_page_url": "https://www.arri.com/en/lighting",
+    "photo_source_url": "https://www.arri.com/resource/image/362802/landscape_ratio1x0_38/1920/737/4247f5ae9a148a0aa7878e9a327a314b/69F6D0FAFDF36FDC57A9F9EC48BBFD14/100-years-arri-lighting-m20-header.jpg"
+  },
   "LT-ARRI-M18": {
-    "file_bytes": 153298,
-    "image": "/assets/av_rental/images/products/LT-ARRI-M18.jpg",
+    "file_bytes": 41795,
+    "image": "/assets/av_rental/product_images/LT-ARRI-M18.jpg",
     "photo_page_url": "https://www.arri.com/en/lighting/daylight/m-series/m18",
     "photo_source_url": "https://www.arri.com/resource/image/77578/landscape_ratio1x0_38/1920/737/e34c0c516aabd6a16b6f59ba327c4414/4038D41287D0F7C88DC3CB356A70B217/m18-productseriesnavigation.jpg"
   },
   "LT-ARRI-M40": {
-    "file_bytes": 117595,
-    "image": "/assets/av_rental/images/products/LT-ARRI-M40.png",
+    "file_bytes": 11938,
+    "image": "/assets/av_rental/product_images/LT-ARRI-M40.jpg",
     "photo_page_url": "https://www.arri.com/en/lighting/daylight/m-series/m40",
     "photo_source_url": "https://www.arri.com/resource/image/32858/landscape_ratio1x0_38/480/184/1f41730e4e0f96a6c8d8f3df9c248a81/E321E511BE6AC47F425F98467A5AA444/m-series-m40-stage.png"
   },
   "LT-ARRI-M90": {
-    "file_bytes": 119016,
-    "image": "/assets/av_rental/images/products/LT-ARRI-M90.png",
+    "file_bytes": 12499,
+    "image": "/assets/av_rental/product_images/LT-ARRI-M90.jpg",
     "photo_page_url": "https://www.arri.com/en/lighting/daylight/m-series/m90",
     "photo_source_url": "https://www.arri.com/resource/image/32860/landscape_ratio1x0_38/480/184/6dc2f696c14e4ce97f675ae6111b09d8/ECDC78F441453AA50A65E93ED0E76968/m-series-m90-stage.png"
   },
+  "LT-ARRI-ORBITER": {
+    "file_bytes": 30241,
+    "image": "/assets/av_rental/product_images/LT-ARRI-ORBITER.jpg",
+    "photo_page_url": "https://www.arri.com/en/lighting/led/orbiter",
+    "photo_source_url": "https://www.arri.com/resource/image/306248/portrait_ratio1x1_48/481/712/737ad59864e421ee1acde107c8f42737/29A613D65F12275D1D1F303687BE17AC/bildschirm-foto-2023-01-23-um-17-46-15.jpg"
+  },
   "LT-ARRI-S120C": {
-    "file_bytes": 11156,
-    "image": "/assets/av_rental/images/products/LT-ARRI-S120C.jpg",
+    "file_bytes": 11171,
+    "image": "/assets/av_rental/product_images/LT-ARRI-S120C.jpg",
     "photo_page_url": "https://www.arri.com/en/lighting/led/skypanel/s120-c",
     "photo_source_url": "https://www.arri.com/resource/image/313836/landscape_ratio1x0_38/480/184/4abf2e9d9bf07b971d5f5be07a68f920/0E923DFCEFD7290B5DAECFA84222BF36/m20-skypanel-s120.jpg"
   },
   "LT-ARRI-S30C": {
-    "file_bytes": 10471,
-    "image": "/assets/av_rental/images/products/LT-ARRI-S30C.jpg",
+    "file_bytes": 10417,
+    "image": "/assets/av_rental/product_images/LT-ARRI-S30C.jpg",
     "photo_page_url": "https://www.arri.com/en/lighting/led/skypanel/s30-c",
     "photo_source_url": "https://www.arri.com/resource/image/313832/landscape_ratio1x0_38/480/184/9b9d6db51be95ab122f7b4a78fbf03d3/1F8AB744FA705125B8DFBE37FE3AB352/m20-skypanel-s30.jpg"
   },
+  "LT-ARRI-S360C": {
+    "file_bytes": 28197,
+    "image": "/assets/av_rental/product_images/LT-ARRI-S360C.jpg",
+    "photo_page_url": "https://www.arri.com/en/lighting/led/skypanel",
+    "photo_source_url": "https://www.arri.com/resource/image/81300/landscape_ratio1x0_38/1920/737/15f50402689978a0c958ceb251f66181/811EF9906A6EE90FCDCB1E1CAAF3915E/skypanel-psn.jpg"
+  },
+  "LT-ARRI-S60C": {
+    "file_bytes": 11568,
+    "image": "/assets/av_rental/product_images/LT-ARRI-S60C.jpg",
+    "photo_page_url": "https://www.arri.com/en/lighting/led-spotlights/discontinued/s60-c",
+    "photo_source_url": "https://www.arri.com/resource/image/77672/landscape_ratio1x0_38/1920/737/727f6571d2d30ac7dd50273686a0b478/2A9A321D3073519D465149CF59225732/skypanel-s60-c-productseriesnavigation.jpg"
+  },
+  "LT-ARRI-T2": {
+    "file_bytes": 36224,
+    "image": "/assets/av_rental/product_images/LT-ARRI-T2.jpg",
+    "photo_page_url": "https://www.arri.com/en/lighting/daylight-tungsten/tungsten/true-blue-t/t2",
+    "photo_source_url": "https://www.arri.com/resource/image/77618/landscape_ratio1x0_38/1920/737/2b4acaba9e65b2c458977f92967cb2ed/BDDDBD823F504EC368A45ADE7F78ABEA/true-blue-t2-productseriesnavigation.jpg"
+  },
+  "LT-AST-AX5": {
+    "file_bytes": 52434,
+    "image": "/assets/av_rental/product_images/LT-AST-AX5.jpg",
+    "photo_page_url": "https://astera-led.com/products/ax5-triplepar/specs/",
+    "photo_source_url": "https://media.astera-led.com/wp-content/uploads/AX5_TriplePAR_V1.png"
+  },
   "LT-AST-HELIOS-FP2": {
-    "file_bytes": 192818,
-    "image": "/assets/av_rental/images/products/LT-AST-HELIOS-FP2.png",
+    "file_bytes": 16147,
+    "image": "/assets/av_rental/product_images/LT-AST-HELIOS-FP2.jpg",
     "photo_page_url": "https://astera-led.com/helios/",
     "photo_source_url": "https://media.astera-led.com/wp-content/uploads/Helios-Tube_V2.png"
   },
+  "LT-AST-HYDRA-FP6": {
+    "file_bytes": 107389,
+    "image": "/assets/av_rental/product_images/LT-AST-HYDRA-FP6.jpg",
+    "photo_page_url": "https://astera-led.com/products/hydrapanel-single-unit-kit/specs/",
+    "photo_source_url": "https://media.astera-led.com/wp-content/uploads/FP6_HydraPanel_SET-1_full_V1.png"
+  },
   "LT-AST-HYDRA4": {
-    "file_bytes": 161120,
-    "image": "/assets/av_rental/images/products/LT-AST-HYDRA4.png",
+    "file_bytes": 36825,
+    "image": "/assets/av_rental/product_images/LT-AST-HYDRA4.jpg",
     "photo_page_url": "https://astera-led.com/hydrapanel/",
     "photo_source_url": "https://media.astera-led.com/wp-content/uploads/FP6_HydraPanel_with-SF100_on-FlexBase_front_.V1.png"
   },
   "LT-AST-HYPERION-FP3": {
-    "file_bytes": 195880,
-    "image": "/assets/av_rental/images/products/LT-AST-HYPERION-FP3.png",
+    "file_bytes": 12946,
+    "image": "/assets/av_rental/product_images/LT-AST-HYPERION-FP3.jpg",
     "photo_page_url": "https://astera-led.com/hyperion/",
     "photo_source_url": "https://media.astera-led.com/wp-content/uploads/HyperionTube_V2.png"
   },
+  "LT-AST-NYX-FP5": {
+    "file_bytes": 37301,
+    "image": "/assets/av_rental/product_images/LT-AST-NYX-FP5.jpg",
+    "photo_page_url": "https://astera-led.com/products/nyx-bulb/specs/",
+    "photo_source_url": "https://media.astera-led.com/wp-content/uploads/astera-nyx-bulb-e1762764986974.png"
+  },
   "LT-AST-NYX8": {
-    "file_bytes": 435300,
-    "image": "/assets/av_rental/images/products/LT-AST-NYX8.webp",
+    "file_bytes": 84732,
+    "image": "/assets/av_rental/product_images/LT-AST-NYX8.jpg",
     "photo_page_url": "https://astera-led.com/nyx/",
     "photo_source_url": "https://media.astera-led.com/wp-content/uploads/astera-fp5-kit-nyx-bulb-kit-toplayer.png"
   },
   "LT-AST-TITAN-FP1": {
-    "file_bytes": 261844,
-    "image": "/assets/av_rental/images/products/LT-AST-TITAN-FP1.png",
+    "file_bytes": 16961,
+    "image": "/assets/av_rental/product_images/LT-AST-TITAN-FP1.jpg",
     "photo_page_url": "https://astera-led.com/titan/",
     "photo_source_url": "https://media.astera-led.com/wp-content/uploads/FP1_TitanTube_V2.png"
   },
+  "LT-AST-TITAN-KIT8": {
+    "file_bytes": 16961,
+    "image": "/assets/av_rental/product_images/LT-AST-TITAN-KIT8.jpg",
+    "photo_page_url": "https://astera-led.com/titan/",
+    "photo_source_url": "https://media.astera-led.com/wp-content/uploads/FP1_TitanTube_V2.png"
+  },
+  "LT-CPK-AROLLAMP": {
+    "file_bytes": 39384,
+    "image": "/assets/av_rental/product_images/LT-CPK-AROLLAMP.jpg",
+    "photo_page_url": "https://www.claypaky.it/en/products/arolla-profile-mp",
+    "photo_source_url": "https://www.claypaky.it/wp-content/uploads/2022/10/Claypaky_Arolla_Profile_MP.jpg"
+  },
+  "LT-CPK-MINIBAQUA": {
+    "file_bytes": 40130,
+    "image": "/assets/av_rental/product_images/LT-CPK-MINIBAQUA.jpg",
+    "photo_page_url": "https://www.claypaky.it/en/products/mini-b-aqua",
+    "photo_source_url": "https://www.claypaky.it/wp-content/uploads/2025/06/Claypaky_Mini-BaquaPX_featured.jpg"
+  },
+  "LT-CPK-SHARPYPLUS": {
+    "file_bytes": 33557,
+    "image": "/assets/av_rental/product_images/LT-CPK-SHARPYPLUS.jpg",
+    "photo_page_url": "https://www.claypaky.it/en/products/sharpy-plus",
+    "photo_source_url": "https://www.claypaky.it/wp-content/uploads/2022/10/Claypaky_SharpyPlus.jpg"
+  },
+  "LT-DDO-DLH4": {
+    "file_bytes": 18752,
+    "image": "/assets/av_rental/product_images/LT-DDO-DLH4.jpg",
+    "photo_page_url": "https://dedo.lighting/dlh4-classic/",
+    "photo_source_url": "https://dedo.lighting/wp-content/uploads/2026/11/01DLH4_01.webp"
+  },
+  "LT-DDO-DT24": {
+    "file_bytes": 18752,
+    "image": "/assets/av_rental/product_images/LT-DDO-DT24.jpg",
+    "photo_page_url": "https://dedo.lighting/dlh4-classic/",
+    "photo_source_url": "https://dedo.lighting/wp-content/uploads/2026/11/01DLH4_01.webp"
+  },
   "LT-KINO-FREESTYLE31": {
-    "file_bytes": 43893,
-    "image": "/assets/av_rental/images/products/LT-KINO-FREESTYLE31.jpg",
+    "file_bytes": 21674,
+    "image": "/assets/av_rental/product_images/LT-KINO-FREESTYLE31.jpg",
     "photo_page_url": "https://kinoflo.com/freestyle-31/",
     "photo_source_url": "https://kinoflo.com/wp-content/uploads/2022/07/SYS-F31U-hero-no-fixture-open-face.jpg"
   },
+  "LT-KINO-FS48": {
+    "file_bytes": 40401,
+    "image": "/assets/av_rental/product_images/LT-KINO-FS48.jpg",
+    "photo_page_url": "https://kinoflo.com/freestyle-t44-t24-led/",
+    "photo_source_url": "https://kinoflo.com/wp-content/uploads/2022/07/Freestyle44.gif"
+  },
+  "LT-LP-GEM1X1HARD": {
+    "file_bytes": 35754,
+    "image": "/assets/av_rental/product_images/LT-LP-GEM1X1HARD.jpg",
+    "photo_page_url": "https://www.litepanels.com/en/products/gemini-1x1-hard/",
+    "photo_source_url": "https://www.litepanels.com/wp-content/uploads/2022/05/tunnels-1.jpg"
+  },
   "LT-LP-GEMINI2X1HARD": {
-    "file_bytes": 157625,
-    "image": "/assets/av_rental/images/products/LT-LP-GEMINI2X1HARD.jpg",
+    "file_bytes": 55194,
+    "image": "/assets/av_rental/product_images/LT-LP-GEMINI2X1HARD.jpg",
     "photo_page_url": "https://www.litepanels.com/en/products/gemini-2x1-hard/",
     "photo_source_url": "https://www.litepanels.com/wp-content/uploads/2024/03/Gemini-2x1-Hard-INDUSTRIAL-STRENGTH-V2.jpg"
   },
+  "LT-LTG-LM2L": {
+    "file_bytes": 47343,
+    "image": "/assets/av_rental/product_images/LT-LTG-LM2L.jpg",
+    "photo_page_url": "https://www.litegear.com/product/litemat-spectrum/",
+    "photo_source_url": "https://kinoflo.com/wp-content/uploads/2026/08/50-signup-rain.jpg"
+  },
+  "LT-LTG-LMSPEC4": {
+    "file_bytes": 47343,
+    "image": "/assets/av_rental/product_images/LT-LTG-LMSPEC4.jpg",
+    "photo_page_url": "https://www.litegear.com/product/litemat-spectrum/",
+    "photo_source_url": "https://kinoflo.com/wp-content/uploads/2026/08/50-signup-rain.jpg"
+  },
   "LT-LTG-LTILE8": {
-    "file_bytes": 11782,
-    "image": "/assets/av_rental/images/products/LT-LTG-LTILE8.jpg",
+    "file_bytes": 9482,
+    "image": "/assets/av_rental/product_images/LT-LTG-LTILE8.jpg",
     "photo_page_url": "https://www.litegear.com/product/litetile-plus/",
     "photo_source_url": "https://kinoflo.com/wp-content/uploads/2026/08/07-products-litetile-300x174.jpg"
   },
   "LT-MART-MACAURAPXL": {
-    "file_bytes": 938056,
-    "image": "/assets/av_rental/images/products/LT-MART-MACAURAPXL.png",
+    "file_bytes": 53762,
+    "image": "/assets/av_rental/product_images/LT-MART-MACAURAPXL.jpg",
     "photo_page_url": "https://www.martin.com/en/products/mac-aura-pxl",
     "photo_source_url": "https://adn.harmanpro.com/productattachment/11973/product_attachment/x_large-405d2e500f88a8f703df7ab87a842f65.webp"
   },
+  "LT-MART-MACONE": {
+    "file_bytes": 25831,
+    "image": "/assets/av_rental/product_images/LT-MART-MACONE.jpg",
+    "photo_page_url": "https://www.martin.com/en/products/mac-one",
+    "photo_source_url": "https://adn.harmanpro.com/productattachment/12285/product_attachment/x_large-d19708df6ba03b2c31e7e4119c02b81b.webp"
+  },
+  "LT-MART-MACULTRA": {
+    "file_bytes": 50551,
+    "image": "/assets/av_rental/product_images/LT-MART-MACULTRA.jpg",
+    "photo_page_url": "https://www.martin.com/en/products/mac-ultra-performance",
+    "photo_source_url": "https://adn.harmanpro.com/productattachment/10081/product_attachment/x_large-e6a233739fa59758d3debd9dd6ca02fb.webp"
+  },
+  "LT-MOLE-4131": {
+    "file_bytes": 5143,
+    "image": "/assets/av_rental/product_images/LT-MOLE-4131.jpg",
+    "photo_page_url": "https://www.mole.com/4131-baby-junior-solarspot",
+    "photo_source_url": "https://static.wixstatic.com/media/446933_364b6e9d894e4f0e8cdb5c0bfcd25355~mv2_d_11835_1730_s_2.png/v1/crop/x_0,y_0,w_11835,h_1729/fill/w_296,h_40,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/MR_Script%20red%20fixed-01.png"
+  },
+  "LT-MOLE-4181": {
+    "file_bytes": 5143,
+    "image": "/assets/av_rental/product_images/LT-MOLE-4181.jpg",
+    "photo_page_url": "https://www.mole.com/4181-baby-tener-solarspot",
+    "photo_source_url": "https://static.wixstatic.com/media/446933_364b6e9d894e4f0e8cdb5c0bfcd25355~mv2_d_11835_1730_s_2.png/v1/crop/x_0,y_0,w_11835,h_1729/fill/w_296,h_40,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/MR_Script%20red%20fixed-01.png"
+  },
+  "LT-MOLE-4191": {
+    "file_bytes": 5143,
+    "image": "/assets/av_rental/product_images/LT-MOLE-4191.jpg",
+    "photo_page_url": "https://www.mole.com/4191-baby-senior-solarspot",
+    "photo_source_url": "https://static.wixstatic.com/media/446933_364b6e9d894e4f0e8cdb5c0bfcd25355~mv2_d_11835_1730_s_2.png/v1/crop/x_0,y_0,w_11835,h_1729/fill/w_296,h_40,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/MR_Script%20red%20fixed-01.png"
+  },
+  "LT-ROBE-FORTE": {
+    "file_bytes": 7690,
+    "image": "/assets/av_rental/product_images/LT-ROBE-FORTE.jpg",
+    "photo_page_url": "https://www.robe.cz/forte",
+    "photo_source_url": "https://www.robe.cz/static/og-image@2x.png"
+  },
+  "LT-ROBE-MEGAPOINTE": {
+    "file_bytes": 7690,
+    "image": "/assets/av_rental/product_images/LT-ROBE-MEGAPOINTE.jpg",
+    "photo_page_url": "https://www.robe.cz/megapointe",
+    "photo_source_url": "https://www.robe.cz/static/og-image@2x.png"
+  },
+  "LT-ROBE-SPIIDER": {
+    "file_bytes": 7690,
+    "image": "/assets/av_rental/product_images/LT-ROBE-SPIIDER.jpg",
+    "photo_page_url": "https://www.robe.cz/spiider",
+    "photo_source_url": "https://www.robe.cz/static/og-image@2x.png"
+  },
   "LT-ROS-DMGMAXI": {
-    "file_bytes": 28436,
-    "image": "/assets/av_rental/images/products/LT-ROS-DMGMAXI.jpg",
+    "file_bytes": 19910,
+    "image": "/assets/av_rental/product_images/LT-ROS-DMGMAXI.jpg",
     "photo_page_url": "https://us.rosco.com/en/product/dmg-maxi",
     "photo_source_url": "https://us.rosco.com/sites/default/files/content/product/2022-12/dmg_maxi_pink_web.jpg"
   },
+  "MED-ANG-CFX1TB": {
+    "file_bytes": 39407,
+    "image": "/assets/av_rental/product_images/MED-ANG-CFX1TB.jpg",
+    "photo_page_url": "https://www.angelbird.com/prod/av-pro-cfexpress-b-se-2814/",
+    "photo_source_url": "https://www.angelbird.com/media/image/av512cfsm2_overview/20260511_Website_Overview_AV-PRO-CFast-MK2_512GB_1394x1046.webp?v=2QkO4J96yU"
+  },
+  "MED-ANG-CFX4TB": {
+    "file_bytes": 39407,
+    "image": "/assets/av_rental/product_images/MED-ANG-CFX4TB.jpg",
+    "photo_page_url": "https://www.angelbird.com/prod/av-pro-cfexpress-b-se-3240/",
+    "photo_source_url": "https://www.angelbird.com/media/image/av512cfsm2_overview/20260511_Website_Overview_AV-PRO-CFast-MK2_512GB_1394x1046.webp?v=2QkO4J96yU"
+  },
+  "PW-AB-LP4VM": {
+    "file_bytes": 40959,
+    "image": "/assets/av_rental/product_images/PW-AB-LP4VM.jpg",
+    "photo_page_url": "https://www.antonbauer.com/en/product-category/cine/cine-batteries/",
+    "photo_source_url": "https://www.antonbauer.com/wp-content/uploads/2023/07/alexa35_dionic-26V.jpg"
+  },
+  "PW-AB-TITON240": {
+    "file_bytes": 40959,
+    "image": "/assets/av_rental/product_images/PW-AB-TITON240.jpg",
+    "photo_page_url": "https://www.antonbauer.com/en/product-category/cine/cine-batteries/",
+    "photo_source_url": "https://www.antonbauer.com/wp-content/uploads/2023/07/alexa35_dionic-26V.jpg"
+  },
+  "PW-AB-XT150V": {
+    "file_bytes": 40959,
+    "image": "/assets/av_rental/product_images/PW-AB-XT150V.jpg",
+    "photo_page_url": "https://www.antonbauer.com/en/product-category/cine/cine-batteries/",
+    "photo_source_url": "https://www.antonbauer.com/wp-content/uploads/2023/07/alexa35_dionic-26V.jpg"
+  },
+  "PW-AGG-1000KVA": {
+    "file_bytes": 84315,
+    "image": "/assets/av_rental/product_images/PW-AGG-1000KVA.jpg",
+    "photo_page_url": "https://www.aggreko.com/en-gb/products/generators",
+    "photo_source_url": "https://bynder.aggreko.com/m/13c762300f622363/webimage-People_Aggreko_August_2021-1-1.png"
+  },
+  "PW-AGG-100KVA": {
+    "file_bytes": 105172,
+    "image": "/assets/av_rental/product_images/PW-AGG-100KVA.jpg",
+    "photo_page_url": "https://www.aggreko.com/en-sg/products/generators/diesel/stage-v-generator-100-kva",
+    "photo_source_url": "https://bynder.aggreko.com/m/44963ca901bda666/webimage-IMG_0978.png"
+  },
+  "PW-AGG-200KVA": {
+    "file_bytes": 84315,
+    "image": "/assets/av_rental/product_images/PW-AGG-200KVA.jpg",
+    "photo_page_url": "https://www.aggreko.com/en-gb/products/generators",
+    "photo_source_url": "https://bynder.aggreko.com/m/13c762300f622363/webimage-People_Aggreko_August_2021-1-1.png"
+  },
+  "PW-AGG-500KVA": {
+    "file_bytes": 84315,
+    "image": "/assets/av_rental/product_images/PW-AGG-500KVA.jpg",
+    "photo_page_url": "https://www.aggreko.com/en-gb/products/generators",
+    "photo_source_url": "https://bynder.aggreko.com/m/13c762300f622363/webimage-People_Aggreko_August_2021-1-1.png"
+  },
+  "PW-AGG-60KVA": {
+    "file_bytes": 84315,
+    "image": "/assets/av_rental/product_images/PW-AGG-60KVA.jpg",
+    "photo_page_url": "https://www.aggreko.com/en-gb/products/generators",
+    "photo_source_url": "https://bynder.aggreko.com/m/13c762300f622363/webimage-People_Aggreko_August_2021-1-1.png"
+  },
+  "PW-AGG-BESS45": {
+    "file_bytes": 33700,
+    "image": "/assets/av_rental/product_images/PW-AGG-BESS45.jpg",
+    "photo_page_url": "https://www.aggreko.com/en-gb/products/energy-storage",
+    "photo_source_url": "https://bynder.aggreko.com/m/10ec360b651d4c90/webimage-04_Y-Cube_Battery_Storage_Solution_Aggreko_Product_Rendering_Perspective.png"
+  },
   "PW-BEB-B290-KIT": {
-    "file_bytes": 16676,
-    "image": "/assets/av_rental/images/products/PW-BEB-B290-KIT.jpg",
+    "file_bytes": 10478,
+    "image": "/assets/av_rental/product_images/PW-BEB-B290-KIT.jpg",
     "photo_page_url": "https://bebob.de/en/b-mount.html",
     "photo_source_url": "https://bebob.de/media/catalog/product/cache/9978071043d8ae5307f4e06dfe09553e/9/2/9267-Bild_1.jpg"
   },
+  "PW-BEB-B290CINE": {
+    "file_bytes": 63004,
+    "image": "/assets/av_rental/product_images/PW-BEB-B290CINE.jpg",
+    "photo_page_url": "https://bebob.de/en/b290cine.html",
+    "photo_source_url": "https://bebob.de/media/catalog/product/cache/aae8313a6d9b71a7bab52267e9454b7f/9/1/9187-Bild_1.jpg"
+  },
+  "PW-BEB-BS4": {
+    "file_bytes": 53505,
+    "image": "/assets/av_rental/product_images/PW-BEB-BS4.jpg",
+    "photo_page_url": "https://bebob.de/en/bs4.html",
+    "photo_source_url": "https://bebob.de/media/catalog/product/cache/aae8313a6d9b71a7bab52267e9454b7f/9/1/9184-Bild_1.jpg"
+  },
+  "PW-BEB-V290RM": {
+    "file_bytes": 65345,
+    "image": "/assets/av_rental/product_images/PW-BEB-V290RM.jpg",
+    "photo_page_url": "https://bebob.de/en/v290rm-cine.html",
+    "photo_source_url": "https://bebob.de/media/catalog/product/cache/aae8313a6d9b71a7bab52267e9454b7f/9/0/9049-Bild_1.jpg"
+  },
   "PW-BEB-V290RM-KIT": {
-    "file_bytes": 50378,
-    "image": "/assets/av_rental/images/products/PW-BEB-V290RM-KIT.jpg",
+    "file_bytes": 33771,
+    "image": "/assets/av_rental/product_images/PW-BEB-V290RM-KIT.jpg",
     "photo_page_url": "https://bebob.de/en/v290rm-cine.html",
     "photo_source_url": "https://bebob.de/media/catalog/product/cache/8c056e3ceed2af7038edfd43f08ec18d/9/0/9049-Bild_1.jpg"
   },
+  "PW-BEB-VS4": {
+    "file_bytes": 52707,
+    "image": "/assets/av_rental/product_images/PW-BEB-VS4.jpg",
+    "photo_page_url": "https://bebob.de/en/vs4.html",
+    "photo_source_url": "https://bebob.de/media/catalog/product/cache/aae8313a6d9b71a7bab52267e9454b7f/9/0/9050-Bild_1.jpg"
+  },
+  "PW-BLU-AC300": {
+    "file_bytes": 44808,
+    "image": "/assets/av_rental/product_images/PW-BLU-AC300.jpg",
+    "photo_page_url": "https://www.bluettipower.com/products/bluetti-ac300-b300",
+    "photo_source_url": "https://www.bluettipower.com/cdn/shop/files/AC300_B300_a41a39bb-f628-4b3b-8017-691ad968cac4.png?v=1742282331&width=1200"
+  },
+  "PW-BRD-100KVA": {
+    "file_bytes": 81657,
+    "image": "/assets/av_rental/product_images/PW-BRD-100KVA.jpg",
+    "photo_page_url": "https://www.bredenoord.com/en/rental/generators/",
+    "photo_source_url": "https://d214mxx6i7ojph.cloudfront.net/eyJidWNrZXQiOiJicmVkZW5vb3JkLXByb2QtYnVja2V0Iiwia2V5IjoiaW1hZ2VzL2hlcm8vQWxsLWdlbmVyYXRvcnMtQmlvZ2FzLVBvd2VyLU1ldGhhbm9sLVBvd2VyLUJhdHRlcnktQm94LVN0YWdlLVYtUG93ZXIuanBnIiwiZWRpdHMiOnsianBlZyI6eyJxdWFsaXR5Ijo4MiwicHJvZ3Jlc3NpdmUiOmZhbHNlLCJ0cmVsbGlzUXVhbnRpc2F0aW9uIjp0cnVlLCJvdmVyc2hvb3REZXJpbmdpbmciOnRydWUsIm9wdGltaXplU2NhbnMiOnRydWV9LCJyZXNpemUiOnsid2lkdGgiOjEyMDAsImhlaWdodCI6NjMwLCJmaXQiOiJjb3ZlciJ9fX0=?mtime=1793018577"
+  },
+  "PW-BRD-200KVA": {
+    "file_bytes": 81657,
+    "image": "/assets/av_rental/product_images/PW-BRD-200KVA.jpg",
+    "photo_page_url": "https://www.bredenoord.com/en/rental/generators/",
+    "photo_source_url": "https://d214mxx6i7ojph.cloudfront.net/eyJidWNrZXQiOiJicmVkZW5vb3JkLXByb2QtYnVja2V0Iiwia2V5IjoiaW1hZ2VzL2hlcm8vQWxsLWdlbmVyYXRvcnMtQmlvZ2FzLVBvd2VyLU1ldGhhbm9sLVBvd2VyLUJhdHRlcnktQm94LVN0YWdlLVYtUG93ZXIuanBnIiwiZWRpdHMiOnsianBlZyI6eyJxdWFsaXR5Ijo4MiwicHJvZ3Jlc3NpdmUiOmZhbHNlLCJ0cmVsbGlzUXVhbnRpc2F0aW9uIjp0cnVlLCJvdmVyc2hvb3REZXJpbmdpbmciOnRydWUsIm9wdGltaXplU2NhbnMiOnRydWV9LCJyZXNpemUiOnsid2lkdGgiOjEyMDAsImhlaWdodCI6NjMwLCJmaXQiOiJjb3ZlciJ9fX0=?mtime=1793018577"
+  },
+  "PW-BRD-60KVA": {
+    "file_bytes": 40597,
+    "image": "/assets/av_rental/product_images/PW-BRD-60KVA.jpg",
+    "photo_page_url": "https://www.bredenoord.com/en/rental/generators/60-kva/",
+    "photo_source_url": "https://d214mxx6i7ojph.cloudfront.net/eyJidWNrZXQiOiJicmVkZW5vb3JkLXByb2QtYnVja2V0Iiwia2V5IjoiaW1hZ2VzL3Byb2R1Y3QvQnJlZGVub29yZF82MF9rVkFfZ2VuZXJhdG9yLmpwZyIsImVkaXRzIjp7ImpwZWciOnsicXVhbGl0eSI6ODIsInByb2dyZXNzaXZlIjpmYWxzZSwidHJlbGxpc1F1YW50aXNhdGlvbiI6dHJ1ZSwib3ZlcnNob290RGVyaW5naW5nIjp0cnVlLCJvcHRpbWl6ZVNjYW5zIjp0cnVlfSwicmVzaXplIjp7IndpZHRoIjoxMjAwLCJoZWlnaHQiOjYzMCwiZml0IjoiY292ZXIifX19?mtime=1786713864"
+  },
   "PW-ECF-DELTA2MAX": {
-    "file_bytes": 491741,
-    "image": "/assets/av_rental/images/products/PW-ECF-DELTA2MAX.png",
+    "file_bytes": 29264,
+    "image": "/assets/av_rental/product_images/PW-ECF-DELTA2MAX.jpg",
     "photo_page_url": "https://www.ecoflow.com/us/delta-2-max-portable-power-station",
     "photo_source_url": "https://websiteoss.ecoflow.com/website/upload/2023/5/17/d2m-%E6%AD%A3%E9%9D%A2_1684309849931.png"
   },
   "PW-ECF-DELTAPRO3": {
-    "file_bytes": 682774,
-    "image": "/assets/av_rental/images/products/PW-ECF-DELTAPRO3.jpg",
+    "file_bytes": 42013,
+    "image": "/assets/av_rental/product_images/PW-ECF-DELTAPRO3.jpg",
     "photo_page_url": "https://www.ecoflow.com/us/delta-pro-3-portable-power-station",
     "photo_source_url": "https://websiteoss.ecoflow.com/upload/image/1748919884996/KV.jpg"
   },
+  "PW-GRD-COFFRET-MONO": {
+    "file_bytes": 8699,
+    "image": "/assets/av_rental/product_images/PW-GRD-COFFRET-MONO.jpg",
+    "photo_page_url": "https://coffretdechantier.pro/location-coffret-de-chantier/8-location-coffret-monophase-3-6-9-12-kva-location-compteur-de-chantier-monophase-pour-des-installations-de-faibles-a-moyennes-pui.html",
+    "photo_source_url": "https://coffretdechantier.pro/26-default_md/location-coffret-de-chantier-monophase.jpg"
+  },
+  "PW-GRD-COFFRET-TRI": {
+    "file_bytes": 16129,
+    "image": "/assets/av_rental/product_images/PW-GRD-COFFRET-TRI.jpg",
+    "photo_page_url": "https://coffretdechantier.pro/location-coffret-de-chantier-enedis-triphase/10-location-coffret-triphase-18-24-36-kva-location-coffret-de-chantier-triphase-complet-et-pret-a-etre-raccorde-coffret-dune-puissa.html",
+    "photo_source_url": "https://coffretdechantier.pro/33-product_main_2x/location-coffret-de-chantier-triphase.jpg"
+  },
+  "PW-GRD-FORAIN-125": {
+    "file_bytes": 23410,
+    "image": "/assets/av_rental/product_images/PW-GRD-FORAIN-125.jpg",
+    "photo_page_url": "https://www.loxam.fr/p/armoire-de-comptage/039-0025-010617",
+    "photo_source_url": "https://medias.loxam.com/medias/sys_master/images/images/hed/0390025-REN-WALTHER-COFDECOMPTAGEE0-D_h474/0390025-REN-WALTHER-COFDECOMPTAGEE0-D-h474.jpg"
+  },
+  "PW-GRD-FORAIN-63": {
+    "file_bytes": 23410,
+    "image": "/assets/av_rental/product_images/PW-GRD-FORAIN-63.jpg",
+    "photo_page_url": "https://www.loxam.fr/p/armoire-de-comptage/039-0025-010617",
+    "photo_source_url": "https://medias.loxam.com/medias/sys_master/images/images/hed/0390025-REN-WALTHER-COFDECOMPTAGEE0-D_h474/0390025-REN-WALTHER-COFDECOMPTAGEE0-D-h474.jpg"
+  },
+  "PW-HND-EU22I": {
+    "file_bytes": 82187,
+    "image": "/assets/av_rental/product_images/PW-HND-EU22I.jpg",
+    "photo_page_url": "https://store.honda.co.uk/p/eu22i-2200w-portable-generator/11655251/",
+    "photo_source_url": "https://static.thcdn.com/productimg/original/11655251-4715186688260835.jpg"
+  },
+  "PW-HND-EU30IS": {
+    "file_bytes": 55679,
+    "image": "/assets/av_rental/product_images/PW-HND-EU30IS.jpg",
+    "photo_page_url": "https://store.honda.co.uk/p/eu30is-3000w-generator/11702825/",
+    "photo_source_url": "https://static.thcdn.com/productimg/original/11702825-1565186688378552.jpg"
+  },
+  "PW-HND-EU70IS": {
+    "file_bytes": 61477,
+    "image": "/assets/av_rental/product_images/PW-HND-EU70IS.jpg",
+    "photo_page_url": "https://store.honda.co.uk/p/eu70is-7000w-generator/11702826/",
+    "photo_source_url": "https://static.thcdn.com/productimg/original/11702826-3005186688493581.jpg"
+  },
+  "PW-MAR-DS2-SKT": {
+    "file_bytes": 59675,
+    "image": "/assets/av_rental/product_images/PW-MAR-DS2-SKT.jpg",
+    "photo_page_url": "https://marechal.com/en/product/decontactor-250-a-1000-v-watertight-ip66-ip67-robust-ik10-metal/",
+    "photo_source_url": "https://marechal.com/wp-content/uploads/2026/06/DS2_DECONTACTOR_PLUG-ON-WALL-MOUNTING-INLET_METAL_PACKSHOT_MARECHAL_1000x1000.png"
+  },
+  "PW-MAR-DS6-SKT": {
+    "file_bytes": 49089,
+    "image": "/assets/av_rental/product_images/PW-MAR-DS6-SKT.jpg",
+    "photo_page_url": "https://marechal.com/en/product/decontactor-90-a-1000-v-watertight-ip66-ip67-robust-ik09-poly-metal/",
+    "photo_source_url": "https://marechal.com/wp-content/uploads/2026/06/DS6_DECONTACTOR_PLUG-ON-WALL-MOUNTING-INLET_METAL_PACKSHOT_MARECHAL_1000x1000.png"
+  },
+  "PW-MAR-DS9-SKT": {
+    "file_bytes": 46811,
+    "image": "/assets/av_rental/product_images/PW-MAR-DS9-SKT.jpg",
+    "photo_page_url": "https://marechal.com/en/product/decontactor-150-a-1000-v-watertight-ip66-ip67-ip69-robust-ik09-poly-metal/",
+    "photo_source_url": "https://marechal.com/wp-content/uploads/2026/06/DS9_DECONTACTOR_PLUG-ON-WALL-MOUNTING-INLET_METAL_PACKSHOT_MARECHAL_1000x1000.png"
+  },
+  "PW-MAR-DSN6-INL": {
+    "file_bytes": 55105,
+    "image": "/assets/av_rental/product_images/PW-MAR-DSN6-INL.jpg",
+    "photo_page_url": "https://marechal.com/en/product/decontactor-63-a-1000-v-watertight-ip66-ip67-ip69-robust-ik09-ik10-poly-metal/",
+    "photo_source_url": "https://marechal.com/wp-content/uploads/2026/06/DSN6_DECONTACTOR_PLUG-ON-WALL-MOUNTING-INLET_POLY_PACKSHOT_MARECHAL_1000x1000.png"
+  },
+  "PW-MAR-DSN6-SKT": {
+    "file_bytes": 55105,
+    "image": "/assets/av_rental/product_images/PW-MAR-DSN6-SKT.jpg",
+    "photo_page_url": "https://marechal.com/en/product/decontactor-63-a-1000-v-watertight-ip66-ip67-ip69-robust-ik09-ik10-poly-metal/",
+    "photo_source_url": "https://marechal.com/wp-content/uploads/2026/06/DSN6_DECONTACTOR_PLUG-ON-WALL-MOUNTING-INLET_POLY_PACKSHOT_MARECHAL_1000x1000.png"
+  },
+  "PW-PIX-HOME": {
+    "file_bytes": 20914,
+    "image": "/assets/av_rental/product_images/PW-PIX-HOME.jpg",
+    "photo_page_url": "https://www.pixii.com/products-landing-page/",
+    "photo_source_url": "https://www.pixii.com/wp-content/uploads/2023/02/PixiiBox_image.jpg"
+  },
+  "PW-PIX-POWERBASE": {
+    "file_bytes": 20914,
+    "image": "/assets/av_rental/product_images/PW-PIX-POWERBASE.jpg",
+    "photo_page_url": "https://www.pixii.com/products-landing-page/",
+    "photo_source_url": "https://www.pixii.com/wp-content/uploads/2023/02/PixiiBox_image.jpg"
+  },
+  "PW-PIX-POWERSHAPER": {
+    "file_bytes": 20914,
+    "image": "/assets/av_rental/product_images/PW-PIX-POWERSHAPER.jpg",
+    "photo_page_url": "https://www.pixii.com/products-landing-page/",
+    "photo_source_url": "https://www.pixii.com/wp-content/uploads/2023/02/PixiiBox_image.jpg"
+  },
+  "RIG-ARRI-BP9": {
+    "file_bytes": 34016,
+    "image": "/assets/av_rental/product_images/RIG-ARRI-BP9.jpg",
+    "photo_page_url": "https://shop.arri.com/Bridge-Plate-BP-9/K2.0031435",
+    "photo_source_url": "https://01b5-c-mcs1skc1swd-i6378snl-assets.s3.eu-central-1.amazonaws.com/media/31/55/50/1764261073/PCA_MEC_K2.0031435.jpg?ts=1764261073"
+  },
+  "SUP-ARRI-ARTEMIS2": {
+    "file_bytes": 44768,
+    "image": "/assets/av_rental/product_images/SUP-ARRI-ARTEMIS2.jpg",
+    "photo_page_url": "https://shop.arri.com/ARTEMIS-2-1.8in-Standard-Post-Basic-Set/KK.0044424",
+    "photo_source_url": "https://01b5-c-mcs1skc1swd-i6378snl-assets.s3.eu-central-1.amazonaws.com/media/27/58/12/1744719548/KK.0044424.jpg?ts=1744719548"
+  },
+  "SUP-ARRI-MAXIMA-GM": {
+    "file_bytes": 35829,
+    "image": "/assets/av_rental/product_images/SUP-ARRI-MAXIMA-GM.jpg",
+    "photo_page_url": "https://www.arri.com/en/cine-systems/camera-stabilizer-systems/legacy/maxima",
+    "photo_source_url": "https://www.arri.com/resource/image/210966/landscape_ratio1x0_38/1920/737/908dd0532d35cf47b27b61b13bdfb326/13156422654D2416F096587586CDBA8B/f8a0104-d-1-large.jpg"
+  },
+  "SUP-ARRI-TRINITY2": {
+    "file_bytes": 57243,
+    "image": "/assets/av_rental/product_images/SUP-ARRI-TRINITY2.jpg",
+    "photo_page_url": "https://shop.arri.com/TRINITY-2-Basic-Set/KK.0044429",
+    "photo_source_url": "https://01b5-c-mcs1skc1swd-i6378snl-assets.s3.eu-central-1.amazonaws.com/media/2e/2d/67/1744719551/KK.0044429.jpg?ts=1744719551"
+  },
+  "SUP-CHP-BATT5": {
+    "file_bytes": 33376,
+    "image": "/assets/av_rental/product_images/SUP-CHP-BATT5.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/hybrid-v/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/HYBRID-V-MAIN-WEBSITE.jpg"
+  },
+  "SUP-CHP-COBRA": {
+    "file_bytes": 18036,
+    "image": "/assets/av_rental/product_images/SUP-CHP-COBRA.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/cobra/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/05/4V6A9361-scaled.webp"
+  },
+  "SUP-CHP-ELECTRA2": {
+    "file_bytes": 37490,
+    "image": "/assets/av_rental/product_images/SUP-CHP-ELECTRA2.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/electra-ii/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/Screenshot-2023-05-03-at-11.36.44-AM.png"
+  },
+  "SUP-CHP-HUS4": {
+    "file_bytes": 63800,
+    "image": "/assets/av_rental/product_images/SUP-CHP-HUS4.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/hustler-iv/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/4V6A8938-scaled.jpg"
+  },
+  "SUP-CHP-HUS5": {
+    "file_bytes": 57868,
+    "image": "/assets/av_rental/product_images/SUP-CHP-HUS5.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/hustler-v/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/4V6A9246-scaled.jpg"
+  },
+  "SUP-CHP-HYB3": {
+    "file_bytes": 37212,
+    "image": "/assets/av_rental/product_images/SUP-CHP-HYB3.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/hybrid-iii/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/HYBRID-SMALL.jpg"
+  },
+  "SUP-CHP-HYB4": {
+    "file_bytes": 35627,
+    "image": "/assets/av_rental/product_images/SUP-CHP-HYB4.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/hybrid-iv/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/HYBRID-IV-MAIN-FOR-WEB.jpg"
+  },
+  "SUP-CHP-HYB5": {
+    "file_bytes": 33376,
+    "image": "/assets/av_rental/product_images/SUP-CHP-HYB5.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/hybrid-v/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/HYBRID-V-MAIN-WEBSITE.jpg"
+  },
+  "SUP-CHP-LENNY2P": {
+    "file_bytes": 16004,
+    "image": "/assets/av_rental/product_images/SUP-CHP-LENNY2P.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/lenny-arm-ii-plus",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/Screenshot-2023-05-09-at-12.44.43-PM.png"
+  },
+  "SUP-CHP-LENNY3": {
+    "file_bytes": 21285,
+    "image": "/assets/av_rental/product_images/SUP-CHP-LENNY3.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/lenny-arm-iii",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/Screenshot-2023-05-09-at-12.55.53-PM.png"
+  },
+  "SUP-CHP-LENNYMINI": {
+    "file_bytes": 27325,
+    "image": "/assets/av_rental/product_images/SUP-CHP-LENNYMINI.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/lenny-mini",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/Screenshot-2023-05-09-at-12.43.38-PM.png"
+  },
+  "SUP-CHP-PW4-FULL": {
+    "file_bytes": 51095,
+    "image": "/assets/av_rental/product_images/SUP-CHP-PW4-FULL.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/full-package-peewee-iv/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/Screenshot-2023-05-03-at-12.43.40-PM-1024x787.png"
+  },
+  "SUP-CHP-RISER12": {
+    "file_bytes": 7225,
+    "image": "/assets/av_rental/product_images/SUP-CHP-RISER12.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product-category/camera-dollies/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/01034-300x300.jpg"
+  },
+  "SUP-CHP-RISER3": {
+    "file_bytes": 7225,
+    "image": "/assets/av_rental/product_images/SUP-CHP-RISER3.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product-category/camera-dollies/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/01034-300x300.jpg"
+  },
+  "SUP-CHP-RISER6": {
+    "file_bytes": 7225,
+    "image": "/assets/av_rental/product_images/SUP-CHP-RISER6.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product-category/camera-dollies/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/01034-300x300.jpg"
+  },
+  "SUP-CHP-SEAT": {
+    "file_bytes": 36121,
+    "image": "/assets/av_rental/product_images/SUP-CHP-SEAT.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/super-peewee-iv/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/PEEWEE-IV-Main-for-Website.jpg"
+  },
+  "SUP-CHP-SIDEWINDER": {
+    "file_bytes": 22299,
+    "image": "/assets/av_rental/product_images/SUP-CHP-SIDEWINDER.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/sidewinder/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/05/sidewinder.jpg"
+  },
+  "SUP-CHP-SPW3P": {
+    "file_bytes": 32462,
+    "image": "/assets/av_rental/product_images/SUP-CHP-SPW3P.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/super-peewee-iii/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/PEEWEE-III-Main-for-WEB.jpg"
+  },
+  "SUP-CHP-SPW4": {
+    "file_bytes": 36121,
+    "image": "/assets/av_rental/product_images/SUP-CHP-SPW4.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/super-peewee-iv/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/PEEWEE-IV-Main-for-Website.jpg"
+  },
+  "SUP-CHP-SPW4P": {
+    "file_bytes": 35021,
+    "image": "/assets/av_rental/product_images/SUP-CHP-SPW4P.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/super-peewee-iv-plus/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/11/SPWIVPLUS-NEW.jpg"
+  },
+  "SUP-CHP-SPW5": {
+    "file_bytes": 35664,
+    "image": "/assets/av_rental/product_images/SUP-CHP-SPW5.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/super-peewee-v/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/PEEWEE-for-WEB-2.jpg"
+  },
+  "SUP-CHP-TITAN2": {
+    "file_bytes": 28637,
+    "image": "/assets/av_rental/product_images/SUP-CHP-TITAN2.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/titan-ii/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/Screenshot-2023-05-11-at-1.52.51-PM.png"
+  },
+  "SUP-CHP-TRACKBAR": {
+    "file_bytes": 36121,
+    "image": "/assets/av_rental/product_images/SUP-CHP-TRACKBAR.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/super-peewee-iv/",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/PEEWEE-IV-Main-for-Website.jpg"
+  },
+  "SUP-CHP-ZEUS": {
+    "file_bytes": 28538,
+    "image": "/assets/av_rental/product_images/SUP-CHP-ZEUS.jpg",
+    "photo_page_url": "https://www.chapman-leonard.com/product/zeus",
+    "photo_source_url": "https://www.chapman-leonard.com/wp-content/uploads/2023/04/Screenshot-2023-05-11-at-12.10.13-PM.png"
+  },
   "SUP-DANA-DOLLY": {
-    "file_bytes": 159738,
-    "image": "/assets/av_rental/images/products/SUP-DANA-DOLLY.jpg",
+    "file_bytes": 37712,
+    "image": "/assets/av_rental/product_images/SUP-DANA-DOLLY.jpg",
     "photo_page_url": "https://www.danadolly.com/products/dana-dolly-universal-kit",
     "photo_source_url": "https://danadolly.com/wp-content/uploads/2023/11/UniversalKit1-scaled.jpg"
   },
   "SUP-DANA-LOWBOY": {
-    "file_bytes": 148993,
-    "image": "/assets/av_rental/images/products/SUP-DANA-LOWBOY.jpg",
+    "file_bytes": 33776,
+    "image": "/assets/av_rental/product_images/SUP-DANA-LOWBOY.jpg",
     "photo_page_url": "https://danadolly.com/",
     "photo_source_url": "https://danadolly.com/wp-content/uploads/2023/08/UniversalRentalKit1-2048x1365.jpg"
   },
   "SUP-DJI-RONIN2": {
-    "file_bytes": 51983,
-    "image": "/assets/av_rental/images/products/SUP-DJI-RONIN2.png",
+    "file_bytes": 16070,
+    "image": "/assets/av_rental/product_images/SUP-DJI-RONIN2.jpg",
     "photo_page_url": "https://www.dji.com/ronin-2",
     "photo_source_url": "https://www-cdn.djiits.com/cms/uploads/e18d7ac50d67fcfa9863c03bbbb04726@374*374.png"
   },
   "SUP-DJI-RS4PRO": {
-    "file_bytes": 24995,
-    "image": "/assets/av_rental/images/products/SUP-DJI-RS4PRO.png",
+    "file_bytes": 6887,
+    "image": "/assets/av_rental/product_images/SUP-DJI-RS4PRO.jpg",
     "photo_page_url": "https://www.dji.com/rs-4-pro",
     "photo_source_url": "https://www-cdn.djiits.com/cms/uploads/826f5989a28daa8d5527cbce35f22539@374*374.png"
   },
   "SUP-EASY-MINIMAX": {
-    "file_bytes": 737300,
-    "image": "/assets/av_rental/images/products/SUP-EASY-MINIMAX.png",
+    "file_bytes": 37006,
+    "image": "/assets/av_rental/product_images/SUP-EASY-MINIMAX.jpg",
     "photo_page_url": "https://easyrig.se/products/minimax/",
     "photo_source_url": "https://easyrig.se/wp-content/uploads/2019/03/minimax-bak-webb-e1554284805642-699x1024.png"
   },
   "SUP-EASY-VARIO5": {
-    "file_bytes": 671076,
-    "image": "/assets/av_rental/images/products/SUP-EASY-VARIO5.png",
+    "file_bytes": 33778,
+    "image": "/assets/av_rental/product_images/SUP-EASY-VARIO5.jpg",
     "photo_page_url": "https://easyrig.se/products/vario-5/",
     "photo_source_url": "https://easyrig.se/wp-content/uploads/2019/03/vario-bak-webb-645x1024.png"
   },
+  "SUP-FSH-10DOLLY": {
+    "file_bytes": 17528,
+    "image": "/assets/av_rental/product_images/SUP-FSH-10DOLLY.jpg",
+    "photo_page_url": "https://www.jlfisher.com/dollies/model_10/",
+    "photo_source_url": "https://static.wixstatic.com/media/9e1783_af7782d0baaf4adcaed97296f5ab833d%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/9e1783_af7782d0baaf4adcaed97296f5ab833d%7Emv2.jpg"
+  },
+  "SUP-FSH-11DOLLY": {
+    "file_bytes": 17528,
+    "image": "/assets/av_rental/product_images/SUP-FSH-11DOLLY.jpg",
+    "photo_page_url": "https://www.jlfisher.com/dollies/model_11/",
+    "photo_source_url": "https://static.wixstatic.com/media/9e1783_af7782d0baaf4adcaed97296f5ab833d%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/9e1783_af7782d0baaf4adcaed97296f5ab833d%7Emv2.jpg"
+  },
+  "SUP-GFM-GF16": {
+    "file_bytes": 9538,
+    "image": "/assets/av_rental/product_images/SUP-GFM-GF16.jpg",
+    "photo_page_url": "https://www.gripfactory.com/products/cranes/gf-16",
+    "photo_source_url": "https://www.gripfactory.com/api/website/og/story/cranes/gf-16"
+  },
+  "SUP-GFM-GF8": {
+    "file_bytes": 15293,
+    "image": "/assets/av_rental/product_images/SUP-GFM-GF8.jpg",
+    "photo_page_url": "https://www.gripfactory.com/products/cranes/gf-8",
+    "photo_source_url": "https://www.gripfactory.com/api/website/og/story/cranes/gf-8"
+  },
+  "SUP-MB-MB35": {
+    "file_bytes": 6512,
+    "image": "/assets/av_rental/product_images/SUP-MB-MB35.jpg",
+    "photo_page_url": "https://moviebird.com/cranes-2/crane-mb45/",
+    "photo_source_url": "https://moviebird.com/wp-content/uploads/2018/09/moviebird_horyzont-slider_perforacja-black.png"
+  },
+  "SUP-MB-MB45": {
+    "file_bytes": 6512,
+    "image": "/assets/av_rental/product_images/SUP-MB-MB45.jpg",
+    "photo_page_url": "https://moviebird.com/cranes-2/crane-mb45/",
+    "photo_source_url": "https://moviebird.com/wp-content/uploads/2018/09/moviebird_horyzont-slider_perforacja-black.png"
+  },
   "SUP-MSE-DOORWAY": {
-    "file_bytes": 1099967,
-    "image": "/assets/av_rental/images/products/SUP-MSE-DOORWAY.png",
+    "file_bytes": 54775,
+    "image": "/assets/av_rental/product_images/SUP-MSE-DOORWAY.jpg",
     "photo_page_url": "https://www.msegrip.com/products/doorway-dolly",
     "photo_source_url": "https://www.msegrip.com/cdn/shop/files/doorway-dolly_395100_01_web.png?v=1774375584&width=1600"
   },
+  "SUP-PAN-BUDDY": {
+    "file_bytes": 41010,
+    "image": "/assets/av_rental/product_images/SUP-PAN-BUDDY.jpg",
+    "photo_page_url": "https://www.panther.tv/p/buddy-plus",
+    "photo_source_url": "https://cdn.prod.website-files.com/66ba0723facf47228bf58e73/685c2688c92b1837bd7da2cf_buddyplus_title.jpg"
+  },
+  "SUP-PAN-EVO": {
+    "file_bytes": 29125,
+    "image": "/assets/av_rental/product_images/SUP-PAN-EVO.jpg",
+    "photo_page_url": "https://www.panther.tv/refurbished-equipment/evolution-dolly",
+    "photo_source_url": "https://cdn.prod.website-files.com/66c4628200b7a480134830bb/6943a08ab3a6e0836fccc8de_1.png"
+  },
+  "SUP-PAN-FOXY": {
+    "file_bytes": 37120,
+    "image": "/assets/av_rental/product_images/SUP-PAN-FOXY.jpg",
+    "photo_page_url": "https://www.panther.tv/p/foxy-pro",
+    "photo_source_url": "https://cdn.prod.website-files.com/66ba0723facf47228bf58e73/684bf41d0e7834b03209b361_foxypro_title.jpg"
+  },
+  "SUP-PAN-GARRY": {
+    "file_bytes": 67440,
+    "image": "/assets/av_rental/product_images/SUP-PAN-GARRY.jpg",
+    "photo_page_url": "https://www.panther.tv/product/315288",
+    "photo_source_url": "https://cdn.prod.website-files.com/66c4628200b7a480134830bb/6a998def6d25ba73f47f212b_315288_1.png"
+  },
+  "SUP-PAN-MATRIX": {
+    "file_bytes": 37120,
+    "image": "/assets/av_rental/product_images/SUP-PAN-MATRIX.jpg",
+    "photo_page_url": "https://www.panther.tv/p/foxy-pro",
+    "photo_source_url": "https://cdn.prod.website-files.com/66ba0723facf47228bf58e73/684bf41d0e7834b03209b361_foxypro_title.jpg"
+  },
+  "SUP-PAN-STYPE": {
+    "file_bytes": 17249,
+    "image": "/assets/av_rental/product_images/SUP-PAN-STYPE.jpg",
+    "photo_page_url": "https://www.panther.tv/p/s-type-evo",
+    "photo_source_url": "https://cdn.prod.website-files.com/66ba0723facf47228bf58e73/68e50ba30e5442db8513616c_S-Type%20EVO%20komplett%202.png"
+  },
+  "SUP-PAN-TWISTER": {
+    "file_bytes": 39194,
+    "image": "/assets/av_rental/product_images/SUP-PAN-TWISTER.jpg",
+    "photo_page_url": "https://www.panther.tv/p/twister",
+    "photo_source_url": "https://cdn.prod.website-files.com/66ba0723facf47228bf58e73/685cfca28cf973190915d0bd_5c376011671b15594851ae54_tiwster_title.jpg"
+  },
   "SUP-SACH-AKTIV8": {
-    "file_bytes": 34350,
-    "image": "/assets/av_rental/images/products/SUP-SACH-AKTIV8.jpg",
+    "file_bytes": 31002,
+    "image": "/assets/av_rental/product_images/SUP-SACH-AKTIV8.jpg",
     "photo_page_url": "https://www.sachtler.com/en/product/aktiv8/",
     "photo_source_url": "https://www.sachtler.com/wp-content/uploads/2023/06/1_aktiv8-head_01.jpg"
   },
   "SUP-SACH-VIDEO20S1": {
-    "file_bytes": 40718,
-    "image": "/assets/av_rental/images/products/SUP-SACH-VIDEO20S1.jpg",
+    "file_bytes": 37308,
+    "image": "/assets/av_rental/product_images/SUP-SACH-VIDEO20S1.jpg",
     "photo_page_url": "https://www.sachtler.com/en/product/video-20-s1/",
     "photo_source_url": "https://www.sachtler.com/wp-content/uploads/2023/06/2010_image_1_fluid-head-video-20-s15.jpg"
   },
+  "SUP-SV-S23": {
+    "file_bytes": 477,
+    "image": "/assets/av_rental/product_images/SUP-SV-S23.jpg",
+    "photo_page_url": "https://www.servicevision.es/en/sales/cranes-and-heads/",
+    "photo_source_url": "https://www.servicevision.es/wp-content/uploads/2023/01/facebook.png"
+  },
+  "SUP-SV-S45": {
+    "file_bytes": 477,
+    "image": "/assets/av_rental/product_images/SUP-SV-S45.jpg",
+    "photo_page_url": "https://www.servicevision.es/en/product-category/grips-en/telescopic-cranes/scorpio-45-en/",
+    "photo_source_url": "https://www.servicevision.es/wp-content/uploads/2023/01/facebook.png"
+  },
+  "SUP-SV-S55": {
+    "file_bytes": 49175,
+    "image": "/assets/av_rental/product_images/SUP-SV-S55.jpg",
+    "photo_page_url": "https://www.servicevision.es/en/product/grips-en/telescopic-cranes/scorpio-55/",
+    "photo_source_url": "https://www.servicevision.es/wp-content/uploads/2026/04/55_edited-scaled.jpg"
+  },
+  "SUP-TILTA-FLOAT": {
+    "file_bytes": 24720,
+    "image": "/assets/av_rental/product_images/SUP-TILTA-FLOAT.jpg",
+    "photo_page_url": "https://tilta.com/shop/tilta-float-handheld-gimbal-support-system/",
+    "photo_source_url": "https://cdn.tilta.com/wp-content/uploads/2020/12/01003709/GSS-T01-ABnewmain_lgeacy2-3835x2160.jpg"
+  },
   "VD-AJA-KIPROU12G": {
-    "file_bytes": 797121,
-    "image": "/assets/av_rental/images/products/VD-AJA-KIPROU12G.jpg",
+    "file_bytes": 82388,
+    "image": "/assets/av_rental/product_images/VD-AJA-KIPROU12G.jpg",
     "photo_page_url": "https://www.aja.com/products/ki-pro-ultra-12g",
     "photo_source_url": "https://d26ddnfpy9hzf8.cloudfront.net/aja-web/public/assets/images/products/553/6487-KPG2_KPU12G_Multi-Channel_ProRes.jpg"
   },
   "VD-ATM-SUMO19SE": {
-    "file_bytes": 23314,
-    "image": "/assets/av_rental/images/products/VD-ATM-SUMO19SE.webp",
+    "file_bytes": 35990,
+    "image": "/assets/av_rental/product_images/VD-ATM-SUMO19SE.jpg",
     "photo_page_url": "https://www.atomos.com/explore/sumo-19se/",
     "photo_source_url": "https://www.atomos.com/wp-content/uploads/2026/04/COMP-TABLE_SUMO-19SE_DESKTOP_V2.png"
   },
   "VD-BMD-ATEM2ME": {
-    "file_bytes": 1167319,
-    "image": "/assets/av_rental/images/products/VD-BMD-ATEM2ME.jpg",
+    "file_bytes": 84790,
+    "image": "/assets/av_rental/product_images/VD-BMD-ATEM2ME.jpg",
     "photo_page_url": "https://www.blackmagicdesign.com/products/atemconstellation",
     "photo_source_url": "https://images.blackmagicdesign.com/images/products/atemconstellation/landing/hero/hero-xl.jpg?_v=1680676705"
   },
   "VD-FSI-XMP310": {
-    "file_bytes": 55683,
-    "image": "/assets/av_rental/images/products/VD-FSI-XMP310.jpg",
+    "file_bytes": 43614,
+    "image": "/assets/av_rental/product_images/VD-FSI-XMP310.jpg",
     "photo_page_url": "https://www.flandersscientific.com/XMP310/",
     "photo_source_url": "https://flandersscientific.com/uploads/products/6a26f2464bf18_XMP310-USSHOP-4.jpg"
   },
+  "VD-HOL-MARS4K": {
+    "file_bytes": 19387,
+    "image": "/assets/av_rental/product_images/VD-HOL-MARS4K.jpg",
+    "photo_page_url": "https://www.hollyland.com/product/mars-4k",
+    "photo_source_url": "https://www.hollyland.com/wp-content/uploads/2024/09/Rectangle-2019.png"
+  },
   "VD-HOL-PYRO7": {
-    "file_bytes": 429569,
-    "image": "/assets/av_rental/images/products/VD-HOL-PYRO7.png",
+    "file_bytes": 26588,
+    "image": "/assets/av_rental/product_images/VD-HOL-PYRO7.jpg",
     "photo_page_url": "https://www.hollyland.com/product/pyro-7",
     "photo_source_url": "https://hollyland.oss-us-east-1.aliyuncs.com/official-website/product/pyro7/Group301.png"
   },
   "VD-TER-BOLT6-XT1500": {
-    "file_bytes": 23430,
-    "image": "/assets/av_rental/images/products/VD-TER-BOLT6-XT1500.webp",
+    "file_bytes": 24981,
+    "image": "/assets/av_rental/product_images/VD-TER-BOLT6-XT1500.jpg",
     "photo_page_url": "https://teradek.com/pages/bolt-6",
     "photo_source_url": "https://teradek.com/cdn/shop/files/zero-delay-comparison-bolt7-desktop.png?v=1793234789"
   }
