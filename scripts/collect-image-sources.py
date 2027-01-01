@@ -111,7 +111,7 @@ def write_rows(rows: dict[str, dict]) -> None:
     with OUT.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(
             handle,
-            fieldnames=["sku", "brand", "product_page_url", "image_url", "image_url_2", "filename"],
+            fieldnames=["sku", "brand", "product_page_url", "image_url", "image_url_2", "filename", "image_role"],
         )
         writer.writeheader()
         for code in sorted(rows):
@@ -192,6 +192,7 @@ def main() -> int:
             "image_url": chosen,
             "image_url_2": second,
             "filename": f"{code}.jpg",
+            "image_role": "product",
         }
         added += 1
         print(f"[OK] {code}", flush=True)
