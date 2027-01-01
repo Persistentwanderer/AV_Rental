@@ -121,6 +121,52 @@ VERIFIED_SPECS["LT-ARRI-SKYPANELX21"] = {
     "power_draw_source_url": SKYPANEL_X,
 }
 
+CP3_PAGE = "https://www.zeiss.com/photonics-and-optics/en/cinematography/lenses/compact-prime-cp-3-lenses.html"
+for _code, _kg in (
+    ("LNS-ZEISS-CP3-18", 0.86),
+    ("LNS-ZEISS-CP3-25", 0.82),
+    ("LNS-ZEISS-CP3-35", 0.80),
+    ("LNS-ZEISS-CP3-50", 0.77),
+    ("LNS-ZEISS-CP3-85", 0.88),
+    ("LNS-ZEISS-CP3-100", 1.01),
+    ("LNS-ZEISS-CP3-135", 1.15),
+):
+    VERIFIED_SPECS[_code] = {
+        "product_url": CP3_PAGE,
+        "weight_kg": _kg,
+        "weight_source_url": CP3_PAGE,
+        "weight_data_tier": "Verified",
+    }
+
+OCON_2575 = "https://www.ocon.com/products/fluid-heads/2575d/"
+VERIFIED_SPECS["SUP-OCON-2575D"] = {
+    "product_url": OCON_2575,
+    "weight_kg": 10.4,
+    "weight_source_url": OCON_2575,
+    "weight_data_tier": "Verified",
+    "dimensions_cm": "21.8 x 31.5 x 21.3",
+    "dimensions_source_url": OCON_2575,
+}
+
+OCON_1030 = "https://www.ocon.com/wp-content/uploads/2013/05/1030D-Ds-Fluid-Head-English.pdf"
+VERIFIED_SPECS["SUP-OCON-1030D"] = {
+    "product_url": "https://www.ocon.com/oconnor-ultimate-1030d-1030ds-fluid-heads/",
+    "datasheet_url": OCON_1030,
+    "weight_kg": 3.9,
+    "weight_source_url": OCON_1030,
+    "weight_data_tier": "Verified",
+    "dimensions_cm": "11.7 x 19.3 x 16.8",
+    "dimensions_source_url": OCON_1030,
+}
+
+FLOWTECH = "https://www.sachtler.com/en/product/tripod-flowtech-100-ms/"
+VERIFIED_SPECS["SUP-SACH-FLOWTECH100"] = {
+    "product_url": FLOWTECH,
+    "weight_kg": 4.1,
+    "weight_source_url": FLOWTECH,
+    "weight_data_tier": "Verified",
+}
+
 
 def load_collected_specs() -> dict:
     if not COLLECTED_PATH.exists():
