@@ -194,9 +194,14 @@ class CatalogTest(unittest.TestCase):
             code = prod["product_code"]
             meta = catalog_products.photo_metadata(code, manifest=manifest)
             if meta["photo_status"] == catalog_products.PHOTO_STATUS_VERIFIED:
-                filename = meta["image"].removeprefix("/assets/av_rental/images/products/")
-                self.assertTrue(filename.lower().endswith(catalog_products.ALLOWED_RASTER_EXTS))
-                self.assertTrue((img_dir / filename).exists(), f"Missing verified photo file for {code}")
+                image = meta["image"]
+                self.assertTrue(image.lower().endswith(catalog_products.ALLOWED_RASTER_EXTS))
+                if image.startswith("/assets/av_rental/product_images/"):
+                    photo_path = catalog_products.PRODUCT_IMAGES_DIR / image.rsplit("/", 1)[-1]
+                else:
+                    filename = image.removeprefix("/assets/av_rental/images/products/")
+                    photo_path = img_dir / filename
+                self.assertTrue(photo_path.exists(), f"Missing verified photo file for {code}")
                 item_payload = catalog_products.build_erpnext_item_from_product({**prod, **meta})
                 self.assertEqual(item_payload["image"], meta["image"])
             else:
