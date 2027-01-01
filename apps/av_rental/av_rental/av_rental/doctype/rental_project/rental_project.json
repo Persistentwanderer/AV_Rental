@@ -50,6 +50,7 @@
   "transport_tab",
   "transport_panel",
   "section_break_venue",
+  "studio_venue",
   "venue_name",
   "venue_address",
   "site_contact",
@@ -378,6 +379,12 @@
    "fieldname": "section_break_venue",
    "fieldtype": "Section Break",
    "label": "Venue & Production Schedule"
+  },
+  {
+   "fieldname": "studio_venue",
+   "fieldtype": "Link",
+   "label": "Studio Venue",
+   "options": "Studio Venue"
   },
   {
    "fieldname": "venue_name",

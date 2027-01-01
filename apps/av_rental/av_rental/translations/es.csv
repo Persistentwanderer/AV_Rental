@@ -1175,3 +1175,107 @@ Showing {0} of {1} findings,Se muestran {0} de {1} resultados
 "UBL 2.1 schema, EN 16931 and Peppol billing rules","Esquema UBL 2.1, EN 16931 y reglas de facturación de Peppol"
 Validation unavailable,Validación no disponible
 Warnings,Advertencias
+Branch Name,Nombre de sucursal
+Brands,Marcas
+Categories,Categorías
+Delivery Area,Zona de entrega
+Demo,Demo
+Directory Status,Estado del directorio
+Hire Desk,Mostrador de alquiler
+Hire Desk Email,Correo del mostrador de alquiler
+Languages,Idiomas
+Market,Mercado
+Merged,Fusionado
+No rental houses match these filters.,Ninguna casa de alquiler coincide con estos filtros.
+Not a rental house,No es una casa de alquiler
+Open Directory Report,Abrir el informe del directorio
+Opening Hours,Horario de apertura
+Pick Rental House,Elegir casa de alquiler
+Postcode,Código postal
+Rebranded,Renombrado
+Region,Región
+Rental House Directory,Directorio de casas de alquiler
+Search,Buscar
+Source URL,URL de origen
+Street,Calle
+Unverified,No verificado
+Unverified Fields,Campos no verificados
+Verified On,Verificado el
+Billing Period,Periodo de facturación
+Buyout Amount,Importe de compra
+Buyout Option,Opción de compra
+Commercial Terms,Condiciones comerciales
+Create Period Purchase Order,Crear pedido del periodo
+Deposit,Depósito
+End Date,Fecha de fin
+Estimated Term Cost,Coste estimado del plazo
+Four-weekly,Cada cuatro semanas
+Insurance,Seguro
+Insurance Certificate Required,Certificado de seguro obligatorio
+Insurance Certificate on File,Certificado de seguro archivado
+Insurance Requirements,Requisitos de seguro
+Last Reminder On,Último recordatorio el
+Latest Purchase Order,Último pedido de compra
+Lease Source,Fuente de las condiciones de alquiler
+Lease Terms,Condiciones de alquiler a largo plazo
+Lease Terms Source URL,URL de origen de las condiciones
+Leased Equipment,Equipo alquilado
+Minimum Term,Plazo mínimo
+Minimum Term (days),Plazo mínimo (días)
+Monthly,Mensual
+Open Ended,Sin fecha de fin
+Published Delivery and Support,Entrega y soporte publicados
+Published Deposit,Depósito publicado
+Published Insurance Requirements,Requisitos de seguro publicados
+Published Minimum Term,Plazo mínimo publicado
+Published Rate Basis,Base tarifaria publicada
+Published Show or Season Rates,Tarifas de show o temporada publicadas
+Rate Basis,Base tarifaria
+Rate per Period,Tarifa por periodo
+Receiving Warehouse,Almacén de recepción
+Reminders,Recordatorios
+Renewal Reminder Days,Días antes del recordatorio de renovación
+Renewal Reminder On,Recordatorio de renovación el
+Return Due On,Devolución prevista el
+Returned At,Devuelto el
+Show or season,Show o temporada
+Start Date,Fecha de inicio
+Supplier Lease Agreement,Contrato de alquiler de proveedor
+Supplier Lease Item,Línea de alquiler de proveedor
+Supplier Types,Tipos de proveedor
+Unverified Lease Fields,Campos de alquiler no verificados
+Weekly,Semanal
+Access Notes,Notas de acceso
+Area (m2),Superficie (m2)
+Area (sq ft),Superficie (pies cuadrados)
+Bookings Email,Correo de reservas
+Clear Height,Altura libre
+Cyc,Ciclorama
+Delivery Address,Dirección de entrega
+Delivery address is ready for a job or route.,La dirección de entrega está lista para un trabajo o una ruta.
+Gate or Entrance,Puerta o entrada
+LED Volume,Volumen LED
+Largest Stage (m2),Plató más grande (m2)
+Largest Stage m2,Plató más grande m2
+Lighting Grid,Parrilla de iluminación
+Loading Dock or Door,Muelle o puerta de carga
+Loading Times,Horarios de carga
+Minimum Stage m2,Plató mínimo m2
+Not a studio,No es un estudio
+On-site Suppliers,Proveedores en el estudio
+Operator,Operador
+Parking and Unit Base,Aparcamiento y base de unidades
+Power Supply,Suministro eléctrico
+Rental House ID,ID de casa de alquiler
+Soundproof,Insonorizado
+Stage Name,Nombre del plató
+Stages,Platós
+Studio,Estudio
+Studio Directory,Directorio de estudios
+Studio Name,Nombre del estudio
+Studio Onsite Supplier,Proveedor en el estudio
+Studio Stage,Plató de estudio
+Studio Type,Tipo de estudio
+Studio Types,Tipos de estudio
+Studio Venue,Estudio o sede
+Workshops,Talleres

@@ -1175,3 +1175,107 @@ Showing {0} of {1} findings,{0} von {1} Ergebnissen
 "UBL 2.1 schema, EN 16931 and Peppol billing rules","UBL-2.1-Schema, EN 16931 und Peppol-Rechnungsregeln"
 Validation unavailable,Prüfung nicht verfügbar
 Warnings,Warnungen
+Branch Name,Niederlassungsname
+Brands,Marken
+Categories,Kategorien
+Delivery Area,Liefergebiet
+Demo,Demo
+Directory Status,Verzeichnisstatus
+Hire Desk,Vermietungsschalter
+Hire Desk Email,E-Mail des Vermietungsschalters
+Languages,Sprachen
+Market,Markt
+Merged,Fusioniert
+No rental houses match these filters.,Keine Verleihhäuser entsprechen diesen Filtern.
+Not a rental house,Kein Verleihhaus
+Open Directory Report,Verzeichnisbericht öffnen
+Opening Hours,Öffnungszeiten
+Pick Rental House,Verleihhaus wählen
+Postcode,Postleitzahl
+Rebranded,Umbenannt
+Region,Region
+Rental House Directory,Verzeichnis der Verleihhäuser
+Search,Suchen
+Source URL,Quell-URL
+Street,Straße
+Unverified,Nicht geprüft
+Unverified Fields,Nicht geprüfte Felder
+Verified On,Geprüft am
+Billing Period,Abrechnungszeitraum
+Buyout Amount,Kaufbetrag
+Buyout Option,Kaufoption
+Commercial Terms,Kaufmännische Bedingungen
+Create Period Purchase Order,Bestellung für den Zeitraum anlegen
+Deposit,Kaution
+End Date,Enddatum
+Estimated Term Cost,Geschätzte Laufzeitkosten
+Four-weekly,Vierwöchentlich
+Insurance,Versicherung
+Insurance Certificate Required,Versicherungsnachweis erforderlich
+Insurance Certificate on File,Versicherungsnachweis liegt vor
+Insurance Requirements,Versicherungsanforderungen
+Last Reminder On,Letzte Erinnerung am
+Latest Purchase Order,Letzte Bestellung
+Lease Source,Quelle der Mietbedingungen
+Lease Terms,Langzeitmietbedingungen
+Lease Terms Source URL,Quell-URL der Bedingungen
+Leased Equipment,Gemietetes Material
+Minimum Term,Mindestlaufzeit
+Minimum Term (days),Mindestlaufzeit (Tage)
+Monthly,Monatlich
+Open Ended,Ohne Enddatum
+Published Delivery and Support,Veröffentlichte Lieferung und Support
+Published Deposit,Veröffentlichte Kaution
+Published Insurance Requirements,Veröffentlichte Versicherungsanforderungen
+Published Minimum Term,Veröffentlichte Mindestlaufzeit
+Published Rate Basis,Veröffentlichte Preisbasis
+Published Show or Season Rates,Veröffentlichte Show- oder Staffeltarife
+Rate Basis,Preisbasis
+Rate per Period,Preis pro Zeitraum
+Receiving Warehouse,Empfangslager
+Reminders,Erinnerungen
+Renewal Reminder Days,Tage vor Verlängerungserinnerung
+Renewal Reminder On,Verlängerungserinnerung am
+Return Due On,Rückgabe fällig am
+Returned At,Zurückgegeben am
+Show or season,Show oder Staffel
+Start Date,Startdatum
+Supplier Lease Agreement,Lieferantenmietvertrag
+Supplier Lease Item,Position des Lieferantenmietvertrags
+Supplier Types,Lieferantentypen
+Unverified Lease Fields,Ungeprüfte Mietfelder
+Weekly,Wöchentlich
+Access Notes,Zugangshinweise
+Area (m2),Fläche (m2)
+Area (sq ft),Fläche (Quadratfuß)
+Bookings Email,Buchungs-E-Mail
+Clear Height,Lichte Höhe
+Cyc,Hohlkehle
+Delivery Address,Lieferadresse
+Delivery address is ready for a job or route.,Die Lieferadresse ist für einen Auftrag oder eine Route bereit.
+Gate or Entrance,Tor oder Eingang
+LED Volume,LED-Volumen
+Largest Stage (m2),Größte Bühne (m2)
+Largest Stage m2,Größte Bühne m2
+Lighting Grid,Lichtgrid
+Loading Dock or Door,Laderampe oder Tor
+Loading Times,Ladezeiten
+Minimum Stage m2,Mindestbühne m2
+Not a studio,Kein Studio
+On-site Suppliers,Lieferanten vor Ort
+Operator,Betreiber
+Parking and Unit Base,Parken und Technikbasis
+Power Supply,Stromversorgung
+Rental House ID,Verleih-ID
+Soundproof,Schallisoliert
+Stage Name,Bühnenname
+Stages,Bühnen
+Studio,Studio
+Studio Directory,Studioverzeichnis
+Studio Name,Studioname
+Studio Onsite Supplier,Lieferant vor Ort im Studio
+Studio Stage,Studiobühne
+Studio Type,Studiotyp
+Studio Types,Studiotypen
+Studio Venue,Studioort
+Workshops,Werkstätten

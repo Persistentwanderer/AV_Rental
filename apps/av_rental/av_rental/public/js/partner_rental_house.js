@@ -8,5 +8,8 @@ frappe.ui.form.on("Partner Rental House", {
 				window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`, "_blank", "noopener");
 			});
 		}
+		frm.add_custom_button(__("Open Directory Report"), () => {
+			frappe.set_route("query-report", "Rental House Directory");
+		});
 	},
 });

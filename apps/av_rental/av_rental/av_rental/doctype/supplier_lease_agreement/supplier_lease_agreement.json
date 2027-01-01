@@ -1,0 +1,270 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2027-01-01 09:00:00.000000",
+ "description": "Multi-week or multi-month supplier lease. Confirmed and Received agreements add leased-in gear to availability until the return due date. Each billing period can raise a draft Purchase Order.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "status",
+  "supplier",
+  "company",
+  "partner_rental_house",
+  "warehouse",
+  "rental_project",
+  "column_break_term",
+  "start_date",
+  "end_date",
+  "open_ended",
+  "billing_period",
+  "rate_per_period",
+  "minimum_term_days",
+  "estimated_term_cost",
+  "section_break_terms",
+  "buyout_available",
+  "buyout_amount",
+  "deposit_amount",
+  "insurance_certificate_required",
+  "insurance_certificate_on_file",
+  "insurance_requirements",
+  "section_break_items",
+  "items",
+  "section_break_reminders",
+  "renewal_reminder_days",
+  "renewal_reminder_on",
+  "return_due_on",
+  "returned_at",
+  "last_reminder_on",
+  "purchase_order",
+  "notes"
+ ],
+ "fields": [
+  {
+   "default": "SLA-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "SLA-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nConfirmed\nReceived\nReturned\nCancelled",
+   "reqd": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Supplier",
+   "options": "Supplier",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "partner_rental_house",
+   "fieldtype": "Link",
+   "label": "Partner Rental House",
+   "options": "Partner Rental House"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Receiving Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "rental_project",
+   "fieldtype": "Link",
+   "label": "Rental Project",
+   "options": "Rental Project"
+  },
+  {
+   "fieldname": "column_break_term",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "End Date",
+   "description": "Leave blank for an open-ended lease. Return is due on this date when set."
+  },
+  {
+   "default": "0",
+   "fieldname": "open_ended",
+   "fieldtype": "Check",
+   "label": "Open Ended",
+   "read_only": 1
+  },
+  {
+   "default": "Monthly",
+   "fieldname": "billing_period",
+   "fieldtype": "Select",
+   "label": "Billing Period",
+   "options": "Weekly\nFour-weekly\nMonthly\nShow or season",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rate_per_period",
+   "fieldtype": "Currency",
+   "label": "Rate per Period",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "minimum_term_days",
+   "fieldtype": "Int",
+   "label": "Minimum Term (days)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "estimated_term_cost",
+   "fieldtype": "Currency",
+   "label": "Estimated Term Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_terms",
+   "fieldtype": "Section Break",
+   "label": "Commercial Terms"
+  },
+  {
+   "default": "0",
+   "fieldname": "buyout_available",
+   "fieldtype": "Check",
+   "label": "Buyout Option"
+  },
+  {
+   "fieldname": "buyout_amount",
+   "fieldtype": "Currency",
+   "label": "Buyout Amount",
+   "depends_on": "buyout_available"
+  },
+  {
+   "fieldname": "deposit_amount",
+   "fieldtype": "Currency",
+   "label": "Deposit"
+  },
+  {
+   "default": "0",
+   "fieldname": "insurance_certificate_required",
+   "fieldtype": "Check",
+   "label": "Insurance Certificate Required"
+  },
+  {
+   "default": "0",
+   "fieldname": "insurance_certificate_on_file",
+   "fieldtype": "Check",
+   "label": "Insurance Certificate on File"
+  },
+  {
+   "fieldname": "insurance_requirements",
+   "fieldtype": "Small Text",
+   "label": "Insurance Requirements"
+  },
+  {
+   "fieldname": "section_break_items",
+   "fieldtype": "Section Break",
+   "label": "Leased Equipment"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Supplier Lease Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_reminders",
+   "fieldtype": "Section Break",
+   "label": "Reminders"
+  },
+  {
+   "default": "14",
+   "fieldname": "renewal_reminder_days",
+   "fieldtype": "Int",
+   "label": "Renewal Reminder Days"
+  },
+  {
+   "fieldname": "renewal_reminder_on",
+   "fieldtype": "Datetime",
+   "label": "Renewal Reminder On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "return_due_on",
+   "fieldtype": "Datetime",
+   "label": "Return Due On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "returned_at",
+   "fieldtype": "Datetime",
+   "label": "Returned At"
+  },
+  {
+   "fieldname": "last_reminder_on",
+   "fieldtype": "Date",
+   "label": "Last Reminder On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_order",
+   "fieldtype": "Link",
+   "label": "Latest Purchase Order",
+   "options": "Purchase Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "modified": "2027-01-01 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Supplier Lease Agreement",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "search_fields": "supplier,status,partner_rental_house",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "supplier",
+ "track_changes": 1
+}

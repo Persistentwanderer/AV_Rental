@@ -1,4 +1,14 @@
 frappe.ui.form.on("Rental Hold", {
+	studio_venue(frm) {
+		if (!frm.doc.studio_venue) {
+			return;
+		}
+		frappe.db.get_value("Studio Venue", frm.doc.studio_venue, "studio_name", (r) => {
+			if (r && r.studio_name) {
+				frm.set_value("venue_name", r.studio_name);
+			}
+		});
+	},
 	refresh(frm) {
 		if (frm.is_new()) {
 			return;

@@ -31,6 +31,7 @@
   "notes",
   "section_break_logistics",
   "partner_rental_house",
+  "studio_venue",
   "fulfillment_mode",
   "assigned_crew_ref",
   "vehicle_ref",
@@ -204,6 +205,13 @@
    "label": "Partner Rental House",
    "options": "Partner Rental House",
    "in_list_view": 1
+  },
+  {
+   "fieldname": "studio_venue",
+   "fieldtype": "Link",
+   "label": "Studio Venue",
+   "options": "Studio Venue",
+   "description": "Delivery or collection studio for this sub-hire."
   },
   {
    "fieldname": "fulfillment_mode",
