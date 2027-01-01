@@ -1,0 +1,1071 @@
+{
+  "AU-DPA-4099": {
+    "source_url": "https://www.dpamicrophones.com/microphones/instrument/4099"
+  },
+  "AU-DTY-THEOSKIT": {
+    "dimensions_cm": "8.85 x 6.5 x 1.78",
+    "dimensions_source_url": "https://deitymic.com/products/theos-digital-wireless/",
+    "source_url": "https://deitymic.com/products/theos-digital-wireless/"
+  },
+  "AU-LAC-K2": {
+    "source_url": "https://www.l-acoustics.com/products/k2/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 56.0,
+    "weight_source_url": "https://www.l-acoustics.com/products/k2/"
+  },
+  "AU-LAC-KS28": {
+    "source_url": "https://www.l-acoustics.com/products/ks28/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 79.0,
+    "weight_source_url": "https://www.l-acoustics.com/products/ks28/"
+  },
+  "AU-LAC-X12": {
+    "source_url": "https://www.l-acoustics.com/products/x12/"
+  },
+  "AU-QSC-K122": {
+    "datasheet_url": "https://www.qsc.com/resource-files/productresources/spk/k.2/q_spk_k2_specs.pdf",
+    "dimensions_cm": "60.2 x 35.6 x 35.0",
+    "dimensions_source_url": "https://www.qsc.com/products-solutions/loudspeakers/portable/powered/portable-pa/k2-series/k122/",
+    "manual_url": "https://www.qsc.com/resource-files/productresources/spk/k.2/q_spk_k2_usermanual.pdf",
+    "source_url": "https://www.qsc.com/products-solutions/loudspeakers/portable/powered/portable-pa/k2-series/k122/"
+  },
+  "AU-SCH-CMIT5U": {
+    "manual_url": "https://schoeps.de/fileadmin/user_upload/user_upload/Downloads/Bedienungsanleitungen/Schoeps_Manual_CMIT_d_e_131202_1388735716.pdf",
+    "source_url": "https://schoeps.de/en/products/shotgun-microphones/cmit-series/cmit-5.html",
+    "weight_data_tier": "Verified",
+    "weight_kg": 0.095,
+    "weight_source_url": "https://schoeps.de/en/products/shotgun-microphones/cmit-series/cmit-5.html"
+  },
+  "AU-SD-833": {
+    "source_url": "https://www.sounddevices.com/product/833/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 1.25,
+    "weight_source_url": "https://www.sounddevices.com/product/833/"
+  },
+  "AU-SD-888": {
+    "source_url": "https://www.sounddevices.com/product/888/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 1.83,
+    "weight_source_url": "https://www.sounddevices.com/product/888/"
+  },
+  "AU-SD-SCORPIO": {
+    "source_url": "https://www.sounddevices.com/product/scorpio/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 2.63,
+    "weight_source_url": "https://www.sounddevices.com/product/scorpio/"
+  },
+  "AU-SEN-MKH416": {
+    "datasheet_url": "https://assets.sennheiser.com/download/assets/SP_1303_v1.0_MKH_416_Product_Specification_EN.pdf/0290698ce7bb11f0a866ce3d75c40f07",
+    "manual_url": "https://assets.sennheiser.com/download/assets/MKH_416_Manual_10_2025_DE.pdf.pdf/c25f05c4e7b711f0afd1ea55b5d2fb86",
+    "source_url": "https://www.sennheiser.com/en-us/catalog/products/microphones/mkh-416-p48u3/mkh-416-p48u3-001511"
+  },
+  "AU-SHU-AD1": {
+    "manual_url": "https://content-files.shure.com/publications/overview/en/supplier-partnership-handbook.pdf",
+    "source_url": "https://www.shure.com/en-US/products/wireless-systems/axient_digital"
+  },
+  "AU-SHU-AD1AD2": {
+    "manual_url": "https://content-files.shure.com/publications/overview/en/supplier-partnership-handbook.pdf",
+    "source_url": "https://www.shure.com/en-US/products/wireless-systems/axient_digital"
+  },
+  "AU-SHU-AD2": {
+    "manual_url": "https://content-files.shure.com/publications/overview/en/supplier-partnership-handbook.pdf",
+    "source_url": "https://www.shure.com/en-US/products/wireless-systems/axient_digital"
+  },
+  "AU-SHU-AD4D": {
+    "manual_url": "https://content-files.shure.com/publications/overview/en/supplier-partnership-handbook.pdf",
+    "source_url": "https://www.shure.com/en-US/products/wireless-systems/axient_digital/ad4d"
+  },
+  "AU-SHU-ULXD4Q": {
+    "manual_url": "https://content-files.shure.com/publications/overview/en/supplier-partnership-handbook.pdf",
+    "source_url": "https://www.shure.com/en-US/products/wireless-systems/ulx-d_digital_wireless/ulxd4q"
+  },
+  "AU-YAM-DM7C": {
+    "source_url": "https://usa.yamaha.com/products/proaudio/mixers/dm7/index.html",
+    "weight_data_tier": "Verified",
+    "weight_kg": 16.5,
+    "weight_source_url": "https://usa.yamaha.com/business/audio/products/mixers/dm7/specs.html"
+  },
+  "AU-YAM-QL5": {
+    "dimensions_cm": "82.8 x 27.2 x 56.3",
+    "dimensions_source_url": "https://usa.yamaha.com/business/audio/products/mixers/ql-series/specs.html",
+    "source_url": "https://usa.yamaha.com/products/proaudio/mixers/ql_series/index.html",
+    "weight_data_tier": "Verified",
+    "weight_kg": 21.8,
+    "weight_source_url": "https://usa.yamaha.com/business/audio/products/mixers/ql-series/specs.html"
+  },
+  "AU-ZOM-F6": {
+    "source_url": "https://zoomcorp.com/en/us/field-recorders/field-recorders/f6/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 0.52,
+    "weight_source_url": "https://zoomcorp.com/en/us/field-recorders/field-recorders/f6/"
+  },
+  "AU-ZOM-F8NPRO": {
+    "source_url": "https://zoomcorp.com/en/us/field-recorders/field-recorders/f8n-pro/"
+  },
+  "AU-ZOM-H6E": {
+    "source_url": "https://zoomcorp.com/en/us/handheld-recorders/handheld-recorders/h6essential/"
+  },
+  "CAM-ARRI-ALEXA35": {
+    "datasheet_url": "https://www.arri.com/resource/blob/317914/11adf613208a2df675ce8ede2682dd7f/2023-04-arri-wvo-technicalnote-data.pdf",
+    "dimensions_cm": "14.7 x 15.25 x 20.3",
+    "dimensions_source_url": "https://www.arri.com/en/camera-systems/cameras/alexa-35",
+    "source_url": "https://www.arri.com/en/camera-systems/cameras/alexa-35"
+  },
+  "CAM-ARRI-ALEXA35X": {
+    "datasheet_url": "https://www.arri.com/resource/blob/317914/11adf613208a2df675ce8ede2682dd7f/2023-04-arri-wvo-technicalnote-data.pdf",
+    "dimensions_cm": "14.7 x 15.25 x 20.3",
+    "dimensions_source_url": "https://www.arri.com/en/camera-systems/cameras/alexa-35",
+    "source_url": "https://www.arri.com/en/camera-systems/cameras/alexa-35"
+  },
+  "CAM-ARRI-ALEXAMINI": {
+    "dimensions_cm": "14.0 x 12.5 x 18.5",
+    "dimensions_source_url": "https://www.arri.com/en/camera-systems/cameras/alexa-mini",
+    "manual_url": "https://www.arri.com/resource/blob/154654/f0161045924d0dce81ef172c78504a04/alexa-mini-sup-5-4-user-manual-data.pdf",
+    "source_url": "https://www.arri.com/en/camera-systems/cameras/alexa-mini"
+  },
+  "CAM-ARRI-AMIRA": {
+    "datasheet_url": "https://www.arri.com/resource/blob/264226/2c5a89b615c4c01f499fe81aee4b971e/technical-data-sheet-amira-live-data.pdf",
+    "dimensions_cm": "18.2 x 14.7 x 37.4",
+    "dimensions_source_url": "https://www.arri.com/en/camera-systems/cameras/amira-live",
+    "manual_url": "https://www.arri.com/resource/blob/283920/4c104407c510526c44cbbd52f60225c6/amira-live-user-guide-data.pdf",
+    "source_url": "https://www.arri.com/en/camera-systems/cameras/amira-live"
+  },
+  "CAM-ARRI-MINILF": {
+    "datasheet_url": "https://www.arri.com/resource/blob/261224/0654da7b1dda042b23b1b6c254c1f8c3/alexa-mini-lf-flyer-technical-data-sheet-data.pdf",
+    "dimensions_cm": "14.0 x 14.3 x 18.8",
+    "dimensions_source_url": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf",
+    "source_url": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf"
+  },
+  "CAM-SONY-BURANO": {
+    "source_url": "https://pro.sony/en_GB/products/digital-cinema-cameras/burano"
+  },
+  "CAM-SONY-FR7": {
+    "source_url": "https://pro.sony/en_GB/products/ptz-network-cameras/ilme-fr7"
+  },
+  "CAM-SONY-FX3": {
+    "source_url": "https://pro.sony/en_GB/products/handheld-camcorders/ilme-fx3"
+  },
+  "CAM-SONY-FX6": {
+    "source_url": "https://pro.sony/en_GB/products/handheld-camcorders/ilme-fx6"
+  },
+  "CAM-SONY-FX9": {
+    "source_url": "https://pro.sony/en_GB/products/handheld-camcorders/pxw-fx9"
+  },
+  "CAM-SONY-VENICE2-6K": {
+    "source_url": "https://pro.sony/en_GB/products/digital-cinema-cameras/venice-2"
+  },
+  "CAM-SONY-VENICE2-8K": {
+    "source_url": "https://pro.sony/en_GB/products/digital-cinema-cameras/venice2"
+  },
+  "CAT-CMB-UPC400": {
+    "manual_url": "https://cambro.widen.net/view/pdf/phl63rswez/UPCS400_Manual.pdf?t.download=true",
+    "source_url": "https://www.cambro.com/Products/insulated-food-transport/front-loading-food-pan-carriers/ultra-pan-carriers-s-series/"
+  },
+  "CAT-ECF-DELTAPROU": {
+    "source_url": "https://www.ecoflow.com/us/delta-pro-ultra"
+  },
+  "CAT-HND-EU2200I": {
+    "manual_url": "https://cdn.powerequipment.honda.com/pe/pdf/manuals/00X31Z446020.pdf",
+    "source_url": "https://powerequipment.honda.com/generators/models/eu2200i"
+  },
+  "CAT-HND-EU3200I": {
+    "manual_url": "https://cdn.powerequipment.honda.com/pe/pdf/manuals/00X31Z456020.pdf",
+    "source_url": "https://powerequipment.honda.com/generators/models/eu3200i"
+  },
+  "CAT-HND-EU7000IS": {
+    "manual_url": "https://cdn.powerequipment.honda.com/pe/pdf/manuals/00X31Z376011.pdf",
+    "source_url": "https://powerequipment.honda.com/generators/models/eu7000is"
+  },
+  "DIT-AJA-COLORBOX": {
+    "datasheet_url": "https://www.aja.com/products/colorbox/spec-sheet.pdf",
+    "manual_url": "https://www.aja.com/support/item-download/9835/AJA_ColorBox_Manual_v3.0.pdf",
+    "source_url": "https://www.aja.com/products/colorbox"
+  },
+  "DIT-AJA-FS4": {
+    "datasheet_url": "https://www.aja.com/products/fs4/spec-sheet.pdf",
+    "manual_url": "https://www.aja.com/support/item-download/10522/AJA_FS4_Manual_v3.1r1.pdf",
+    "source_url": "https://www.aja.com/products/fs4"
+  },
+  "DIT-AMB-ACNLS": {
+    "source_url": "https://ambient.de/en/product/lockit-slate",
+    "weight_data_tier": "Verified",
+    "weight_kg": 1.1,
+    "weight_source_url": "https://ambient.de/en/product/lockit-slate"
+  },
+  "DIT-CLR-ARCADIA": {
+    "datasheet_url": "https://www.clearcom.com/DownloadCenter/technicaldocs/Arcadia_FSEdge_Base_Station_IP_Network_Guide.pdf",
+    "manual_url": "https://www.clearcom.com/DownloadCenter/manuals/SFP_Chart/SFP_Chart_for_Clear-Com_Products.pdf",
+    "source_url": "https://www.clearcom.com/product/arcadia-central-station/"
+  },
+  "DIT-CLR-HMS4X": {
+    "datasheet_url": "https://www.clearcom.com/DownloadCenter/technicaldocs/Digital-Analog_Partyline_Cabling_Comparison_Technical_Guide.pdf",
+    "manual_url": "https://www.clearcom.com/DownloadCenter/manuals/HelixNetv4.5.46/HelixNet_Partyline_UserGuide_v4.5.46.0-399G229F.pdf",
+    "source_url": "https://www.clearcom.com/product/hms-4x/"
+  },
+  "DIT-DTY-TC1": {
+    "source_url": "https://deitymic.com/products/tc-1-timecode-box/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 0.041,
+    "weight_source_url": "https://help.deitymic.com/en/tc-1/specifications"
+  },
+  "DIT-TENT-SYNCE2": {
+    "dimensions_cm": "3.8 x 5.1 x 1.5",
+    "dimensions_source_url": "https://tentaclesync.com/sync-e",
+    "source_url": "https://tentaclesync.com/sync-e",
+    "weight_data_tier": "Verified",
+    "weight_kg": 0.06,
+    "weight_source_url": "https://manuals.tentaclesync.com/en/sync-e-manual.html"
+  },
+  "DIT-TENT-TIMEBAR": {
+    "dimensions_cm": "21.1 x 5.4 x 1.9",
+    "dimensions_source_url": "https://tentaclesync.com/timebar",
+    "source_url": "https://tentaclesync.com/timebar",
+    "weight_data_tier": "Verified",
+    "weight_kg": 0.222,
+    "weight_source_url": "https://tentaclesync.com/timebar"
+  },
+  "DIT-TENT-TRACKE": {
+    "source_url": "https://tentaclesync.com/track-e",
+    "weight_data_tier": "Verified",
+    "weight_kg": 0.058,
+    "weight_source_url": "https://tentaclesync.com/track-e"
+  },
+  "DRN-DJI-M350RTK": {
+    "source_url": "https://enterprise.dji.com/matrice-350-rtk"
+  },
+  "EVF-ARRI-MVF2": {
+    "datasheet_url": "https://www.arri.com/resource/blob/261224/0654da7b1dda042b23b1b6c254c1f8c3/alexa-mini-lf-flyer-technical-data-sheet-data.pdf",
+    "dimensions_cm": "14.0 x 14.3 x 18.8",
+    "dimensions_source_url": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf",
+    "source_url": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf"
+  },
+  "EVF-SONY-DVFEL200": {
+    "source_url": "https://pro.sony/en_GB/products/viewfinders/dvf-el200"
+  },
+  "FIZ-ARRI-HI5": {
+    "manual_url": "https://www.arri.com/resource/blob/389576/1a3748107b506556af55951bcb6f0493/hi-5-manual-dec24-data.pdf",
+    "source_url": "https://www.arri.com/en/camera-systems/electronic-control-system/hi-5"
+  },
+  "FIZ-ARRI-HI5-HU": {
+    "manual_url": "https://www.arri.com/resource/blob/389576/1a3748107b506556af55951bcb6f0493/hi-5-manual-dec24-data.pdf",
+    "source_url": "https://www.arri.com/en/cine-systems/electronic-control-system/hi-5",
+    "weight_data_tier": "Verified",
+    "weight_kg": 0.83,
+    "weight_source_url": "https://www.arri.com/en/cine-systems/electronic-control-system/hi-5"
+  },
+  "FIZ-ARRI-RIA1": {
+    "manual_url": "https://www.arri.com/resource/blob/389576/1a3748107b506556af55951bcb6f0493/hi-5-manual-dec24-data.pdf",
+    "source_url": "https://www.arri.com/en/camera-systems/electronic-control-system/hi-5"
+  },
+  "FIZ-TILTA-NANO2": {
+    "manual_url": "https://cdn.tilta.com/wp-content/uploads/2023/09/18132433/Nucleus-Nano-II-User-Guide-20230912.pdf",
+    "source_url": "https://tilta.com/shop/nucleus-nano-ii-wireless-lens-control-system/"
+  },
+  "FIZ-TILTA-NANO2-HU": {
+    "source_url": "https://tilta.com/"
+  },
+  "FIZ-TILTA-NANO2-MOT": {
+    "source_url": "https://tilta.com/"
+  },
+  "FIZ-TILTA-NUCLEUSM": {
+    "manual_url": "https://cdn.tilta.com/wp-content/uploads/2025/04/02101417/Nucleus-M-II-User-Guide.pdf",
+    "source_url": "https://tilta.com/shop/nucleus-m-wireless-follow-focus/"
+  },
+  "FIZ-TILTA-NUCLEUSM-HU": {
+    "source_url": "https://tilta.com/"
+  },
+  "FIZ-TILTA-NUCLEUSM-MOT": {
+    "source_url": "https://tilta.com/"
+  },
+  "FLT-ARRI-LMB-FRAME": {
+    "manual_url": "https://www.arri.com/resource/blob/213818/2416d75dc953e5d1473b652926a25333/lmb4x5-user-manual-data.pdf",
+    "source_url": "https://www.arri.com/en/cine-systems/mechanical-accessories/matte-box/lmb-4x5/lmb-4x5-accessory-and-upgrade-options"
+  },
+  "FX-ROS-VAPOUR": {
+    "datasheet_url": "https://us.rosco.com/sites/default/files/content/resource/2019-01/Vapour_DataSheet.pdf",
+    "manual_url": "https://us.rosco.com/sites/default/files/content/resource/2019-01/Vapour_FogMachine_UserGuide_v1_rev3.pdf",
+    "source_url": "https://us.rosco.com/en/product/vapour-fog-machine"
+  },
+  "GR-GTR-F34100": {
+    "dimensions_cm": "100.0 x 29.0 x 29.0",
+    "dimensions_source_url": "https://globaltruss.de/en/F34-100cm/F34100",
+    "source_url": "https://globaltruss.de/en/F34-100cm/F34100",
+    "weight_data_tier": "Verified",
+    "weight_kg": 7.5,
+    "weight_source_url": "https://globaltruss.de/en/F34-100cm/F34100"
+  },
+  "GR-GTR-F34200": {
+    "dimensions_cm": "200.0 x 29.0 x 29.0",
+    "dimensions_source_url": "https://globaltruss.de/en/F34-200cm/F34200",
+    "source_url": "https://globaltruss.de/en/F34-200cm/F34200",
+    "weight_data_tier": "Verified",
+    "weight_kg": 12.0,
+    "weight_source_url": "https://globaltruss.de/en/F34-200cm/F34200"
+  },
+  "GR-GTR-F34300": {
+    "dimensions_cm": "300.0 x 29.0 x 29.0",
+    "dimensions_source_url": "https://globaltruss.de/en/F34-300cm/F34300",
+    "source_url": "https://globaltruss.de/en/F34-300cm/F34300",
+    "weight_data_tier": "Verified",
+    "weight_kg": 16.0,
+    "weight_source_url": "https://globaltruss.de/en/F34-300cm/F34300"
+  },
+  "GR-MAN-1004BAC": {
+    "manual_url": "https://www.manfrotto.com/media/downloadable/manual/Instruction_Manfrotto_Baby lighting stands.pdf",
+    "source_url": "https://www.manfrotto.com/global/photo-master-stand-air-cushioned-1004bac/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 2.4,
+    "weight_source_url": "https://www.manfrotto.com/global/photo-master-stand-air-cushioned-1004bac/"
+  },
+  "GR-PLY-H30V-L100": {
+    "datasheet_url": "https://www.prolyte.com/getmedia/d41813c5-e5c5-46cf-982f-76c17ddea6fb/Product-Data-Sheet-H30V.pdf.aspx",
+    "source_url": "https://www.prolyte.com/products/aluminium-truss/square-truss/h30v-l100-square-30-length-100-cm"
+  },
+  "GR-PLY-H30V-L200": {
+    "datasheet_url": "https://www.prolyte.com/getmedia/d41813c5-e5c5-46cf-982f-76c17ddea6fb/Product-Data-Sheet-H30V.pdf.aspx",
+    "source_url": "https://www.prolyte.com/products/aluminium-truss/square-truss/h30v-l100-square-30-length-100-cm"
+  },
+  "GR-PLY-H30V-L300": {
+    "datasheet_url": "https://www.prolyte.com/getmedia/d41813c5-e5c5-46cf-982f-76c17ddea6fb/Product-Data-Sheet-H30V.pdf.aspx",
+    "source_url": "https://www.prolyte.com/products/aluminium-truss/square-truss/h30v-l100-square-30-length-100-cm"
+  },
+  "GRP-MAN-420B": {
+    "manual_url": "https://www.manfrotto.com/media/downloadable/manual/Instruction_Manfrotto_420.pdf",
+    "source_url": "https://www.manfrotto.com/global/combi-boom-stand-black-aluminium-with-sandbag-420b/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 3.0,
+    "weight_source_url": "https://www.manfrotto.com/global/combi-boom-stand-black-aluminium-with-sandbag-420b/"
+  },
+  "LC-CHM-MQ60": {
+    "source_url": "https://chamsyslighting.com/product/magicq-mq60-compact-console/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 6.5,
+    "weight_source_url": "https://chamsyslighting.com/product/magicq-mq60-compact-console/"
+  },
+  "LC-CHM-MQ70": {
+    "source_url": "https://chamsyslighting.com/product/magicq-mq70-compact-console",
+    "weight_data_tier": "Verified",
+    "weight_kg": 7.0,
+    "weight_source_url": "https://uk.chamsyslighting.com/product/magicq-mq70-compact-console/"
+  },
+  "LC-LUM-AURORA": {
+    "source_url": "https://lumenradio.com/products/aurora/"
+  },
+  "LC-LUM-LUNA": {
+    "source_url": "https://lumenradio.com/products/luna/"
+  },
+  "LC-LUM-STARDUST": {
+    "source_url": "https://lumenradio.com/products/stardust/"
+  },
+  "LC-MA-GMA3-LIGHT": {
+    "source_url": "https://www.malighting.com/product/grandma3-light-4010506/"
+  },
+  "LC-MA-GMA3FULL": {
+    "source_url": "https://www.malighting.com/product/grandma3-full-size-4010501/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 33.0,
+    "weight_source_url": "https://www.malighting.com/product/grandma3-full-size-4010501/"
+  },
+  "LNS-ARRI-MA-100": {
+    "datasheet_url": "https://www.arri.com/resource/blob/178216/d6fa949dec02494bd9f7e3ee46069aa8/master-anamorhic-data-sheets-data.pdf",
+    "source_url": "https://www.arri.com/en/camera-systems/cine-lenses/master-anamorphic-lenses"
+  },
+  "LNS-ARRI-MA-35": {
+    "datasheet_url": "https://www.arri.com/resource/blob/178216/d6fa949dec02494bd9f7e3ee46069aa8/master-anamorhic-data-sheets-data.pdf",
+    "source_url": "https://www.arri.com/en/camera-systems/cine-lenses/master-anamorphic-lenses"
+  },
+  "LNS-ARRI-MA-40": {
+    "datasheet_url": "https://www.arri.com/resource/blob/178216/d6fa949dec02494bd9f7e3ee46069aa8/master-anamorhic-data-sheets-data.pdf",
+    "source_url": "https://www.arri.com/en/camera-systems/cine-lenses/master-anamorphic-lenses"
+  },
+  "LNS-ARRI-MA-50": {
+    "datasheet_url": "https://www.arri.com/resource/blob/178216/d6fa949dec02494bd9f7e3ee46069aa8/master-anamorhic-data-sheets-data.pdf",
+    "source_url": "https://www.arri.com/en/camera-systems/cine-lenses/master-anamorphic-lenses"
+  },
+  "LNS-ARRI-MA-75": {
+    "datasheet_url": "https://www.arri.com/resource/blob/178216/d6fa949dec02494bd9f7e3ee46069aa8/master-anamorhic-data-sheets-data.pdf",
+    "source_url": "https://www.arri.com/en/camera-systems/cine-lenses/master-anamorphic-lenses"
+  },
+  "LNS-ARRI-MA-SET5": {
+    "datasheet_url": "https://www.arri.com/resource/blob/178216/d6fa949dec02494bd9f7e3ee46069aa8/master-anamorhic-data-sheets-data.pdf",
+    "source_url": "https://www.arri.com/en/camera-systems/cine-lenses/master-anamorphic-lenses"
+  },
+  "LNS-COOKE-ANA-100": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Anamorphic-i-Full-Frame_Specification_030623.pdf",
+    "source_url": "https://cookeoptics.com/lens/anamorphic-i-full-frame-plus/"
+  },
+  "LNS-COOKE-ANA-32": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Anamorphic-i-Full-Frame_Specification_030623.pdf",
+    "source_url": "https://cookeoptics.com/lens/anamorphic-i-full-frame-plus/"
+  },
+  "LNS-COOKE-ANA-40": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Anamorphic-i-Full-Frame_Specification_030623.pdf",
+    "source_url": "https://cookeoptics.com/lens/anamorphic-i-full-frame-plus/"
+  },
+  "LNS-COOKE-ANA-50": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Anamorphic-i-Full-Frame_Specification_030623.pdf",
+    "source_url": "https://cookeoptics.com/lens/anamorphic-i-full-frame-plus/"
+  },
+  "LNS-COOKE-ANA-75": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Anamorphic-i-Full-Frame_Specification_030623.pdf",
+    "source_url": "https://cookeoptics.com/lens/anamorphic-i-full-frame-plus/"
+  },
+  "LNS-COOKE-ANA-SET5": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Anamorphic-i-Full-Frame_Specification_030623.pdf",
+    "source_url": "https://cookeoptics.com/lens/anamorphic-i-full-frame-plus/"
+  },
+  "LNS-COOKE-PANCHRO-100": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Panchro-i-Classic-FF_Specification_051324.pdf",
+    "source_url": "https://cookeoptics.com/lens/panchro-i-classic/"
+  },
+  "LNS-COOKE-PANCHRO-18": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Panchro-i-Classic-FF_Specification_051324.pdf",
+    "source_url": "https://cookeoptics.com/lens/panchro-i-classic/"
+  },
+  "LNS-COOKE-PANCHRO-25": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Panchro-i-Classic-FF_Specification_051324.pdf",
+    "source_url": "https://cookeoptics.com/lens/panchro-i-classic/"
+  },
+  "LNS-COOKE-PANCHRO-32": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Panchro-i-Classic-FF_Specification_051324.pdf",
+    "source_url": "https://cookeoptics.com/lens/panchro-i-classic/"
+  },
+  "LNS-COOKE-PANCHRO-50": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Panchro-i-Classic-FF_Specification_051324.pdf",
+    "source_url": "https://cookeoptics.com/lens/panchro-i-classic/"
+  },
+  "LNS-COOKE-PANCHRO-75": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Panchro-i-Classic-FF_Specification_051324.pdf",
+    "source_url": "https://cookeoptics.com/lens/panchro-i-classic/"
+  },
+  "LNS-COOKE-PANCHRO-SET6": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Panchro-i-Classic-FF_Specification_051324.pdf",
+    "source_url": "https://cookeoptics.com/lens/panchro-i-classic/"
+  },
+  "LNS-COOKE-S4I-100": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2021/11/COOKE_S4i_Specification_030623.pdf",
+    "source_url": "https://cookeoptics.com/lens/s4-i-prime/"
+  },
+  "LNS-COOKE-S4I-18": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2021/11/COOKE_S4i_Specification_030623.pdf",
+    "source_url": "https://cookeoptics.com/lens/s4-i-prime/"
+  },
+  "LNS-COOKE-S4I-25": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2021/11/COOKE_S4i_Specification_030623.pdf",
+    "source_url": "https://cookeoptics.com/lens/s4-i-prime/"
+  },
+  "LNS-COOKE-S4I-32": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2021/11/COOKE_S4i_Specification_030623.pdf",
+    "source_url": "https://cookeoptics.com/lens/s4-i-prime/"
+  },
+  "LNS-COOKE-S4I-50": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2021/11/COOKE_S4i_Specification_030623.pdf",
+    "source_url": "https://cookeoptics.com/lens/s4-i-prime/"
+  },
+  "LNS-COOKE-S4I-75": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2021/11/COOKE_S4i_Specification_030623.pdf",
+    "source_url": "https://cookeoptics.com/lens/s4-i-prime/"
+  },
+  "LNS-COOKE-S4I-SET6": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2021/11/COOKE_S4i_Specification_030623.pdf",
+    "source_url": "https://cookeoptics.com/lens/s4-i/"
+  },
+  "LNS-COOKE-S8I-100": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2023/08/COOKE_S8i_Specification_092424.pdf",
+    "source_url": "https://cookeoptics.com/lens/s8-i-ff/"
+  },
+  "LNS-COOKE-S8I-25": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2023/08/COOKE_S8i_Specification_092424.pdf",
+    "source_url": "https://cookeoptics.com/lens/s8-i-ff/"
+  },
+  "LNS-COOKE-S8I-32": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2023/08/COOKE_S8i_Specification_092424.pdf",
+    "source_url": "https://cookeoptics.com/lens/s8-i-ff/"
+  },
+  "LNS-COOKE-S8I-50": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2023/08/COOKE_S8i_Specification_092424.pdf",
+    "source_url": "https://cookeoptics.com/lens/s8-i-ff/"
+  },
+  "LNS-COOKE-S8I-75": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2023/08/COOKE_S8i_Specification_092424.pdf",
+    "source_url": "https://cookeoptics.com/lens/s8-i-ff/"
+  },
+  "LNS-COOKE-S8I-SET5": {
+    "datasheet_url": "https://cookeoptics.com/wp-content/uploads/2023/08/COOKE_S8i_Specification_092424.pdf",
+    "source_url": "https://cookeoptics.com/lens/s8-i-ff/"
+  },
+  "LNS-ZEISS-RAD-100": {
+    "manual_url": "https://www.zeiss.com/content/dam/pno/downloads/cine-lenses/manuals/mount-change-instructions/manual-mount-change-instructions-zeiss-supreme-prime-lenses.pdf",
+    "source_url": "https://www.zeiss.com/consumer-products/int/cinematography/supreme-prime-radiance-lenses.html"
+  },
+  "LNS-ZEISS-RAD-21": {
+    "manual_url": "https://www.zeiss.com/content/dam/pno/downloads/cine-lenses/manuals/mount-change-instructions/manual-mount-change-instructions-zeiss-supreme-prime-lenses.pdf",
+    "source_url": "https://www.zeiss.com/consumer-products/int/cinematography/supreme-prime-radiance-lenses.html"
+  },
+  "LNS-ZEISS-RAD-29": {
+    "manual_url": "https://www.zeiss.com/content/dam/pno/downloads/cine-lenses/manuals/mount-change-instructions/manual-mount-change-instructions-zeiss-supreme-prime-lenses.pdf",
+    "source_url": "https://www.zeiss.com/consumer-products/int/cinematography/supreme-prime-radiance-lenses.html"
+  },
+  "LNS-ZEISS-RAD-35": {
+    "manual_url": "https://www.zeiss.com/content/dam/pno/downloads/cine-lenses/manuals/mount-change-instructions/manual-mount-change-instructions-zeiss-supreme-prime-lenses.pdf",
+    "source_url": "https://www.zeiss.com/consumer-products/int/cinematography/supreme-prime-radiance-lenses.html"
+  },
+  "LNS-ZEISS-RAD-50": {
+    "manual_url": "https://www.zeiss.com/content/dam/pno/downloads/cine-lenses/manuals/mount-change-instructions/manual-mount-change-instructions-zeiss-supreme-prime-lenses.pdf",
+    "source_url": "https://www.zeiss.com/consumer-products/int/cinematography/supreme-prime-radiance-lenses.html"
+  },
+  "LNS-ZEISS-RAD-85": {
+    "manual_url": "https://www.zeiss.com/content/dam/pno/downloads/cine-lenses/manuals/mount-change-instructions/manual-mount-change-instructions-zeiss-supreme-prime-lenses.pdf",
+    "source_url": "https://www.zeiss.com/consumer-products/int/cinematography/supreme-prime-radiance-lenses.html"
+  },
+  "LNS-ZEISS-RADIANCE-SET6": {
+    "manual_url": "https://www.zeiss.com/content/dam/pno/downloads/cine-lenses/manuals/mount-change-instructions/manual-mount-change-instructions-zeiss-supreme-prime-lenses.pdf",
+    "source_url": "https://www.zeiss.com/consumer-products/int/cinematography/supreme-prime-radiance-lenses.html"
+  },
+  "LNS-ZEISS-SUP-100": {
+    "manual_url": "https://www.zeiss.com/content/dam/pno/downloads/cine-lenses/manuals/mount-change-instructions/manual-mount-change-instructions-zeiss-supreme-prime-lenses.pdf",
+    "source_url": "https://www.zeiss.com/photonics-and-optics/us/cinematography/lenses/supreme-prime-lenses.html"
+  },
+  "LNS-ZEISS-SUP-21": {
+    "manual_url": "https://www.zeiss.com/content/dam/pno/downloads/cine-lenses/manuals/mount-change-instructions/manual-mount-change-instructions-zeiss-supreme-prime-lenses.pdf",
+    "source_url": "https://www.zeiss.com/photonics-and-optics/us/cinematography/lenses/supreme-prime-lenses.html"
+  },
+  "LNS-ZEISS-SUP-29": {
+    "manual_url": "https://www.zeiss.com/content/dam/pno/downloads/cine-lenses/manuals/mount-change-instructions/manual-mount-change-instructions-zeiss-supreme-prime-lenses.pdf",
+    "source_url": "https://www.zeiss.com/photonics-and-optics/us/cinematography/lenses/supreme-prime-lenses.html"
+  },
+  "LNS-ZEISS-SUP-35": {
+    "manual_url": "https://www.zeiss.com/content/dam/pno/downloads/cine-lenses/manuals/mount-change-instructions/manual-mount-change-instructions-zeiss-supreme-prime-lenses.pdf",
+    "source_url": "https://www.zeiss.com/photonics-and-optics/us/cinematography/lenses/supreme-prime-lenses.html"
+  },
+  "LNS-ZEISS-SUP-50": {
+    "manual_url": "https://www.zeiss.com/content/dam/pno/downloads/cine-lenses/manuals/mount-change-instructions/manual-mount-change-instructions-zeiss-supreme-prime-lenses.pdf",
+    "source_url": "https://www.zeiss.com/photonics-and-optics/us/cinematography/lenses/supreme-prime-lenses.html"
+  },
+  "LNS-ZEISS-SUP-85": {
+    "manual_url": "https://www.zeiss.com/content/dam/pno/downloads/cine-lenses/manuals/mount-change-instructions/manual-mount-change-instructions-zeiss-supreme-prime-lenses.pdf",
+    "source_url": "https://www.zeiss.com/photonics-and-optics/us/cinematography/lenses/supreme-prime-lenses.html"
+  },
+  "LNS-ZEISS-SUPREME-SET6": {
+    "manual_url": "https://www.zeiss.com/content/dam/pno/downloads/cine-lenses/manuals/mount-change-instructions/manual-mount-change-instructions-zeiss-supreme-prime-lenses.pdf",
+    "source_url": "https://www.zeiss.com/consumer-products/int/cinematography/supreme-prime-lenses.html"
+  },
+  "LOC-PEL-1510": {
+    "source_url": "https://www.pelican.com/us/en/product/cases/carry-on-case/protector/1510"
+  },
+  "LOC-PEL-1615AIR": {
+    "source_url": "https://www.pelican.com/us/en/product/cases/air/1615"
+  },
+  "LOC-PEL-1650": {
+    "source_url": "https://www.pelican.com/us/en/product/cases/protector/1650"
+  },
+  "LOC-PEP-MBXMINI": {
+    "datasheet_url": "https://download.peplink.com/resources/peplink_balance_20_datasheet.pdf",
+    "source_url": "https://www.peplink.com/products/mbx-mini/"
+  },
+  "LT-APU-LS600XPRO": {
+    "datasheet_url": "https://docs.aputure.com/hubfs/Knowledge%20Base/Aputure/LS%20600x%20Pro/All%20Files/LS600X-Pro-DMX-Profile-Specification-V1.0-.pdf",
+    "manual_url": "https://docs.aputure.com/hubfs/Knowledge%20Base/Aputure/Aputure%20Lightning%20Clamp%20to%20Ultra%20Clamp%20Adapter%20Kit/Documents/Aputure%20-%20Lightning%20Clamp%20to%20Ultra%20Clamp%20Adapter%20Kit%20-%20Product%20Manual%20-%201.0%20EN.pdf",
+    "source_url": "https://aputure.com/en-US/products/ls-600x-pro"
+  },
+  "LT-APU-NOVAP300C": {
+    "datasheet_url": "https://docs.aputure.com/hubfs/Knowledge%20Base/Aputure/NovaP300c-P600c/All%20Files/Nova-P300c-DMX-Profile-Specification-V1.1.pdf",
+    "manual_url": "https://docs.aputure.com/hubfs/Knowledge%20Base/Aputure/NovaP300c-P600c/All%20Files/Nova_P300c_Manual_20200722-EN.pdf",
+    "packed_weight_kg": 15.39,
+    "source_url": "https://aputure.com/en-US/products/nova-p300c",
+    "weight_data_tier": "Verified",
+    "weight_kg": 10.35,
+    "weight_source_url": "https://aputure.com/en-US/products/nova-p300c"
+  },
+  "LT-APU-STORM80C": {
+    "manual_url": "https://docs.aputure.com/hubfs/Knowledge%20Base/Aputure/STORM%2080c/manuals/STORM%2080c%20Product%20Manual.pdf",
+    "source_url": "https://aputure.com/en-US/products/storm-80c"
+  },
+  "LT-ARRI-300P": {
+    "manual_url": "https://www.arri.com/resource/blob/31466/48b7077102990be863f0ec080d487b27/arri-arri-150-300-650-manual-nov2013-data.pdf",
+    "source_url": "https://www.arri.com/en/lighting/daylight-tungsten/tungsten/arri-junior/arri-300-plus"
+  },
+  "LT-ARRI-650P": {
+    "manual_url": "https://www.arri.com/resource/blob/31466/48b7077102990be863f0ec080d487b27/arri-arri-150-300-650-manual-nov2013-data.pdf",
+    "source_url": "https://www.arri.com/en/lighting/daylight-tungsten/tungsten/arri-junior/arri-650-plus"
+  },
+  "LT-ARRI-M18": {
+    "datasheet_url": "https://www.arri.com/resource/blob/66428/0d491625346e23c83a9012e39fb990d4/arri-m-series-tech-specs-poster-data.pdf",
+    "manual_url": "https://www.arri.com/resource/blob/249974/6324e27c7f0b8ebf3b2fc51d95cbc856/arri-m18-manual-de-en-sep2022-data.pdf",
+    "source_url": "https://www.arri.com/en/lighting/daylight/m-series/m18"
+  },
+  "LT-ARRI-M40": {
+    "datasheet_url": "https://www.arri.com/resource/blob/66428/0d491625346e23c83a9012e39fb990d4/arri-m-series-tech-specs-poster-data.pdf",
+    "manual_url": "https://www.arri.com/resource/blob/31412/79f4ff65c535a27d5774c7c4f29e73dd/arri-m-series-m40-manual-de-en-sep2022-data.pdf",
+    "source_url": "https://www.arri.com/en/lighting/daylight/m-series/m40"
+  },
+  "LT-ARRI-M90": {
+    "datasheet_url": "https://www.arri.com/resource/blob/66428/0d491625346e23c83a9012e39fb990d4/arri-m-series-tech-specs-poster-data.pdf",
+    "manual_url": "https://www.arri.com/resource/blob/31414/1f2c4eff359fcbfc953ec5383af88136/arri-m-series-m90-manual-de-en-sep2022-data.pdf",
+    "source_url": "https://www.arri.com/en/lighting/daylight/m-series/m90"
+  },
+  "LT-ARRI-S120C": {
+    "datasheet_url": "https://www.arri.com/resource/blob/83696/8af8533b4de564aaef51428b042cf603/80-0024378-arri-skypanel-technical-specifications-poster-en-data.pdf",
+    "manual_url": "https://www.arri.com/resource/blob/31208/36a49cd654b71f49e124612efb088520/l5-0019845-arri-skypanel-user-manual-en-data.pdf",
+    "source_url": "https://www.arri.com/en/lighting/led/skypanel/s120-c"
+  },
+  "LT-ARRI-S30C": {
+    "datasheet_url": "https://www.arri.com/resource/blob/83696/8af8533b4de564aaef51428b042cf603/80-0024378-arri-skypanel-technical-specifications-poster-en-data.pdf",
+    "manual_url": "https://www.arri.com/resource/blob/31208/36a49cd654b71f49e124612efb088520/l5-0019845-arri-skypanel-user-manual-en-data.pdf",
+    "source_url": "https://www.arri.com/en/lighting/led/skypanel/s30-c"
+  },
+  "LT-ARRI-T2": {
+    "manual_url": "https://www.arri.com/resource/blob/31436/76326973f2fe863b5cc88ad88b5f8f04/arri-true-blue-t1-2-5-st-1-2-3-5-manual-de-en-data.pdf",
+    "source_url": "https://www.arri.com/en/lighting/daylight-tungsten/tungsten/true-blue-t/t2"
+  },
+  "LT-AST-AX3": {
+    "source_url": "https://astera-led.com/"
+  },
+  "LT-AST-AX5": {
+    "source_url": "https://astera-led.com/products/ax5-triplepar/specs/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 3.4,
+    "weight_source_url": "https://astera-led.com/products/ax5-triplepar/specs/"
+  },
+  "LT-AST-AX9": {
+    "source_url": "https://astera-led.com/"
+  },
+  "LT-AST-HELIOS-FP2": {
+    "source_url": "https://astera-led.com/helios/"
+  },
+  "LT-AST-HYDRA4": {
+    "source_url": "https://astera-led.com/hydrapanel/"
+  },
+  "LT-AST-HYPERION-FP3": {
+    "source_url": "https://astera-led.com/hyperion/"
+  },
+  "LT-AST-NYX-FP5": {
+    "source_url": "https://astera-led.com/products/nyx-bulb/specs/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 0.24,
+    "weight_source_url": "https://astera-led.com/products/nyx-bulb/specs/"
+  },
+  "LT-AST-NYX8": {
+    "source_url": "https://astera-led.com/nyx/"
+  },
+  "LT-AST-TITAN-FP1": {
+    "source_url": "https://astera-led.com/titan/"
+  },
+  "LT-AST-TITAN-KIT8": {
+    "source_url": "https://astera-led.com/titan/"
+  },
+  "LT-CPK-AROLLAMP": {
+    "source_url": "https://www.claypaky.it/en/products/arolla-profile-mp",
+    "weight_data_tier": "Verified",
+    "weight_kg": 25.0,
+    "weight_source_url": "https://www.claypaky.it/en/products/arolla-profile-mp"
+  },
+  "LT-CPK-MINIBAQUA": {
+    "source_url": "https://www.claypaky.it/en/products/mini-b-aqua",
+    "weight_data_tier": "Verified",
+    "weight_kg": 12.7,
+    "weight_source_url": "https://www.claypaky.it/products/mini-b-aqua-px/"
+  },
+  "LT-CPK-SHARPYPLUS": {
+    "source_url": "https://www.claypaky.it/en/products/sharpy-plus"
+  },
+  "LT-KINO-FREESTYLE31": {
+    "source_url": "https://kinoflo.com/freestyle-31/"
+  },
+  "LT-KINO-FS48": {
+    "source_url": "https://kinoflo.com/freestyle-t44-t24-led/"
+  },
+  "LT-LP-GEM1X1HARD": {
+    "manual_url": "https://www.litepanels.com/wp-content/uploads/2023/06/lp_gemini-1x1-hard_user-manual.pdf",
+    "source_url": "https://www.litepanels.com/en/products/gemini-1x1-hard/"
+  },
+  "LT-LP-GEMINI2X1HARD": {
+    "manual_url": "https://www.litepanels.com/wp-content/uploads/2023/06/gemini-2x1-hard-user-manual-english.pdf",
+    "source_url": "https://www.litepanels.com/en/products/gemini-2x1-hard/"
+  },
+  "LT-LTG-LM2L": {
+    "source_url": "https://www.litegear.com/product/litemat-spectrum/"
+  },
+  "LT-LTG-LMSPEC4": {
+    "source_url": "https://www.litegear.com/product/litemat-spectrum/"
+  },
+  "LT-LTG-LTILE8": {
+    "source_url": "https://www.litegear.com/product/litetile-plus/"
+  },
+  "LT-MART-MACAURAPXL": {
+    "dimensions_cm": "41.0 x 48.9 x 23.2",
+    "dimensions_source_url": "https://www.martin.com/en/products/mac-aura-pxl",
+    "source_url": "https://www.martin.com/en/products/mac-aura-pxl",
+    "weight_data_tier": "Verified",
+    "weight_kg": 15.6,
+    "weight_source_url": "https://www.martin.com/en/products/mac-aura-pxl"
+  },
+  "LT-MART-MACONE": {
+    "source_url": "https://www.martin.com/en/products/mac-one",
+    "weight_data_tier": "Verified",
+    "weight_kg": 4.4,
+    "weight_source_url": "https://www.martin.com/en/products/mac-one"
+  },
+  "LT-MART-MACULTRA": {
+    "source_url": "https://www.martin.com/en/products/mac-ultra-performance",
+    "weight_data_tier": "Verified",
+    "weight_kg": 44.0,
+    "weight_source_url": "https://www.martin.com/en/products/mac-ultra-performance"
+  },
+  "LT-ROBE-FORTE": {
+    "source_url": "https://www.robe.cz/forte",
+    "weight_data_tier": "Verified",
+    "weight_kg": 41.0,
+    "weight_source_url": "https://www.robe.cz/forte"
+  },
+  "LT-ROBE-MEGAPOINTE": {
+    "source_url": "https://www.robe.cz/megapointe",
+    "weight_data_tier": "Verified",
+    "weight_kg": 22.0,
+    "weight_source_url": "https://www.robe.cz/megapointe"
+  },
+  "LT-ROBE-SPIIDER": {
+    "source_url": "https://www.robe.cz/spiider",
+    "weight_data_tier": "Verified",
+    "weight_kg": 13.3,
+    "weight_source_url": "https://www.robe.cz/spiider"
+  },
+  "LT-ROS-DMGMAXI": {
+    "datasheet_url": "https://us.rosco.com/sites/default/files/content/resource/2024-10/Rosco_DMG_MAXI_DataSheet_V2_web.pdf",
+    "manual_url": "https://us.rosco.com/sites/default/files/content/resource/2022-08/Rosco_DMG_User_ManualMAXIMIX2022.pdf",
+    "source_url": "https://us.rosco.com/en/product/dmg-maxi"
+  },
+  "MED-SONY-AXS1TB": {
+    "source_url": "https://pro.sony/en_GB/products/axs-memory/axs-a1ts66"
+  },
+  "PW-AB-LP4VM": {
+    "source_url": "https://www.antonbauer.com/en/product-category/cine/cine-batteries/"
+  },
+  "PW-AB-TITON240": {
+    "source_url": "https://www.antonbauer.com/en/product-category/cine/cine-batteries/"
+  },
+  "PW-AB-XT150V": {
+    "source_url": "https://www.antonbauer.com/en/product-category/cine/cine-batteries/"
+  },
+  "PW-BEB-B290CINE": {
+    "dimensions_cm": "9.4 x 14.4 x 7.7",
+    "dimensions_source_url": "https://bebob.de/en/b290cine.html",
+    "source_url": "https://bebob.de/en/b290cine.html",
+    "weight_data_tier": "Verified",
+    "weight_kg": 1.52,
+    "weight_source_url": "https://bebob.de/en/b290cine.html"
+  },
+  "PW-BEB-BS4": {
+    "dimensions_cm": "14.5 x 22.5 x 27.0",
+    "dimensions_source_url": "https://bebob.de/en/bs4.html",
+    "source_url": "https://bebob.de/en/bs4.html",
+    "weight_data_tier": "Verified",
+    "weight_kg": 1.9,
+    "weight_source_url": "https://bebob.de/en/bs4.html"
+  },
+  "PW-BEB-V290RM": {
+    "dimensions_cm": "9.4 x 14.4 x 7.7",
+    "dimensions_source_url": "https://bebob.de/en/v290rmcine.html",
+    "source_url": "https://bebob.de/en/v290rmcine.html",
+    "weight_data_tier": "Verified",
+    "weight_kg": 1.39,
+    "weight_source_url": "https://bebob.de/en/v290rmcine.html"
+  },
+  "PW-BEB-V290RM-KIT": {
+    "dimensions_cm": "9.4 x 14.4 x 7.7",
+    "dimensions_source_url": "https://bebob.de/en/v290rm-cine.html",
+    "source_url": "https://bebob.de/en/v290rm-cine.html"
+  },
+  "PW-BEB-VS4": {
+    "dimensions_cm": "14.5 x 22.5 x 27.0",
+    "dimensions_source_url": "https://bebob.de/en/vs4.html",
+    "source_url": "https://bebob.de/en/vs4.html",
+    "weight_data_tier": "Verified",
+    "weight_kg": 1.9,
+    "weight_source_url": "https://bebob.de/en/vs4.html"
+  },
+  "PW-BLU-AC200L": {
+    "source_url": "https://www.bluettipower.com/products/ac200l-portable-power-station"
+  },
+  "PW-BLU-EP500PRO": {
+    "source_url": "https://www.bluettipower.com/pages/ep500pro"
+  },
+  "PW-CBL-CAMLOK-10M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-CAMLOK-15M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-CAMLOK-20M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-CAMLOK-25M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-CAMLOK-50M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-CAMLOK-5M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-HUBBELL-100M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-HUBBELL-10M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-HUBBELL-15M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-HUBBELL-20M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-HUBBELL-25M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-HUBBELL-50M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-HUBBELL-5M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMA520-100M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMA520-10M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMA520-15M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMA520-20M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMA520-25M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMA520-50M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMA520-5M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL1430-100M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL1430-10M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL1430-15M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL1430-20M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL1430-25M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL1430-50M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL1430-5M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL2130-100M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL2130-10M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL2130-15M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL2130-20M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL2130-25M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL2130-50M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL2130-5M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL630-100M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL630-10M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL630-15M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL630-20M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL630-25M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL630-50M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-NEMAL630-5M": {
+    "source_url": "https://www.hubbell.com"
+  },
+  "PW-CBL-TRUE1-100M": {
+    "manual_url": "https://www.neutrik.com/media/13214/download/BDA%20557%20V3%20-%20powerCON%20TRUE1%20TOP%20Power%20IN%20-%20Operating%20Instruction.pdf?v=2",
+    "source_url": "https://www.neutrik.com/en/product/nac3fx-w-top"
+  },
+  "PW-CBL-TRUE1-10M": {
+    "manual_url": "https://www.neutrik.com/media/13214/download/BDA%20557%20V3%20-%20powerCON%20TRUE1%20TOP%20Power%20IN%20-%20Operating%20Instruction.pdf?v=2",
+    "source_url": "https://www.neutrik.com/en/product/nac3fx-w-top"
+  },
+  "PW-CBL-TRUE1-15M": {
+    "manual_url": "https://www.neutrik.com/media/13214/download/BDA%20557%20V3%20-%20powerCON%20TRUE1%20TOP%20Power%20IN%20-%20Operating%20Instruction.pdf?v=2",
+    "source_url": "https://www.neutrik.com/en/product/nac3fx-w-top"
+  },
+  "PW-CBL-TRUE1-20M": {
+    "manual_url": "https://www.neutrik.com/media/13214/download/BDA%20557%20V3%20-%20powerCON%20TRUE1%20TOP%20Power%20IN%20-%20Operating%20Instruction.pdf?v=2",
+    "source_url": "https://www.neutrik.com/en/product/nac3fx-w-top"
+  },
+  "PW-CBL-TRUE1-25M": {
+    "manual_url": "https://www.neutrik.com/media/13214/download/BDA%20557%20V3%20-%20powerCON%20TRUE1%20TOP%20Power%20IN%20-%20Operating%20Instruction.pdf?v=2",
+    "source_url": "https://www.neutrik.com/en/product/nac3fx-w-top"
+  },
+  "PW-CBL-TRUE1-50M": {
+    "manual_url": "https://www.neutrik.com/media/13214/download/BDA%20557%20V3%20-%20powerCON%20TRUE1%20TOP%20Power%20IN%20-%20Operating%20Instruction.pdf?v=2",
+    "source_url": "https://www.neutrik.com/en/product/nac3fx-w-top"
+  },
+  "PW-CBL-TRUE1-5M": {
+    "manual_url": "https://www.neutrik.com/media/13214/download/BDA%20557%20V3%20-%20powerCON%20TRUE1%20TOP%20Power%20IN%20-%20Operating%20Instruction.pdf?v=2",
+    "source_url": "https://www.neutrik.com/en/product/nac3fx-w-top"
+  },
+  "PW-ECF-DELTA2MAX": {
+    "manual_url": "https://websiteoss.ecoflow.com/cms/upload/2023/5/18/EcoFlow%20DELTA%202%20Max%20Smart%20Extra%20Battery-User%20Manual%20V1.0%20(EN)_1684404521057.pdf",
+    "source_url": "https://www.ecoflow.com/us/delta-2-max-portable-power-station",
+    "weight_data_tier": "Verified",
+    "weight_kg": 23.0,
+    "weight_source_url": "https://www.ecoflow.com/us/delta-2-max-portable-power-station"
+  },
+  "PW-ECF-DELTAPRO3": {
+    "source_url": "https://www.ecoflow.com/us/delta-pro-3-portable-power-station"
+  },
+  "PW-GRD-COFFRET-TRI": {
+    "source_url": "https://coffretdechantier.pro/location-coffret-de-chantier-enedis-triphase/10-location-coffret-triphase-18-24-36-kva-location-coffret-de-chantier-triphase-complet-et-pret-a-etre-raccorde-coffret-dune-puissa.html"
+  },
+  "PW-NEU-PCON": {
+    "source_url": "https://www.neutrik.com/en/product/nac3fca"
+  },
+  "PW-NEU-TRUE1": {
+    "manual_url": "https://www.neutrik.com/media/13214/download/BDA%20557%20V3%20-%20powerCON%20TRUE1%20TOP%20Power%20IN%20-%20Operating%20Instruction.pdf?v=2",
+    "source_url": "https://www.neutrik.com/en/product/nac3fx-w-top"
+  },
+  "PW-NEU-TRUE1M": {
+    "manual_url": "https://www.neutrik.com/media/13213/download/BDA%20558%20-%20powerCON%20TRUE1%20TOP%20Power%20OUT%20Connector%20-%20Operating%20Instruction.pdf?v=1",
+    "source_url": "https://www.neutrik.com/en/product/nac3mx-w-top"
+  },
+  "PW-PIX-HOME": {
+    "source_url": "https://www.pixii.com/products-landing-page/"
+  },
+  "PW-PIX-POWERBASE": {
+    "source_url": "https://www.pixii.com/products-landing-page/"
+  },
+  "PW-PIX-POWERSHAPER": {
+    "source_url": "https://www.pixii.com/products-landing-page/"
+  },
+  "SUP-ARRI-MAXIMA-GM": {
+    "manual_url": "https://www.arri.com/resource/blob/200176/dad63be4e40726077f6c74c9e9e41e65/download-maxima-user-manual-data.pdf",
+    "source_url": "https://www.arri.com/en/cine-systems/camera-stabilizer-systems/legacy/maxima"
+  },
+  "SUP-CHP-SPW5": {
+    "manual_url": "https://www.chapman-leonard.com/wp-content/uploads/2024/05/PEEWEE-V-User-Guide-2024-C.pdf",
+    "source_url": "https://www.chapman-leonard.com/product/super-peewee-v/"
+  },
+  "SUP-EASY-MINIMAX": {
+    "source_url": "https://easyrig.se/products/minimax/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 3.4,
+    "weight_source_url": "https://easyrig.se/products/minimax/"
+  },
+  "SUP-EASY-VARIO5": {
+    "source_url": "https://easyrig.se/products/vario-5/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 5.5,
+    "weight_source_url": "https://easyrig.se/products/vario-5/"
+  },
+  "SUP-EGR-SK03": {
+    "manual_url": "https://egripment.com/products/classics/skyking/assets/website-pdf/en/manuals/EGRIPMENT_CRANES.pdf",
+    "source_url": "https://egripment.com/products/classics/skyking/"
+  },
+  "SUP-EGR-SVJ04": {
+    "manual_url": "https://egripment.com/products/cranes/super-javelin-mk-ii/assets/website-pdf/en/manuals/EGRIPMENT_CRANES.pdf",
+    "source_url": "https://egripment.com/products/cranes/super-javelin-mk-ii/"
+  },
+  "SUP-GFM-GF16": {
+    "datasheet_url": "https://hioxuglvmnovkhqdswcp.supabase.co/storage/v1/object/public/website-media/cranes/gf-16/1785396879681-GF-16_Tech_Specs.pdf",
+    "manual_url": "https://hioxuglvmnovkhqdswcp.supabase.co/storage/v1/object/public/website-media/cranes/gf-16/1785396880568-GF-16_Instruction_Manual.pdf",
+    "source_url": "https://www.gripfactory.com/products/cranes/gf-16"
+  },
+  "SUP-GFM-GF8": {
+    "datasheet_url": "https://hioxuglvmnovkhqdswcp.supabase.co/storage/v1/object/public/website-media/cranes/gf-8/1782393748954-GF-8_Tech_Specs.pdf",
+    "manual_url": "https://hioxuglvmnovkhqdswcp.supabase.co/storage/v1/object/public/website-media/cranes/gf-8/1782393748957-GF-8_Instruction_Manual.pdf",
+    "source_url": "https://www.gripfactory.com/products/cranes/gf-8"
+  },
+  "SUP-PAN-GARRY": {
+    "source_url": "https://www.panther.tv/product/315288",
+    "weight_data_tier": "Verified",
+    "weight_kg": 14.0,
+    "weight_source_url": "https://www.panther.tv/product/315288"
+  },
+  "SUP-PAN-STYPE": {
+    "source_url": "https://www.panther.tv/p/s-type-evo"
+  },
+  "SUP-SACH-AKTIV8": {
+    "manual_url": "https://www.sachtler.com/wp-content/uploads/2023/06/aktiv6-s2064s-manual.pdf",
+    "source_url": "https://www.sachtler.com/en/product/aktiv8/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 2.7,
+    "weight_source_url": "https://www.sachtler.com/en/product/aktiv8/"
+  },
+  "SUP-SACH-VIDEO20S1": {
+    "manual_url": "https://www.sachtler.com/wp-content/uploads/2023/06/video-18S2-20S1-manual.pdf",
+    "source_url": "https://www.sachtler.com/en/product/video-20-s1/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 4.1,
+    "weight_source_url": "https://www.sachtler.com/en/product/video-20-s1/"
+  },
+  "SUP-TILTA-FLOAT": {
+    "dimensions_cm": "83.5 x 34.5 x 21.0",
+    "dimensions_source_url": "https://tilta.com/shop/tilta-float-handheld-gimbal-support-system/",
+    "source_url": "https://tilta.com/shop/tilta-float-handheld-gimbal-support-system/",
+    "weight_data_tier": "Verified",
+    "weight_kg": 7.5,
+    "weight_source_url": "https://tilta.com/shop/tilta-float-handheld-gimbal-support-system/"
+  },
+  "VD-AJA-KIPROU12G": {
+    "datasheet_url": "https://www.aja.com/products/ki-pro-ultra-12g/spec-sheet.pdf",
+    "manual_url": "https://www.aja.com/support/item-download/10107/AJA_Ki_Pro_Ultra_12G_Manual_v2.7r3.pdf",
+    "source_url": "https://www.aja.com/products/ki-pro-ultra-12g"
+  },
+  "VD-FSI-XMP310": {
+    "datasheet_url": "https://www.flandersscientific.com/uploads/media/XMP310TechnicalOverview.pdf",
+    "source_url": "https://www.flandersscientific.com/XMP310/"
+  },
+  "VD-HOL-MARS4K": {
+    "dimensions_cm": "11.5 x 6.5 x 3.2",
+    "dimensions_source_url": "https://www.hollyland.com/product/mars-4k",
+    "source_url": "https://www.hollyland.com/product/mars-4k"
+  },
+  "VD-HOL-PYRO7": {
+    "dimensions_cm": "18.0 x 12.7 x 3.18",
+    "dimensions_source_url": "https://www.hollyland.com/product/pyro-7",
+    "source_url": "https://www.hollyland.com/product/pyro-7"
+  },
+  "VD-SONY-BVMHX310": {
+    "source_url": "https://pro.sony/en_GB/products/broadcastpromonitors/bvm-hx310"
+  },
+  "VD-SONY-PVMX2400": {
+    "source_url": "https://pro.sony/en_GB/products/broadcastpromonitors/pvm-x2400"
+  }
+}

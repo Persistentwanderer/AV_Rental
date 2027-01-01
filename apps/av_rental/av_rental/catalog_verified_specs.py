@@ -41,6 +41,84 @@ VERIFIED_SPECS = {
             "IP23. CCT 6000 K. Spigot 28 mm. Source: ARRI M18 product page."
         ),
     },
+    "LT-ARRI-S60C": {
+        "product_url": "https://www.arri.com/en/lighting/led-spotlights/discontinued/s60-c",
+        "datasheet_url": "https://www.arri.com/resource/blob/31124/a3ef8cd7d9f50f5dcd314e9e1b2299de/arri-skypanel-s60-c-data-sheet-en-data.pdf",
+        "weight_kg": 12.6,
+        "weight_source_url": "https://www.arri.com/en/lighting/led-spotlights/discontinued/s60-c",
+        "weight_data_tier": "Verified",
+        "dimensions_cm": "82.6 x 56.6 x 13.3",
+        "dimensions_source_url": "https://www.arri.com/en/lighting/led-spotlights/discontinued/s60-c",
+        "packed_length_cm": 86.0,
+        "packed_width_cm": 47.0,
+        "packed_height_cm": 30.0,
+        "packed_weight_kg": 21.0,
+        "packed_dims_source_url": "https://www.arri.com/en/lighting/led-spotlights/discontinued/s60-c",
+        "packed_dims_unverified": 0,
+        "packed_data_tier": "Verified",
+        "power_watts": 400.0,
+        "power_draw_source_url": "https://www.arri.com/en/lighting/led-spotlights/discontinued/s60-c",
+        "voltage_input": "48 V DC from the SkyPanel power supply",
+        "key_specs": (
+            "ARRI SkyPanel S60-C manual version. Net weight 12.6 kg, packed 21 kg. "
+            "Body incl. pin 826 x 566 x 133 mm. Packed size 860 x 470 x 300 mm. "
+            "Maximum power 400 W. Source: ARRI S60-C product page."
+        ),
+    },
+}
+
+S8_PAGE = "https://cookeoptics.com/lens/s8-i-ff/"
+for _code, _kg in (
+    ("LNS-COOKE-S8I-25", 2.4),
+    ("LNS-COOKE-S8I-32", 2.4),
+    ("LNS-COOKE-S8I-50", 2.1),
+    ("LNS-COOKE-S8I-75", 2.4),
+    ("LNS-COOKE-S8I-100", 2.4),
+):
+    VERIFIED_SPECS[_code] = {
+        "product_url": S8_PAGE,
+        "weight_kg": _kg,
+        "weight_source_url": S8_PAGE,
+        "weight_data_tier": "Verified",
+    }
+
+S4_PAGE = "https://cookeoptics.com/lens/s4-i-prime/"
+for _code, _kg in (
+    ("LNS-COOKE-S4I-18", 1.75),
+    ("LNS-COOKE-S4I-25", 1.6),
+    ("LNS-COOKE-S4I-32", 1.85),
+    ("LNS-COOKE-S4I-50", 1.5),
+    ("LNS-COOKE-S4I-75", 1.75),
+    ("LNS-COOKE-S4I-100", 2.0),
+):
+    VERIFIED_SPECS[_code] = {
+        "product_url": S4_PAGE,
+        "weight_kg": _kg,
+        "weight_source_url": S4_PAGE,
+        "weight_data_tier": "Verified",
+    }
+
+ALEXA_265 = "https://www.arri.com/en/cine-systems/cine-cameras/alexa-265"
+VERIFIED_SPECS["CAM-ARRI-ALEXA265"] = {
+    "product_url": ALEXA_265,
+    "weight_kg": 3.3,
+    "weight_source_url": ALEXA_265,
+    "weight_data_tier": "Verified",
+    "dimensions_cm": "19.9 x 16.4 x 14.7",
+    "dimensions_source_url": ALEXA_265,
+}
+
+SKYPANEL_X = "https://www.arri.com/en/lighting/led-panel-lights/skypanel-x/tech-data"
+VERIFIED_SPECS["LT-ARRI-SKYPANELX21"] = {
+    "product_url": "https://www.arri.com/en/lighting/led-panel-lights/skypanel-x",
+    "datasheet_url": SKYPANEL_X,
+    "weight_kg": 15.0,
+    "weight_source_url": SKYPANEL_X,
+    "weight_data_tier": "Verified",
+    "dimensions_cm": "73.8 x 33.9 x 15.4",
+    "dimensions_source_url": SKYPANEL_X,
+    "power_watts": 800.0,
+    "power_draw_source_url": SKYPANEL_X,
 }
 
 
