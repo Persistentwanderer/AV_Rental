@@ -173,10 +173,24 @@ def scanner(page, data):
     path = "**/av_rental.api.commit_scan_batch"
     scan = open_scanner(page, data)
     expect(page.locator(".av-operator").first).to_contain_text(data["operator"])
-    for code in data["units"]:
-        scan.press_sequentially(code)
-        scan.press("Enter")
-    expect(page.locator(".modal:visible tbody tr")).to_have_count(2)
+    # No pause between barcodes. A keyboard wedge must not lose characters
+    # while the previous lookup or a dialog update is still pending.
+    sent = []
+
+    def record_lookup(request):
+        if request.url.endswith("/av_rental.api.resolve_scan"):
+            sent.append(request.post_data_json["code"])
+
+    page.on("request", record_lookup)
+    try:
+        for code in data["units"]:
+            scan.press_sequentially(code)
+            scan.press("Enter")
+        expect(page.locator(".modal:visible tbody tr")).to_have_count(2)
+        assert sent == data["units"], sent
+        expect(scan).to_have_value("")
+    finally:
+        page.remove_listener("request", record_lookup)
     with page.expect_response(path) as blocked:
         page.get_by_role("button", name="Commit Scan Batch").click()
     assert blocked.value.status == 417 and "not ready" in blocked.value.json()["_server_messages"]
