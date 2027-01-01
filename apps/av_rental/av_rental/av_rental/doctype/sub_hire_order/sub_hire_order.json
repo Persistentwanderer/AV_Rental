@@ -1,0 +1,335 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-27 08:30:00.000000",
+ "description": "Cross-rental / sub-hire order from a partner rental house to cover fleet shortages. Confirmed and Received sub-hires add supply to availability.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "status",
+  "received_at",
+  "supplier",
+  "company",
+  "column_break_context",
+  "rental_project",
+  "gear_list",
+  "rental_line",
+  "purchase_order",
+  "section_break_item",
+  "item_code",
+  "item_name",
+  "qty",
+  "column_break_dates",
+  "needed_from",
+  "needed_until",
+  "supplier_rate",
+  "estimated_cost",
+  "section_break_notes",
+  "notes",
+  "section_break_logistics",
+  "partner_rental_house",
+  "studio_venue",
+  "fulfillment_mode",
+  "assigned_crew_ref",
+  "vehicle_ref",
+  "fleet_vehicle",
+  "pickup_window_start",
+  "pickup_window_end",
+  "cb_courier",
+  "courier_carrier",
+  "courier_tracking",
+  "courier_eta",
+  "effective_available_from",
+  "effective_available_until",
+  "logistics_blocked",
+  "logistics_note",
+  "distance_km",
+  "google_maps_url"
+ ],
+ "fields": [
+  {
+   "default": "SH-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "SH-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "default": "Requested",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Requested\nConfirmed\nReceived\nReturned to Supplier\nCancelled",
+   "reqd": 1
+  },
+  {
+   "fieldname": "received_at",
+   "label": "Received At",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Supplier",
+   "options": "Supplier",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_context",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rental_project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Rental Project",
+   "options": "Rental Project",
+   "search_index": 1
+  },
+  {
+   "fieldname": "gear_list",
+   "fieldtype": "Link",
+   "label": "Gear List",
+   "options": "Gear List"
+  },
+  {
+   "fieldname": "rental_line",
+   "fieldtype": "Link",
+   "label": "Rental Line",
+   "options": "Rental Line"
+  },
+  {
+   "fieldname": "purchase_order",
+   "fieldtype": "Link",
+   "label": "Purchase Order",
+   "options": "Purchase Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_item",
+   "fieldtype": "Section Break",
+   "label": "Sub-Hired Gear"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty",
+   "non_negative": 1,
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_dates",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "needed_from",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Needed From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "needed_until",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Needed Until",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "supplier_rate",
+   "fieldtype": "Currency",
+   "label": "Supplier Daily Rate",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "estimated_cost",
+   "fieldtype": "Currency",
+   "label": "Estimated Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_notes",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "section_break_logistics",
+   "fieldtype": "Section Break",
+   "label": "Partner Sub-Rental Logistics"
+  },
+  {
+   "fieldname": "partner_rental_house",
+   "fieldtype": "Link",
+   "label": "Partner Rental House",
+   "options": "Partner Rental House",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "studio_venue",
+   "fieldtype": "Link",
+   "label": "Studio Venue",
+   "options": "Studio Venue",
+   "description": "Delivery or collection studio for this sub-hire."
+  },
+  {
+   "fieldname": "fulfillment_mode",
+   "fieldtype": "Select",
+   "label": "Fulfillment Mode",
+   "options": "Crew Pickup\nCourier Shipping",
+   "default": "Crew Pickup",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "assigned_crew_ref",
+   "fieldtype": "Data",
+   "label": "Assigned Crew / Driver Ref"
+  },
+  {
+   "fieldname": "vehicle_ref",
+   "fieldtype": "Data",
+   "label": "Vehicle Ref"
+  },
+  {
+   "fieldname": "fleet_vehicle",
+   "label": "Fleet Vehicle",
+   "fieldtype": "Link",
+   "options": "Rental Vehicle"
+  },
+  {
+   "fieldname": "pickup_window_start",
+   "fieldtype": "Datetime",
+   "label": "Pickup Window Start"
+  },
+  {
+   "fieldname": "pickup_window_end",
+   "fieldtype": "Datetime",
+   "label": "Pickup Window End"
+  },
+  {
+   "fieldname": "cb_courier",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "courier_carrier",
+   "fieldtype": "Data",
+   "label": "Courier Carrier"
+  },
+  {
+   "fieldname": "courier_tracking",
+   "fieldtype": "Data",
+   "label": "Courier Tracking No"
+  },
+  {
+   "fieldname": "courier_eta",
+   "fieldtype": "Datetime",
+   "label": "Courier ETA"
+  },
+  {
+   "fieldname": "effective_available_from",
+   "fieldtype": "Datetime",
+   "label": "Effective Available From",
+   "read_only": 1
+  },
+  {
+   "fieldname": "effective_available_until",
+   "fieldtype": "Datetime",
+   "label": "Effective Available Until",
+   "read_only": 1
+  },
+  {
+   "fieldname": "logistics_blocked",
+   "fieldtype": "Check",
+   "label": "Logistics Blocked",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "logistics_note",
+   "fieldtype": "Small Text",
+   "label": "Logistics Status Note",
+   "read_only": 1
+  },
+  {
+   "fieldname": "distance_km",
+   "fieldtype": "Float",
+   "label": "Distance (km)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "google_maps_url",
+   "fieldtype": "Data",
+   "label": "Google Maps URL",
+   "options": "URL",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-28 23:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Sub Hire Order",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "supplier,item_code,rental_project,status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "item_code",
+ "track_changes": 1
+}

@@ -1,0 +1,240 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-27 08:30:00.000000",
+ "description": "Workshop repair and quarantine ticket. Open quarantined tickets subtract from available fleet in Equipment Availability.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "status",
+  "severity",
+  "quarantined",
+  "repair_clearance",
+  "cleared_by",
+  "cleared_at",
+  "clearance_reason",
+  "column_break_asset",
+  "item_code",
+  "item_name",
+  "qty",
+  "serial_no",
+  "warehouse",
+  "section_break_source",
+  "rental_project",
+  "rental_event",
+  "assigned_technician",
+  "reported_on",
+  "resolved_on",
+  "column_break_cost",
+  "repair_cost",
+  "billable_to_customer",
+  "section_break_details",
+  "issue_description",
+  "resolution_notes"
+ ],
+ "fields": [
+  {
+   "default": "GMT-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "GMT-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "default": "Open",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Open\nIn Repair\nAwaiting Parts\nResolved\nWritten Off",
+   "reqd": 1
+  },
+  {
+   "default": "Major",
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Severity",
+   "options": "Minor\nMajor\nCritical"
+  },
+  {
+   "default": "1",
+   "description": "When ticked and ticket is not Resolved, qty is subtracted from rentable fleet availability.",
+   "fieldname": "quarantined",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Quarantined"
+  },
+  {
+   "fieldname": "repair_clearance",
+   "label": "Cleared for Use",
+   "fieldtype": "Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cleared_by",
+   "label": "Cleared By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cleared_at",
+   "label": "Cleared At",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "clearance_reason",
+   "label": "Clearance Reason",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_asset",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty",
+   "non_negative": 1,
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "serial_no",
+   "fieldtype": "Small Text",
+   "label": "Serial No(s)"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "section_break_source",
+   "fieldtype": "Section Break",
+   "label": "Source & Dates"
+  },
+  {
+   "fieldname": "rental_project",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Rental Project",
+   "options": "Rental Project",
+   "search_index": 1
+  },
+  {
+   "fieldname": "rental_event",
+   "fieldtype": "Link",
+   "label": "Rental Event",
+   "options": "Rental Event",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assigned_technician",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Assigned Workshop Tech",
+   "options": "User"
+  },
+  {
+   "default": "Now",
+   "fieldname": "reported_on",
+   "fieldtype": "Datetime",
+   "label": "Reported On"
+  },
+  {
+   "fieldname": "resolved_on",
+   "fieldtype": "Datetime",
+   "label": "Resolved On"
+  },
+  {
+   "fieldname": "column_break_cost",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "repair_cost",
+   "fieldtype": "Currency",
+   "label": "Repair Cost",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "billable_to_customer",
+   "fieldtype": "Check",
+   "label": "Billable to Customer"
+  },
+  {
+   "fieldname": "section_break_details",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "issue_description",
+   "fieldtype": "Small Text",
+   "label": "Issue Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "resolution_notes",
+   "fieldtype": "Small Text",
+   "label": "Resolution Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-28 23:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Gear Maintenance Ticket",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "item_code,rental_project,status,severity",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "item_code",
+ "track_changes": 1
+}

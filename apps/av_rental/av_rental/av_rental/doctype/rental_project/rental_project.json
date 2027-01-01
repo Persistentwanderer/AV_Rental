@@ -1,0 +1,766 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-11-06 08:00:00.000000",
+ "description": "Stable hire identity with venue schedule, pricing profile, buffers, and ERPNext links. Issue, return, extend, damage, missing, and found are Rental Events; they do not rewrite this plan.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_tab",
+  "progress_header",
+  "naming_series",
+  "project_title",
+  "project_status",
+  "project_type",
+  "parent_rental_project",
+  "column_break_identity",
+  "customer",
+  "company",
+  "currency",
+  "section_break_team",
+  "account_manager",
+  "warehouse_lead",
+  "workshop_technician",
+  "column_break_client_ref",
+  "client_po_number",
+  "production_reference",
+  "primary_client_contact",
+  "primary_client_email",
+  "primary_client_phone",
+  "section_break_client_contacts",
+  "client_contacts",
+  "section_break_plan",
+  "planned_start",
+  "planned_end",
+  "column_break_plan",
+  "warehouse",
+  "pricing_profile",
+  "factor_group",
+  "discount_group",
+  "invoice_moment_template",
+  "prep_buffer_hours",
+  "turnaround_hours",
+  "non_working_days",
+  "section_break_schedules",
+  "time_schedules",
+  "equipment_tab",
+  "equipment_panel",
+  "transport_tab",
+  "transport_panel",
+  "section_break_venue",
+  "studio_venue",
+  "venue_name",
+  "venue_address",
+  "site_contact",
+  "site_phone",
+  "column_break_schedule",
+  "load_in",
+  "show_start",
+  "show_end",
+  "load_out",
+  "financial_tab",
+  "profit_panel",
+  "section_break_commercial",
+  "quotation",
+  "sales_invoice",
+  "column_break_rollups",
+  "total_weight_kg",
+  "total_power_watts",
+  "estimated_hire_total",
+  "section_charges",
+  "services",
+  "additional_costs",
+  "section_break_invoice_moments",
+  "invoice_moments",
+  "section_break_online_quote",
+  "contract_status",
+  "quote_token",
+  "pickup_token",
+  "pickup_vehicle_override",
+  "pickup_load_notes",
+  "quote_expires_at",
+  "quote_require_deposit",
+  "quote_show_line_prices",
+  "column_break_quote_sig",
+  "signed_by_name",
+  "signed_by_email",
+  "signed_at",
+  "signature_hash",
+  "contract_terms",
+  "signature_svg",
+  "section_break_compliance",
+  "coi_policy_number",
+  "coi_insurer",
+  "coi_coverage_limit",
+  "coi_expiry_date",
+  "column_break_compliance",
+  "damage_waiver_pct",
+  "security_deposit_required",
+  "security_deposit_received",
+  "deposit_status",
+  "block_dispatch_on_compliance_fail",
+  "subrent_tab",
+  "subrent_panel",
+  "notes_tab",
+  "section_break_notes",
+  "notes",
+  "customer_planning_notes",
+  "credit_limit",
+  "open_receivables",
+  "coi_document",
+  "accepted_quote"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_tab",
+   "label": "General",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "progress_header",
+   "label": "Project Progress",
+   "fieldtype": "HTML"
+  },
+  {
+   "default": "RP-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "RP-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "project_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Project Title",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "project_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Project Status",
+   "options": "Draft\nConfirmed\nIn Progress\nClosed\nCancelled",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project_type",
+   "label": "Project Type",
+   "fieldtype": "Link",
+   "options": "Rental Project Type"
+  },
+  {
+   "description": "Optional parent project when this record is a subproject (e.g. a stage, day, or branch).",
+   "fieldname": "parent_rental_project",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Parent Rental Project",
+   "options": "Rental Project",
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_identity",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "company.default_currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "section_break_team",
+   "fieldtype": "Section Break",
+   "label": "Team Ownership & Project Client References"
+  },
+  {
+   "fieldname": "account_manager",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Sales / Account Manager",
+   "options": "User",
+   "search_index": 1
+  },
+  {
+   "fieldname": "warehouse_lead",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Warehouse / Prep Lead",
+   "options": "User"
+  },
+  {
+   "fieldname": "workshop_technician",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Workshop / Service Tech",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_client_ref",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Project-specific client PO or billing reference (changes per project).",
+   "fieldname": "client_po_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Client PO / Reference #"
+  },
+  {
+   "description": "Production job/episode/shoot reference code.",
+   "fieldname": "production_reference",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Production / Job Ref"
+  },
+  {
+   "fieldname": "primary_client_contact",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Primary Client Contact"
+  },
+  {
+   "fieldname": "primary_client_email",
+   "fieldtype": "Data",
+   "label": "Primary Client Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "primary_client_phone",
+   "fieldtype": "Data",
+   "label": "Primary Client Phone"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_client_contacts",
+   "fieldtype": "Section Break",
+   "label": "Project Client Contacts"
+  },
+  {
+   "fieldname": "client_contacts",
+   "fieldtype": "Table",
+   "label": "Client Contacts (Per Project)",
+   "options": "Project Client Contact"
+  },
+  {
+   "fieldname": "section_break_plan",
+   "fieldtype": "Section Break",
+   "label": "Planned Window & Rules"
+  },
+  {
+   "fieldname": "planned_start",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Planned Start",
+   "reqd": 1
+  },
+  {
+   "fieldname": "planned_end",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Planned End",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_plan",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "default": "3-Day Week",
+   "fieldname": "pricing_profile",
+   "fieldtype": "Select",
+   "label": "Pricing Profile",
+   "options": "3-Day Week\nLinear Daily\nWeekend Single"
+  },
+  {
+   "fieldname": "factor_group",
+   "fieldtype": "Link",
+   "label": "Factor Group",
+   "options": "Rental Factor Group"
+  },
+  {
+   "fieldname": "discount_group",
+   "fieldtype": "Link",
+   "label": "Discount Group",
+   "options": "Rental Discount Group"
+  },
+  {
+   "fieldname": "invoice_moment_template",
+   "fieldtype": "Link",
+   "label": "Invoice Moment Template",
+   "options": "Rental Invoice Moment Template"
+  },
+  {
+   "default": "0",
+   "description": "Hours reserved before Planned Start for warehouse prep and truck loading.",
+   "fieldname": "prep_buffer_hours",
+   "fieldtype": "Float",
+   "label": "Prep Buffer (Hours)",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "description": "Hours reserved after effective return for check-in, testing, and turnaround.",
+   "fieldname": "turnaround_hours",
+   "fieldtype": "Float",
+   "label": "Turnaround Buffer (Hours)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "non_working_days",
+   "label": "Non-working Days",
+   "fieldtype": "Link",
+   "options": "Holiday List"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_schedules",
+   "fieldtype": "Section Break",
+   "label": "Linked Time Schedules"
+  },
+  {
+   "fieldname": "time_schedules",
+   "fieldtype": "Table",
+   "label": "Time Schedules",
+   "options": "Rental Project Schedule"
+  },
+  {
+   "fieldname": "equipment_tab",
+   "label": "Equipment",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "equipment_panel",
+   "label": "Equipment",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "transport_tab",
+   "label": "Crew and Transport",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "transport_panel",
+   "label": "Transport",
+   "fieldtype": "HTML"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_venue",
+   "fieldtype": "Section Break",
+   "label": "Venue & Production Schedule"
+  },
+  {
+   "fieldname": "studio_venue",
+   "fieldtype": "Link",
+   "label": "Studio Venue",
+   "options": "Studio Venue"
+  },
+  {
+   "fieldname": "venue_name",
+   "fieldtype": "Data",
+   "label": "Venue Name"
+  },
+  {
+   "fieldname": "venue_address",
+   "fieldtype": "Small Text",
+   "label": "Venue Address"
+  },
+  {
+   "fieldname": "site_contact",
+   "fieldtype": "Data",
+   "label": "Site Contact"
+  },
+  {
+   "fieldname": "site_phone",
+   "fieldtype": "Data",
+   "label": "Site Phone"
+  },
+  {
+   "fieldname": "column_break_schedule",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "load_in",
+   "fieldtype": "Datetime",
+   "label": "Load In"
+  },
+  {
+   "fieldname": "show_start",
+   "fieldtype": "Datetime",
+   "label": "Show Start"
+  },
+  {
+   "fieldname": "show_end",
+   "fieldtype": "Datetime",
+   "label": "Show End"
+  },
+  {
+   "fieldname": "load_out",
+   "fieldtype": "Datetime",
+   "label": "Load Out"
+  },
+  {
+   "fieldname": "financial_tab",
+   "label": "Financial",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "profit_panel",
+   "label": "Profit and Loss",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "section_break_commercial",
+   "fieldtype": "Section Break",
+   "label": "Commercial & Logistics Rollups"
+  },
+  {
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "label": "Quotation",
+   "options": "Quotation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_rollups",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_weight_kg",
+   "fieldtype": "Float",
+   "label": "Total Weight (kg)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_power_watts",
+   "fieldtype": "Float",
+   "label": "Total Power (W)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "estimated_hire_total",
+   "fieldtype": "Currency",
+   "label": "Estimated Hire Total",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_charges",
+   "label": "Services and Additional Costs",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "services",
+   "label": "Services",
+   "fieldtype": "Table",
+   "options": "Rental Project Charge"
+  },
+  {
+   "fieldname": "additional_costs",
+   "label": "Additional Costs",
+   "fieldtype": "Table",
+   "options": "Rental Project Charge"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_invoice_moments",
+   "fieldtype": "Section Break",
+   "label": "Invoice Moments & Partial Billing"
+  },
+  {
+   "fieldname": "invoice_moments",
+   "fieldtype": "Table",
+   "label": "Invoice Moments",
+   "options": "Rental Project Invoice Moment"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_online_quote",
+   "fieldtype": "Section Break",
+   "label": "Online Quote & Digital Contract"
+  },
+  {
+   "default": "Not Sent",
+   "fieldname": "contract_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Contract Status",
+   "options": "Not Sent\nSent\nSigned\nExpired\nDeclined"
+  },
+  {
+   "fieldname": "quote_token",
+   "fieldtype": "Data",
+   "label": "Quote Token",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pickup_token",
+   "fieldtype": "Data",
+   "label": "Pickup Token",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pickup_vehicle_override",
+   "fieldtype": "Link",
+   "label": "Pickup Vehicle Override",
+   "options": "Vehicle Class"
+  },
+  {
+   "fieldname": "pickup_load_notes",
+   "fieldtype": "Small Text",
+   "label": "Pickup Load Notes"
+  },
+  {
+   "fieldname": "quote_expires_at",
+   "fieldtype": "Datetime",
+   "label": "Quote Expires At"
+  },
+  {
+   "default": "1",
+   "fieldname": "quote_require_deposit",
+   "fieldtype": "Check",
+   "label": "Prompt Deposit on Quote"
+  },
+  {
+   "default": "1",
+   "fieldname": "quote_show_line_prices",
+   "fieldtype": "Check",
+   "label": "Show Line Prices on Quote"
+  },
+  {
+   "fieldname": "column_break_quote_sig",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "signed_by_name",
+   "fieldtype": "Data",
+   "label": "Signed By Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_by_email",
+   "fieldtype": "Data",
+   "label": "Signed By Email",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_at",
+   "fieldtype": "Datetime",
+   "label": "Signed At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signature_hash",
+   "fieldtype": "Data",
+   "label": "Signature SHA-256 Hash",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contract_terms",
+   "fieldtype": "Small Text",
+   "label": "Contract Terms"
+  },
+  {
+   "fieldname": "signature_svg",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Signature SVG",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_compliance",
+   "fieldtype": "Section Break",
+   "label": "Insurance, Compliance & Deposit"
+  },
+  {
+   "fieldname": "coi_policy_number",
+   "fieldtype": "Data",
+   "label": "COI Policy Number"
+  },
+  {
+   "fieldname": "coi_insurer",
+   "fieldtype": "Data",
+   "label": "COI Insurer"
+  },
+  {
+   "fieldname": "coi_coverage_limit",
+   "fieldtype": "Currency",
+   "label": "COI Coverage Limit",
+   "options": "currency"
+  },
+  {
+   "fieldname": "coi_expiry_date",
+   "fieldtype": "Date",
+   "label": "COI Expiry Date"
+  },
+  {
+   "fieldname": "column_break_compliance",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Optional Loss & Damage Waiver fee (%) of baseline hire.",
+   "fieldname": "damage_waiver_pct",
+   "fieldtype": "Percent",
+   "label": "Damage Waiver (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "security_deposit_required",
+   "fieldtype": "Currency",
+   "label": "Security Deposit Required",
+   "options": "currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "security_deposit_received",
+   "fieldtype": "Currency",
+   "label": "Security Deposit Received",
+   "options": "currency"
+  },
+  {
+   "default": "Not Required",
+   "fieldname": "deposit_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Deposit Status",
+   "options": "Not Required\nUnpaid\nPartial\nHeld\nRefunded"
+  },
+  {
+   "default": "0",
+   "description": "If ticked, issuing gear is blocked whenever COI, deposit, vehicle payload, or unit safety inspections fail.",
+   "fieldname": "block_dispatch_on_compliance_fail",
+   "fieldtype": "Check",
+   "label": "Block Dispatch on Compliance Fail"
+  },
+  {
+   "fieldname": "subrent_tab",
+   "label": "Subrent",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "subrent_panel",
+   "label": "Subrent",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "notes_tab",
+   "label": "Notes",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "section_break_notes",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "customer_planning_notes",
+   "label": "Customer Planning Notes",
+   "fieldtype": "Small Text",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "credit_limit",
+   "fieldtype": "Currency",
+   "label": "Credit Limit",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "open_receivables",
+   "fieldtype": "Currency",
+   "label": "Open Receivables",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "coi_document",
+   "fieldtype": "Attach",
+   "label": "COI Certificate File (Private)"
+  },
+  {
+   "fieldname": "accepted_quote",
+   "label": "Accepted Quote",
+   "fieldtype": "Long Text",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-29 01:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Rental Project",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "project_title,customer,project_status,venue_name,account_manager,client_po_number,production_reference,primary_client_contact",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "project_title",
+ "track_changes": 1
+}

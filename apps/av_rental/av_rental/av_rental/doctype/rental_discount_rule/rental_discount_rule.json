@@ -1,0 +1,67 @@
+{
+ "actions": [],
+ "creation": "2026-12-28 00:15:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "scope_type",
+  "gear_category",
+  "gear_item_type",
+  "item_code",
+  "discount_pct"
+ ],
+ "fields": [
+  {
+   "default": "Category",
+   "fieldname": "scope_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Scope Type",
+   "options": "Category\nItem Type\nItem",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.scope_type==\"Category\"",
+   "fieldname": "gear_category",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Gear Category"
+  },
+  {
+   "depends_on": "eval:doc.scope_type==\"Item Type\"",
+   "fieldname": "gear_item_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Gear Item Type",
+   "options": "Gear Item Type"
+  },
+  {
+   "depends_on": "eval:doc.scope_type==\"Item\"",
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "default": "0",
+   "fieldname": "discount_pct",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Discount %",
+   "reqd": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-28 00:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Rental Discount Rule",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "idx",
+ "sort_order": "ASC",
+ "states": []
+}

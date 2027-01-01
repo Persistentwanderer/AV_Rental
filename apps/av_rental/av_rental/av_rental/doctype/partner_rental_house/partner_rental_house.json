@@ -1,0 +1,376 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-27 23:35:00.000000",
+ "description": "External partner AV rental house used for sub-rentals, distance estimates, and multi-stop pickup routing. Directory branches store public hire-desk contacts.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "partner_name",
+  "supplier",
+  "branch_name",
+  "directory_status",
+  "city",
+  "country",
+  "market",
+  "address",
+  "street",
+  "region",
+  "postcode",
+  "latitude",
+  "longitude",
+  "cb_ops",
+  "pickup_open_time",
+  "pickup_close_time",
+  "dock_load_minutes",
+  "supports_courier",
+  "courier_transit_hours",
+  "courier_cutoff_hour",
+  "sb_contact",
+  "website",
+  "phone",
+  "email",
+  "opening_hours",
+  "currency",
+  "languages",
+  "sb_meta",
+  "categories",
+  "brands",
+  "specialties",
+  "delivery_area",
+  "source_url",
+  "verified_on",
+  "unverified_fields",
+  "notes",
+  "sb_lease",
+  "supplier_types",
+  "lease_minimum_term",
+  "lease_rate_basis",
+  "lease_show_rates",
+  "lease_insurance",
+  "lease_deposit",
+  "lease_support",
+  "lease_terms_source_url",
+  "lease_unverified_fields"
+ ],
+ "fields": [
+  {
+   "fieldname": "partner_name",
+   "fieldtype": "Data",
+   "label": "Partner Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "branch_name",
+   "fieldtype": "Data",
+   "label": "Branch Name",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "directory_status",
+   "fieldtype": "Select",
+   "label": "Directory Status",
+   "options": "Active\nClosed\nMerged\nRebranded\nUnverified\nNot a rental house\nDemo",
+   "default": "Active",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Data",
+   "label": "Country",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "market",
+   "fieldtype": "Data",
+   "label": "Market",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Data",
+   "label": "Address",
+   "reqd": 1,
+   "length": 140
+  },
+  {
+   "fieldname": "street",
+   "fieldtype": "Small Text",
+   "label": "Street"
+  },
+  {
+   "fieldname": "region",
+   "fieldtype": "Data",
+   "label": "Region"
+  },
+  {
+   "fieldname": "postcode",
+   "fieldtype": "Data",
+   "label": "Postcode"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "6"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "6"
+  },
+  {
+   "fieldname": "cb_ops",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pickup_open_time",
+   "fieldtype": "Data",
+   "label": "Pickup Open Time",
+   "default": "08:00"
+  },
+  {
+   "fieldname": "pickup_close_time",
+   "fieldtype": "Data",
+   "label": "Pickup Close Time",
+   "default": "18:00"
+  },
+  {
+   "fieldname": "dock_load_minutes",
+   "fieldtype": "Int",
+   "label": "Dock Load Minutes",
+   "default": "20"
+  },
+  {
+   "fieldname": "supports_courier",
+   "fieldtype": "Check",
+   "label": "Supports Courier Shipping",
+   "default": "1"
+  },
+  {
+   "fieldname": "courier_transit_hours",
+   "fieldtype": "Int",
+   "label": "Courier Transit Hours",
+   "default": "18"
+  },
+  {
+   "fieldname": "courier_cutoff_hour",
+   "fieldtype": "Int",
+   "label": "Courier Cutoff Hour (0-23)",
+   "default": "15"
+  },
+  {
+   "fieldname": "sb_contact",
+   "fieldtype": "Section Break",
+   "label": "Hire Desk"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website",
+   "options": "URL",
+   "length": 512
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Hire Desk Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "opening_hours",
+   "fieldtype": "Small Text",
+   "label": "Opening Hours"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "label": "Currency"
+  },
+  {
+   "fieldname": "languages",
+   "fieldtype": "Data",
+   "label": "Languages"
+  },
+  {
+   "fieldname": "sb_meta",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "categories",
+   "fieldtype": "Data",
+   "label": "Categories",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "brands",
+   "fieldtype": "Data",
+   "label": "Brands",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "specialties",
+   "fieldtype": "Data",
+   "label": "Specialties",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "delivery_area",
+   "fieldtype": "Small Text",
+   "label": "Delivery Area"
+  },
+  {
+   "fieldname": "source_url",
+   "fieldtype": "Data",
+   "label": "Source URL",
+   "options": "URL",
+   "length": 512
+  },
+  {
+   "fieldname": "verified_on",
+   "fieldtype": "Date",
+   "label": "Verified On"
+  },
+  {
+   "fieldname": "unverified_fields",
+   "fieldtype": "Small Text",
+   "label": "Unverified Fields"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "sb_lease",
+   "fieldtype": "Section Break",
+   "label": "Lease Terms"
+  },
+  {
+   "fieldname": "supplier_types",
+   "fieldtype": "Data",
+   "label": "Supplier Types",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "lease_minimum_term",
+   "length": 512,
+   "fieldtype": "Data",
+   "label": "Published Minimum Term"
+  },
+  {
+   "fieldname": "lease_rate_basis",
+   "fieldtype": "Data",
+   "label": "Published Rate Basis"
+  },
+  {
+   "fieldname": "lease_show_rates",
+   "fieldtype": "Small Text",
+   "label": "Published Show or Season Rates"
+  },
+  {
+   "fieldname": "lease_insurance",
+   "fieldtype": "Small Text",
+   "label": "Published Insurance Requirements"
+  },
+  {
+   "fieldname": "lease_deposit",
+   "fieldtype": "Data",
+   "label": "Published Deposit"
+  },
+  {
+   "fieldname": "lease_support",
+   "fieldtype": "Small Text",
+   "label": "Published Delivery and Support"
+  },
+  {
+   "fieldname": "lease_terms_source_url",
+   "fieldtype": "Data",
+   "label": "Lease Terms Source URL",
+   "options": "URL",
+   "length": 512
+  },
+  {
+   "fieldname": "lease_unverified_fields",
+   "fieldtype": "Small Text",
+   "label": "Unverified Lease Fields"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-31 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Partner Rental House",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Warehouse Technician",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "search_fields": "city,country,categories,brands,supplier",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:partner_name"
+}

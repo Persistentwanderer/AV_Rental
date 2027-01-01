@@ -1,0 +1,26 @@
+{
+ "actions": [],
+ "creation": "2027-01-01 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": ["stage_name", "area_sqm", "area_sqft", "clear_height", "cyc", "led_volume", "soundproof"],
+ "fields": [
+  {"fieldname": "stage_name", "fieldtype": "Data", "in_list_view": 1, "label": "Stage Name", "reqd": 1},
+  {"fieldname": "area_sqm", "fieldtype": "Float", "in_list_view": 1, "label": "Area (m2)"},
+  {"fieldname": "area_sqft", "fieldtype": "Float", "in_list_view": 1, "label": "Area (sq ft)"},
+  {"fieldname": "clear_height", "fieldtype": "Data", "in_list_view": 1, "label": "Clear Height"},
+  {"default": "0", "fieldname": "cyc", "fieldtype": "Check", "in_list_view": 1, "label": "Cyc"},
+  {"default": "0", "fieldname": "led_volume", "fieldtype": "Check", "label": "LED Volume"},
+  {"default": "0", "fieldname": "soundproof", "fieldtype": "Check", "label": "Soundproof"}
+ ],
+ "istable": 1,
+ "modified": "2027-01-01 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Studio Stage",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

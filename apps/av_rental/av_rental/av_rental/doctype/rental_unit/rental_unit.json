@@ -1,0 +1,251 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "field:unit_code",
+ "creation": "2026-12-27 17:40:00.000000",
+ "description": "Serialized physical rental unit tracking hidden internal sub-components (LED head, driver/PSU, dimmer, cable) for automatic barcodes and Frankenstein kit rescue.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "unit_code",
+  "item_code",
+  "item_name",
+  "serial_no",
+  "unit_barcode",
+  "column_break_status",
+  "warehouse",
+  "status",
+  "is_frankenstein",
+  "frankenstein_summary",
+  "section_break_safety",
+  "inspection_type",
+  "last_inspection_date",
+  "inspection_interval_days",
+  "column_break_safety",
+  "next_inspection_due",
+  "inspection_status",
+  "section_break_seal",
+  "seal_number",
+  "seal_status",
+  "column_break_seal",
+  "seal_verified_at",
+  "seal_verified_by",
+  "section_break_components",
+  "components",
+  "section_break_notes",
+  "notes",
+  "rfid_tag"
+ ],
+ "fields": [
+  {
+   "fieldname": "unit_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Unit Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "description": "Manufacturer or house serial number; unit barcode auto-generates from this.",
+   "fieldname": "serial_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Serial No",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "unit_barcode",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Unit Barcode",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "default": "Ready",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Ready\nIncomplete\nDonor / Quarantined\nRetired",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_frankenstein",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Has Service Swap",
+   "read_only": 1
+  },
+  {
+   "fieldname": "frankenstein_summary",
+   "fieldtype": "Small Text",
+   "label": "Service Swap Provenance",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_safety",
+   "fieldtype": "Section Break",
+   "label": "Safety Inspection / PAT & Calibration"
+  },
+  {
+   "fieldname": "inspection_type",
+   "fieldtype": "Select",
+   "label": "Inspection Type",
+   "options": "\nPAT Electrical\nLens Collimation\nDrone Airworthiness\nPressure Vessel\nGeneral QC"
+  },
+  {
+   "fieldname": "last_inspection_date",
+   "fieldtype": "Date",
+   "label": "Last Inspection Date"
+  },
+  {
+   "default": "180",
+   "fieldname": "inspection_interval_days",
+   "fieldtype": "Int",
+   "label": "Inspection Interval (Days)"
+  },
+  {
+   "fieldname": "column_break_safety",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "next_inspection_due",
+   "fieldtype": "Date",
+   "label": "Next Inspection Due"
+  },
+  {
+   "default": "Unscheduled",
+   "fieldname": "inspection_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Inspection Status",
+   "options": "Unscheduled\nCurrent\nDue Soon\nOverdue\nFailed",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_seal",
+   "fieldtype": "Section Break",
+   "label": "Tamper-Evident Seal Tracking"
+  },
+  {
+   "fieldname": "seal_number",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Seal Number"
+  },
+  {
+   "default": "Unsealed",
+   "fieldname": "seal_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Seal Status",
+   "options": "Unsealed\nSealed\nBroken\nVerified"
+  },
+  {
+   "fieldname": "column_break_seal",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "seal_verified_at",
+   "fieldtype": "Datetime",
+   "label": "Seal Verified At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "seal_verified_by",
+   "fieldtype": "Link",
+   "label": "Seal Verified By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_components",
+   "fieldtype": "Section Break",
+   "label": "Internal Sub-Components (Hidden on Gear Lists unless Frankenstein)"
+  },
+  {
+   "fieldname": "components",
+   "fieldtype": "Table",
+   "label": "Components",
+   "options": "Rental Unit Component"
+  },
+  {
+   "fieldname": "section_break_notes",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "rfid_tag",
+   "fieldtype": "Data",
+   "label": "UHF RFID EPC Tag",
+   "unique": 1,
+   "in_standard_filter": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-27 17:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Rental Unit",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "unit_code,serial_no,unit_barcode,item_code,item_name,status",
+ "sort_field": "item_code",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "unit_code",
+ "track_changes": 1
+}

@@ -1,0 +1,26 @@
+{
+ "add_total_row": 1,
+ "columns": [],
+ "creation": "2026-12-27 17:42:00.000000",
+ "disable_prepared_report": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "is_standard": "Yes",
+ "modified": "2026-12-27 17:42:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Project Cashflow",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Rental Project",
+ "report_name": "Project Cashflow",
+ "report_type": "Script Report",
+ "roles": [
+  { "role": "System Manager" },
+  { "role": "Rental Manager" },
+  { "role": "Sales User" },
+  { "role": "Stock User" }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "Harbour Lights Hire": {
+    "einvoice": {
+      "name": "Preview Fixture",
+      "country": "IE",
+      "street": "Test Street",
+      "city": "Dublin",
+      "postcode": "D02 TEST",
+      "scheme": "0088",
+      "endpoint": "7300010000001",
+      "iban": "IE29AIBK93115212345678",
+      "vat_id": "IE1234567T",
+      "units": {"Nos": "C62"}
+    }
+  }
+}

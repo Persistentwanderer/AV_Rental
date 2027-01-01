@@ -1,0 +1,139 @@
+{
+ "actions": [],
+ "creation": "2026-12-27 08:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "item_name",
+  "qty",
+  "is_primary",
+  "is_optional",
+  "is_consumable",
+  "show_on_customer_documents",
+  "returnable",
+  "is_locked",
+  "allow_removal",
+  "shortage_severity",
+  "daily_rate",
+  "unit_weight_kg",
+  "unit_power_watts",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty",
+   "non_negative": 1,
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_primary",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Primary"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_optional",
+   "fieldtype": "Check",
+   "label": "Optional"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_consumable",
+   "fieldtype": "Check",
+   "label": "Consumable"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_on_customer_documents",
+   "fieldtype": "Check",
+   "label": "Show on Customer Documents"
+  },
+  {
+   "default": "1",
+   "fieldname": "returnable",
+   "fieldtype": "Check",
+   "label": "Returnable"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_locked",
+   "fieldtype": "Check",
+   "label": "Locked"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_removal",
+   "fieldtype": "Check",
+   "label": "Removable"
+  },
+  {
+   "default": "Blocking",
+   "fieldname": "shortage_severity",
+   "fieldtype": "Select",
+   "label": "Shortage Severity",
+   "options": "Blocking\nWarning"
+  },
+  {
+   "default": "0",
+   "fieldname": "daily_rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Daily Rate"
+  },
+  {
+   "default": "0",
+   "fieldname": "unit_weight_kg",
+   "fieldtype": "Float",
+   "label": "Unit Weight (kg)",
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "unit_power_watts",
+   "fieldtype": "Float",
+   "label": "Unit Power (W)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-27 08:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Gear Kit Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "idx",
+ "sort_order": "ASC",
+ "states": []
+}

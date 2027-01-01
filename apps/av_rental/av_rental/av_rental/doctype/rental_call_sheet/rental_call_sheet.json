@@ -1,0 +1,136 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-27 23:35:00.000000",
+ "description": "Daily production call sheet with shoot date, call/load-in/wrap times, venue, dock bay, and safety brief.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "rental_project",
+  "shoot_date",
+  "call_time",
+  "load_in_time",
+  "wrap_time",
+  "venue_name",
+  "dock_bay",
+  "weather_note",
+  "safety_brief",
+  "schedule"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CS-.YYYY.-",
+   "default": "CS-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rental_project",
+   "fieldtype": "Link",
+   "label": "Rental Project",
+   "options": "Rental Project",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "shoot_date",
+   "fieldtype": "Date",
+   "label": "Shoot Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "call_time",
+   "fieldtype": "Data",
+   "label": "Call Time",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "load_in_time",
+   "fieldtype": "Data",
+   "label": "Load-In Time"
+  },
+  {
+   "fieldname": "wrap_time",
+   "fieldtype": "Data",
+   "label": "Wrap Time"
+  },
+  {
+   "fieldname": "venue_name",
+   "fieldtype": "Data",
+   "label": "Venue",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "dock_bay",
+   "fieldtype": "Data",
+   "label": "Dock Bay"
+  },
+  {
+   "fieldname": "weather_note",
+   "fieldtype": "Data",
+   "label": "Weather Note"
+  },
+  {
+   "fieldname": "safety_brief",
+   "fieldtype": "Small Text",
+   "label": "Safety Brief"
+  },
+  {
+   "fieldname": "schedule",
+   "fieldtype": "Table",
+   "label": "Schedule",
+   "options": "Rental Call Sheet Slot"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-27 23:35:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Rental Call Sheet",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Warehouse Technician",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "naming_series:"
+}

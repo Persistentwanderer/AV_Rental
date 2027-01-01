@@ -1,0 +1,175 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-27 23:35:00.000000",
+ "description": "Completed pre-dispatch or return bench inspection record with optional private evidence photo.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "template",
+  "stage",
+  "rental_unit",
+  "item_code",
+  "rental_project",
+  "dropoff_receipt",
+  "passed",
+  "auto_quarantined",
+  "maintenance_ticket",
+  "evidence_photo",
+  "results",
+  "notes",
+  "template_version",
+  "inspector"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "QC-.YYYY.-",
+   "default": "QC-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "template",
+   "fieldtype": "Link",
+   "label": "QC Template",
+   "options": "Bench QC Template",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "stage",
+   "fieldtype": "Select",
+   "label": "Stage",
+   "options": "Pre-Dispatch\nReturn Bench QC",
+   "default": "Return Bench QC",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rental_unit",
+   "fieldtype": "Link",
+   "label": "Rental Unit",
+   "options": "Rental Unit",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "rental_project",
+   "fieldtype": "Link",
+   "label": "Rental Project",
+   "options": "Rental Project"
+  },
+  {
+   "fieldname": "dropoff_receipt",
+   "fieldtype": "Link",
+   "label": "Dropoff Receipt",
+   "options": "Rental Dropoff Receipt"
+  },
+  {
+   "fieldname": "passed",
+   "fieldtype": "Check",
+   "label": "Passed",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "auto_quarantined",
+   "fieldtype": "Check",
+   "label": "Auto-Quarantined",
+   "default": "0"
+  },
+  {
+   "fieldname": "maintenance_ticket",
+   "fieldtype": "Link",
+   "label": "Maintenance Ticket",
+   "options": "Gear Maintenance Ticket"
+  },
+  {
+   "fieldname": "evidence_photo",
+   "fieldtype": "Attach",
+   "label": "Evidence Photo (Private)"
+  },
+  {
+   "fieldname": "results",
+   "fieldtype": "Table",
+   "label": "Results",
+   "options": "Bench QC Result"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "template_version",
+   "label": "Template Version",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "inspector",
+   "label": "Inspector",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "User"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-28 01:10:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Bench QC Record",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Warehouse Technician",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Service Technician",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "naming_series:"
+}

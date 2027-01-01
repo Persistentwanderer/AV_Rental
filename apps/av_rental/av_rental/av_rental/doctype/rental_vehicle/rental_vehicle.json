@@ -1,0 +1,131 @@
+{
+ "doctype": "DocType",
+ "module": "AV Rental",
+ "name": "Rental Vehicle",
+ "creation": "2026-12-28 23:30:00.000000",
+ "modified": "2026-12-28 23:30:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "plate",
+   "label": "Registration Plate",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "vehicle_name",
+   "label": "Vehicle Name",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "max_payload_kg",
+   "label": "Max Payload (kg)",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "non_negative": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "vehicle_class",
+   "fieldtype": "Link",
+   "label": "Vehicle Class",
+   "options": "Vehicle Class"
+  },
+  {
+   "fieldname": "internal_length_cm",
+   "fieldtype": "Float",
+   "label": "Internal Length (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "internal_width_cm",
+   "fieldtype": "Float",
+   "label": "Internal Width (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "internal_height_cm",
+   "fieldtype": "Float",
+   "label": "Internal Height (cm)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "mot_due",
+   "label": "MOT Due",
+   "fieldtype": "Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "service_due",
+   "label": "Service Due",
+   "fieldtype": "Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "disabled",
+   "label": "Disabled",
+   "fieldtype": "Check"
+  }
+ ],
+ "field_order": [
+  "plate",
+  "vehicle_name",
+  "max_payload_kg",
+  "vehicle_class",
+  "internal_length_cm",
+  "internal_width_cm",
+  "internal_height_cm",
+  "mot_due",
+  "service_due",
+  "disabled"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Warehouse Technician",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Stock User",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Service Technician",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "autoname": "field:plate"
+}

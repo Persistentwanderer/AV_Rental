@@ -1,0 +1,1585 @@
+1st AC,1er assistant caméra
+1st Held,Option 1er rang
+1st Hold,Option 1er rang
+2nd Hold,Option 2e rang
+3-Day Week,Semaine 3 jours
+ATA Carnet / Customs Manifest,Carnet ATA / Manifeste douanier
+ATA Carnet Manifest,Manifeste Carnet ATA
+ATA Carnet — {0},Carnet ATA — {0}
+AV Rental Barcode,Code-barres AV Rental
+AV Rental Classification,Classification AV Rental
+Accounts Payable,Comptabilité fournisseurs
+Action completed,Action terminée
+Active,Actif
+Active (Confirmed / In Progress),Actifs (Confirmés / En cours)
+Active Holds,Options actives
+Active Rental Holds,Options de location actives
+Add,Ajouter
+Add Gear Kit,Ajouter un kit matériel
+Add at least one Supported Gear Item Type first.,Ajoutez d'abord au moins un type de matériel pris en charge.
+Add at least one equipment item first.,Ajoutez d'abord au moins un article de matériel.
+After Holds,Après options
+All Projects,Tous les projets
+All Team Projects,Tous les projets d'équipe
+"All compliance, insurance, deposit, payload, and safety checks passed.","Tous les contrôles de conformité, assurance, caution, charge utile et sécurité sont validés."
+Assemble Frankenstein Kit,Assembler le kit Frankenstein
+Assembled Frankenstein unit {0},Unité Frankenstein {0} assemblée
+Assigned Person,Personne assignée
+Assigned Projects,Projets assignés
+Assigned Workshop Tech,Technicien atelier assigné
+Atmospherics & FX,Atmosphériques et FX
+Atomize Sub-Components,Atomiser les sous-composants
+"Atomized: {0} created, {1} linked","Atomisé : {0} créés, {1} liés"
+Audio,Audio
+Avail / Owned,Dispo / Parc
+Avail After Holds,Dispo après options
+Available,Disponible
+Avg Utilization %,Utilisation moy. %
+Awaiting Parts,En attente de pièces
+BLOCK:,BLOCAGE :
+Barcode Labels — {0},Étiquettes code-barres — {0}
+Batch,Lot
+Batch Reason,Motif du lot
+Billable to Customer,Facturable au client
+Billable to customer,Facturable au client
+Block Dispatch on Compliance Fail,Bloquer le départ si non conforme
+Book Temporary Hold — {0},Poser une option temporaire — {0}
+Brand,Marque
+Buy-More Candidates,Candidats à l'achat
+COI Coverage Limit,Plafond de couverture COI
+COI Expiry Date,Date d'expiration COI
+COI Insurer,Assureur COI
+COI Policy Number,N° de police COI
+COI:,COI :
+Camera,Caméra
+Camera Bodies,Boîtiers caméra
+Camera Control & FIZ,Contrôle caméra et FIZ
+Camera Media & Power,Médias et alimentation caméra
+Camera QR / Barcode Scan,Scan QR / code-barres caméra
+Camera Rigging & Cages,Rigging caméra et cages
+Camera Support & Movement,Supports et mouvements caméra
+Camera scanner unavailable in this browser; use the USB/manual scan input.,Scanner caméra indisponible dans ce navigateur ; utilisez la douchette USB ou la saisie manuelle.
+Cancelled,Annulé
+Case / Rack,Flight-case / Rack
+Category,Catégorie
+Catering,Restauration
+Catering & Craft Services,Restauration et régie buffet
+Challenge & Conversion,Challenge et conversion
+Challenge 1st Hold,Challenger l'option 1er rang
+Challenge Hold,Challenger l'option
+Challenge Window (Hours),Délai de challenge (heures)
+Challenged,Challengé
+Challenged At,Challengé le
+Challenged By,Challengé par
+Challenger Customer,Client challenger
+Charge Days,Jours facturés
+Check Availability & Conflicts,Vérifier disponibilité et conflits
+Check in remaining returnable gear on this list and its children,Réintégrer le matériel restant retournable de cette liste et de ses sous-listes
+Choose a Rental Project,Choisissez un projet de location
+Choose both From and To datetimes,Choisissez les dates/heures de début et de fin
+Cinema Lenses,Optiques cinéma
+Client Contact,Contact client
+Client Contacts (Per Project),Contacts client (par projet)
+Client PO,BC client
+Client PO / Ref,BC / Réf. client
+Client PO / Reference #,N° BC / Référence client
+Closed,Clôturé
+Collected Cash,Encaissé
+Color Temp / T-Stop / ISO,Temp. couleur / T-Stop / ISO
+Commercial,Commercial
+Commercial & Logistics Rollups,Synthèse commerciale et logistique
+Commercial Defaults,Paramètres commerciaux par défaut
+Commit Scan Batch,Valider le lot scanné
+Committed,Engagé
+Committed {0} scanned item(s),{0} article(s) scanné(s) validé(s)
+Comms,Intercom / Comms
+Companion Item Type,Type d'article associé
+Companions,Accessoires associés
+Company,Société
+Compliance,Conformité
+Compliance & Safety Check,Contrôle conformité et sécurité
+Compliance Check Failed,Contrôle de conformité échoué
+Compliance Check Passed,Contrôle de conformité validé
+Component Barcode,Code-barres composant
+Component Role,Rôle du composant
+Component Role Code,Code rôle composant
+Component Serial,N° série composant
+Components,Composants
+Components returned to home units,Composants restitués à leurs unités d'origine
+Composite Sub-Assembly Unit,Unité composite (sous-ensemble)
+Condition,État
+Condition / Handoff Notes,Notes d'état / remise
+Confirm,Confirmer
+Confirmed,Confirmé
+Confirmed Rental Project {0},Projet de location {0} confirmé
+Conflict Check — Recommendation: {0},Vérification des conflits — Recommandation : {0}
+Consumable,Consommable
+Consumable by Default,Consommable par défaut
+Consumables,Consommables
+Contact,Contact
+Contact Name,Nom du contact
+Contact Phone,Téléphone du contact
+Convert,Convertir
+Convert Hold to Confirmed Booking,Convertir l'option en réservation confirmée
+Convert to Rental Project,Convertir en projet de location
+Converted,Converti
+Converted Project,Projet converti
+Converted Rental Project,Projet de location converti
+Costs,Coûts
+Country,Pays
+Create,Créer
+Create ERPNext Item,Créer l'article ERPNext
+Create Gear Kit,Créer le kit matériel
+Create Hold,Créer l'option
+Create Item from {0} Template,Créer un article depuis le modèle {0}
+Create Material Transfer,Créer un transfert de stock
+Create Purchase Order,Créer un bon de commande
+Create Quotation,Créer un devis
+Create Sales Invoice,Créer une facture de vente
+Create Stock Transfer,Créer un transfert de stock
+Created Item {0},Article {0} créé
+Critical,Critique
+Currency,Devise
+Currency:,Devise :
+Current,Conforme
+Custom Item Code (optional),Code article personnalisé (optionnel)
+Customer,Client
+Customer:,Client :
+DIT,DIT
+"DIT, Timecode & Comms","DIT, Timecode et Intercom"
+Daily Rate,Tarif journalier
+Damage,Casse / Avarie
+Damage Waiver (%),Garantie casse (%)
+Damaged,Endommagé
+Days Overdue,Jours de retard
+Declared Value,Valeur déclarée
+Default Daily Rate,Tarif journalier par défaut
+Default Item Group,Groupe d'articles par défaut
+Default Mount,Monture par défaut
+Default Power (W),Puissance par défaut (W)
+Default Replacement Value,Valeur de remplacement par défaut
+Default Weight (kg),Poids par défaut (kg)
+Department,Département
+Department / Category,Département / Catégorie
+Deposit Status,Statut de la caution
+Deposit:,Caution :
+Description,Description
+Dimensions (cm),Dimensions (cm)
+Director of Photography,Directeur de la photographie
+Discount %,Remise %
+Dispatch outstanding gear on this list and its children,Sortir le matériel restant de cette liste et de ses sous-listes
+Donor / Quarantined,Donneur / Quarantaine
+Donor(s),Donneur(s)
+Draft,Brouillon
+Draft PO {0} created,Brouillon BC {0} créé
+Draft Quotation {0} created,Brouillon devis {0} créé
+Draft Sales Invoice {0} created,Brouillon facture {0} créé
+Drone Airworthiness,Navigabilité drone
+Drones,Drones
+Drones & Aerial Systems,Drones et systèmes aériens
+Due Soon,Échéance proche
+Effective Expected In,Retour prévu effectif
+Effective On Hire,En location effectif
+Effective on hire,En location effectif
+Email,E-mail
+Equipment Availability,Disponibilité du matériel
+Est. Hire Total,Total loc. estimé
+Estimated Cost,Coût estimé
+Estimated Hire Total,Total location estimé
+Estimated Repair Cost,Coût de réparation estimé
+Event Type,Type d'événement
+Expected Return,Retour attendu
+Expected Revenue,Revenu attendu
+Expired,Expiré
+Expires At,Expire le
+Extend,Prolonger
+Extend Expiry,Prolonger l'expiration
+Extend Hold Expiry,Prolonger l'expiration de l'option
+Extend gear list,Prolonger la liste
+Extend line,Prolonger la ligne
+Extend list,Prolonger la liste
+Extended Until,Prolongé jusqu'au
+Extended until,Prolongé jusqu'au
+Failed,Échoué
+Faulty,Défectueux
+Find Frankenstein Candidates,Rechercher des kits Frankenstein
+Find Substitutes (Same Type),Trouver des équivalents (même type)
+Fleet Utilization & ROI,Utilisation parc et ROI
+Fleet Utilization and ROI,Utilisation du parc et ROI
+Fleet Value,Valeur du parc
+Fleet availability,Disponibilité du parc
+Found,Retrouvé
+Frankenstein Kit,Kit Frankenstein
+Frankenstein Kit Provenance,Traçabilité kit Frankenstein
+Frankenstein Note,Note Frankenstein
+Frankenstein Provenance,Traçabilité Frankenstein
+Frankenstein Rescue Found ({0} recoverable unit(s)),Dépannage Frankenstein possible ({0} unité(s) récupérable(s))
+From,Du
+From Date,Date de début
+Gaffer,Chef électricien
+Gear,Matériel
+Gear Brand Supported Type,Type pris en charge par la marque
+Gear Brand Template,Modèle de marque
+Gear Category,Catégorie matériel
+Gear Item Type,Type de matériel
+Gear Kit,Kit matériel
+Gear Kit Item,Élément de kit
+Gear Kit {0} ready,Kit matériel {0} prêt
+Gear List,Liste de matériel
+Gear Maintenance Ticket,Ticket de maintenance
+Gear Product Assembly,Sous-ensemble produit
+Gear Product Companion,Accessoire produit
+Gear Product Reference,Référence produit
+Gear lists,Listes de matériel
+General QC,Contrôle qualité général
+Grip,Machinerie
+Grip & Support,Machinerie et supports
+Handoff Signed At,Remise signée le
+Handoff Signed By,Remise signée par
+Hard Avail,Dispo ferme
+Held,En option / bloquée
+Held (1st Hold),Bloqué (Option 1)
+Held (1st Holds),Bloqués (Options 1)
+Held Equipment,Matériel en option
+Hire,Location
+Hire Revenue,Chiffre d'affaires loc.
+Hire Window & Expiry,Période et expiration
+Hire event recorded,Événement de location enregistré
+Hired Unit-Days,Unités-jours louées
+Hold,Option
+Hold Duration (Hours),Durée d'option (heures)
+Hold End,Fin d'option
+Hold Priority,Priorité d'option
+Hold Start,Début d'option
+Hold Title,Titre de l'option
+Home Unit,Unité d'origine
+Host Unit,Unité hôte
+Hours Left,Heures restantes
+In Prep,En préparation
+In Progress,En cours
+In Repair,En réparation
+In Stock,En stock
+Include 1st Holds,Inclure les options 1er rang
+Include Draft Projects,Inclure les brouillons
+Include optional items,Inclure les options
+Included Gear & Accessories,Matériel et accessoires inclus
+Incomplete,Incomplet
+Initial Gear List Name,Nom de la liste initiale
+Inspection Interval (Days),Intervalle d'inspection (jours)
+Inspection Passed,Inspection réussie
+Inspection Status,Statut d'inspection
+Inspection Type,Type d'inspection
+Inspector Notes,Notes du contrôleur
+"Insurance, Compliance & Deposit","Assurance, conformité et caution"
+Internal Component Item,Article composant interne
+Internal Composite Sub-Assembly (Hidden on Gear Lists),Sous-ensemble interne (masqué sur les listes)
+Internal Sub-Component (Hidden from Sales),Sous-composant interne (masqué vente)
+Internal Sub-Components,Sous-composants internes
+Internal Sub-Components (Hidden on Gear Lists unless Frankenstein),Sous-composants internes (masqués sauf Frankenstein)
+Invoiced,Facturé
+Is Composite Sub-Assembly Unit,Est un ensemble composite
+Is Consumable,Est un consommable
+Is Frankenstein Kit,Est un kit Frankenstein
+Is Group,Est un groupe
+Issue,Sortie
+Issue Challenge,Lancer un challenge
+Issue Description,Description de l'incident
+Issue Type,Type d'incident
+Issue gear list,Sortir la liste de matériel
+Issue outstanding,Sortir le restant
+Issued,Sorti
+Item,Article
+Item Name,Nom de l'article
+Items,Articles
+Items in Shortage,Articles en rupture
+Key Grip,Chef machiniste
+Key Specs Summary,Résumé des spécifications
+Kit Code,Code du kit
+Kit Name,Nom du kit
+Kit Qty,Qté de kits
+Kit Source,Kit source
+Last 30 Days,30 derniers jours
+Last 90 Days,90 derniers jours
+Last Inspection Date,Dernière inspection
+Lens Collimation,Collimation optique
+Lighting,Éclairage
+Lighting Control & Modifiers,Contrôle lumière et modeleurs
+Line,Ligne
+Line Count,Nb lignes
+Line Producer,Directeur de production
+Line Total,Total ligne
+Linear Daily,Journalier linéaire
+Linked ERPNext Item,Article ERPNext lié
+Linked Item {0},Article lié {0}
+List Barcode,Code-barres de la liste
+List Name,Nom de la liste
+List Path,Chemin de la liste
+List Status,Statut de la liste
+List Type,Type de liste
+Load In,Chargement / Montage
+Load Out,Démontage / Reprise
+Loaded,Chargé
+Location,Régie / Lieu
+Location & Production Support,Régie et support tournage
+Maintenance Ticket,Ticket de maintenance
+Major,Majeur
+Manual / Support URL,URL manuel / support
+Manufacturer Part No (MPN),Référence fabricant (MPN)
+Manufacturer Photo Source URL,URL source photo fabricant
+Mark Missing Gear as Found,Marquer le matériel manquant comme retrouvé
+Mark Resolved & Release Quarantine,Marquer résolu et lever la quarantaine
+Matte Boxes & Filtration,Matte boxes et filtres
+Max Height (cm),Hauteur max (cm)
+Max Payload (kg),Charge max (kg)
+Max Vehicle / Case Payload (kg),Charge utile max véhicule / case (kg)
+Minor,Mineur
+Missing,Manquant
+Missing & Overdue Gear,Matériel manquant et en retard
+Missing Only,Manquants uniquement
+Missing Qty,Qté manquante
+Missing Units Only,Unités manquantes uniquement
+Missing and Overdue Gear,Matériel manquant et en retard
+Model Name,Nom du modèle
+Mount / Spigot Standard,Monture / Spigot standard
+My Assigned Projects,Mes projets assignés
+My Cashflows,Mes flux financiers
+My Projects,Mes projets
+Name,Nom
+Needed From,Nécessaire du
+Needed Until,Nécessaire jusqu'au
+Net Cashflow,Trésorerie nette
+Net Fleet,Parc net
+New Expiry Datetime,Nouvelle date/heure d'expiration
+Next Due In (Days),Prochaine échéance (jours)
+Next Inspection Due,Prochaine inspection
+No Frankenstein Recovery Available,Aucune récupération Frankenstein possible
+No scans recorded yet.,Aucun scan enregistré.
+No substitute items found with Gear Item Type {0}.,Aucun équivalent trouvé pour le type {0}.
+Not Required,Non requise
+Notes,Notes
+Official Product / Spec URL,URL fiche produit officielle
+Official Spec URL,URL fiche technique
+On Hire,En location
+On Hire Qty,Qté en location
+Open,Ouvert
+Open ERPNext Item,Ouvrir l'article ERPNext
+Open Rental Project,Ouvrir le projet de location
+Open Repair Tickets,Tickets réparation ouverts
+Open Spec Sheet,Ouvrir la fiche technique
+Open Tickets,Tickets ouverts
+Open Workshop Tickets,Tickets atelier ouverts
+Open quarantine maintenance ticket,Ouvrir un ticket de quarantaine/réparation
+Operational,Opérationnel
+Optional,Optionnel
+Origin,Origine
+Other,Autre
+Outstanding to Pull Only,À préparer uniquement
+Overdue,En retard
+Overdue Lines,Lignes en retard
+Overdue Only,En retard uniquement
+Overlapping 1st Holds,Options 1er rang concurrentes
+Overlapping Projects,Projets simultanés
+Overweight Warning,Alerte surcharge
+Owned Fleet,Parc détenu
+Owned Qty,Qté détenue
+PAT Electrical,Contrôle électrique PAT
+Package,Pack
+Parent Gear List,Liste parente
+Parent List,Liste parente
+Parent Product Reference,Référence produit parente
+Parent Rental Line,Ligne de location parente
+Partial,Partiel
+Partial Return,Retour partiel
+Partial return,Retour partiel
+Partially Returned,Partiellement retourné
+Payback (mo),Retour (mois)
+Payload Checks:,Contrôles charge utile :
+Peak At,Pic le
+Peak Committed,Pic engagé
+Pending,En attente
+Phone,Téléphone
+Photo Status,Statut photo
+Place Temporary Hold,Poser une option temporaire
+Planned,Planifié
+Planned End,Fin prévue
+Planned End To,Fin prévue jusqu'au
+Planned In,Retour prévu
+Planned Out,Sortie prévue
+Planned Qty,Qté prévue
+Planned Start,Début prévu
+Planned Start From,Début prévu à partir du
+Planned Window,Période prévue
+Planned Window & Rules,Période prévue et règles
+Popup blocked — allow popups to print barcode labels.,Fenêtre pop-up bloquée — autorisez les pop-ups pour imprimer les étiquettes.
+Popup blocked — allow popups to print the ATA Carnet manifest.,Fenêtre pop-up bloquée — autorisez les pop-ups pour imprimer le manifeste ATA.
+Power & Distribution,Énergie et distribution
+Power & Distro,Énergie / Distro
+Power (W),Puissance (W)
+Power Draw (W),Consommation (W)
+Prep Buffer (Hours),Marge préparation (heures)
+Prep Status,Statut de préparation
+Prepped,Préparé
+Pressure Vessel,Appareil sous pression
+Pricing,Tarification
+Pricing Profile,Grille tarifaire
+Primary,Principal
+Primary Category,Catégorie principale
+Primary Client Contact,Contact client principal
+Primary Client Email,E-mail client principal
+Primary Client Phone,Téléphone client principal
+Print Barcode Labels,Imprimer les codes-barres
+Print Labels,Imprimer les étiquettes
+Print Manifest,Imprimer le manifeste
+Print Unit & Component Barcodes,Imprimer étiquettes unité et composants
+Priority,Priorité
+Producer,Producteur
+Product Code (SKU),Code produit (SKU)
+Product Name,Nom du produit
+Product Photo,Photo produit
+Product Reference,Référence produit
+Production / Job Ref,Réf. production / dossier
+Production Contact,Contact production
+Production Coordinator,Coordinateur de production
+Production Manager,Régisseur général / PM
+Production Role,Rôle production
+Project,Projet
+Project Cashflow,Trésorerie par projet
+Project Client Contact,Contact client du projet
+Project Client Contacts,Contacts client du projet
+Project Management by Person,Gestion de projets par personne
+Project Status,Statut du projet
+Project Title,Titre du projet
+Project:,Projet :
+Projected Margin,Marge prévisionnelle
+Projects,Projets
+Projects w/ Missing or Overdue,Projets avec manquant/retard
+Pull sheet,Bon de préparation
+Purchase Order,Bon de commande fournisseur
+Qty,Qté
+Qty Found,Qté retrouvée
+Quantity,Quantité
+Quarantined,En quarantaine
+Quarantined/incomplete units ({0}) do not form a complete set of critical components.,Les unités en quarantaine/incomplètes ({0}) ne forment pas un jeu complet de composants critiques.
+Quick Mark Found,Marquer retrouvé (rapide)
+Quick Views,Vues rapides
+Quotation,Devis
+ROI %,ROI %
+Rate,Tarif
+Ready,Prêt
+Reason,Motif
+Receivables Due,Créances clients
+Received,Reçu
+Recommendation,Recommandation
+Recommended / Required Companions,Accessoires recommandés / requis
+Record Found,Enregistrer retrouvé
+Record Handoff Sign-Off,Enregistrer la signature de remise
+Record Safety Inspection,Enregistrer un contrôle sécurité
+Record Safety Inspection / PAT Test,Enregistrer contrôle sécurité / PAT
+Record damage,Signaler une casse
+Record found,Signaler retrouvé
+Record missing,Signaler manquant
+Recorded Found event,Événement « Retrouvé » enregistré
+Recovery Notes,Notes de récupération
+Ref,Réf.
+Refresh totals,Actualiser les totaux
+Refunded,Remboursée
+Release,Libérer
+Release Hold,Libérer l'option
+Release Hold Back to Fleet,Libérer l'option vers le parc
+Release Reason,Motif de libération
+Released,Libéré
+Rental Event,Événement de location
+Rental Hold,Option de location
+Rental Hold Item,Article en option
+Rental Hold {0} placed,Option de location {0} posée
+Rental Line,Ligne de location
+Rental Project,Projet de location
+Rental Unit,Unité de location
+Rental Unit Component,Composant d'unité
+Repair Cost,Coût de réparation
+Replacement Value,Valeur de remplacement
+Replacement Value at Risk,Valeur de remplacement exposée
+Replacement at Risk,Remplacement exposé
+Reported On,Signalé le
+Reports,Rapports
+Req,Dem.
+Requested,Demandé
+Required,Requis
+Resolution Notes,Notes de résolution
+Resolved,Résolu
+Resolved On,Résolu le
+Restore to Home Units,Restituer aux unités d'origine
+Retired,Retiré du parc
+Return all borrowed sub-components on {0} back to their home units?,Restituer tous les sous-composants empruntés sur {0} à leurs unités d'origine ?
+Return gear list,Retourner la liste
+Return remaining,Retourner le restant
+Returned,Retourné
+Returned to Supplier,Retourné au fournisseur
+Rigging,Rigging
+Role Code,Code rôle
+Role Filter,Filtre rôle
+Room / Zone,Salle / Zone
+SKU,SKU
+SKU Prefix,Préfixe SKU
+Safety Inspection / PAT & Calibration,Contrôle sécurité / PAT et calibration
+Safety Inspection {0},Contrôle sécurité {0}
+Safety inspection recorded,Contrôle sécurité enregistré
+Sales / Account Manager,Commercial / Chargé d'affaires
+Sales / Account Mgr,Commercial
+Sales Invoice,Facture de vente
+Salesperson,Commercial
+Save,Enregistrer
+Scan Action,Action de scan
+Scan Barcode / Serial / Item (USB Scanner or Enter),Scanner code-barres / série / article (USB ou Entrée)
+Scan Checkout / Check-In,Scan Sortie / Retour
+Scan Checkout / Check-In — {0},Scan Sortie / Retour — {0}
+Scan at least one item before committing.,Scannez au moins un article avant de valider.
+Scan failed,Échec du scan
+Scanned {0},Scanné : {0}
+Scanner batch on {0},Lot scanner sur {0}
+Scope,Périmètre
+Security Deposit Received,Caution reçue
+Security Deposit Required,Caution requise
+Sensor / Output / Key Metric,Capteur / Sortie / Mesure clé
+Serial / Component,Série / Composant
+Serial No,N° de série
+Serial No(s),N° de série
+Serial Nos,Numéros de série
+Serial Nos (optional),Numéros de série (optionnel)
+Serial Numbers,Numéros de série
+Serialized,Sérialisé
+Serials,Séries
+Series,Série
+Severity,Gravité
+Shortage,Rupture
+Shortages Only,Ruptures uniquement
+Show,Spectacle / Show
+Show All,Tout afficher
+Show End,Fin du show
+Show Start,Début du show
+Sign Off,Valider / Signer
+Signed By (Driver / Client / Tech),Signé par (chauffeur / client / tech)
+Site Contact,Contact site
+Site Phone,Téléphone site
+Sound Mixer,Ingénieur du son
+Source & Dates,Origine et dates
+Specific Product Ref (optional),Réf. produit spécifique (optionnel)
+Staging,Scène / Structure
+Status,Statut
+Status / Frankenstein,Statut / Frankenstein
+Sub Hire Order,Commande de sous-location
+Sub-Hire + Repairs,Sous-location + Réparations
+Sub-Hire Cost,Coût sous-location
+Sub-Hire Spend,Dépenses sous-location
+Sub-Hire Supply,Apport sous-location
+Sub-Hired Gear,Matériel sous-loué
+Sub-Hires,Sous-locations
+Subcategory,Sous-catégorie
+Subject,Objet
+Substitutes for {0},Équivalents pour {0}
+Supplier,Fournisseur
+Supplier Daily Rate,Tarif jour fournisseur
+Supported Gear Item Types,Types de matériel pris en charge
+Supported Types,Types supportés
+TODO - Missing Manufacturer Photo,À FAIRE - Photo fabricant manquante
+Target Warehouse,Entrepôt cible
+Team Ownership & Project Client References,Responsables équipe et références client
+Team Workload,Charge équipe
+Technical Specifications,Spécifications techniques
+Title,Titre
+To,Au
+To Date,Date de fin
+To Pull,À sortir
+Total Hire Revenue,CA location total
+Total Owned Fleet,Parc total détenu
+Total Power (W),Puissance totale (W)
+Total Weight (kg),Poids total (kg)
+Totals:,Totaux :
+Truck,Camion
+Turnaround Buffer (Hours),Marge rotation (heures)
+Type,Type
+Type Code,Code type
+Type Name,Nom du type
+Typical Daily Rate,Tarif jour habituel
+Typical Models,Modèles typiques
+Typical Power (W),Puissance habituelle (W)
+Typical Replacement Value,Valeur de remplacement habituelle
+Typical Weight (kg),Poids habituel (kg)
+UOM,UdM
+Unassigned,Non assigné
+Underutilized,Sous-utilisé
+Unit Barcode,Code-barres unité
+Unit Barcodes — {0},Codes-barres unité — {0}
+Unit Code,Code unité
+Unit Inspections:,Inspections unités :
+Unit Power (W),Puissance unitaire (W)
+Unit Replacement Value,Valeur remplacement unitaire
+Unit Weight (kg),Poids unitaire (kg)
+Units Still Missing,Unités encore manquantes
+Unpaid,Impayée
+Unscheduled,Non planifié
+Update Expiry,Mettre à jour l'expiration
+Utilization %,Utilisation %
+Vehicle / Flightcase Ref,Réf. véhicule / flight-case
+Vehicle / Ref,Véhicule / Réf.
+Venue & Production Schedule,Lieu et planning de production
+Venue / Studio,Lieu / Studio
+Venue Address,Adresse du lieu
+Venue Name,Nom du lieu
+Venue:,Lieu :
+Verdict,Verdict
+Verified Manufacturer Photo,Photo fabricant vérifiée
+Video,Vidéo
+Video & Monitoring,Vidéo et monitoring
+View Brand Items,Voir les articles de la marque
+View Brand Templates,Voir les modèles de marque
+View Matching Items,Voir les articles correspondants
+View Product References,Voir les références produit
+View Same-Type Products,Voir les produits du même type
+Viewfinders & Eyepieces,Viseurs et œilletons
+Voltage / Power Input,Tension / Entrée secteur
+WARN:,ALERTE :
+Warehouse,Entrepôt
+Warehouse / Prep Lead,Resp. entrepôt / préparation
+Warehouse Lead,Resp. entrepôt
+Warehouse Pull Sheet,Bon de préparation entrepôt
+Warehouse pull sheet,Bon de préparation entrepôt
+Website,Site web
+Weekend Single,Week-end simple
+Weight (kg),Poids (kg)
+"Weight, power, and hire totals updated","Totaux poids, puissance et location mis à jour"
+What changed,Ce qui a changé
+When,Quand
+Who,Qui
+Window:,Période :
+Works with USB/Bluetooth keyboard-wedge scanners or click Camera Scan below.,Compatible douchettes USB/Bluetooth ou scan caméra ci-dessous.
+Workshop / Service Tech,Technicien atelier / SAV
+Workshop Tech,Tech atelier
+Written Off,Passé en perte
+"e.g. LS 600d Pro, 087NW Wind-Up, Titan Tube FP1","ex. LS 600d Pro, 087NW Wind-Up, Titan Tube FP1"
+"{0} lines, {1} units, {2} kg, {3} {4}","{0} lignes, {1} unités, {2} kg, {3} {4}"
+AV Rental Settings,Paramètres AV Rental
+AV Rental Turnaround Rule,Règle de délai retour
+Activity,Activité
+Actor,Acteur
+Address,Adresse
+Alert Webhook URL,URL Webhook d'alerte
+Assigned Crew / Driver Ref,Réf. équipe / chauffeur
+At Supplier Bench,Chez le fournisseur (atelier)
+Authorized,Autorisé
+Auto-Quarantined,Mis en quarantaine auto
+Bench QC Item,Point de contrôle atelier
+Bench QC Record,Fiche QC atelier
+Bench QC Result,Résultat QC atelier
+Bench QC Template,Modèle QC atelier
+COI Certificate File (Private),Attestation d'assurance (privé)
+Call Time,Heure d'appel
+Captured,Capturé
+Carrier,Transporteur
+Case Count,Nombre de caisses
+Cases Received,Caisses reçues
+Certifications,Certifications
+Check Prompt,Point à vérifier
+Checked In,Réceptionné
+Checklist Items,Éléments de check-list
+Checkpoints,Étapes de suivi
+City,Ville
+Client Transit,Transit client
+Code,Code
+Company Display Name,Nom d'affichage société
+Completed,Terminé
+Compliance Passed,Conformité validée
+Courier Carrier,Transporteur express
+Courier Cutoff Hour (0-23),Heure limite coursier (0-23)
+Courier ETA,ETA coursier
+Courier Shipping,Envoi coursier
+Courier Tracking No,N° de suivi coursier
+Courier Transit Hours,Délai transit coursier (h)
+Credit Limit,Plafond de crédit
+Crew Pickup,Enlèvement équipe
+Crew Ref / ID,Réf. / ID équipe
+Critical (Auto-Quarantine on Fail),Critique (quarantaine si échec)
+Day Rate,Tarif jour
+Declined,Refusé
+Default Turnaround Hours,Délai préparation par défaut (h)
+Delivered,Livré
+Destination City,Ville de destination
+Details,Détails
+Direction,Sens
+Display Label,Libellé affiché
+Distance (km),Distance (km)
+Dock Bay,Quai
+Dock Load Minutes,Temps chargement quai (min)
+Driver Ref,Réf. chauffeur
+Dropoff Receipt,Reçu de retour
+Effective Available From,Disponible effectif dès
+Effective Available Until,Disponible effectif jusqu'à
+Enable Stripe Pre-Auth Deposit Holds,Activer pré-autorisations Stripe
+End At,Fin
+Estimated Delivery,Livraison estimée
+Evidence Photo (Private),Photo justificative (privé)
+Exception / Delayed,Incident / retard
+External Intent ID,ID d'intention externe
+Fulfillment Mode,Mode d'acheminement
+Gmail Sync Status,Statut sync Gmail
+Gmail Thread ID,ID fil Gmail
+Google Maps URL,Lien Google Maps
+Hand-Off Sign-Off,Signature de remise
+Has Service Swap,Échange atelier actif
+Hold Amount,Montant caution
+In Transit,En transit
+Inbound,Entrant
+Integrations,Intégrations
+Label Created,Étiquette créée
+Latitude,Latitude
+Load-In Time,Heure de chargement
+Logistics Blocked,Logistique bloquée
+Logistics Status Note,Note statut logistique
+Longitude,Longitude
+Note,Note
+Onboarding Completed,Configuration terminée
+Open Partner in Maps,Ouvrir partenaire dans Maps
+Open Receivables,Créances en cours
+Open in Google Maps,Ouvrir dans Google Maps
+Optimize Pickup Route,Optimiser l'itinéraire
+Out for Delivery,En cours de livraison
+Outbound,Sortant
+Owned Fleet Qty,Quantité détenue
+Partner / Service Center,Partenaire / centre SAV
+Partner Name,Nom du partenaire
+Partner Rental House,Loueur partenaire
+Partner Sub-Rental Logistics,Logistique sous-location
+Passed,Réussi
+Paused,En pause
+Penciled,Optionné
+Pending Bench QC,En attente QC atelier
+Picked Up,Enlevé
+Pickup Close Time,Fermeture enlèvement
+Pickup Open Time,Ouverture enlèvement
+Pickup Window End,Fin créneau enlèvement
+Pickup Window Start,Début créneau enlèvement
+Pre-Dispatch,Pré-expédition
+Preset,Préréglage
+Primary Warehouse,Dépôt principal
+Provider,Fournisseur
+QC Template,Modèle QC
+RMA Number,N° RMA
+Received At,Reçu le
+Received Back,Récupéré
+Received By,Reçu par
+References,Références
+Rental Call Sheet,Feuille de service
+Rental Call Sheet Slot,Créneau feuille de service
+Rental Crew Assignment,Affectation équipe
+Rental Deposit Hold,Empreinte caution
+Rental Dropoff Receipt,Reçu de retour quai
+Rental Pickup Pass,Pass d'enlèvement
+Rental Shipment,Expédition location
+Rental Shipment Event,Étape d'expédition
+Results,Résultats
+Return Bench QC,QC retour atelier
+Return In Transit,Retour en transit
+Return Turnaround Hours Override,Délai retour spécifique (h)
+Role,Rôle
+Safety Brief,Consignes sécurité
+Schedule,Programme
+Service Swap Provenance,Traçabilité échange atelier
+Service-Swap Unit,Unité échange atelier
+Shipment Type,Type d'expédition
+Shoot Date,Date de tournage
+Signature SVG,Signature SVG
+Signed At,Signé le
+Signed By,Signé par
+Specialties,Spécialités
+Stage,Étape
+Start At,Début
+Stock Starter Preset,Charger un kit de départ
+Stocked in Workshop,En stock atelier
+Stocked {0} SKU(s) in workshop.,{0} référence(s) ajoutée(s) à l'atelier.
+Sub-Rental Pickup Route,Itinéraire enlèvement sous-location
+Supplier Service / RMA,SAV fournisseur / RMA
+Supports Courier Shipping,Livraison coursier possible
+Template Name,Nom du modèle
+Time,Heure
+Timestamp,Horodatage
+"Total {0} km ({1} min trip). <a href=""{2}"" target=""_blank"" rel=""noopener"">Open Route in Google Maps</a>","Total {0} km ({1} min). <a href=""{2}"" target=""_blank"" rel=""noopener"">Ouvrir dans Google Maps</a>"
+Tracking Number,N° de suivi
+Tracking URL,Lien de suivi
+Transit Events,Événements de transit
+Turnaround Buffer Rules,Règles de délai retour
+Turnaround Hours,Délai (heures)
+UHF RFID EPC Tag,Tag RFID UHF EPC
+Vehicle Ref,Réf. véhicule
+Venue,Lieu
+Weather Note,Météo
+Workshop Onboarding & Turnaround,Configuration atelier & délai retour
+Workshop Onboarding Preset,Préréglage de démarrage atelier
+Wrap Time,Heure de fin
+dry-run,simulation
+stripe,Stripe
+"6-Hour Availability Strip","Frise de disponibilité 6 heures"
+"6-Hour Availability Timeline","Chronologie de disponibilité 6 heures"
+"Account Manager","Responsable de compte"
+"Action","Action"
+"Add Extra Gear (Warehouse)","Ajouter du matériel supplémentaire (Entrepôt)"
+"Add all suggested companion items?","Ajouter tous les articles associés suggérés ?"
+"Added in Warehouse","Ajouté en entrepôt"
+"All companion items are already covered on this gear list.","Tous les articles associés sont déjà couverts dans cette liste."
+"Allowed Next Statuses","Statuts suivants autorisés"
+"Amount","Montant"
+"Apply","Appliquer"
+"Apply / Verify Tamper Seal","Poser / Vérifier le scellé inviolable"
+"Apply Invoice Moment Template","Appliquer le modèle d'échéances de facturation"
+"Auto-Issue Immediately","Sortir automatiquement immédiatement"
+"Broken","Rompu"
+"Catalog Item","Article du catalogue"
+"Catalog Item (optional)","Article du catalogue (optionnel)"
+"Category / Type / Item Rules","Règles par catégorie / type / article"
+"Color","Couleur"
+"Combined Total","Total combiné"
+"Comment / Section","Commentaire / Section"
+"Configure Online Quote","Configurer le devis en ligne"
+"Contract Status","Statut du contrat"
+"Contract Terms","Conditions du contrat"
+"Create Partial / Milestone Invoice","Créer une facture partielle / d'échéance"
+"Custom Date","Date personnalisée"
+"Day #","Jour n°"
+"Day Multipliers","Multiplicateurs journaliers"
+"Deduct previous invoices","Déduire les factures précédentes"
+"Default Contract Terms","Conditions contractuelles par défaut"
+"Default Discount %","Remise par défaut %"
+"Default Quote Expiry (Days)","Expiration du devis par défaut (jours)"
+"Description / Name","Description / Nom"
+"Discount Group","Groupe de remise"
+"Discount Group Name","Nom du groupe de remise"
+"Display Order","Ordre d'affichage"
+"End","Fin"
+"Estimate","Estimation"
+"Estimated Total","Total estimé"
+"Extra Day Increment","Incrément jour supplémentaire"
+"Factor Group","Groupe de coefficients"
+"Factor Group Name","Nom du groupe de coefficients"
+"Final Invoice (deduct all prior)","Facture finale (déduire les précédentes)"
+"Invoice Moment Template","Modèle d'échéances de facturation"
+"Invoice Moments","Échéances de facturation"
+"Invoice Moments & Partial Billing","Échéances et facturation partielle"
+"Invoice moments applied","Échéances de facturation appliquées"
+"Invoiced Total","Total facturé"
+"Is Default","Par défaut"
+"Is Usage Period","Est une période d'utilisation"
+"Item Type","Type d'article"
+"Line Type","Type de ligne"
+"Linked Gear List","Liste de matériel liée"
+"Linked Schedule Name","Nom du planning lié"
+"Linked Time Schedules","Plannings horaires liés"
+"Locked System Status","Statut système verrouillé"
+"Milestone Label","Libellé de l'échéance"
+"Milestone Steps","Étapes d'échéance"
+"Multiplier","Multiplicateur"
+"Next Amount","Montant suivant"
+"Next Moment","Échéance suivante"
+"No reusable items planned.","Aucun article réutilisable planifié."
+"No subprojects linked.","Aucun sous-projet lié."
+"Not Sent","Non envoyé"
+"On Confirmation","À la confirmation"
+"On Return","Au retour"
+"Online Quote","Devis en ligne"
+"Online Quote & Contract Defaults","Paramètres par défaut des devis et contrats en ligne"
+"Online Quote & Digital Contract","Devis en ligne et contrat numérique"
+"Online Quote Ready","Devis en ligne prêt"
+"Open Warehouse Day Board","Ouvrir le tableau journalier d'entrepôt"
+"Paid","Payé"
+"Parent Project","Projet parent"
+"Parent Rental Project","Projet de location parent"
+"Pending Moments","Échéances en attente"
+"Percentage","Pourcentage"
+"Percentage (leave blank for Final)","Pourcentage (laisser vide pour la finale)"
+"Period Type","Type de période"
+"Planned & Usage Window","Fenêtre planifiée et d'utilisation"
+"Planning","Planification"
+"Popup blocked — allow popups to print the contract.","Fenêtre contextuelle bloquée — autorisez-les pour imprimer le contrat."
+"Portal URL","URL du portail"
+"Pre-Load Out","Avant chargement"
+"Prep","Préparation"
+"Prepare","Préparer"
+"Prepare Online Quote","Préparer le devis en ligne"
+"Print Contract / Certificate","Imprimer le contrat / certificat"
+"Prompt Deposit on Online Quotes","Demander l'acompte sur les devis en ligne"
+"Prompt Deposit on Quote","Demander l'acompte sur le devis"
+"Quote Expires At","Expiration du devis le"
+"Quote Expiry (Days)","Expiration du devis (jours)"
+"Quote Token","Jeton du devis"
+"Rental Discount Group","Groupe de remise location"
+"Rental Discount Rule","Règle de remise location"
+"Rental Factor Day","Jour de coefficient location"
+"Rental Factor Group","Groupe de coefficients location"
+"Rental Invoice Moment Step","Étape d'échéance de facturation"
+"Rental Invoice Moment Template","Modèle d'échéances de facturation"
+"Rental Project Invoice Moment","Échéance de facturation du projet"
+"Rental Project Schedule","Planning du projet de location"
+"Reorder Warehouse Statuses","Réorganiser les statuts d'entrepôt"
+"Require E-Signature for Quotes","Exiger une signature électronique pour les devis"
+"Return","Retour"
+"Return Prep","Préparation retour"
+"Return to Another Warehouse","Retourner vers un autre entrepôt"
+"Returned and created Stock Entry {0}","Retourné et écriture de stock {0} créée"
+"Returned to {0}","Retourné vers {0}"
+"Schedule Name","Nom du planning"
+"Scheduled Date","Date prévue"
+"Scope Type","Type de portée"
+"Seal Number","Numéro de scellé"
+"Seal Status","Statut du scellé"
+"Seal Verified At","Scellé vérifié le"
+"Seal Verified By","Scellé vérifié par"
+"Seal updated: {0}","Scellé mis à jour : {0}"
+"Sealed","Scellé"
+"Sent","Envoyé"
+"Show Line Prices","Afficher les prix des lignes"
+"Show Line Prices on Quote","Afficher les prix des lignes sur le devis"
+"Signature SHA-256 Hash","Empreinte SHA-256 de la signature"
+"Signed","Signé"
+"Signed By Email","Signé par (e-mail)"
+"Signed By Name","Signé par (nom)"
+"Smart Suggestions","Suggestions intelligentes"
+"Source Filter","Filtre de source"
+"Start","Début"
+"Status Name","Nom du statut"
+"Sub-Rented Item","Article sous-loué"
+"Submit","Soumettre"
+"Subproject","Sous-projet"
+"Subprojects — {0}","Sous-projets — {0}"
+"Suggestion","Suggestion"
+"Tamper Seal Broken","Scellé inviolable rompu"
+"Tamper Seal Number","Numéro de scellé inviolable"
+"Tamper-Evident Seal Tracking","Suivi des scellés inviolables"
+"Temporary / Uncatalogued Item","Article temporaire / hors catalogue"
+"Temporary Equipment","Matériel temporaire"
+"Time Schedules","Plannings horaires"
+"To Be Invoiced","À facturer"
+"Trigger Stage","Étape de déclenchement"
+"Uninvoiced Balance","Solde non facturé"
+"Unsealed","Non scellé"
+"Usage","Utilisation"
+"Usage End","Fin d'utilisation"
+"Usage Start","Début d'utilisation"
+"Verified","Vérifié"
+"View Subprojects","Voir les sous-projets"
+"Warehouse Day Board","Tableau journalier d'entrepôt"
+"Warehouse Day Board Statuses","Statuts du tableau journalier d'entrepôt"
+"Warehouse Prep Status","Statut de préparation entrepôt"
+"Warehouse Prep Statuses","Statuts de préparation entrepôt"
+"Warehouse Statuses JSON","JSON des statuts d'entrepôt"
+"Warehouse statuses saved","Statuts d'entrepôt enregistrés"
+"blue","bleu"
+"gray","gris"
+"green","vert"
+"orange","orange"
+"purple","violet"
+"red","rouge"
+"yellow","jaune"
+Template Version,Version du modèle
+Inspector,Inspecteur
+Scan Request,Demande de scan
+Scan Details,Détails du scan
+Accepted Quote,Devis accepté
+Authorization Expires At,Expiration de l’autorisation
+Actions,Actions
+Add to Gear List,Ajouter à la liste de matériel
+Additional Costs,Frais supplémentaires
+Apply Project Template,Appliquer le modèle de projet
+Billed,Facturé
+Billing,Facturation
+Choose 1 to 50 units,Sélectionnez de 1 à 50 unités
+Choose two different warehouses,Choisissez deux entrepôts différents
+Clear for Use,Autoriser l’utilisation
+Clearance Reason,Motif de l’autorisation
+Cleared At,Date d’autorisation
+Cleared By,Autorisé par
+Cleared for Use,Utilisation autorisée
+Columns,Colonnes
+Continue,Continuer
+Create 2nd Hold,Créer une option de 2e rang
+Customer Rate,Tarif client
+Disabled,Désactivé
+Draft Project Invoice,Créer un brouillon de facture du projet
+Draft the full project invoice including all unrecovered gear?,Préparer la facture complète du projet avec tout le matériel non récupéré ?
+Enter a positive quantity,Saisissez une quantité positive
+Featured Online,Mis en avant en ligne
+Fleet Vehicle,Véhicule du parc
+Group By,Regrouper par
+Group by Item,Regrouper par article
+Inspect Selected Units,Inspecter les unités sélectionnées
+Inspection Evidence,Justificatif d’inspection
+Inspections Due,Inspections à effectuer
+Item Code,Code article
+MOT Due,Échéance du contrôle technique
+Material Transfer,Transfert de matériel
+Missing weight,Poids manquant
+Non-working Days,Jours non travaillés
+Online Daily Rate,Tarif journalier en ligne
+Online Rate,Tarif en ligne
+Packing List,Liste de colisage
+Prep Buffer Hours,Marge de préparation en heures
+Project Progress,Avancement du projet
+Project Type,Type de projet
+Published Online,Publié en ligne
+Quarantined units: {0},Unités en quarantaine : {0}
+Registration Plate,Plaque d’immatriculation
+Rental Project Charge,Frais du projet de location
+Rental Project Template,Modèle de projet de location
+Rental Project Type,Type de projet de location
+Rental Request,Demande de location
+Rental Vehicle,Véhicule de location
+Repair Report,Rapport de réparation
+Requested By,Demandeur
+Resolve,Résoudre
+Review invoice,Vérifier la facture
+Save as Template,Enregistrer comme modèle
+Saved,Enregistré
+Select a line and replacement,Sélectionnez une ligne et un article de remplacement
+Service Due,Échéance d’entretien
+Services,Services
+Services and Additional Costs,Services et frais supplémentaires
+Shortage Reasons,Causes de pénurie
+Shortage incl. Holds,Manque avec options
+Source Warehouse,Entrepôt d’origine
+Substitute,Remplacer
+Summary,Résumé
+Template Contents,Contenu du modèle
+Template saved,Modèle enregistré
+Ticket,Fiche
+Tickets,Fiches
+Unit Cost,Coût unitaire
+Vehicle Name,Nom du véhicule
+Verify customer and warehouse,Vérifier le client et l’entrepôt
+Webshop,Boutique en ligne
+Webshop Settings,Paramètres de la boutique en ligne
+Repair History,Historique des réparations
+Lost Gear,Matériel perdu
+Rental Loss Event,Événement de perte de matériel
+Supplier RMA,Retour fournisseur
+Featured,À la une
+Choose quantities and request a quote. Availability is subject to review.,Indiquez les quantités et demandez un devis. Nous vérifierons la disponibilité.
+Request a Quote,Demander un devis
+Request received,Demande reçue
+Select at least one product,Sélectionnez au moins un produit
+No products are published.,Aucun produit publié.
+Accepted,Accepté
+Accounting Export,Export comptable
+Active Operators,Opérateurs actifs
+Average Daily Rate,Tarif journalier moyen
+Average Discount,Remise moyenne
+Blocked,Bloqué
+Buyer Reference,Référence acheteur
+Chart Type,Type de graphique
+Customer Planning Notes,Consignes de planification du client
+Date Range,Période
+Delivery Evidence,Justificatif de transmission
+Delivery History,Historique de transmission
+Delivery Reference,Référence de transmission
+Delivery Status,État de transmission
+Equipment,Matériel
+Export,Exporter
+Export Selected,Exporter la sélection
+Fill in with AI,Remplir avec l’IA
+First Series,Première série
+Format,Format
+I checked the suggested specifications against the source,J’ai vérifié les caractéristiques proposées à partir de la source
+Import SKU and Qty,Importer les références et quantités
+Invoice Delivery Update,Mise à jour de transmission de facture
+Item Group,Groupe d’articles
+Manufacturer text for the local model,Texte du fabricant pour le modèle local
+Maximum file size is 2 MiB,La taille maximale du fichier est de 2 Mio
+Next 30 Days,30 prochains jours
+No empty fields to fill,Aucun champ vide à remplir
+On Time,À temps
+On-Time Receipts %,Réceptions à temps %
+Orders,Commandes
+Past 30 Days,30 derniers jours
+Planned Unit-Days,Unités-jours prévues
+Platform,Plateforme
+Projects by Type,Projets par type
+Queued,En attente
+Record Status,Enregistrer le statut
+Recorded Receipts,Réceptions enregistrées
+Reference,Référence
+Rejected,Rejeté
+Repair Unit-Days,Unités-jours en réparation
+Revenue,Chiffre d’affaires
+Revenue by Rental Equipment,Chiffre d’affaires par matériel loué
+Review Equipment Import,Vérifier l’import du matériel
+Review suggestions before saving,Vérifier les suggestions avant enregistrement
+Second Series,Deuxième série
+Select columns to export,Choisissez les colonnes à exporter
+Select rows to export,Choisissez les lignes à exporter
+Service Date,Date de prestation
+Source,Source
+Staged: {0},En préparation : {0}
+Sub-Hire Unit-Days,Unités-jours sous-louées
+Subrental Analytics,Analyse des sous-locations
+Today,Aujourd’hui
+Unusable %,Indisponibilité %
+Usage %,Utilisation %
+Validate this XML with KoSIT before sending.,Validez ce fichier XML avec KoSIT avant envoi.
+View,Vue
+Volume (m³),Volume (m³)
+Zebra Labels,Étiquettes Zebra
+Travel and Access Notes,Consignes de trajet et d’accès
+Rental Planning Notes,Consignes de planification de location
+E-Invoice Endpoint ID,Identifiant de réception de facture électronique
+E-Invoice Endpoint Scheme,Schéma d’identification de facture électronique
+Rental Equipment Revenue,Revenus du matériel loué
+Subtotal,Sous-total
+Approved Alternative,Alternative approuvée
+Book Everything,Tout sortir
+Costs excluding crew,Coûts hors personnel
+Crew Cost,Coût du personnel
+Crew and Transport,Équipe et transport
+Document,Document
+External Remarks,Remarques externes
+Financial,Finances
+General,Général
+Internal Remarks,Remarques internes
+Mobile Scanner,Scanner mobile
+My Rental Schedule,Mon planning de location
+New,Nouveau
+Next week,Semaine suivante
+No bookings this week,Aucune réservation cette semaine
+Previous week,Semaine précédente
+Profit and Loss,Résultat prévisionnel
+Project Documents,Documents du projet
+Project Timeline,Chronologie des projets
+QR Labels,Étiquettes QR
+Quote,Devis
+"RFID tags, one per line","Étiquettes RFID, une par ligne"
+Read RFID tags,Lire les étiquettes RFID
+Refresh,Actualiser
+Replace {0} with {1}?,Remplacer {0} par {1} ?
+Review,Vérifier
+Scan sounds,Sons du scanner
+Serial already staged,Numéro de série déjà scanné
+Staff User,Compte du membre de l’équipe
+Subrent,Sous-location
+Total Cost,Coût total
+Transport,Transport
+Unknown RFID tags: {0},Étiquettes RFID inconnues : {0}
+Check the validator installation or reload the invoice.,Vérifiez l’installation du validateur ou rechargez la facture.
+Checking…,Vérification…
+EN 16931 XML only. PDF/A-3 packaging is unchecked.,XML EN 16931 uniquement. Le conteneur PDF/A-3 n’est pas vérifié.
+Electronic Invoice Validation,Validation de la facture électronique
+Invoice XML schema,Schéma XML de la facture
+Recheck,Vérifier à nouveau
+Save the invoice before validation.,Enregistrez la facture avant la validation.
+Saved draft,Brouillon enregistré
+Showing {0} of {1} findings,{0} résultats affichés sur {1}
+"UBL 2.1 schema, EN 16931 and Peppol billing rules","Schéma UBL 2.1, EN 16931 et règles de facturation Peppol"
+Validation unavailable,Validation indisponible
+Warnings,Avertissements
+Branch Name,Nom de l'agence
+Brands,Marques
+Categories,Catégories
+Delivery Area,Zone de livraison
+Demo,Démo
+Directory Status,Statut de l'annuaire
+Hire Desk,Bureau de location
+Hire Desk Email,E-mail du bureau de location
+Languages,Langues
+Market,Marché
+Merged,Fusionné
+No rental houses match these filters.,Aucun loueur ne correspond à ces filtres.
+Not a rental house,Pas un loueur
+Open Directory Report,Ouvrir le rapport d'annuaire
+Opening Hours,Horaires d'ouverture
+Pick Rental House,Choisir un loueur
+Postcode,Code postal
+Rebranded,Rebaptisé
+Region,Région
+Rental House Directory,Annuaire des loueurs
+Search,Rechercher
+Source URL,URL source
+Street,Rue
+Unverified,Non vérifié
+Unverified Fields,Champs non vérifiés
+Verified On,Vérifié le
+Billing Period,Période de facturation
+Buyout Amount,Montant de rachat
+Buyout Option,Option de rachat
+Commercial Terms,Conditions commerciales
+Create Period Purchase Order,Créer la commande de la période
+Deposit,Dépôt
+End Date,Date de fin
+Estimated Term Cost,Coût estimé de la durée
+Four-weekly,Toutes les quatre semaines
+Insurance,Assurance
+Insurance Certificate Required,Attestation d'assurance requise
+Insurance Certificate on File,Attestation d'assurance au dossier
+Insurance Requirements,Exigences d'assurance
+Last Reminder On,Dernier rappel le
+Latest Purchase Order,Dernière commande fournisseur
+Lease Source,Source des conditions de location
+Lease Terms,Conditions de location longue durée
+Lease Terms Source URL,URL source des conditions
+Leased Equipment,Matériel loué
+Minimum Term,Durée minimale
+Minimum Term (days),Durée minimale (jours)
+Monthly,Mensuel
+Open Ended,Sans date de fin
+Published Delivery and Support,Livraison et support publiés
+Published Deposit,Dépôt publié
+Published Insurance Requirements,Exigences d'assurance publiées
+Published Minimum Term,Durée minimale publiée
+Published Rate Basis,Base tarifaire publiée
+Published Show or Season Rates,Tarifs spectacle ou saison publiés
+Rate Basis,Base tarifaire
+Rate per Period,Tarif par période
+Receiving Warehouse,Entrepôt de réception
+Reminders,Rappels
+Renewal Reminder Days,Jours avant rappel de renouvellement
+Renewal Reminder On,Rappel de renouvellement le
+Return Due On,Retour dû le
+Returned At,Retourné le
+Show or season,Spectacle ou saison
+Start Date,Date de début
+Supplier Lease Agreement,Contrat de location fournisseur
+Supplier Lease Item,Ligne de location fournisseur
+Supplier Types,Types de fournisseur
+Unverified Lease Fields,Champs de location non vérifiés
+Weekly,Hebdomadaire
+Access Notes,Notes d'accès
+Area (m2),Surface (m2)
+Area (sq ft),Surface (pieds carrés)
+Bookings Email,E-mail de réservation
+Clear Height,Hauteur libre
+Cyc,Cyclorama
+Delivery Address,Adresse de livraison
+Delivery address is ready for a job or route.,L'adresse de livraison est prête pour un projet ou un trajet.
+Gate or Entrance,Portail ou entrée
+LED Volume,Volume LED
+Largest Stage (m2),Plus grand plateau (m2)
+Largest Stage m2,Plus grand plateau m2
+Lighting Grid,Gril d'éclairage
+Loading Dock or Door,Quai ou porte de chargement
+Loading Times,Horaires de chargement
+Minimum Stage m2,Plateau minimum m2
+Not a studio,Pas un studio
+On-site Suppliers,Fournisseurs sur site
+Operator,Exploitant
+Parking and Unit Base,Parking et base technique
+Power Supply,Alimentation électrique
+Rental House ID,Identifiant de loueur
+Soundproof,Insonorisé
+Stage Name,Nom du plateau
+Stages,Plateaux
+Studio,Studio
+Studio Directory,Annuaire des studios
+Studio Name,Nom du studio
+Studio Onsite Supplier,Fournisseur sur site du studio
+Studio Stage,Plateau de studio
+Studio Type,Type de studio
+Studio Types,Types de studio
+Studio Venue,Lieu studio
+Workshops,Ateliers
+14 days,14 jours
+30 days,30 jours
+7 days,7 jours
+AI API Key,Clé API IA
+AI Base URL,URL de base IA
+AI Intake Log,Journal d'admission IA
+AI Model,Modèle IA
+AI draft,Brouillon IA
+AI-Assisted Intake,Admission assistée par IA
+Accounts Contact,Contact comptabilité
+Accounts Email,E-mail comptabilité
+Accounts Phone,Téléphone comptabilité
+Apply For Credit Account,Demander un compte crédit
+Approve Intake,Approuver l'admission
+Approved,Approuvé
+Approved Credit Limit,Plafond de crédit approuvé
+Billing Address,Adresse de facturation
+Billing Address Line 1,Adresse de facturation ligne 1
+Billing Address Line 2,Adresse de facturation ligne 2
+Billing City,Ville de facturation
+Billing Country,Pays de facturation
+Billing County,Comté de facturation
+Billing Eircode,Eircode de facturation
+COI Certificate File,Fichier du certificat d'assurance
+COI Cover Amount,Montant de couverture COI
+CRO Company Number,Numéro CRO
+Company Name,Nom de la société
+Confirm AI Draft,Confirmer le brouillon IA
+Contact Email,E-mail du contact
+Credit Account,Compte crédit
+Credit Account Approved,Compte crédit approuvé
+Credit Account Document,Document de compte crédit
+Credit account,Compte crédit
+Crew,Équipe
+Crew Notes,Notes d'équipe
+Customer Intake,Admission client
+Customer Intake Contact,Contact d'admission client
+Customer Intake Settings,Paramètres d'admission client
+Customer intake approved,Admission client approuvée
+Delivery Address Line 1,Adresse de livraison ligne 1
+Delivery Address Line 2,Adresse de livraison ligne 2
+Delivery City,Ville de livraison
+Delivery Country,Pays de livraison
+Delivery County,Comté de livraison
+Delivery Eircode,Eircode de livraison
+Delivery Same As Billing,Livraison identique à la facturation
+Enable AI-Assisted Intake,Activer l'admission assistée par IA
+Endpoint Host,Hôte du point de terminaison
+Enquiry Token,Jeton de demande
+Enquiry Type,Type de demande
+Equipment Notes,Notes matériel
+Extract With AI,Extraire avec l'IA
+Festival or event,Festival ou événement
+GDPR Consent,Consentement RGPD
+GDPR Consent At,Consentement RGPD le
+GDPR Consent Text,Texte de consentement RGPD
+How They Heard About Us,Comment ils nous ont connus
+ID Document,Pièce d'identité
+Insurance Certificate,Certificat d'assurance
+Intake Retention Days,Jours de conservation de l'admission
+Intake Token,Jeton d'admission
+Job Details,Détails du travail
+Job Enquiry,Demande de travail
+Legal Name,Raison sociale
+Link Customer,Lier le client
+Linked,Lié
+Linked Records,Enregistrements liés
+Matched Customer,Client correspondant
+Needs Info Message,Message d'informations manquantes
+Needs info,Infos manquantes
+No intake draft was created,Aucun brouillon d'admission n'a été créé
+Open the signed-in rental request form to continue the quote,Ouvrez le formulaire de demande connecté pour poursuivre le devis
+Outcome,Résultat
+PDF,PDF
+PO Requirements,Exigences de bon de commande
+Paste enquiry or email,Coller la demande ou l'e-mail
+Payment Terms Requested,Conditions de paiement demandées
+Prepay,Prépaiement
+Privacy,Confidentialité
+Production Contacts,Contacts de production
+Prompt Excerpt,Extrait de l'invite
+Public Form Rate Limit Per Hour,Limite horaire du formulaire public
+Public Intake Enabled,Admission publique activée
+Public form,Formulaire public
+Purchase Order Required,Bon de commande requis
+Redact AI Logs,Masquer les journaux IA
+Redacted,Masqué
+Referral,Recommandation
+Reject Intake,Rejeter l'admission
+Rental,Location
+Rental and crew,Location et équipe
+Repeat customer,Client habituel
+Request More Info,Demander plus d'informations
+Requested Credit Limit,Plafond de crédit demandé
+Response Excerpt,Extrait de la réponse
+Retention Note,Note de conservation
+Retention Until,Conservation jusqu'au
+Reviewed At,Examiné le
+Reviewed By,Examiné par
+Source Kind,Type de source
+Staff,Personnel
+Staff Notes,Notes internes
+Submitted,Soumis
+Text,Texte
+The customer can update the same form,Le client peut mettre à jour le même formulaire
+Trading Name,Nom commercial
+VAT Number,Numéro de TVA
+Reply Link Expiry,Expiration du lien de réponse
+Accessory,Accessoire
+Cable,Câble
+Case / Foam,Valise / mousse
+Component Name,Nom du composant
+Component Product,Produit composant
+Default Set Contents,Contenu par défaut du kit
+Gear Product Set Content,Contenu du kit produit
+Gear Product Spare Part,Pièce de rechange produit
+Is Combination / Kit,Est une combinaison / un kit
+Lamp,Lampe
+Mount / Clamp,Fixation / pince
+Optic / Diffusion,Optique / diffusion
+Part Number Source URL,URL source du numéro de pièce
+Part Number Unverified,Numéro de pièce non vérifié
+Power,Alimentation
+Replacement,Remplacement
+Set Contents,Contenu du kit
+Spare / Replacement Parts,Pièces de rechange
+Compatible With,Compatible avec
+Typical Replacement,Remplacement courant
+Spare Kind,Type de pièce
+Spare Part Name,Nom de la pièce
+Spare Parts,Pièces de rechange
+Rental House Reference URL,URL de référence maison de location
+Power Connectors,Connecteurs d'alimentation
+Inlet Connector,Connecteur d'entrée
+Outlet Connector,Connecteur de sortie
+Cable Length (m),Longueur de câble (m)
+Conductor Section (mm²),Section du conducteur (mm²)
+Conductor AWG,AWG du conducteur
+Current Rating (A),Intensité nominale (A)
+Breaker Rating (A),Calibre du disjoncteur (A)
+CEE / P17 / Ceeform 16A 230V 3-pin blue 6h,CEE / P17 / Ceeform 16A 230V 3-pin blue 6h
+CEE / P17 / Ceeform 16A 400V 5-pin red 6h,CEE / P17 / Ceeform 16A 400V 5-pin red 6h
+CEE / P17 / Ceeform 32A 230V 3-pin blue 6h,CEE / P17 / Ceeform 32A 230V 3-pin blue 6h
+CEE / P17 / Ceeform 32A 400V 5-pin red 6h,CEE / P17 / Ceeform 32A 400V 5-pin red 6h
+CEE / P17 / Ceeform 63A 400V 5-pin red 6h,CEE / P17 / Ceeform 63A 400V 5-pin red 6h
+CEE / P17 / Ceeform 125A 400V 5-pin red 6h,CEE / P17 / Ceeform 125A 400V 5-pin red 6h
+Maréchal DSN1 20A 3P+N+E,Maréchal DSN1 20A 3P+N+E
+Maréchal DS1 30A 3P+N+E,Maréchal DS1 30A 3P+N+E
+Maréchal DSN3 32A 3P+N+E,Maréchal DSN3 32A 3P+N+E
+Maréchal DS3 50A 3P+N+E,Maréchal DS3 50A 3P+N+E
+Maréchal DSN6 63A 3P+N+E,Maréchal DSN6 63A 3P+N+E
+Maréchal DS6 90A 3P+N+E,Maréchal DS6 90A 3P+N+E
+Maréchal DS9 150A 3P+N+E,Maréchal DS9 150A 3P+N+E
+Maréchal DS2 250A 3P+E,Maréchal DS2 250A 3P+E
+Powerlock 400A L1,Powerlock 400A L1
+Powerlock 400A L2,Powerlock 400A L2
+Powerlock 400A L3,Powerlock 400A L3
+Powerlock 400A N,Powerlock 400A N
+Powerlock 400A E,Powerlock 400A E
+Powerlock 400A L1/L2/L3/N/E set,Powerlock 400A L1/L2/L3/N/E set
+Powerlock 660A L1/L2/L3/N/E set,Powerlock 660A L1/L2/L3/N/E set
+Camlok 16-series L1/L2/L3/N/E set,Camlok 16-series L1/L2/L3/N/E set
+Socapex 19-pin,Socapex 19-pin
+Harting Han 16-pin,Harting Han 16-pin
+powerCON 20A,powerCON 20A
+powerCON TRUE1 / TRUE1 TOP,powerCON TRUE1 / TRUE1 TOP
+Schuko CEE 7/4,Schuko CEE 7/4
+French/Belgian CEE 7/5 Type E,French/Belgian CEE 7/5 Type E
+UK BS 1363,UK BS 1363
+BS 546 15A round pin,BS 546 15A round pin
+BS 546 5A round pin,BS 546 5A round pin
+Bates stage pin 20A,Bates stage pin 20A
+Bates stage pin 60A,Bates stage pin 60A
+Bates stage pin 100A,Bates stage pin 100A
+NEMA L6-30,NEMA L6-30
+NEMA L21-30,NEMA L21-30
+NEMA L14-30,NEMA L14-30
+NEMA 5-20,NEMA 5-20
+Wieland GST18,Wieland GST18
+Hubbell locking,Hubbell locking
+Hard-wired tails / lugs,Hard-wired tails / lugs
+Busbar / bolted lugs,Busbar / bolted lugs
+Current at 230 V (A),Courant à 230 V (A)
+Current at 120 V (A),Courant à 120 V (A)
+Power Draw Source URL,URL source de la puissance
+Inlet Connector Override,Surcharge du connecteur d'entrée
+Default Inlet Connector,Connecteur d'entrée par défaut
+Default Feeder Cable,Câble d'alimentation par défaut
+Power Connector Standard,Norme de connecteur d'alimentation
+Power Profile,Profil d'alimentation
+Power Profile Confirmed,Profil d'alimentation confirmé
+Long Run Standard,Norme des grandes longueurs
+Domestic Connector,Connecteur domestique
+Domestic Band Max Watts,Puissance max. de la bande domestique
+16 A Band Max Watts,Puissance max. de la bande 16 A
+32 A Band Max Watts,Puissance max. de la bande 32 A
+France/EU,France/UE
+Ireland/UK,Irlande/Royaume-Uni
+US,États-Unis
+P17,P17
+Marechal,Maréchal
+Kit Component,Composant de kit
+Locked,Verrouillé
+Locked Kit Component,Composant de kit verrouillé
+Mandatory,Obligatoire
+Returnable,À retourner
+Show on Customer Documents,Afficher sur les documents client
+Auto-add Sandbags with Stands,Ajouter automatiquement des sacs de sable avec les pieds
+Blocking,Bloquant
+Crew Add-ons,Accessoires équipe
+Default Sandbag Product,Produit sac de sable par défaut
+Default Shortage Severity,Gravité de pénurie par défaut
+No minor shortages to source.,Aucune pénurie mineure à sourcer.
+Removable,Amovible
+Sandbags per Stand,Sacs de sable par pied
+Shortage Severity,Gravité de pénurie
+To buy or source before prep,À acheter ou sourcer avant la prep
+Warning,Avertissement
+Staff Warning,Avertissement interne
+Can Lie Horizontal,Peut être couché
+Class Code,Code de classe
+Class Name,Nom de classe
+Floor Space,Surface au sol
+Fragile,Fragile
+Handling Notes,Notes de manutention
+Internal Height (cm),Hauteur intérieure (cm)
+Internal Length (cm),Longueur intérieure (cm)
+Internal Width (cm),Largeur intérieure (cm)
+Load Metres,Mètres de chargement
+Long Item Length (cm),Longueur article long (cm)
+Max Stack Height (cm),Hauteur max d’empilage (cm)
+Max Weight on Top (kg),Poids max au-dessus (kg)
+Must Stay Upright,Doit rester vertical
+Nesting Factor,Facteur d’emboîtement
+Nests with Same Item,S’emboîte avec le même article
+No,Non
+Only on top,Uniquement au-dessus
+Packed Dims Source URL,URL source des dimensions emballées
+Packed Dims Unverified,Dimensions emballées non vérifiées
+Packed Height (cm),Hauteur emballée (cm)
+Packed Length (cm),Longueur emballée (cm)
+Packed Transport and Handling,Transport emballé et manutention
+Packed Volume,Volume emballé
+Packed Weight (kg),Poids emballé (kg)
+Packed Width (cm),Largeur emballée (cm)
+Payload (kg),Charge utile (kg)
+Pickup Load Notes,Notes de chargement pickup
+Pickup Token,Jeton de pickup
+Pickup Vehicle Override,Véhicule de pickup forcé
+Pickup load,Chargement pickup
+Pickup page,Page de pickup
+Prepare pickup page,Préparer la page de pickup
+Specs Unverified,Spécifications non vérifiées
+Stackable,Empilable
+Total Weight,Poids total
+Two-Person Lift or Heavy,Levage à deux ou lourd
+Vehicle Class,Classe de véhicule
+Yes,Oui
+Pickup Load,Chargement pickup
+Photo,Photo
+Packed Size,Taille emballée
+Weight,Poids
+Handling,Manutention
+No photo,Pas de photo
+Packed size unknown,Taille emballée inconnue
+Handling notes,Notes de manutention
+Assumptions,Hypothèses
+Estimated,Estimé
+Estimated Basis,Base de l’estimation
+Estimated Packed Height (cm),Hauteur emballée estimée (cm)
+Estimated Packed Length (cm),Longueur emballée estimée (cm)
+Estimated Packed Weight (kg),Poids emballé estimé (kg)
+Estimated Packed Width (cm),Largeur emballée estimée (cm)
+Estimated Source Type,Type de source estimée
+Estimated Source URL,URL source estimée
+Packed Data Tier,Niveau des données emballées
+Unknown,Inconnu
+case_spec,spécification de caisse
+category_typical,typique de catégorie
+Cable kg per metre,kg de câble par mètre
+Calculated,Calculé
+Calculated Weight (kg),Poids calculé (kg)
+Connector End A (kg),Connecteur extrémité A (kg)
+Connector End B (kg),Connecteur extrémité B (kg)
+Datasheet URL,URL de la fiche technique
+Dimensions Source URL,URL source des dimensions
+IP Rating,Indice IP
+Weight Data Tier,Niveau des données de poids
+Weight Formula,Formule de poids
+Weight Formula Sources,Sources de la formule de poids
+Weight Source URL,URL source du poids
+Fleet suggestion,Suggestion de flotte
+Floor and Volume Margin (%),Marge de surface et de volume (%)
+Height Clearance (cm),Garde au toit (cm)
+Length Reduction (cm),Réduction de longueur (cm)
+Load rating,Cotation de charge
+Load-Metre Margin (%),Marge de mètres de charge (%)
+Pickup Load Margins,Marges de charge de retrait
+Step Up Within Limit (%),Monter de classe près de la limite (%)
+Usable Payload (%),Charge utile utilisable (%)
+Weight Margin (%),Marge de poids (%)
+margin-adjusted,après marge
+Image source URL,URL source de l’image
+Product page URL,URL de la page produit

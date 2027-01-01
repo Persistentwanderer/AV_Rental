@@ -1,0 +1,112 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 0,
+ "autoname": "field:brand",
+ "creation": "2026-12-27 09:20:00.000000",
+ "description": "Brand template linking an ERPNext Brand (e.g. ARRI, Aputure, Manfrotto, Avenger) to supported Gear Item Types with default SKUs, mounts, weights, power, and hire rates.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "brand",
+  "primary_category",
+  "default_item_group",
+  "column_break_info",
+  "country",
+  "website",
+  "section_break_types",
+  "supported_types",
+  "section_break_notes",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "brand",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Brand",
+   "options": "Brand",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Lighting",
+   "fieldname": "primary_category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Primary Category",
+   "options": "Camera Bodies\nCinema Lenses\nCamera Rigging & Cages\nViewfinders & Eyepieces\nCamera Support & Movement\nCamera Control & FIZ\nMatte Boxes & Filtration\nCamera Media & Power\nDIT, Timecode & Comms\nDrones & Aerial Systems\nVideo & Monitoring\nLighting\nLighting Control & Modifiers\nGrip & Support\nPower & Distribution\nAudio\nAtmospherics & FX\nCatering & Craft Services\nLocation & Production Support\nConsumables",
+   "reqd": 1
+  },
+  {
+   "fieldname": "default_item_group",
+   "fieldtype": "Link",
+   "label": "Default Item Group",
+   "options": "Item Group"
+  },
+  {
+   "fieldname": "column_break_info",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Country"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website"
+  },
+  {
+   "fieldname": "section_break_types",
+   "fieldtype": "Section Break",
+   "label": "Supported Gear Item Types"
+  },
+  {
+   "fieldname": "supported_types",
+   "fieldtype": "Table",
+   "label": "Supported Types",
+   "options": "Gear Brand Supported Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_notes",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-27 09:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Gear Brand Template",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "brand,primary_category,country",
+ "sort_field": "brand",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "brand",
+ "track_changes": 1
+}

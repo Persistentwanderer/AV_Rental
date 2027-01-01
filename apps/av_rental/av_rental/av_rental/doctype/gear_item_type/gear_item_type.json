@@ -1,0 +1,140 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "field:type_code",
+ "creation": "2026-12-27 09:20:00.000000",
+ "description": "Canonical AV/lighting gear item type reference (e.g. Small COB, Flex Panel 30x60, LED Tube Long, Crank Wind-Up Stand, Autopole) with typical power, weight, mount, and hire-rate defaults.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "type_code",
+  "type_name",
+  "category",
+  "subcategory",
+  "column_break_defaults",
+  "mount_standard",
+  "is_consumable",
+  "typical_power_watts",
+  "typical_weight_kg",
+  "typical_daily_rate",
+  "typical_replacement_value",
+  "section_break_desc",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "type_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Type Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "type_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Type Name",
+   "reqd": 1
+  },
+  {
+   "default": "Lighting",
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "Camera Bodies\nCinema Lenses\nCamera Rigging & Cages\nViewfinders & Eyepieces\nCamera Support & Movement\nCamera Control & FIZ\nMatte Boxes & Filtration\nCamera Media & Power\nDIT, Timecode & Comms\nDrones & Aerial Systems\nVideo & Monitoring\nLighting\nLighting Control & Modifiers\nGrip & Support\nPower & Distribution\nAudio\nAtmospherics & FX\nCatering & Craft Services\nLocation & Production Support\nConsumables",
+   "reqd": 1
+  },
+  {
+   "fieldname": "subcategory",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Subcategory"
+  },
+  {
+   "fieldname": "column_break_defaults",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mount_standard",
+   "fieldtype": "Data",
+   "label": "Mount / Spigot Standard"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_consumable",
+   "fieldtype": "Check",
+   "label": "Consumable by Default"
+  },
+  {
+   "default": "0",
+   "fieldname": "typical_power_watts",
+   "fieldtype": "Float",
+   "label": "Typical Power (W)",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "typical_weight_kg",
+   "fieldtype": "Float",
+   "label": "Typical Weight (kg)",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "typical_daily_rate",
+   "fieldtype": "Currency",
+   "label": "Typical Daily Rate",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "typical_replacement_value",
+   "fieldtype": "Currency",
+   "label": "Typical Replacement Value",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "section_break_desc",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-27 09:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Gear Item Type",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "type_code,type_name,category,subcategory",
+ "sort_field": "category",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "type_name",
+ "track_changes": 1
+}

@@ -1,0 +1,124 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "field:kit_code",
+ "creation": "2026-12-27 08:30:00.000000",
+ "description": "Reusable AV package / flightcase kit template (fixtures, clamps, safety bonds, cabling) that expands onto any Gear List.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "kit_code",
+  "kit_name",
+  "category",
+  "column_break_meta",
+  "default_daily_rate",
+  "total_weight_kg",
+  "total_power_watts",
+  "section_break_items",
+  "items",
+  "section_break_notes",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "kit_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Kit Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "kit_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Kit Name",
+   "reqd": 1
+  },
+  {
+   "default": "Lighting",
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "Camera\nDrones\nGrip\nLighting\nAudio\nVideo\nPower & Distro\nRigging\nStaging\nComms\nCatering\nLocation"
+  },
+  {
+   "fieldname": "column_break_meta",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "default_daily_rate",
+   "fieldtype": "Currency",
+   "label": "Default Daily Rate"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_weight_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Total Weight (kg)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_power_watts",
+   "fieldtype": "Float",
+   "label": "Total Power (W)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_items",
+   "fieldtype": "Section Break",
+   "label": "Included Gear & Accessories"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Gear Kit Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_notes",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-27 08:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Gear Kit",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "kit_code,kit_name,category",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "kit_name",
+ "track_changes": 1
+}

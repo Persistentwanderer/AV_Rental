@@ -1,0 +1,65 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "field:group_name",
+ "creation": "2026-12-28 00:15:00.000000",
+ "description": "Reusable customer or category rental discount group applied to Rental Lines.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "group_name",
+  "default_discount_pct",
+  "description",
+  "rules"
+ ],
+ "fields": [
+  {
+   "fieldname": "group_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Discount Group Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "default_discount_pct",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Default Discount %"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "rules",
+   "fieldtype": "Table",
+   "label": "Category / Type / Item Rules",
+   "options": "Rental Discount Rule"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-28 00:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Rental Discount Group",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

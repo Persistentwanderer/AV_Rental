@@ -1,0 +1,275 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-27 23:35:00.000000",
+ "description": "Workshop onboarding, return-to-shelf turnaround buffers, and outbound integration settings.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "onboarding_completed",
+  "company_display_name",
+  "primary_warehouse",
+  "default_turnaround_hours",
+  "turnaround_rules",
+  "sb_warehouse_statuses",
+  "warehouse_statuses",
+  "sb_online_quote",
+  "default_quote_expiry_days",
+  "quote_require_signature",
+  "quote_prompt_deposit",
+  "default_contract_terms",
+  "sb_integrations",
+  "alert_webhook_url",
+  "stripe_preauth_enabled",
+  "sb_power_standard",
+  "power_profile",
+  "power_profile_confirmed",
+  "long_run_standard",
+  "domestic_connector",
+  "domestic_max_watts",
+  "band_16_max_watts",
+  "band_32_max_watts",
+  "sb_crew_addons",
+  "auto_add_stand_sandbags",
+  "sandbags_per_stand",
+  "default_sandbag_product",
+  "sb_load_margins",
+  "load_floor_margin_pct",
+  "load_metre_margin_pct",
+  "load_weight_margin_pct",
+  "load_usable_payload_pct",
+  "load_height_clearance_cm",
+  "load_near_limit_pct"
+ ],
+ "fields": [
+  {
+   "fieldname": "onboarding_completed",
+   "fieldtype": "Check",
+   "label": "Onboarding Completed",
+   "default": "0"
+  },
+  {
+   "fieldname": "company_display_name",
+   "fieldtype": "Data",
+   "label": "Company Display Name"
+  },
+  {
+   "fieldname": "primary_warehouse",
+   "fieldtype": "Link",
+   "label": "Primary Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "default_turnaround_hours",
+   "fieldtype": "Int",
+   "label": "Default Turnaround Hours",
+   "default": "24",
+   "description": "Hours returned gear stays in cleaning/testing before re-entering the digital shelf."
+  },
+  {
+   "fieldname": "turnaround_rules",
+   "fieldtype": "Table",
+   "label": "Turnaround Buffer Rules",
+   "options": "AV Rental Turnaround Rule"
+  },
+  {
+   "fieldname": "sb_warehouse_statuses",
+   "fieldtype": "Section Break",
+   "label": "Warehouse Day Board Statuses"
+  },
+  {
+   "fieldname": "warehouse_statuses",
+   "fieldtype": "Table",
+   "label": "Warehouse Prep Statuses",
+   "options": "Warehouse Prep Status"
+  },
+  {
+   "fieldname": "sb_online_quote",
+   "fieldtype": "Section Break",
+   "label": "Online Quote & Contract Defaults"
+  },
+  {
+   "default": "14",
+   "fieldname": "default_quote_expiry_days",
+   "fieldtype": "Int",
+   "label": "Default Quote Expiry (Days)"
+  },
+  {
+   "default": "1",
+   "fieldname": "quote_require_signature",
+   "fieldtype": "Check",
+   "label": "Require E-Signature for Quotes"
+  },
+  {
+   "default": "1",
+   "fieldname": "quote_prompt_deposit",
+   "fieldtype": "Check",
+   "label": "Prompt Deposit on Online Quotes"
+  },
+  {
+   "fieldname": "default_contract_terms",
+   "fieldtype": "Small Text",
+   "label": "Default Contract Terms"
+  },
+  {
+   "fieldname": "sb_integrations",
+   "fieldtype": "Section Break",
+   "label": "Integrations"
+  },
+  {
+   "fieldname": "alert_webhook_url",
+   "fieldtype": "Data",
+   "label": "Alert Webhook URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "stripe_preauth_enabled",
+   "fieldtype": "Check",
+   "label": "Enable Stripe Pre-Auth Deposit Holds",
+   "default": "0"
+  },
+  {
+   "fieldname": "sb_power_standard",
+   "fieldtype": "Section Break",
+   "label": "Power Connector Standard"
+  },
+  {
+   "default": "France/EU",
+   "fieldname": "power_profile",
+   "fieldtype": "Select",
+   "label": "Power Profile",
+   "options": "France/EU\nIreland/UK\nUS"
+  },
+  {
+   "default": "0",
+   "fieldname": "power_profile_confirmed",
+   "fieldtype": "Check",
+   "label": "Power Profile Confirmed"
+  },
+  {
+   "default": "P17",
+   "fieldname": "long_run_standard",
+   "fieldtype": "Select",
+   "label": "Long Run Standard",
+   "options": "P17\nMarechal"
+  },
+  {
+   "fieldname": "domestic_connector",
+   "fieldtype": "Select",
+   "label": "Domestic Connector",
+   "options": "Schuko CEE 7/4\nFrench/Belgian CEE 7/5 Type E\nUK BS 1363\nBS 546 15A round pin\nNEMA 5-20"
+  },
+  {
+   "default": "2300",
+   "fieldname": "domestic_max_watts",
+   "fieldtype": "Float",
+   "label": "Domestic Band Max Watts"
+  },
+  {
+   "default": "3680",
+   "fieldname": "band_16_max_watts",
+   "fieldtype": "Float",
+   "label": "16 A Band Max Watts"
+  },
+  {
+   "default": "7360",
+   "fieldname": "band_32_max_watts",
+   "fieldtype": "Float",
+   "label": "32 A Band Max Watts"
+  },
+  {
+   "fieldname": "sb_crew_addons",
+   "fieldtype": "Section Break",
+   "label": "Crew Add-ons"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_add_stand_sandbags",
+   "fieldtype": "Check",
+   "label": "Auto-add Sandbags with Stands"
+  },
+  {
+   "default": "2",
+   "fieldname": "sandbags_per_stand",
+   "fieldtype": "Float",
+   "label": "Sandbags per Stand"
+  },
+  {
+   "default": "GR-KPO-SW10B",
+   "fieldname": "default_sandbag_product",
+   "fieldtype": "Data",
+   "label": "Default Sandbag Product"
+  },
+  {
+   "fieldname": "sb_load_margins",
+   "fieldtype": "Section Break",
+   "label": "Pickup Load Margins"
+  },
+  {
+   "default": "25",
+   "fieldname": "load_floor_margin_pct",
+   "fieldtype": "Float",
+   "label": "Floor and Volume Margin (%)"
+  },
+  {
+   "default": "25",
+   "fieldname": "load_metre_margin_pct",
+   "fieldtype": "Float",
+   "label": "Load-Metre Margin (%)"
+  },
+  {
+   "default": "20",
+   "fieldname": "load_weight_margin_pct",
+   "fieldtype": "Float",
+   "label": "Weight Margin (%)"
+  },
+  {
+   "default": "80",
+   "fieldname": "load_usable_payload_pct",
+   "fieldtype": "Float",
+   "label": "Usable Payload (%)"
+  },
+  {
+   "default": "10",
+   "fieldname": "load_height_clearance_cm",
+   "fieldtype": "Float",
+   "label": "Height Clearance (cm)"
+  },
+  {
+   "default": "15",
+   "fieldname": "load_near_limit_pct",
+   "fieldtype": "Float",
+   "label": "Step Up Within Limit (%)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-27 23:35:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "AV Rental Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

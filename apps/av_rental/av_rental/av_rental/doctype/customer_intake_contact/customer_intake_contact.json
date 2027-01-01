@@ -1,0 +1,54 @@
+{
+ "actions": [],
+ "creation": "2026-12-31 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "contact_name",
+  "production_role",
+  "email",
+  "phone"
+ ],
+ "fields": [
+  {
+   "fieldname": "contact_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Contact Name",
+   "reqd": 1
+  },
+  {
+   "default": "Production Manager",
+   "fieldname": "production_role",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Production Role",
+   "options": "Producer\nLine Producer\nProduction Manager\nProduction Coordinator\nDirector of Photography\n1st AC\nGaffer\nKey Grip\nSound Mixer\nDIT\nAccounts Payable\nSite Contact\nOther"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Phone"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-31 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "Customer Intake Contact",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

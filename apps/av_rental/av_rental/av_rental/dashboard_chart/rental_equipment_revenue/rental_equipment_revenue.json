@@ -1,0 +1,18 @@
+{
+ "creation": "2026-12-27 18:10:00.000000",
+ "modified": "2026-12-27 18:10:00.000000",
+ "owner": "Administrator",
+ "module": "AV Rental",
+ "modified_by": "Administrator",
+ "doctype": "Dashboard Chart",
+ "name": "Rental Equipment Revenue",
+ "chart_name": "Rental Equipment Revenue",
+ "chart_type": "Report",
+ "report_name": "Revenue by Rental Equipment",
+ "use_report_chart": 1,
+ "filters_json": "{}",
+ "type": "Bar",
+ "timeseries": 0,
+ "is_public": 1,
+ "is_standard": 1
+}
