@@ -48,6 +48,9 @@ class StudioDirectoryTest(unittest.TestCase):
         self.assertGreaterEqual(counts["studios_by_market"].get("Ireland", 0), 8)
         self.assertGreaterEqual(counts["studios_by_market"].get("Northern Ireland", 0), 5)
         self.assertGreaterEqual(counts["active_studios"], 35)
+        self.assertGreaterEqual(counts["studios_by_market"].get("France", 0), 12)
+        self.assertGreaterEqual(counts["studios_by_market"].get("United Kingdom", 0), 15)
+        self.assertGreaterEqual(counts["studios_by_market"].get("United States", 0), 15)
 
     def test_ardmore_links_the_onsite_lighting_desk(self):
         suppliers = self.by_id["ardmore-studios"]["onsite_suppliers"]
@@ -62,6 +65,13 @@ class StudioDirectoryTest(unittest.TestCase):
         large = filter_studios(self.payload, studio_type="Film and TV", min_stage_sqm=2000)
         self.assertTrue(any(row["id"] == "troy-studios" for row in large))
         self.assertFalse(any(row["id"] == "mill-studios-dublin" for row in large))
+
+    def test_active_studios_have_a_website_or_confirmation_url(self):
+        for studio in self.payload["studios"]:
+            if studio["status"] != "Active":
+                continue
+            website = (studio.get("website") or "").strip()
+            self.assertTrue(website.startswith("http"), studio["id"])
 
     def test_blank_contacts_are_flagged(self):
         for studio in self.payload["studios"]:

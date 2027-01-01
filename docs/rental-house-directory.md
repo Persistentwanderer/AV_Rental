@@ -48,6 +48,8 @@ Studio and venue contacts are in [`apps/av_rental/av_rental/data/studios.json`](
 
 On a **Rental Project**, choose **Studio Venue**. The form fills Venue Name, Venue Address and, when the phone is published, Site Phone. Quotes and the carnet use that venue name. A hold, sub-hire or shipment can point at the same studio. **Studio Directory** filters by country, city, type and minimum stage size.
 
+Every active studio stores an official website, or an official film-commission listing when the studio site could not be read. A studio with no confirmation stays inactive. The seed currently holds 111 active studios. France has 20, the United Kingdom 25 and the United States 21. Closed, rebranded, unverified and non-studio names stay in the file and are not offered as active venues.
+
 ## Coverage notes
 
 Priority markets are Ireland, Northern Ireland, the UK, France, the United States and Hong Kong. Secondary hubs include Spain, Belgium, the Netherlands, Germany, Italy, Singapore, mainland China, Japan, Taiwan, the UAE and Australia. Further markets added for visiting productions include Portugal, Switzerland, Austria, the Czech Republic, Hungary, Poland, Malta, the Nordics, Canada, South Korea, Thailand, Malaysia, the Philippines, Vietnam, India, South Africa, Morocco, Mexico, New Zealand and Puerto Rico. Macau desks are stored with country China and market Macau. South Korea desks are stored with country `Korea, Republic of` and market South Korea. Puerto Rico desks are stored with country and market Puerto Rico. US branch `region` is the state or DC code.

@@ -88,9 +88,13 @@ def validate_directory(payload: dict | None = None) -> list[str]:
             errors.append(f"{sid}: missing source_url")
         elif len(source) > URL_MAX:
             errors.append(f"{sid}: source_url exceeds {URL_MAX} characters")
-        website = studio.get("website") or ""
+        website = (studio.get("website") or "").strip()
         if website and len(website) > URL_MAX:
             errors.append(f"{sid}: website exceeds {URL_MAX} characters")
+        if status == "Active" and not website:
+            errors.append(f"{sid}: active studio missing website or confirmation URL")
+        elif website and not website.startswith(("http://", "https://")):
+            errors.append(f"{sid}: website must be an http URL")
         country = studio.get("country") or ""
         if status == "Active" and country not in KNOWN_COUNTRIES:
             errors.append(f"{sid}: unknown country {country}")
