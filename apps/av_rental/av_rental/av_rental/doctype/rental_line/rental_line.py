@@ -60,6 +60,7 @@ class RentalLine(Document):
 
         if self.line_type == domain.LINE_TYPE_CATALOG and not self.item_code:
             frappe.throw("Item is required for Catalog Item lines")
+        self._warn_missing_generator_earth()
         if self.line_type == domain.LINE_TYPE_TEMP and not (self.item_name or self.description):
             frappe.throw("Temporary Equipment requires a name or description")
 
@@ -203,6 +204,21 @@ class RentalLine(Document):
                 self.planned_out = sched.start_datetime
             if not self.planned_in:
                 self.planned_in = sched.end_datetime
+
+    def _warn_missing_generator_earth(self):
+        from av_rental.catalog_power_profiles import grounding_kit_warnings
+
+        codes = [self.item_code] if self.item_code else []
+        if self.gear_list:
+            codes.extend(
+                frappe.get_all(
+                    "Rental Line",
+                    filters={"gear_list": self.gear_list, "name": ["!=", self.name or ""]},
+                    pluck="item_code",
+                )
+            )
+        for warning in grounding_kit_warnings(codes):
+            frappe.msgprint(warning, indicator="orange", alert=True)
 
     def _load_factor_curve(self, factor_group_name: str | None):
         if not factor_group_name or not frappe.db.exists("DocType", "Rental Factor Group"):

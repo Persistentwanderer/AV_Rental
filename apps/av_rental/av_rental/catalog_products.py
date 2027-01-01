@@ -14,6 +14,7 @@ from av_rental import catalog
 from av_rental.catalog_products_brands import BRAND_EXPANSION_COMPOSITES, BRAND_EXPANSION_PRODUCTS
 from av_rental.catalog_products_expand import EXPAND_COMPOSITE_ASSEMBLIES, EXPAND_GEAR_PRODUCTS
 from av_rental.catalog_connectors import CONNECTOR_LABELS, POWER_CONNECTOR_TYPES, apply_connector_fields, connector_label
+from av_rental.catalog_power_profiles import apply_fixture_power_defaults
 from av_rental.catalog_products_grip import GRIP_GEAR_PRODUCTS
 from av_rental.catalog_products_power import EXISTING_CONNECTORS, POWER_GEAR_PRODUCTS, POWER_SET_CONTENTS
 from av_rental.catalog_products_legacy import LEGACY_GEAR_PRODUCTS
@@ -1266,13 +1267,14 @@ GEAR_PRODUCTS = (
         "mount_standard": "Junior 28mm Spigot",
         "weight_kg": 15.0,
         "power_watts": 1800.0,
-        "voltage_input": "230V AC (16A max)",
+        "voltage_input": "Ballast input; lamp 1200/1800 W",
         "dimensions_cm": "39.0 x 39.0 x 47.0",
         "sensor_or_output": "1800W MAX lensless HMI, 20°-70°",
         "max_payload_kg": 0.0,
         "max_height_cm": 0.0,
         "color_temp_range": "5600K Daylight",
-        "key_specs": "Highest output HMI runnable on a standard domestic 13A/16A circuit.",
+        "key_specs": "ARRI datasheet: 1800 W, drawing less than 13 A at 230 V and less than 20 A at 120 V; designed to run on most domestic sockets without a generator.",
+        "power_draw_source_url": "https://www.arri.com/resource/blob/31486/159a5bdb453bde6aa20d8cdb132e196e/arri-m-series-m18-data-sheet-en-data.pdf",
         "daily_rate": 165.0,
         "replacement_value": 8500.0,
         "is_consumable": 0,
@@ -4939,7 +4941,7 @@ def _apply_power_connectors(products: tuple[dict, ...]) -> tuple[dict, ...]:
             row["inlet_connector"] = connector_label(preset[0])
             row["outlet_connector"] = connector_label(preset[1])
         category = types.get(row.get("item_type"), {}).get("category") or ""
-        filled.append(apply_connector_fields(row, category))
+        filled.append(apply_fixture_power_defaults(apply_connector_fields(row, category), category))
     return tuple(filled)
 
 

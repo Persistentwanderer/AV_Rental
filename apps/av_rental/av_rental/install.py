@@ -352,6 +352,16 @@ def seed_defaults():
             s.append("turnaround_rules", {"scope_type": "Category", "category": "Lighting", "turnaround_hours": 24})
             s.append("turnaround_rules", {"scope_type": "Category", "category": "Grip & Support", "turnaround_hours": 24})
             s.save(ignore_permissions=True)
+        if not s.get("power_profile"):
+            from av_rental.catalog_power_profiles import DEFAULT_BANDS, DEFAULT_PROFILE
+
+            s.power_profile = DEFAULT_PROFILE
+            s.long_run_standard = "P17"
+            s.domestic_connector = "Schuko CEE 7/4"
+            s.domestic_max_watts = DEFAULT_BANDS["domestic_max_watts"]
+            s.band_16_max_watts = DEFAULT_BANDS["band_16_max_watts"]
+            s.band_32_max_watts = DEFAULT_BANDS["band_32_max_watts"]
+            s.save(ignore_permissions=True)
         if not s.get("warehouse_statuses"):
             from av_rental import warehouse
 

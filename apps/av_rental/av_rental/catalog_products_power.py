@@ -571,7 +571,9 @@ def _distro_products() -> list[dict]:
             )
         )
     extras = (
-        ("PW-ETH-ROD", "Earth rod and clamp", "PW-EARTH", 6.0, "HARDWIRE", "HARDWIRE"),
+        ("PW-ETH-ROD", "Earth rod", "PW-EARTH", 4.5, "HARDWIRE", "HARDWIRE"),
+        ("PW-ETH-LEAD", "Earth lead 6 mm2 5 m", "PW-EARTH", 1.4, "HARDWIRE", "HARDWIRE"),
+        ("PW-ETH-CLAMP", "Earth rod clamp", "PW-EARTH", 0.3, "HARDWIRE", "HARDWIRE"),
         ("PW-ETH-BOND", "Equipotential bonding leads", "PW-EARTH", 4.0, "HARDWIRE", "HARDWIRE"),
         ("PW-TST-PHASE", "Phase rotation tester", "PW-TEST", 0.6, "CEE16-5P-400-6H", "CEE16-5P-400-6H"),
         ("PW-TST-METER", "Three-phase power meter", "PW-TEST", 2.4, "HARDWIRE", "HARDWIRE"),
@@ -596,6 +598,13 @@ def _distro_products() -> list[dict]:
                 )
             )
         )
+        if code == "PW-ETH-LEAD":
+            rows[-1]["cable_length_m"] = 5.0
+            rows[-1]["conductor_section_mm2"] = 6.0
+            rows[-1]["key_specs"] = (
+                "Copper earth lead, 6 mm2, 5 m. Honda manuals ask for copper of the same or larger "
+                "diameter than the appliance cord; they do not specify a rod length."
+            )
     return rows
 
 

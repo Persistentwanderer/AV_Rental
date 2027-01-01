@@ -2,9 +2,9 @@
 
 Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) are stored in this repository. No AI-generated or placeholder SVG photos are used.
 
-- **Total Catalogue SKUs:** 1202
+- **Total Catalogue SKUs:** 1204
 - **Verified Manufacturer Photos:** 132
-- **Missing (TODO):** 1070
+- **Missing (TODO):** 1072
 
 ## How to add a missing manufacturer photo
 
@@ -634,7 +634,7 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **GR-PLY-H30V-L300** — Prolyte H30V Square Truss 3.0m (Prolyte, MPN `H30V-L300`) — [Official Product Page](https://www.prolyte.com/products/aluminium-truss/square-truss/h30v-l100-square-30-length-100-cm) — Target: `apps/av_rental/av_rental/public/images/products/GR-PLY-H30V-L300.jpg`
 - [ ] **GRP-AVN-A5036CS** — Avenger A5036CS Heavy Roller Stand (Avenger, MPN `A5036CS`) — [Official Product Page](https://www.manfrotto.com/global/avenger-36-roller-stand-with-folding-base-a5036cs/) — Target: `apps/av_rental/av_rental/public/images/products/GRP-AVN-A5036CS.jpg`
 
-## Power & Distribution (406 missing)
+## Power & Distribution (408 missing)
 
 - [ ] **CAT-DOM-PLB40** — Dometic PLB40 40Ah Portable Lithium Battery (Dometic, MPN `9600012878`) — [Official Product Page](https://www.dometic.com/en-us/outdoor/power-and-control/portable-batteries/dometic-plb40-189681) — Target: `apps/av_rental/av_rental/public/images/products/CAT-DOM-PLB40.jpg`
 - [ ] **PW-ADP-546-5** — BS 546 15 A to BS 546 5 A adapter (House Power, MPN ``) — [Official Product Page](https://www.mennekes.org) — Target: `apps/av_rental/av_rental/public/images/products/PW-ADP-546-5.jpg`
@@ -986,7 +986,9 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **PW-DST-US-CAM** — US Camlok distro, Bates and NEMA outlets (House Power, MPN ``) — [Official Product Page](https://www.lexproducts.com) — Target: `apps/av_rental/av_rental/public/images/products/PW-DST-US-CAM.jpg`
 - [ ] **PW-ETC-SMARTPACK** — ETC SmartPack 12x10A Touring Dimmer (ETC, MPN `SP12-10-EU`) — [Official Product Page](https://www.etcconnect.com/Products/Power-Controls/Portable-Dimming/SmartPack/) — Target: `apps/av_rental/av_rental/public/images/products/PW-ETC-SMARTPACK.jpg`
 - [ ] **PW-ETH-BOND** — Equipotential bonding leads (House Power, MPN ``) — [Official Product Page](https://www.lexproducts.com) — Target: `apps/av_rental/av_rental/public/images/products/PW-ETH-BOND.jpg`
-- [ ] **PW-ETH-ROD** — Earth rod and clamp (House Power, MPN ``) — [Official Product Page](https://www.lexproducts.com) — Target: `apps/av_rental/av_rental/public/images/products/PW-ETH-ROD.jpg`
+- [ ] **PW-ETH-CLAMP** — Earth rod clamp (House Power, MPN ``) — [Official Product Page](https://www.lexproducts.com) — Target: `apps/av_rental/av_rental/public/images/products/PW-ETH-CLAMP.jpg`
+- [ ] **PW-ETH-LEAD** — Earth lead 6 mm2 5 m (House Power, MPN ``) — [Official Product Page](https://www.lexproducts.com) — Target: `apps/av_rental/av_rental/public/images/products/PW-ETH-LEAD.jpg`
+- [ ] **PW-ETH-ROD** — Earth rod (House Power, MPN ``) — [Official Product Page](https://www.lexproducts.com) — Target: `apps/av_rental/av_rental/public/images/products/PW-ETH-ROD.jpg`
 - [ ] **PW-FGW-P110** — FG Wilson P110 110 kVA silent generator (FG Wilson, MPN ``) — [Official Product Page](https://www.fgwilson.com) — Target: `apps/av_rental/av_rental/public/images/products/PW-FGW-P110.jpg`
 - [ ] **PW-FGW-P200** — FG Wilson 200 kVA silent generator (FG Wilson, MPN ``) — [Official Product Page](https://www.fgwilson.com) — Target: `apps/av_rental/av_rental/public/images/products/PW-FGW-P200.jpg`
 - [ ] **PW-FGW-P60** — FG Wilson 60 kVA silent generator (FG Wilson, MPN ``) — [Official Product Page](https://www.fgwilson.com) — Target: `apps/av_rental/av_rental/public/images/products/PW-FGW-P60.jpg`

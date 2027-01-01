@@ -1252,3 +1252,22 @@ Wieland GST18,Wieland GST18
 Hubbell locking,Hubbell locking
 Hard-wired tails / lugs,Hard-wired tails / lugs
 Busbar / bolted lugs,Busbar / bolted lugs
+Current at 230 V (A),Corriente a 230 V (A)
+Current at 120 V (A),Corriente a 120 V (A)
+Power Draw Source URL,URL de fuente de potencia
+Inlet Connector Override,Anulación del conector de entrada
+Default Inlet Connector,Conector de entrada predeterminado
+Default Feeder Cable,Cable de alimentación predeterminado
+Power Connector Standard,Norma de conector de alimentación
+Power Profile,Perfil de alimentación
+Power Profile Confirmed,Perfil de alimentación confirmado
+Long Run Standard,Norma de tiradas largas
+Domestic Connector,Conector doméstico
+Domestic Band Max Watts,Vatios máx. de la banda doméstica
+16 A Band Max Watts,Vatios máx. de la banda de 16 A
+32 A Band Max Watts,Vatios máx. de la banda de 32 A
+France/EU,Francia/UE
+Ireland/UK,Irlanda/Reino Unido
+US,EE. UU.
+P17,P17
+Marechal,Maréchal

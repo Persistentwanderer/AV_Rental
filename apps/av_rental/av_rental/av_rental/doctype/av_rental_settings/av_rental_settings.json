@@ -20,7 +20,15 @@
   "default_contract_terms",
   "sb_integrations",
   "alert_webhook_url",
-  "stripe_preauth_enabled"
+  "stripe_preauth_enabled",
+  "sb_power_standard",
+  "power_profile",
+  "power_profile_confirmed",
+  "long_run_standard",
+  "domestic_connector",
+  "domestic_max_watts",
+  "band_16_max_watts",
+  "band_32_max_watts"
  ],
  "fields": [
   {
@@ -108,6 +116,55 @@
    "fieldtype": "Check",
    "label": "Enable Stripe Pre-Auth Deposit Holds",
    "default": "0"
+  },
+  {
+   "fieldname": "sb_power_standard",
+   "fieldtype": "Section Break",
+   "label": "Power Connector Standard"
+  },
+  {
+   "default": "France/EU",
+   "fieldname": "power_profile",
+   "fieldtype": "Select",
+   "label": "Power Profile",
+   "options": "France/EU\nIreland/UK\nUS"
+  },
+  {
+   "default": "0",
+   "fieldname": "power_profile_confirmed",
+   "fieldtype": "Check",
+   "label": "Power Profile Confirmed"
+  },
+  {
+   "default": "P17",
+   "fieldname": "long_run_standard",
+   "fieldtype": "Select",
+   "label": "Long Run Standard",
+   "options": "P17\nMarechal"
+  },
+  {
+   "fieldname": "domestic_connector",
+   "fieldtype": "Select",
+   "label": "Domestic Connector",
+   "options": "Schuko CEE 7/4\nFrench/Belgian CEE 7/5 Type E\nUK BS 1363\nBS 546 15A round pin\nNEMA 5-20"
+  },
+  {
+   "default": "2300",
+   "fieldname": "domestic_max_watts",
+   "fieldtype": "Float",
+   "label": "Domestic Band Max Watts"
+  },
+  {
+   "default": "3680",
+   "fieldname": "band_16_max_watts",
+   "fieldtype": "Float",
+   "label": "16 A Band Max Watts"
+  },
+  {
+   "default": "7360",
+   "fieldname": "band_32_max_watts",
+   "fieldtype": "Float",
+   "label": "32 A Band Max Watts"
   }
  ],
  "index_web_pages_for_search": 0,

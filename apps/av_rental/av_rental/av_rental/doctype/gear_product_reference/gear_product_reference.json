@@ -30,6 +30,9 @@
   "mount_standard",
   "weight_kg",
   "power_watts",
+  "current_230v_a",
+  "current_120v_a",
+  "power_draw_source_url",
   "voltage_input",
   "dimensions_cm",
   "volume_m3",
@@ -40,6 +43,9 @@
   "color_temp_range",
   "section_break_connectors",
   "inlet_connector",
+  "inlet_connector_override",
+  "default_inlet_connector",
+  "default_feeder_cable",
   "outlet_connector",
   "cable_length_m",
   "conductor_section_mm2",
@@ -222,6 +228,29 @@
    "precision": "2"
   },
   {
+   "default": "0",
+   "fieldname": "current_230v_a",
+   "fieldtype": "Float",
+   "label": "Current at 230 V (A)",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "default": "0",
+   "fieldname": "current_120v_a",
+   "fieldtype": "Float",
+   "label": "Current at 120 V (A)",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "power_draw_source_url",
+   "fieldtype": "Data",
+   "label": "Power Draw Source URL",
+   "length": 512,
+   "options": "URL"
+  },
+  {
    "fieldname": "voltage_input",
    "fieldtype": "Data",
    "label": "Voltage / Power Input"
@@ -278,7 +307,26 @@
    "fieldtype": "Select",
    "in_standard_filter": 1,
    "label": "Inlet Connector",
+   "description": "Active inlet. Leave the override blank to use the load-band default.",
    "options": "\nCEE / P17 / Ceeform 16A 230V 3-pin blue 6h\nCEE / P17 / Ceeform 16A 400V 5-pin red 6h\nCEE / P17 / Ceeform 32A 230V 3-pin blue 6h\nCEE / P17 / Ceeform 32A 400V 5-pin red 6h\nCEE / P17 / Ceeform 63A 400V 5-pin red 6h\nCEE / P17 / Ceeform 125A 400V 5-pin red 6h\nMaréchal DSN1 20A 3P+N+E\nMaréchal DS1 30A 3P+N+E\nMaréchal DSN3 32A 3P+N+E\nMaréchal DS3 50A 3P+N+E\nMaréchal DSN6 63A 3P+N+E\nMaréchal DS6 90A 3P+N+E\nMaréchal DS9 150A 3P+N+E\nMaréchal DS2 250A 3P+E\nPowerlock 400A L1\nPowerlock 400A L2\nPowerlock 400A L3\nPowerlock 400A N\nPowerlock 400A E\nPowerlock 400A L1/L2/L3/N/E set\nPowerlock 660A L1/L2/L3/N/E set\nCamlok 16-series L1/L2/L3/N/E set\nSocapex 19-pin\nHarting Han 16-pin\npowerCON 20A\npowerCON TRUE1 / TRUE1 TOP\nSchuko CEE 7/4\nFrench/Belgian CEE 7/5 Type E\nUK BS 1363\nBS 546 15A round pin\nBS 546 5A round pin\nBates stage pin 20A\nBates stage pin 60A\nBates stage pin 100A\nNEMA L6-30\nNEMA L21-30\nNEMA L14-30\nNEMA 5-20\nWieland GST18\nHubbell locking\nHard-wired tails / lugs\nBusbar / bolted lugs"
+  },
+  {
+   "fieldname": "inlet_connector_override",
+   "fieldtype": "Select",
+   "label": "Inlet Connector Override",
+   "options": "\nCEE / P17 / Ceeform 16A 230V 3-pin blue 6h\nCEE / P17 / Ceeform 16A 400V 5-pin red 6h\nCEE / P17 / Ceeform 32A 230V 3-pin blue 6h\nCEE / P17 / Ceeform 32A 400V 5-pin red 6h\nCEE / P17 / Ceeform 63A 400V 5-pin red 6h\nCEE / P17 / Ceeform 125A 400V 5-pin red 6h\nMaréchal DSN1 20A 3P+N+E\nMaréchal DS1 30A 3P+N+E\nMaréchal DSN3 32A 3P+N+E\nMaréchal DS3 50A 3P+N+E\nMaréchal DSN6 63A 3P+N+E\nMaréchal DS6 90A 3P+N+E\nMaréchal DS9 150A 3P+N+E\nMaréchal DS2 250A 3P+E\nPowerlock 400A L1\nPowerlock 400A L2\nPowerlock 400A L3\nPowerlock 400A N\nPowerlock 400A E\nPowerlock 400A L1/L2/L3/N/E set\nPowerlock 660A L1/L2/L3/N/E set\nCamlok 16-series L1/L2/L3/N/E set\nSocapex 19-pin\nHarting Han 16-pin\npowerCON 20A\npowerCON TRUE1 / TRUE1 TOP\nSchuko CEE 7/4\nFrench/Belgian CEE 7/5 Type E\nUK BS 1363\nBS 546 15A round pin\nBS 546 5A round pin\nBates stage pin 20A\nBates stage pin 60A\nBates stage pin 100A\nNEMA L6-30\nNEMA L21-30\nNEMA L14-30\nNEMA 5-20\nWieland GST18\nHubbell locking\nHard-wired tails / lugs\nBusbar / bolted lugs"
+  },
+  {
+   "fieldname": "default_inlet_connector",
+   "fieldtype": "Data",
+   "label": "Default Inlet Connector",
+   "read_only": 1
+  },
+  {
+   "fieldname": "default_feeder_cable",
+   "fieldtype": "Data",
+   "label": "Default Feeder Cable",
+   "read_only": 1
   },
   {
    "fieldname": "outlet_connector",

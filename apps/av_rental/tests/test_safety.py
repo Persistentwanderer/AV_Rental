@@ -129,7 +129,7 @@ class SafetyTests(unittest.TestCase):
         url_fields = {
             f["fieldname"]: f.get("length", 140)
             for f in json.loads(schema.read_text())["fields"]
-            if f["fieldname"] in {"product_url", "manual_url", "part_number_source_url", "rental_reference_url"}
+            if f["fieldname"] in {"product_url", "manual_url", "part_number_source_url", "rental_reference_url", "power_draw_source_url"}
         }
         spare_schema = ROOT / "av_rental/av_rental/doctype/gear_product_spare_part/gear_product_spare_part.json"
         spare_fields = {

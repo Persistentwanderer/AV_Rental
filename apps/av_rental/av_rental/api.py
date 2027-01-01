@@ -3352,6 +3352,55 @@ def get_workshop_settings():
 
 
 @frappe.whitelist()
+def apply_power_profile(profile: str, long_run_standard: str = "P17", domestic_max_watts: float = 2300, band_16_max_watts: float = 3680, band_32_max_watts: float = 7360):
+    """Save the power-standard profile and load-band thresholds used for cable suggestions."""
+    _require_roles({"System Manager", "Rental Manager"}, "Your role does not permit this operation")
+    from av_rental.catalog_power_profiles import PROFILES
+
+    if profile not in PROFILES:
+        frappe.throw("Unknown power profile")
+    if long_run_standard not in {"P17", "Marechal"}:
+        frappe.throw("Long-run standard must be P17 or Marechal")
+    doc = frappe.get_single("AV Rental Settings")
+    doc.power_profile = profile
+    doc.long_run_standard = long_run_standard
+    doc.domestic_max_watts = float(domestic_max_watts)
+    doc.band_16_max_watts = float(band_16_max_watts)
+    doc.band_32_max_watts = float(band_32_max_watts)
+    doc.power_profile_confirmed = 1
+    doc.save()
+    return {"power_profile": profile, "long_run_standard": long_run_standard}
+
+
+@frappe.whitelist()
+def suggest_fixture_feeder(product_code: str, long_run: int = 0):
+    """Return the default inlet and feeder cable for a fixture under the active power profile."""
+    _require_perm("Gear Product Reference", "read", product_code)
+    from av_rental.catalog_power_profiles import connector_for_watts, feeder_for_watts
+    from av_rental.catalog_connectors import connector_label
+
+    product = frappe.get_doc("Gear Product Reference", product_code)
+    settings = frappe.get_single("AV Rental Settings")
+    bands = {
+        "domestic_max_watts": settings.domestic_max_watts,
+        "band_16_max_watts": settings.band_16_max_watts,
+        "band_32_max_watts": settings.band_32_max_watts,
+    }
+    long_run_flag = bool(int(long_run or 0)) and (settings.long_run_standard == "Marechal")
+    watts = float(product.power_watts or 0)
+    override = (product.get("inlet_connector_override") or "").strip()
+    inlet = override or connector_label(
+        connector_for_watts(watts, settings.power_profile or "France/EU", long_run_flag, bands)
+    )
+    return {
+        "product_code": product_code,
+        "inlet_connector": inlet,
+        "feeder_cable": feeder_for_watts(watts, settings.power_profile or "France/EU", long_run_flag, bands),
+        "overridden": bool(override),
+    }
+
+
+@frappe.whitelist()
 def apply_workshop_preset(preset: str):
     """Stock a curated starter set of Master Library SKUs into the workshop (Admin / Rental Manager only)."""
     _require_roles({"System Manager", "Rental Manager"}, "Your role does not permit this operation")
