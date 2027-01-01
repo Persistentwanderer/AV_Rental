@@ -372,7 +372,7 @@ def _holds(project, gl):
     _reject(lambda: api.convert_hold_to_project(second))
 
 
-def _race(action, args):
+def _race(action, args, *, same_order=False):
     from concurrent.futures import ThreadPoolExecutor
     from threading import Barrier
 
@@ -387,9 +387,9 @@ def _race(action, args):
             frappe.db.get_value("Company", {}, "name")
             barrier.wait(timeout=20)
             try:
-                action(arg)
+                result = action(arg)
                 frappe.db.commit()
-                return True
+                return result if same_order else True
             except frappe.ValidationError:
                 frappe.db.rollback()
                 return False
@@ -398,8 +398,14 @@ def _race(action, args):
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         results = list(pool.map(worker, args))
-    assert sorted(results) == [False, True], results
     frappe.db.rollback()  # Refresh the caller's snapshot.
+    if same_order:
+        assert all(results), results
+        assert sorted(r["existing"] for r in results) == [False, True], results
+        assert results[0]["purchase_order"] == results[1]["purchase_order"]
+        assert frappe.db.get_value("Sub Hire Order", args[0], "purchase_order") == results[0]["purchase_order"]
+    else:
+        assert sorted(results) == [False, True], results
 
 
 def run_concurrently():
@@ -414,7 +420,8 @@ def run_concurrently():
     }).insert()
     start, end = add_days(nowdate(), 120), add_days(nowdate(), 122)
     sku = "SAFETY-BOND"
-    frappe.get_doc({
+    _setup_accounts(project)
+    subhire = frappe.get_doc({
         "doctype": "Sub Hire Order", "supplier": frappe.db.get_value("Sub Hire Order", {}, "supplier"),
         "company": project.company, "rental_project": project.name, "gear_list": gl.name,
         "item_code": sku, "qty": 1, "needed_from": start, "needed_until": end,
@@ -427,6 +434,9 @@ def run_concurrently():
         )["rental_hold"] for i in range(2)
     ]
     frappe.db.commit()
+    count = frappe.db.count("Purchase Order")
+    _race(api.create_purchase_order_from_sub_hire, [subhire.name, subhire.name], same_order=True)
+    assert frappe.db.count("Purchase Order") == count + 1
     scans = [{"rental_line": line.name, "serial_no": serial}]
     for mode, event in (("issue", "Issue"), ("return", "Partial Return")):
         _race(lambda key: api.commit_scan_batch(gl.name, mode, scans, request_id=key),

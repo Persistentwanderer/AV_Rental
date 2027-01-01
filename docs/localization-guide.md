@@ -11,6 +11,8 @@
 | `es` | Spanish | [es.csv](../apps/av_rental/av_rental/translations/es.csv) | Complete (100% coverage) |
 | `de` | German | [de.csv](../apps/av_rental/av_rental/translations/de.csv) | Complete (100% coverage) |
 
+Public intake pages use the same catalogs for field labels and form actions.
+
 ## What Is Localized
 
 - All **DocType names, field labels, and Select options** across all `av_rental` DocTypes and ERPNext Custom Fields.

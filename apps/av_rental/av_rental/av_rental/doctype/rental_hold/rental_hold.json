@@ -22,6 +22,7 @@
   "hold_end",
   "expires_at",
   "column_break_venue",
+  "studio_venue",
   "venue_name",
   "site_contact",
   "client_po_number",
@@ -145,6 +146,12 @@
   {
    "fieldname": "column_break_venue",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "studio_venue",
+   "fieldtype": "Link",
+   "label": "Studio Venue",
+   "options": "Studio Venue"
   },
   {
    "fieldname": "venue_name",

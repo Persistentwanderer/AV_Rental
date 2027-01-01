@@ -23,6 +23,7 @@
   "rma_number",
   "partner_label",
   "destination_city",
+  "studio_venue",
   "gmail_thread_id",
   "gmail_sync_status",
   "sb_events",
@@ -130,6 +131,12 @@
    "fieldname": "destination_city",
    "fieldtype": "Data",
    "label": "Destination City"
+  },
+  {
+   "fieldname": "studio_venue",
+   "fieldtype": "Link",
+   "label": "Studio Venue",
+   "options": "Studio Venue"
   },
   {
    "fieldname": "gmail_thread_id",

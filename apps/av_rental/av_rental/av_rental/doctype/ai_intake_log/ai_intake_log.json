@@ -1,0 +1,44 @@
+{
+ "actions": [],
+ "autoname": "format:AIL-{YYYY}-{#####}",
+ "creation": "2026-12-31 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "requested_by",
+  "model_name",
+  "endpoint_host",
+  "redacted",
+  "source_kind",
+  "prompt_excerpt",
+  "response_excerpt",
+  "customer_intake",
+  "job_enquiry",
+  "outcome"
+ ],
+ "fields": [
+  {"fieldname": "requested_by", "fieldtype": "Link", "in_list_view": 1, "label": "Requested By", "options": "User", "read_only": 1},
+  {"fieldname": "model_name", "fieldtype": "Data", "in_list_view": 1, "label": "AI Model", "read_only": 1},
+  {"fieldname": "endpoint_host", "fieldtype": "Data", "label": "Endpoint Host", "read_only": 1},
+  {"default": "1", "fieldname": "redacted", "fieldtype": "Check", "label": "Redacted", "read_only": 1},
+  {"fieldname": "source_kind", "fieldtype": "Select", "label": "Source Kind", "options": "Text\nPDF", "read_only": 1},
+  {"fieldname": "prompt_excerpt", "fieldtype": "Long Text", "label": "Prompt Excerpt", "read_only": 1},
+  {"fieldname": "response_excerpt", "fieldtype": "Long Text", "label": "Response Excerpt", "read_only": 1},
+  {"fieldname": "customer_intake", "fieldtype": "Link", "label": "Customer Intake", "options": "Customer Intake", "read_only": 1},
+  {"fieldname": "job_enquiry", "fieldtype": "Link", "label": "Job Enquiry", "options": "Job Enquiry", "read_only": 1},
+  {"fieldname": "outcome", "fieldtype": "Data", "in_list_view": 1, "label": "Outcome", "read_only": 1}
+ ],
+ "links": [],
+ "modified": "2026-12-31 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AV Rental",
+ "name": "AI Intake Log",
+ "owner": "Administrator",
+ "permissions": [
+  {"print": 1, "read": 1, "report": 1, "role": "System Manager"},
+  {"print": 1, "read": 1, "report": 1, "role": "Rental Manager"}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

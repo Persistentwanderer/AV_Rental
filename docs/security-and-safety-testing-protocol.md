@@ -60,7 +60,7 @@ Run `bench --site <site> execute av_rental.reconciliation.review` after migratio
 | SEC-01 | Verify role checks on whitelisted methods, including all nine calls in [S08](safety-todo.md#s08). | Automated guard-name check + _Live Site_ | Permitted non-admin roles succeed. Other roles receive a controlled denial. |
 | SEC-02 | `ignore_permissions=True` is forbidden outside admin/scheduler/catalog-seed/backfill/atomize helpers. | Automated (`test_security.py`) | Zero `ignore_permissions=True` in user-facing rental, hold, damage, or finance mutations. |
 | SEC-03 | `Warehouse Technician` and `Service Technician` cannot delete `Rental Project` or `Rental Hold` and cannot read `project_cashflow_rows`. | Automated (`ROLE_MATRIX`) + _Live Site_ | HTTP 403 / `PermissionError` returned for unauthorized role calls. |
-| SEC-04 | Unauthenticated (Guest) requests to all `av_rental.api.*` methods return HTTP 401/403. | _Live Site_ | No method uses `allow_guest=True`. |
+| SEC-04 | Unauthenticated (Guest) requests to all `av_rental.api.*` methods return HTTP 401/403. | _Live Site_ | No `api.py` method uses `allow_guest=True`. Guest access is limited to `customer_intake.get_intake_challenge`, `get_intake_form`, `submit_customer_intake` and `submit_job_enquiry`, which may only create or complete intake records. |
 | SEC-05 | Cross-project / sibling-list isolation: calling `issue_lines` or `partial_return` with `gear_list=Truck A` and a `rental_line` from `Truck B` fails cleanly. | Automated (`test_domain.py`) + _Live Site_ | Raises validation error; Truck B unchanged. |
 
 ## Domain 2: Audit-Trail Immutability & Tamper Resistance

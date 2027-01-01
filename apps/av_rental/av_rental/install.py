@@ -21,7 +21,11 @@ SCRIPTS = (
     ("Gear Brand Template", "gear_brand_template.js", "AV Rental Gear Brand Template"),
     ("Gear Product Reference", "gear_product_reference.js", "AV Rental Gear Product Reference"),
     ("Partner Rental House", "partner_rental_house.js", "AV Rental Partner Rental House"),
+    ("Supplier Lease Agreement", "supplier_lease_agreement.js", "AV Rental Supplier Lease Agreement"),
+    ("Studio Venue", "studio_venue.js", "AV Rental Studio Venue"),
     ("AV Rental Settings", "av_rental_settings.js", "AV Rental Settings"),
+    ("Customer Intake", "customer_intake.js", "AV Rental Customer Intake"),
+    ("Job Enquiry", "job_enquiry.js", "AV Rental Job Enquiry"),
 )
 
 WAREHOUSE_CUSTOM_FIELDS = (
@@ -138,6 +142,26 @@ ITEM_CUSTOM_FIELDS = (
 
 )
 
+SUPPLIER_CUSTOM_FIELDS = (
+    {"fieldname": "av_rental_house_id", "fieldtype": "Data", "label": "Rental House ID", "insert_after": "supplier_name"},
+    {"fieldname": "av_directory_status", "fieldtype": "Data", "label": "Directory Status", "insert_after": "av_rental_house_id"},
+    {"fieldname": "av_categories", "fieldtype": "Data", "label": "Rental Categories", "insert_after": "av_directory_status"},
+    {"fieldname": "av_brands", "fieldtype": "Data", "label": "Rental Brands", "insert_after": "av_categories"},
+    {"fieldname": "av_website", "fieldtype": "Data", "label": "Rental House Website", "length": 512, "insert_after": "av_brands"},
+    {"fieldname": "av_source_url", "fieldtype": "Data", "label": "Directory Source URL", "length": 512, "insert_after": "av_website"},
+    {"fieldname": "av_verified_on", "fieldtype": "Date", "label": "Directory Verified On", "insert_after": "av_source_url"},
+    {"fieldname": "av_unverified_fields", "fieldtype": "Small Text", "label": "Unverified Directory Fields", "insert_after": "av_verified_on"},
+    {"fieldname": "av_supplier_types", "fieldtype": "Data", "label": "Supplier Types", "insert_after": "av_unverified_fields"},
+    {"fieldname": "av_lease_minimum_term", "fieldtype": "Data", "label": "Published Minimum Lease Term", "insert_after": "av_supplier_types"},
+    {"fieldname": "av_lease_rate_basis", "fieldtype": "Data", "label": "Published Lease Rate Basis", "insert_after": "av_lease_minimum_term"},
+    {"fieldname": "av_lease_show_rates", "fieldtype": "Small Text", "label": "Published Show or Season Rates", "insert_after": "av_lease_rate_basis"},
+    {"fieldname": "av_lease_insurance", "fieldtype": "Small Text", "label": "Published Insurance Requirements", "insert_after": "av_lease_show_rates"},
+    {"fieldname": "av_lease_deposit", "fieldtype": "Data", "label": "Published Deposit Terms", "insert_after": "av_lease_insurance"},
+    {"fieldname": "av_lease_support", "fieldtype": "Small Text", "label": "Published Delivery and Support", "insert_after": "av_lease_deposit"},
+    {"fieldname": "av_lease_source_url", "fieldtype": "Data", "label": "Lease Terms Source URL", "length": 512, "insert_after": "av_lease_support"},
+    {"fieldname": "av_lease_unverified_fields", "fieldtype": "Small Text", "label": "Unverified Lease Fields", "insert_after": "av_lease_source_url"},
+)
+
 SERIAL_CUSTOM_FIELDS = (
     {
         "fieldname": "av_barcode",
@@ -156,6 +180,30 @@ CUSTOMER_CUSTOM_FIELDS = (
      "insert_after": "av_planning_notes"},
     {"fieldname": "av_endpoint_id", "fieldtype": "Data", "label": "E-Invoice Endpoint ID",
      "insert_after": "av_endpoint_scheme"},
+    {"fieldname": "av_trading_name", "fieldtype": "Data", "label": "Trading Name",
+     "insert_after": "customer_name"},
+    {"fieldname": "av_cro_number", "fieldtype": "Data", "label": "CRO Company Number",
+     "insert_after": "tax_id", "in_standard_filter": 1},
+    {"fieldname": "av_po_required", "fieldtype": "Check", "label": "Purchase Order Required",
+     "insert_after": "av_cro_number"},
+    {"fieldname": "av_payment_terms_requested", "fieldtype": "Data", "label": "Payment Terms Requested",
+     "insert_after": "av_po_required"},
+    {"fieldname": "av_coi_insurer", "fieldtype": "Data", "label": "COI Insurer",
+     "insert_after": "av_payment_terms_requested"},
+    {"fieldname": "av_coi_policy_number", "fieldtype": "Data", "label": "COI Policy Number",
+     "insert_after": "av_coi_insurer"},
+    {"fieldname": "av_coi_coverage_limit", "fieldtype": "Currency", "label": "COI Cover Amount",
+     "insert_after": "av_coi_policy_number"},
+    {"fieldname": "av_coi_expiry_date", "fieldtype": "Date", "label": "COI Expiry Date",
+     "insert_after": "av_coi_coverage_limit"},
+    {"fieldname": "av_coi_document", "fieldtype": "Attach", "label": "COI Certificate File",
+     "insert_after": "av_coi_expiry_date"},
+    {"fieldname": "av_credit_account", "fieldtype": "Check", "label": "Credit Account Approved",
+     "insert_after": "av_coi_document"},
+    {"fieldname": "av_credit_limit", "fieldtype": "Currency", "label": "Approved Credit Limit",
+     "insert_after": "av_credit_account"},
+    {"fieldname": "av_customer_intake", "fieldtype": "Link", "label": "Customer Intake",
+     "options": "Customer Intake", "insert_after": "av_credit_limit", "read_only": 1},
     {
         "fieldname": "av_discount_group",
         "fieldtype": "Link",
@@ -190,6 +238,8 @@ ROLE_MATRIX = {
         "Rental Unit": ("read", "write", "create", "delete", "report", "export", "print"),
         "AV Rental Settings": ("read", "write", "print"),
         "Partner Rental House": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Supplier Lease Agreement": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Studio Venue": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Pickup Pass": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Dropoff Receipt": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Shipment": ("read", "write", "create", "delete", "report", "export", "print"),
@@ -201,6 +251,10 @@ ROLE_MATRIX = {
         "Rental Factor Group": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Discount Group": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Invoice Moment Template": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Customer Intake": ("read", "write", "create", "report", "export", "print"),
+        "Job Enquiry": ("read", "write", "create", "report", "export", "print"),
+        "Customer Intake Settings": ("read", "print"),
+        "AI Intake Log": ("read", "report", "print"),
     },
     "Warehouse Technician": {
         "Rental Project": ("read", "report", "print"),
@@ -210,6 +264,8 @@ ROLE_MATRIX = {
         "Rental Event": ("read", "create", "report", "export", "print"),
         "Gear Kit": ("read", "report", "print"),
         "Sub Hire Order": ("read", "write", "report"),
+        "Supplier Lease Agreement": ("read", "write", "report"),
+        "Studio Venue": ("read", "report", "print"),
         "Gear Maintenance Ticket": ("read", "create", "report"),
         "Gear Item Type": ("read", "report"),
         "Gear Brand Template": ("read", "report"),
@@ -227,6 +283,8 @@ ROLE_MATRIX = {
         "Rental Event": ("read", "report"),
         "Gear Kit": ("read",),
         "Sub Hire Order": ("read",),
+        "Supplier Lease Agreement": ("read",),
+        "Studio Venue": ("read",),
         "Gear Maintenance Ticket": ("read", "write", "create", "report", "export", "print"),
         "Gear Item Type": ("read", "report"),
         "Gear Brand Template": ("read", "report"),
@@ -241,6 +299,8 @@ ROLE_MATRIX = {
         "Rental Event": ("read", "create", "report", "export", "print"),
         "Gear Kit": ("read", "write", "create", "report", "export", "print"),
         "Sub Hire Order": ("read", "write", "create", "report", "export", "print"),
+        "Supplier Lease Agreement": ("read", "write", "create", "report", "export", "print"),
+        "Studio Venue": ("read", "report", "print"),
         "Gear Maintenance Ticket": ("read", "write", "create", "report", "export", "print"),
         "Gear Item Type": ("read", "report"),
         "Gear Brand Template": ("read", "report"),
@@ -255,6 +315,8 @@ ROLE_MATRIX = {
         "Rental Event": ("read", "create", "report", "export", "print"),
         "Gear Kit": ("read", "report", "print"),
         "Sub Hire Order": ("read", "create", "report"),
+        "Supplier Lease Agreement": ("read", "create", "report"),
+        "Studio Venue": ("read", "report", "print"),
         "Gear Maintenance Ticket": ("read", "report"),
         "Gear Item Type": ("read", "report"),
         "Gear Brand Template": ("read", "report"),
@@ -263,6 +325,12 @@ ROLE_MATRIX = {
         "Rental Factor Group": ("read", "report"),
         "Rental Discount Group": ("read", "report"),
         "Rental Invoice Moment Template": ("read", "report"),
+        "Partner Rental House": ("read", "report", "print"),
+        "Customer Intake": ("read", "write", "create", "report", "print"),
+        "Job Enquiry": ("read", "write", "create", "report", "print"),
+    },
+    "Accounts User": {
+        "Customer Intake": ("read", "report", "print"),
     },
 }
 
@@ -272,11 +340,13 @@ def after_install():
     ensure_item_custom_fields()
     ensure_serial_custom_fields()
     ensure_warehouse_custom_fields()
+    ensure_supplier_custom_fields()
     ensure_customer_custom_fields()
     ensure_invoice_link()
     ensure_client_scripts()
     ensure_permissions()
     seed_defaults()
+    seed_intake_settings()
 
 
 def after_migrate():
@@ -284,14 +354,52 @@ def after_migrate():
     ensure_item_custom_fields()
     ensure_serial_custom_fields()
     ensure_warehouse_custom_fields()
+    ensure_supplier_custom_fields()
     ensure_customer_custom_fields()
     ensure_invoice_link()
     ensure_client_scripts()
     ensure_permissions()
     seed_defaults()
+    seed_intake_settings()
+
+
+def seed_intake_settings():
+    if not frappe.db.exists("DocType", "Customer Intake Settings"):
+        return
+    from av_rental.customer_intake import DEFAULT_GDPR, DEFAULT_RETENTION
+    doc = frappe.get_single("Customer Intake Settings")
+    changed = False
+    if doc.public_intake_enabled is None:
+        doc.public_intake_enabled = 0
+        changed = True
+    if not doc.retention_days:
+        doc.retention_days = 730
+        changed = True
+    if not doc.rate_limit_per_hour:
+        doc.rate_limit_per_hour = 8
+        changed = True
+    if not doc.gdpr_consent_text:
+        doc.gdpr_consent_text = DEFAULT_GDPR
+        changed = True
+    if not doc.retention_note:
+        doc.retention_note = DEFAULT_RETENTION
+        changed = True
+    if changed:
+        doc.save(ignore_permissions=True)
 
 
 def ensure_invoice_link():
+    for fieldname, label, kind, options in (
+        ("av_supplier_lease", "Supplier Lease Agreement", "Link", "Supplier Lease Agreement"),
+        ("av_lease_period_start", "Lease Period Start", "Date", None),
+    ):
+        if not frappe.db.exists("Custom Field", f"Purchase Order-{fieldname}"):
+            frappe.get_doc({
+                "doctype": "Custom Field", "dt": "Purchase Order", "fieldname": fieldname,
+                "fieldtype": kind, "options": options, "label": label, "insert_after": "supplier",
+                "read_only": 1, "no_copy": 1, "search_index": 1,
+            }).insert(ignore_permissions=True)
+
     if not frappe.db.exists("Custom Field", "Sales Invoice-av_exclude_accounting_export"):
         frappe.get_doc({
             "doctype": "Custom Field", "dt": "Sales Invoice", "fieldname": "av_exclude_accounting_export",
@@ -329,6 +437,17 @@ def ensure_customer_custom_fields():
         if frappe.db.exists("Custom Field", name):
             continue
         frappe.get_doc({"doctype": "Custom Field", "dt": "Customer", **spec}).insert(ignore_permissions=True)
+
+
+def ensure_supplier_custom_fields():
+    """Add directory fields to ERPNext Supplier without forking ERPNext."""
+    if not frappe.db.exists("DocType", "Custom Field") or not frappe.db.exists("DocType", "Supplier"):
+        return
+    for spec in SUPPLIER_CUSTOM_FIELDS:
+        name = f"Supplier-{spec['fieldname']}"
+        if frappe.db.exists("Custom Field", name):
+            continue
+        frappe.get_doc({"doctype": "Custom Field", "dt": "Supplier", **spec}).insert(ignore_permissions=True)
 
 
 def ensure_warehouse_custom_fields():
@@ -407,7 +526,7 @@ def seed_defaults():
             {"partner_name": "Son Pro Hub (Gennevilliers)", "city": "Gennevilliers, FR", "address": "6 Avenue Louis Roche, 92230 Gennevilliers, France", "latitude": 48.9324, "longitude": 2.2995, "dock_load_minutes": 20, "courier_transit_hours": 20, "courier_cutoff_hour": 14, "specialties": "Wireless RF, Mixers, PA, Intercom"},
         ):
             if not frappe.db.exists("Partner Rental House", ph["partner_name"]):
-                frappe.get_doc({"doctype": "Partner Rental House", **ph}).insert(ignore_permissions=True)
+                frappe.get_doc({"doctype": "Partner Rental House", "directory_status": "Demo", **ph}).insert(ignore_permissions=True)
 
 
 def ensure_item_custom_fields():
