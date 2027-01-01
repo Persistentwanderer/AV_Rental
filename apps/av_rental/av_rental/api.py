@@ -342,6 +342,7 @@ def warehouse_pull_sheet(
         "columns": _t_cols(PULL_SHEET_COLUMNS + [{"label": "Staff Warning", "fieldname": "staff_warning", "fieldtype": "Data", "width": 220}]),
         "rows": rows,
         "source_before_prep": source_before_prep_list(warnings),
+        "pickup_load": project_pickup_load(rental_project, gear_list),
     }
 
 
@@ -376,6 +377,7 @@ def _vehicle_classes() -> list[dict]:
                 "internal_width_cm",
                 "internal_height_cm",
                 "payload_kg",
+                "length_reduction_cm",
                 "source_url",
                 "specs_unverified",
                 "notes",
@@ -384,6 +386,87 @@ def _vehicle_classes() -> list[dict]:
         if rows:
             return rows
     return [dict(row) for row in VEHICLE_CLASSES]
+
+
+def _load_margins() -> dict:
+    from av_rental.catalog_packing import DEFAULT_MARGINS
+
+    margins = dict(DEFAULT_MARGINS)
+    if not frappe.db.exists("DocType", "AV Rental Settings"):
+        return margins
+    settings = frappe.get_single("AV Rental Settings")
+    mapping = {
+        "floor_margin_pct": "load_floor_margin_pct",
+        "load_metre_margin_pct": "load_metre_margin_pct",
+        "weight_margin_pct": "load_weight_margin_pct",
+        "usable_payload_pct": "load_usable_payload_pct",
+        "height_clearance_cm": "load_height_clearance_cm",
+        "near_limit_pct": "load_near_limit_pct",
+    }
+    for key, field in mapping.items():
+        if settings.get(field) not in (None, ""):
+            margins[key] = float(settings.get(field))
+    return margins
+
+
+def _fleet_suggestion(proj, estimate: dict) -> dict:
+    from av_rental.catalog_packing import suggest_fleet_vehicles
+
+    if not frappe.db.exists("DocType", "Rental Vehicle"):
+        return suggest_fleet_vehicles(estimate, [], [], proj.planned_start, proj.planned_end, proj.name)
+    fleet = frappe.get_all(
+        "Rental Vehicle",
+        fields=[
+            "name",
+            "plate",
+            "vehicle_name",
+            "max_payload_kg",
+            "vehicle_class",
+            "internal_length_cm",
+            "internal_width_cm",
+            "internal_height_cm",
+            "disabled",
+        ],
+    )
+    for row in fleet:
+        row["plate"] = row.get("plate") or row.get("name")
+    bookings = []
+    if frappe.db.exists("DocType", "Gear List"):
+        for row in frappe.get_all(
+            "Gear List",
+            filters={"fleet_vehicle": ["is", "set"]},
+            fields=["fleet_vehicle", "planned_out", "planned_in", "rental_project"],
+        ):
+            bookings.append(
+                {
+                    "fleet_vehicle": row.get("fleet_vehicle"),
+                    "start": row.get("planned_out"),
+                    "end": row.get("planned_in"),
+                    "rental_project": row.get("rental_project"),
+                }
+            )
+    if frappe.db.exists("DocType", "Sub Hire Order"):
+        for row in frappe.get_all(
+            "Sub Hire Order",
+            filters={"fleet_vehicle": ["is", "set"], "status": ["not in", ["Cancelled", "Returned to Supplier"]]},
+            fields=["fleet_vehicle", "pickup_window_start", "pickup_window_end", "needed_from", "needed_until", "rental_project"],
+        ):
+            bookings.append(
+                {
+                    "fleet_vehicle": row.get("fleet_vehicle"),
+                    "start": row.get("pickup_window_start") or row.get("needed_from"),
+                    "end": row.get("pickup_window_end") or row.get("needed_until"),
+                    "rental_project": row.get("rental_project"),
+                }
+            )
+    return suggest_fleet_vehicles(
+        estimate,
+        fleet,
+        bookings,
+        proj.planned_start,
+        proj.planned_end,
+        proj.name,
+    )
 
 
 def _pickup_load_payload(proj, gear_list: str | None = None) -> dict:
@@ -441,11 +524,17 @@ def _pickup_load_payload(proj, gear_list: str | None = None) -> dict:
             ) or {}
             product = {**product, **{k: v for k, v in stored.items() if v not in (None, "")}}
         items.append(item_load_row(line, product))
-    estimate = estimate_load(items, _vehicle_classes(), override_class=proj.get("pickup_vehicle_override") or "")
+    estimate = estimate_load(
+        items,
+        _vehicle_classes(),
+        override_class=proj.get("pickup_vehicle_override") or "",
+        margins=_load_margins(),
+    )
     estimate["project"] = proj.name
     estimate["project_title"] = proj.project_title
     estimate["customer"] = proj.customer
     estimate["override_notes"] = proj.get("pickup_load_notes") or ""
+    estimate["fleet_suggestion"] = _fleet_suggestion(proj, estimate)
     estimate["handover_rows"] = domain.pull_sheet_rows(gear_lists, handover_lines(lines), events)
     return estimate
 
@@ -520,7 +609,13 @@ def get_online_pickup(rental_project: str | None = None, pickup_token: str | Non
         _require_pickup_recipient(proj, pickup_token)
     else:
         _require_perm("Rental Project", "read", target)
-    return _pickup_load_payload(proj)
+    payload = _pickup_load_payload(proj)
+    staff = frappe.session.user == "Administrator" or bool(
+        set(frappe.get_roles()) & {"System Manager", "Rental Manager", "Warehouse Technician", "Sales User"}
+    )
+    if pickup_token and not staff:
+        payload.pop("fleet_suggestion", None)
+    return payload
 
 
 def _active_holds_snapshot(item_code: str | None = None, warehouse: str | None = None) -> list[dict]:
@@ -4399,6 +4494,32 @@ def get_warehouse_day_board(target_date: str | None = None, wh_filter: str | Non
                 }
             )
     board["source_before_prep"] = source_before_prep_list(warnings)
+    load_ratings = []
+    seen_projects = []
+    for gear in gear_lists:
+        project_name = gear.get("rental_project")
+        if project_name and project_name not in seen_projects:
+            seen_projects.append(project_name)
+    for project_name in seen_projects[:12]:
+        try:
+            load = project_pickup_load(project_name)
+        except Exception:
+            continue
+        rec = load.get("recommendation") or {}
+        fleet = load.get("fleet_suggestion") or {}
+        load_ratings.append(
+            {
+                "rental_project": project_name,
+                "raw_m3": load.get("total_packed_volume_m3"),
+                "adjusted_m3": load.get("adjusted_volume_m3"),
+                "weight_kg": load.get("total_weight_kg"),
+                "floor_m2": load.get("floor_m2"),
+                "load_metres": load.get("load_metres"),
+                "class_rating": rec.get("class_rating") or rec.get("bring_at_least") or "",
+                "fleet_summary": fleet.get("summary") or "",
+            }
+        )
+    board["load_ratings"] = load_ratings
     return board
 
 

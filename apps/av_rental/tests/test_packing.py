@@ -15,6 +15,7 @@ from av_rental.catalog_packing import (
     handling_defaults,
     item_load_row,
     pickup_access_allowed,
+    suggest_fleet_vehicles,
 )
 from av_rental.catalog_products import product_map
 
@@ -97,6 +98,12 @@ class PackingHeuristicTest(unittest.TestCase):
         ]
         load = estimate_load(rows)
         self.assertEqual(load["recommendation"]["vehicle"]["class_code"], "SMALL-VAN")
+        self.assertGreater(load["adjusted_volume_m3"], load["total_packed_volume_m3"])
+        self.assertIn("m³", load["recommendation"]["class_rating"])
+        self.assertIn("kg", load["recommendation"]["class_rating"])
+        van = next(row for row in load["recommendation"]["classes"] if row["class_code"] == "SMALL-VAN")
+        self.assertGreater(van["usable_m3"], load["adjusted_volume_m3"])
+        self.assertLess(van["margin_adjusted_capacity_m3"], van["usable_m3"])
         self.assertTrue(all(row["dims_known"] for row in rows))
         self.assertGreater(load["estimated_qty"], 0)
         self.assertGreater(load["verified_qty"], 0)
@@ -109,6 +116,31 @@ class PackingHeuristicTest(unittest.TestCase):
         self.assertIn("height", car["unchecked_dimensions"])
         self.assertIn("payload", car["unchecked_dimensions"])
         self.assertTrue(any("Car or estate" in note and "unpublished" in note for note in load["recommendation"]["assumptions"]))
+
+    def test_margin_and_near_limit_step_up(self):
+        row = _row(qty=1, packed_length_cm=200, packed_width_cm=130, packed_height_cm=40, packed_weight_kg=100, weight_kg=100)
+        load = estimate_load([row])
+        van = next(item for item in load["recommendation"]["classes"] if item["class_code"] == "SMALL-VAN")
+        self.assertTrue(van["fits"] or load["recommendation"]["vehicle"]["class_code"] != "SMALL-VAN")
+        tight = estimate_load(
+            [_row(qty=1, packed_length_cm=240, packed_width_cm=130, packed_height_cm=120, packed_weight_kg=900, weight_kg=900)]
+        )
+        self.assertNotEqual((tight["recommendation"]["vehicle"] or {}).get("class_code"), "CAR-ESTATE")
+        fleet = suggest_fleet_vehicles(
+            load,
+            [
+                {"plate": "VAN1", "vehicle_name": "Van 1", "vehicle_class": "SMALL-VAN", "max_payload_kg": 1327},
+                {"plate": "VAN2", "vehicle_name": "Van 2", "vehicle_class": "LWB-SPRINTER", "max_payload_kg": 1005},
+            ],
+            [{"fleet_vehicle": "VAN1", "start": "2027-01-02", "end": "2027-01-04", "rental_project": "OTHER"}],
+            "2027-01-03",
+            "2027-01-05",
+            "JOB",
+        )
+        self.assertEqual(fleet["vehicle"]["plate"], "VAN2")
+        blocked = suggest_fleet_vehicles(load, [], [], "2027-01-03", "2027-01-05", "JOB")
+        self.assertTrue(blocked["external_hire"])
+        self.assertIn("external hire", blocked["summary"])
 
     def test_every_sku_has_estimated_or_verified_packed_size(self):
         products = product_map()

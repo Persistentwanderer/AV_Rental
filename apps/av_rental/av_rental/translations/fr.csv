@@ -1361,3 +1361,14 @@ Weight Data Tier,Niveau des données de poids
 Weight Formula,Formule de poids
 Weight Formula Sources,Sources de la formule de poids
 Weight Source URL,URL source du poids
+Fleet suggestion,Suggestion de flotte
+Floor and Volume Margin (%),Marge de surface et de volume (%)
+Height Clearance (cm),Garde au toit (cm)
+Length Reduction (cm),Réduction de longueur (cm)
+Load rating,Cotation de charge
+Load-Metre Margin (%),Marge de mètres de charge (%)
+Pickup Load Margins,Marges de charge de retrait
+Step Up Within Limit (%),Monter de classe près de la limite (%)
+Usable Payload (%),Charge utile utilisable (%)
+Weight Margin (%),Marge de poids (%)
+margin-adjusted,après marge

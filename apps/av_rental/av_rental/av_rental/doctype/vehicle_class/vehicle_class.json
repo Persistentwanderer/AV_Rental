@@ -12,6 +12,7 @@
   "internal_width_cm",
   "internal_height_cm",
   "payload_kg",
+  "length_reduction_cm",
   "source_url",
   "specs_unverified",
   "notes",
@@ -57,6 +58,13 @@
    "in_list_view": 1,
    "label": "Payload (kg)",
    "non_negative": 1
+  },
+  {
+   "fieldname": "length_reduction_cm",
+   "fieldtype": "Float",
+   "label": "Length Reduction (cm)",
+   "non_negative": 1,
+   "description": "Wheel-arch or bulkhead reduction, only when measured."
   },
   {
    "fieldname": "source_url",

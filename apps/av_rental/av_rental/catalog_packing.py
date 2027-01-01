@@ -9,6 +9,15 @@ from __future__ import annotations
 
 from math import ceil
 
+DEFAULT_MARGINS = {
+    "floor_margin_pct": 25.0,
+    "load_metre_margin_pct": 25.0,
+    "weight_margin_pct": 20.0,
+    "usable_payload_pct": 80.0,
+    "height_clearance_cm": 10.0,
+    "near_limit_pct": 15.0,
+}
+
 # Published packed figures only. Keys are catalogue SKUs.
 VERIFIED_PACKED = {
     "LT-ARRI-M18": {
@@ -398,6 +407,20 @@ def _num(value) -> float:
         return 0.0
 
 
+def normalize_margins(margins: dict | None = None) -> dict:
+    merged = dict(DEFAULT_MARGINS)
+    for key, value in (margins or {}).items():
+        if key in merged and value not in (None, ""):
+            merged[key] = _num(value)
+    return merged
+
+
+def _round_estimated_weight_up(value: float) -> float:
+    if value <= 0:
+        return 0.0
+    return ceil(value * 10.0 - 1e-9) / 10.0
+
+
 def item_load_row(line: dict, product: dict | None = None) -> dict:
     product = apply_packing_fields(product or {})
     qty = _num(line.get("qty") or 1)
@@ -421,20 +444,27 @@ def item_load_row(line: dict, product: dict | None = None) -> dict:
         tier = "Estimated" if packed_l and packed_w and packed_h else "Unknown"
     catalogue_weight = _num(product.get("weight_kg") or line.get("unit_weight_kg"))
     weight_tier = product.get("weight_data_tier") or ""
+    raw_weight = 0.0
     if tier == "Verified" and packed_weight > 0:
         weight_each = packed_weight
+        raw_weight = weight_each
         weight_label = "verified"
         weight_known = True
     elif weight_tier == "Verified" and catalogue_weight > 0:
         weight_each = catalogue_weight
+        raw_weight = weight_each
         weight_label = "verified"
         weight_known = True
     elif weight_tier == "Calculated" and _num(product.get("calculated_weight_kg")) > 0:
         weight_each = _num(product.get("calculated_weight_kg"))
+        raw_weight = weight_each
         weight_label = "calculated"
         weight_known = True
     else:
         weight_each = packed_weight or catalogue_weight
+        raw_weight = weight_each
+        if weight_each:
+            weight_each = _round_estimated_weight_up(weight_each)
         weight_label = "estimated" if weight_each else "unknown"
         weight_known = False
     dims_known = packed_l > 0 and packed_w > 0 and packed_h > 0
@@ -450,6 +480,7 @@ def item_load_row(line: dict, product: dict | None = None) -> dict:
         "packed_height_cm": packed_h,
         "packed_weight_kg": packed_weight,
         "weight_kg": weight_each,
+        "raw_weight_kg": raw_weight if weight_label == "estimated" else weight_each,
         "weight_is_packed": int(weight_known),
         "dims_known": int(dims_known),
         "packed_dims_unverified": int(product.get("packed_dims_unverified") or (0 if dims_known else 1)),
@@ -486,7 +517,12 @@ def _unit_footprint_m2(row: dict) -> float | None:
     return None
 
 
-def estimate_load(rows: list[dict], vehicles: list[dict] | None = None, override_class: str = "") -> dict:
+def estimate_load(
+    rows: list[dict],
+    vehicles: list[dict] | None = None,
+    override_class: str = "",
+    margins: dict | None = None,
+) -> dict:
     """Explainable packing heuristic for a pickup."""
     vehicles = list(vehicles or VEHICLE_CLASSES)
     total_weight = 0.0
@@ -563,11 +599,31 @@ def estimate_load(rows: list[dict], vehicles: list[dict] | None = None, override
 
     load_metres = footprint / LOAD_METRE_WIDTH_M if footprint else 0.0
     total_qty = verified_qty + calculated_qty + estimated_qty
+    margins = normalize_margins(margins)
+    raw_weight = sum(_num(row.get("raw_weight_kg") or row.get("weight_kg")) * _num(row.get("qty") or 0) for row in rows)
+    max_length = 0.0
+    for row in rows:
+        if _num(row.get("qty") or 0) <= 0:
+            continue
+        max_length = max(max_length, _num(row.get("packed_length_cm")), _num(row.get("long_item_length_cm")))
+    adjusted_weight = total_weight * (1.0 + margins["weight_margin_pct"] / 100.0)
+    adjusted_floor = footprint * (1.0 + margins["floor_margin_pct"] / 100.0)
+    adjusted_metres = load_metres * (1.0 + margins["load_metre_margin_pct"] / 100.0)
+    adjusted_volume = total_volume * (1.0 + margins["floor_margin_pct"] / 100.0)
     recommendation = recommend_vehicle(
         {
             "total_weight_kg": total_weight,
+            "raw_weight_kg": raw_weight,
+            "adjusted_weight_kg": adjusted_weight,
             "floor_m2": footprint,
+            "adjusted_floor_m2": adjusted_floor,
+            "load_metres": load_metres,
+            "adjusted_load_metres": adjusted_metres,
+            "total_packed_volume_m3": total_volume,
+            "adjusted_volume_m3": adjusted_volume,
             "max_height_cm": max_height,
+            "max_length_cm": max_length,
+            "margins": margins,
             "unknown_dims": unknown_dims,
             "verified_qty": verified_qty,
             "calculated_qty": calculated_qty,
@@ -583,10 +639,17 @@ def estimate_load(rows: list[dict], vehicles: list[dict] | None = None, override
     )
     return {
         "total_weight_kg": round(total_weight, 2),
+        "raw_weight_kg": round(raw_weight, 2),
+        "adjusted_weight_kg": round(adjusted_weight, 2),
         "total_packed_volume_m3": round(total_volume, 4),
+        "adjusted_volume_m3": round(adjusted_volume, 4),
         "floor_m2": round(footprint, 3),
+        "adjusted_floor_m2": round(adjusted_floor, 3),
         "load_metres": round(load_metres, 3),
+        "adjusted_load_metres": round(adjusted_metres, 3),
         "max_height_cm": round(max_height, 1),
+        "max_length_cm": round(max_length, 1),
+        "margins": margins,
         "unknown_packed_dims": [code for code in unknown_dims if code],
         "weights_not_packed": [code for code in unknown_weights if code],
         "verified_qty": verified_qty,
@@ -605,37 +668,83 @@ def estimate_load(rows: list[dict], vehicles: list[dict] | None = None, override
 
 
 def recommend_vehicle(load: dict, vehicles: list[dict], override_class: str = "") -> dict:
+    margins = normalize_margins(load.get("margins"))
     usable = []
     warnings = []
     assumptions = []
+    adjusted_weight = _num(load.get("adjusted_weight_kg") or load.get("total_weight_kg"))
+    adjusted_floor = _num(load.get("adjusted_floor_m2") or load.get("floor_m2"))
+    adjusted_metres = _num(load.get("adjusted_load_metres") or load.get("load_metres"))
+    adjusted_volume = _num(load.get("adjusted_volume_m3") or load.get("total_packed_volume_m3"))
     for vehicle in vehicles:
         length = _num(vehicle.get("internal_length_cm"))
         width = _num(vehicle.get("internal_width_cm"))
         height = _num(vehicle.get("internal_height_cm"))
         payload = _num(vehicle.get("payload_kg"))
-        floor = (length / 100.0) * (width / 100.0) if length and width else 0.0
+        reduction = _num(vehicle.get("length_reduction_cm"))
+        usable_length = max(0.0, length - reduction) if length else 0.0
+        usable_height = max(0.0, height - margins["height_clearance_cm"]) if height else 0.0
+        usable_payload = payload * (margins["usable_payload_pct"] / 100.0) if payload else 0.0
+        floor = (usable_length / 100.0) * (width / 100.0) if usable_length and width else 0.0
+        usable_metres = floor / LOAD_METRE_WIDTH_M if floor else 0.0
+        usable_m3 = (usable_length * width * usable_height) / 1_000_000.0 if usable_length and width and usable_height else 0.0
+        margin_capacity_m3 = usable_m3 / (1.0 + margins["floor_margin_pct"] / 100.0) if usable_m3 else 0.0
         reasons = []
         unchecked = []
+        utilisations = []
         if not length:
             unchecked.append("length")
         if not width:
             unchecked.append("width")
+        if reduction:
+            assumptions.append(
+                f"{vehicle.get('class_name')}: usable length reduced by {reduction:g} cm for wheel arches or bulkhead."
+            )
+        elif length:
+            assumptions.append(
+                f"{vehicle.get('class_name')}: no published wheel-arch or bulkhead length reduction, so usable length stays the published internal length."
+            )
         if not height:
             unchecked.append("height")
-        elif load["max_height_cm"] > height:
-            reasons.append(f"internal height {height:g} cm is below {load['max_height_cm']:g} cm")
+        elif load["max_height_cm"] > usable_height:
+            reasons.append(
+                f"usable height {usable_height:g} cm is below {load['max_height_cm']:g} cm"
+            )
+        elif usable_height:
+            utilisations.append(load["max_height_cm"] / usable_height)
         if not payload:
             unchecked.append("payload")
-        elif load["total_weight_kg"] > payload:
-            reasons.append(f"payload {payload:g} kg is below {load['total_weight_kg']:g} kg")
-        if length and load.get("max_length_cm") and load["max_length_cm"] > length:
-            reasons.append(f"internal length {length:g} cm is below {load['max_length_cm']:g} cm")
-        if floor and load["floor_m2"] > floor:
-            reasons.append(f"floor {floor:.2f} m² is below {load['floor_m2']:.2f} m²")
+        elif adjusted_weight > usable_payload:
+            reasons.append(
+                f"usable payload {usable_payload:g} kg is below margin-adjusted {adjusted_weight:g} kg"
+            )
+        elif usable_payload:
+            utilisations.append(adjusted_weight / usable_payload)
+        if usable_length and load.get("max_length_cm") and load["max_length_cm"] > usable_length:
+            reasons.append(
+                f"usable length {usable_length:g} cm is below {load['max_length_cm']:g} cm"
+            )
+        elif usable_length and load.get("max_length_cm"):
+            utilisations.append(load["max_length_cm"] / usable_length)
+        if floor and adjusted_floor > floor:
+            reasons.append(f"usable floor {floor:.2f} m² is below margin-adjusted {adjusted_floor:.2f} m²")
+        elif floor:
+            utilisations.append(adjusted_floor / floor)
+        if usable_metres and adjusted_metres > usable_metres:
+            reasons.append(
+                f"usable load-metres {usable_metres:.2f} are below margin-adjusted {adjusted_metres:.2f}"
+            )
+        elif usable_metres:
+            utilisations.append(adjusted_metres / usable_metres)
+        if usable_m3 and adjusted_volume > usable_m3:
+            reasons.append(f"usable volume {usable_m3:.3f} m³ is below margin-adjusted {adjusted_volume:.3f} m³")
+        elif usable_m3:
+            utilisations.append(adjusted_volume / usable_m3)
         if unchecked:
             assumptions.append(
                 f"{vehicle.get('class_name')}: {', '.join(unchecked)} unpublished, so that check was skipped."
             )
+        peak = max(utilisations) if utilisations else 0.0
         fits = not reasons and not unchecked
         usable.append(
             {
@@ -644,6 +753,12 @@ def recommend_vehicle(load: dict, vehicles: list[dict], override_class: str = ""
                 "reject_reasons": reasons,
                 "unchecked_dimensions": unchecked,
                 "floor_m2": round(floor, 3),
+                "usable_length_cm": round(usable_length, 1),
+                "usable_height_cm": round(usable_height, 1),
+                "usable_payload_kg": round(usable_payload, 1),
+                "usable_m3": round(usable_m3, 3),
+                "margin_adjusted_capacity_m3": round(margin_capacity_m3, 3),
+                "peak_utilisation": round(peak, 3),
                 "class_rank": CLASS_RANK.get(vehicle.get("class_code") or "", 99),
             }
         )
@@ -652,13 +767,37 @@ def recommend_vehicle(load: dict, vehicles: list[dict], override_class: str = ""
         if unchecked:
             warnings.append(f"{vehicle.get('class_name')}: skipped unpublished {', '.join(unchecked)}")
     chosen = None
+    stepped_up = False
     if override_class:
         chosen = next((row for row in usable if row.get("class_code") == override_class), None)
     if chosen is None:
         fitting = [row for row in usable if row["fits"]]
         fitting.sort(key=lambda row: (row.get("class_rank") or 99, _num(row.get("internal_length_cm"))))
         chosen = fitting[0] if fitting else None
-    bring = f"Bring at least a {chosen['class_name']}." if chosen else "No seeded vehicle class fits the known load. Check the company fleet."
+        near = 1.0 - (margins["near_limit_pct"] / 100.0)
+        if chosen and chosen.get("peak_utilisation", 0) >= near:
+            larger = [row for row in fitting if (row.get("class_rank") or 99) > (chosen.get("class_rank") or 99)]
+            if larger:
+                chosen = larger[0]
+                stepped_up = True
+    if chosen:
+        bring = (
+            f"{chosen['class_name']} or larger: needs ≥ {adjusted_volume:.3f} m³, "
+            f"≥ {adjusted_weight:g} kg usable payload."
+        )
+    else:
+        bring = "No seeded vehicle class fits the margin-adjusted load. Check the company fleet."
+    if stepped_up:
+        bring += " Stepped up because the smaller class was within the near-limit margin."
+    bring += (
+        f" Raw load: { _num(load.get('raw_weight_kg') or load.get('total_weight_kg')):g} kg, "
+        f"{_num(load.get('floor_m2')):.3f} m², {_num(load.get('load_metres')):.3f} load-metres, "
+        f"{_num(load.get('max_height_cm')):g} cm high. "
+        f"Margins: floor +{margins['floor_margin_pct']:g}%, load-metres +{margins['load_metre_margin_pct']:g}%, "
+        f"weight +{margins['weight_margin_pct']:g}%, usable payload {margins['usable_payload_pct']:g}%, "
+        f"height clearance {margins['height_clearance_cm']:g} cm, step up within {margins['near_limit_pct']:g}% of a limit. "
+        f"Margin-adjusted load: {adjusted_volume:.3f} m³, {adjusted_weight:g} kg, {adjusted_floor:.3f} m², {adjusted_metres:.3f} load-metres."
+    )
     total_share_qty = float(load.get("verified_qty") or 0) + float(load.get("calculated_qty") or 0) + float(load.get("estimated_qty") or 0)
     verified_share = (float(load.get("verified_qty") or 0) / total_share_qty) if total_share_qty else 0.0
     calculated_share = float(load.get("calculated_share") or 0)
@@ -667,7 +806,7 @@ def recommend_vehicle(load: dict, vehicles: list[dict], override_class: str = ""
         f" Load data: {verified_share:.0%} verified, {calculated_share:.0%} calculated, {estimated_share:.0%} estimated."
     )
     if assumptions:
-        bring += " " + " ".join(assumptions)
+        bring += " " + " ".join(dict.fromkeys(assumptions))
     return {
         "bring_at_least": bring,
         "vehicle": chosen,
@@ -675,7 +814,109 @@ def recommend_vehicle(load: dict, vehicles: list[dict], override_class: str = ""
         "warnings": warnings,
         "assumptions": assumptions,
         "classes": usable,
+        "class_rating": bring.split(". ")[0] if chosen else bring,
+        "adjusted_volume_m3": round(adjusted_volume, 3),
+        "adjusted_weight_kg": round(adjusted_weight, 2),
     }
+
+
+def _windows_overlap(start_a, end_a, start_b, end_b) -> bool:
+    if not start_a or not end_a or not start_b or not end_b:
+        return False
+    return str(start_a) < str(end_b) and str(start_b) < str(end_a)
+
+
+def suggest_fleet_vehicles(
+    load: dict,
+    fleet: list[dict],
+    bookings: list[dict],
+    window_start,
+    window_end,
+    current_project: str = "",
+) -> dict:
+    """Staff-only pick of the smallest free fleet vehicle that fits the margin-adjusted load."""
+    margins = normalize_margins(load.get("margins"))
+    classes = {row.get("class_code"): row for row in recommend_vehicle(load, list(VEHICLE_CLASSES))["classes"]}
+    candidates = []
+    for vehicle in fleet:
+        if int(vehicle.get("disabled") or 0):
+            continue
+        plate = vehicle.get("plate") or vehicle.get("name") or ""
+        klass = classes.get(vehicle.get("vehicle_class") or "") or {}
+        length = _num(vehicle.get("internal_length_cm")) or _num(klass.get("internal_length_cm"))
+        width = _num(vehicle.get("internal_width_cm")) or _num(klass.get("internal_width_cm"))
+        height = _num(vehicle.get("internal_height_cm")) or _num(klass.get("internal_height_cm"))
+        payload = _num(vehicle.get("max_payload_kg")) or _num(klass.get("payload_kg"))
+        probe = recommend_vehicle(
+            load,
+            [
+                {
+                    "class_code": vehicle.get("vehicle_class") or plate,
+                    "class_name": vehicle.get("vehicle_name") or plate,
+                    "internal_length_cm": length,
+                    "internal_width_cm": width,
+                    "internal_height_cm": height,
+                    "payload_kg": payload,
+                    "length_reduction_cm": vehicle.get("length_reduction_cm") or klass.get("length_reduction_cm") or 0,
+                }
+            ],
+        )
+        fitted = probe["classes"][0]
+        busy = any(
+            (booking.get("fleet_vehicle") or "") == plate
+            and (booking.get("rental_project") or "") != current_project
+            and _windows_overlap(window_start, window_end, booking.get("start"), booking.get("end"))
+            for booking in bookings
+        )
+        candidates.append(
+            {
+                "plate": plate,
+                "vehicle_name": vehicle.get("vehicle_name") or plate,
+                "fits": bool(fitted.get("fits")),
+                "free": not busy,
+                "usable_m3": fitted.get("usable_m3") or 0,
+                "usable_payload_kg": fitted.get("usable_payload_kg") or 0,
+                "reject_reasons": fitted.get("reject_reasons") or [],
+            }
+        )
+    fitting_free = [row for row in candidates if row["fits"] and row["free"]]
+    fitting_free.sort(key=lambda row: (row["usable_m3"] or 9999, row["usable_payload_kg"] or 9999))
+    alternatives = fitting_free[1:3]
+    if fitting_free:
+        chosen = fitting_free[0]
+        summary = (
+            f"Fleet suggestion: {chosen['vehicle_name']} ({chosen['plate']}), "
+            f"{chosen['usable_m3']:g} m³ usable, {chosen['usable_payload_kg']:g} kg usable payload."
+        )
+        return {"summary": summary, "vehicle": chosen, "alternatives": alternatives, "pair": [], "external_hire": False}
+    fitting = [row for row in candidates if row["fits"]]
+    if fitting and not fitting_free:
+        reason = "No fitting fleet vehicle is free on the dispatch and return dates."
+    elif candidates:
+        reason = "No fleet vehicle fits the margin-adjusted load."
+    else:
+        reason = "No fleet vehicles are recorded."
+    pair = []
+    free_rows = [row for row in candidates if row["free"]]
+    need_m3 = _num(load.get("adjusted_volume_m3"))
+    need_kg = _num(load.get("adjusted_weight_kg"))
+    for i, left in enumerate(free_rows):
+        for right in free_rows[i + 1 :]:
+            if (left["usable_m3"] + right["usable_m3"] >= need_m3) and (
+                left["usable_payload_kg"] + right["usable_payload_kg"] >= need_kg
+            ):
+                pair = [left, right]
+                break
+        if pair:
+            break
+    if pair:
+        summary = (
+            f"{reason} Suggest two vehicles: {pair[0]['vehicle_name']} and {pair[1]['vehicle_name']}, "
+            "or an external hire."
+        )
+    else:
+        summary = f"{reason} Suggest an external hire."
+    return {"summary": summary, "vehicle": None, "alternatives": [], "pair": pair, "external_hire": True}
 
 
 def pickup_access_allowed(

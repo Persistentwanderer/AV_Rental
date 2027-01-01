@@ -5,12 +5,17 @@
     <div class="alert alert-danger">{{ error | e }}</div>
   {% elif pickup %}
     <h2>{{ _("Pickup Load") }}: {{ pickup.project_title | e }}</h2>
-    <p><b>{{ pickup.recommendation.bring_at_least | e }}</b></p>
+    <p><b>{{ pickup.recommendation.class_rating | e }}</b></p>
+    <p>{{ pickup.recommendation.bring_at_least | e }}</p>
     <p>
-      <b>{{ _("Total Weight") }}:</b> {{ pickup.total_weight_kg }} kg &nbsp;|&nbsp;
-      <b>{{ _("Packed Volume") }}:</b> {{ pickup.total_packed_volume_m3 }} m³ &nbsp;|&nbsp;
-      <b>{{ _("Floor Space") }}:</b> {{ pickup.floor_m2 }} m² &nbsp;|&nbsp;
+      <b>{{ _("Load rating") }}:</b> {{ pickup.total_packed_volume_m3 }} m³
+      ({{ _("margin-adjusted") }} {{ pickup.adjusted_volume_m3 }} m³) &nbsp;|&nbsp;
+      <b>{{ _("Total Weight") }}:</b> {{ pickup.total_weight_kg }} kg
+      ({{ pickup.adjusted_weight_kg }} kg) &nbsp;|&nbsp;
+      <b>{{ _("Floor Space") }}:</b> {{ pickup.floor_m2 }} m²
+      ({{ pickup.adjusted_floor_m2 }} m²) &nbsp;|&nbsp;
       <b>{{ _("Load Metres") }}:</b> {{ pickup.load_metres }}
+      ({{ pickup.adjusted_load_metres }})
     </p>
     <p>
       <b>{{ _("Verified") }}:</b> {{ pickup.verified_qty }} &nbsp;|&nbsp;

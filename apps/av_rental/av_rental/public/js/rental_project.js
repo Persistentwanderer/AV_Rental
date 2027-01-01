@@ -29,14 +29,21 @@ frappe.ui.form.on("Rental Project", {
 					if (res.exc || !res.message) return;
 					const esc = frappe.utils.escape_html;
 					const rec = res.message.recommendation || {};
+					const fleet = res.message.fleet_suggestion || {};
+					const classes = (rec.classes || []).map((row) =>
+						`<div>${esc(row.class_name)}: ${row.usable_m3 || 0} m³ usable, ${row.margin_adjusted_capacity_m3 || 0} m³ after margin, ${row.usable_payload_kg || 0} kg</div>`
+					).join("");
 					frappe.msgprint({
 						title: __("Pickup load"),
 						wide: true,
-						message: `<p><b>${esc(rec.bring_at_least || "")}</b></p>
-							<p>${__("Total Weight")}: ${res.message.total_weight_kg} kg ·
-							${__("Packed Volume")}: ${res.message.total_packed_volume_m3} m³ ·
-							${__("Floor Space")}: ${res.message.floor_m2} m² ·
-							${__("Load Metres")}: ${res.message.load_metres}</p>`,
+						message: `<p><b>${esc(rec.class_rating || rec.bring_at_least || "")}</b></p>
+							<p>${esc(rec.bring_at_least || "")}</p>
+							<p>${__("Load rating")}: ${res.message.total_packed_volume_m3} m³ raw, ${res.message.adjusted_volume_m3} m³ margin-adjusted ·
+							${__("Total Weight")}: ${res.message.total_weight_kg} kg (${res.message.adjusted_weight_kg} kg) ·
+							${__("Floor Space")}: ${res.message.floor_m2} m² (${res.message.adjusted_floor_m2} m²) ·
+							${__("Load Metres")}: ${res.message.load_metres} (${res.message.adjusted_load_metres})</p>
+							<p><b>${__("Fleet suggestion")}:</b> ${esc(fleet.summary || "")}</p>
+							${classes}`,
 					});
 				},
 			});

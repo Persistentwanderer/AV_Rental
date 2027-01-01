@@ -87,6 +87,12 @@ frappe.pages["warehouse-day-board"].on_page_load = function (wrapper) {
 		const sourceHtml = sourceGroups
 			? `<div style="margin-bottom:14px;"><h5>${__("To buy or source before prep")}</h5>${sourceGroups}</div>`
 			: "";
+		const loadRows = (data.load_ratings || [])
+			.map((row) => `<div><b>${esc(row.rental_project)}</b>: ${row.raw_m3} m³ raw, ${row.adjusted_m3} m³ margin-adjusted, ${row.weight_kg} kg, ${row.floor_m2} m², ${row.load_metres} load-metres. ${esc(row.class_rating || "")} ${esc(row.fleet_summary || "")}</div>`)
+			.join("");
+		const loadHtml = loadRows
+			? `<div style="margin-bottom:14px;"><h5>${__("Load rating")}</h5>${loadRows}</div>`
+			: "";
 
 		const statusOptions = (data.columns || []).map((c) => c.status_name);
 		const colsHtml = (data.columns || [])
@@ -167,7 +173,7 @@ frappe.pages["warehouse-day-board"].on_page_load = function (wrapper) {
 					</div>`).join("")}</div></section>`;
 		}
 		const timelines = strip(false, __("Vehicle Allocations")) + strip(true, __("Crew Shifts"));
-		$content.html(summaryHtml + timelines + sourceHtml + crossHtml + `<div class="av-day-board-columns">${colsHtml}</div>` + transHtml);
+		$content.html(summaryHtml + loadHtml + timelines + sourceHtml + crossHtml + `<div class="av-day-board-columns">${colsHtml}</div>` + transHtml);
 		$content.find(".av-list-action").on("change", function () {
 			const action = this.value;
 			this.value = "";

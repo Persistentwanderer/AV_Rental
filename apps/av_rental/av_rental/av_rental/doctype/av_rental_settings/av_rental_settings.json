@@ -32,7 +32,14 @@
   "sb_crew_addons",
   "auto_add_stand_sandbags",
   "sandbags_per_stand",
-  "default_sandbag_product"
+  "default_sandbag_product",
+  "sb_load_margins",
+  "load_floor_margin_pct",
+  "load_metre_margin_pct",
+  "load_weight_margin_pct",
+  "load_usable_payload_pct",
+  "load_height_clearance_cm",
+  "load_near_limit_pct"
  ],
  "fields": [
   {
@@ -192,6 +199,47 @@
    "fieldname": "default_sandbag_product",
    "fieldtype": "Data",
    "label": "Default Sandbag Product"
+  },
+  {
+   "fieldname": "sb_load_margins",
+   "fieldtype": "Section Break",
+   "label": "Pickup Load Margins"
+  },
+  {
+   "default": "25",
+   "fieldname": "load_floor_margin_pct",
+   "fieldtype": "Float",
+   "label": "Floor and Volume Margin (%)"
+  },
+  {
+   "default": "25",
+   "fieldname": "load_metre_margin_pct",
+   "fieldtype": "Float",
+   "label": "Load-Metre Margin (%)"
+  },
+  {
+   "default": "20",
+   "fieldname": "load_weight_margin_pct",
+   "fieldtype": "Float",
+   "label": "Weight Margin (%)"
+  },
+  {
+   "default": "80",
+   "fieldname": "load_usable_payload_pct",
+   "fieldtype": "Float",
+   "label": "Usable Payload (%)"
+  },
+  {
+   "default": "10",
+   "fieldname": "load_height_clearance_cm",
+   "fieldtype": "Float",
+   "label": "Height Clearance (cm)"
+  },
+  {
+   "default": "15",
+   "fieldname": "load_near_limit_pct",
+   "fieldtype": "Float",
+   "label": "Step Up Within Limit (%)"
   }
  ],
  "index_web_pages_for_search": 0,

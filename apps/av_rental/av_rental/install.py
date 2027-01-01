@@ -365,6 +365,14 @@ def seed_defaults():
             s.band_16_max_watts = DEFAULT_BANDS["band_16_max_watts"]
             s.band_32_max_watts = DEFAULT_BANDS["band_32_max_watts"]
             s.save(ignore_permissions=True)
+        if s.get("load_floor_margin_pct") in (None, "", 0):
+            s.load_floor_margin_pct = 25
+            s.load_metre_margin_pct = 25
+            s.load_weight_margin_pct = 20
+            s.load_usable_payload_pct = 80
+            s.load_height_clearance_cm = 10
+            s.load_near_limit_pct = 15
+            s.save(ignore_permissions=True)
         if s.get("sandbags_per_stand") in (None, "", 0):
             s.auto_add_stand_sandbags = 1
             s.sandbags_per_stand = 2
