@@ -171,7 +171,11 @@ def open_scanner(page, data):
     page.goto("/desk/gear-list/" + data["truck"])
     page.get_by_role("button", name="Warehouse", exact=True).first.click()
     page.get_by_text("Scan Checkout / Check-In", exact=True).filter(visible=True).first.click()
-    return page.locator('.modal:visible input[data-fieldname="scan_input"]')
+    scan = page.locator('.modal:visible input[data-fieldname="scan_input"]')
+    # Wait for the scanner to take focus after the opening transition. The
+    # keyboard wedge itself cannot refocus an input halfway through a scan.
+    expect(scan).to_be_focused()
+    return scan
 
 
 def scanner(page, data):
@@ -189,8 +193,8 @@ def scanner(page, data):
     page.on("request", record_lookup)
     try:
         for code in data["units"]:
-            scan.press_sequentially(code)
-            scan.press("Enter")
+            page.keyboard.type(code)
+            page.keyboard.press("Enter")
         expect(page.locator(".modal:visible tbody tr")).to_have_count(2)
         assert sent == data["units"], sent
         expect(scan).to_have_value("")

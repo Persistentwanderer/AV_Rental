@@ -13,6 +13,8 @@ function open_rental_scanner(gear_list, list_name, on_commit) {
 	const dialog = new frappe.ui.Dialog({
 		title: __("Scan Checkout / Check-In — {0}", [list_name]),
 		size: "large",
+		// The default delayed focus on the mode selector can interrupt a scan.
+		no_focus_on_show: true,
 		fields: [
 			{
 				fieldname: "mode",
@@ -212,9 +214,7 @@ function open_rental_scanner(gear_list, list_name, on_commit) {
 	}
 	render();
 	dialog.$wrapper.one("shown.bs.modal", () => {
-		if (!input.val() && !dialog.$wrapper.find("textarea:focus, input:focus").length) {
-			input[0].focus();
-		}
+		input[0].focus();
 	});
 	dialog.show();
 	presence(false);
