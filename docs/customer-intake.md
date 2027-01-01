@@ -2,6 +2,10 @@
 
 Public company intake, staff review, dated job enquiries, and optional AI extraction. Follow the [migration steps](../README.md) after pulling this change.
 
+## Site setup
+
+Before enabling public forms, configure an ERPNext Address Template for each trading country or set a default template. Review the country and address links before approval. An unknown country or a matching address shared with another record stops approval.
+
 ## Public forms
 
 - Company details: [http://avrental.localhost:18080/customer_intake](http://avrental.localhost:18080/customer_intake)

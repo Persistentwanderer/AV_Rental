@@ -133,6 +133,23 @@ class CoreIntegration(unittest.TestCase):
         pipe.incr.assert_called_with(cache.make_key.return_value)
         pipe.expire.assert_called_with(cache.make_key.return_value, 3600, nx=True)
 
+    def test_approval_never_substitutes_an_unknown_country(self):
+        self.f.db.exists.return_value = False
+        with self.assertRaises(ValueError):
+            self.intake._country_name("Unrecognised country")
+        self.f.db.get_value.assert_not_called()
+
+    def test_approval_cannot_edit_a_shared_address_by_title(self):
+        self.f.db.get_value.return_value = "ADDR-1"
+        address = self.f.get_doc.return_value
+        address.links = [SimpleNamespace(link_doctype="Customer", link_name="C1"),
+                         SimpleNamespace(link_doctype="Supplier", link_name="S1")]
+        with self.assertRaises(ValueError):
+            self.intake._ensure_address("C1", "C1 Billing", "Billing",
+                                        {"billing_line1": "1 Road", "billing_city": "Dublin"}, "billing")
+        address.update.assert_not_called()
+        address.save.assert_not_called()
+
     def test_denied_file_is_never_read(self):
         file = self.f.get_doc.return_value
         file.check_permission.side_effect = PermissionError

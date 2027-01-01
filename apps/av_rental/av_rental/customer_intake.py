@@ -278,10 +278,7 @@ def _customer_index():
 def _country_name(value):
     if value and frappe.db.exists("Country", value):
         return value
-    for candidate in ("Ireland", "Germany", "France", "Spain"):
-        if frappe.db.exists("Country", candidate):
-            return candidate
-    return frappe.db.get_value("Country", {}, "name") or value or "Ireland"
+    frappe.throw("Choose a valid ERPNext country before approving this address")
 
 
 def _ensure_address(customer, title, kind, data, prefix):
@@ -299,7 +296,10 @@ def _ensure_address(customer, title, kind, data, prefix):
         "country": _country_name(data.get(f"{prefix}_country") or "Ireland"),
     }
     if existing:
-        address = frappe.get_doc("Address", existing)
+        address = frappe.get_doc("Address", existing, for_update=True)
+        owners = {(row.link_doctype, row.link_name) for row in address.links}
+        if owners != {("Customer", customer)}:
+            frappe.throw("This address is shared or belongs to another record. Review its links before approval.")
         address.update(values)
         address.save()
         return address.name

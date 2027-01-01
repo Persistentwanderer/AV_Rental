@@ -233,11 +233,15 @@ def _requests():
 
 
 def _intake():
-    frappe.db.set_single_value("Customer Intake Settings", "public_intake_enabled", 1)
     from av_rental import customer_intake
     from av_rental.customer_intake_rules import match_customer
     from av_rental.site_checks import _user
 
+    # A disposable site skips ERPNext's setup wizard. Keep this fixture in
+    # the rolled-back intake case, never in the app's installation hooks.
+    if not frappe.db.exists("Address Template", "Ireland"):
+        frappe.get_doc(dict(doctype="Address Template", country="Ireland", template="{{ address_line1 }}")).insert()
+    frappe.db.set_single_value("Customer Intake Settings", "public_intake_enabled", 1)
     uid = frappe.generate_hash(length=6)
     payload = {
         "legal_name": "Intake Films " + uid,
