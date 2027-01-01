@@ -50,6 +50,11 @@ SKIP_TOKENS = (
     "banner",
     "social",
     "payment",
+    "default-sharing",
+    "og_image",
+    "vlcsnap",
+    "footage",
+    "website-menu",
 )
 
 
@@ -85,7 +90,7 @@ def candidate_urls(html: str, page_url: str) -> list[str]:
 def image_ok(url: str) -> bool:
     try:
         data, ctype = fetch(url, "image/*,*/*", 64)
-    except (urllib.error.URLError, TimeoutError, ValueError):
+    except (urllib.error.URLError, TimeoutError, ValueError, OSError):
         return False
     if "html" in ctype.lower():
         return False
@@ -113,41 +118,63 @@ def write_rows(rows: dict[str, dict]) -> None:
             writer.writerow(rows[code])
 
 
+def specific_page(url: str) -> bool:
+    from urllib.parse import urlparse
+
+    parsed = urlparse(url)
+    path = parsed.path.strip("/")
+    return url.startswith("https://") and bool(path) and not url.lower().endswith(".pdf")
+
+
 def main() -> int:
     rows = load_rows()
     added = 0
+    page_cache: dict[str, str] = {}
+    image_cache: dict[str, bool] = {}
+    host_pause: dict[str, float] = {}
     for product in GEAR_PRODUCTS:
         code = product["product_code"]
         current = rows.get(code) or {}
         if (current.get("image_url") or "").startswith("https://"):
             continue
         page = (product.get("product_url") or "").strip()
-        if not page.startswith("https://"):
+        if not specific_page(page):
             print(f"[NOPAGE] {code}", flush=True)
             continue
-        html = ""
-        for attempt in range(3):
-            try:
-                raw, ctype = fetch(page, "text/html", 900_000)
-                if "html" in ctype.lower() or raw[:32].lstrip().startswith((b"<", b"<!")):
-                    html = raw.decode("utf-8", errors="replace")
-                break
-            except urllib.error.HTTPError as exc:
-                if exc.code == 429 and attempt < 2:
-                    time.sleep(8 * (attempt + 1))
-                    continue
-                print(f"[SKIP] {code}: {exc}", flush=True)
-                break
-            except (urllib.error.URLError, TimeoutError, ValueError) as exc:
-                print(f"[SKIP] {code}: {exc}", flush=True)
-                break
+        host = page.split("/")[2]
+        if host_pause.get(host, 0) > time.time():
+            print(f"[LATER] {code}: {host} rate limited", flush=True)
+            continue
+        html = page_cache.get(page, "")
+        if page not in page_cache:
+            for attempt in range(3):
+                try:
+                    raw, ctype = fetch(page, "text/html", 900_000)
+                    if "html" in ctype.lower() or raw[:32].lstrip().startswith((b"<", b"<!")):
+                        html = raw.decode("utf-8", errors="replace")
+                    break
+                except urllib.error.HTTPError as exc:
+                    if exc.code == 429:
+                        host_pause[host] = time.time() + 600
+                        print(f"[LATER] {code}: {exc}", flush=True)
+                        break
+                    print(f"[SKIP] {code}: {exc}", flush=True)
+                    break
+                except (urllib.error.URLError, TimeoutError, ValueError, OSError) as exc:
+                    print(f"[SKIP] {code}: {exc}", flush=True)
+                    break
+            page_cache[page] = html
         if not html:
-            time.sleep(0.25)
+            time.sleep(0.4)
             continue
         chosen = ""
         second = ""
         for url in candidate_urls(html, page):
-            if not image_ok(url):
+            ok = image_cache.get(url)
+            if ok is None:
+                ok = image_ok(url)
+                image_cache[url] = ok
+            if not ok:
                 continue
             if not chosen:
                 chosen = url
@@ -156,7 +183,7 @@ def main() -> int:
                 break
         if not chosen:
             print(f"[NONE] {code}", flush=True)
-            time.sleep(0.25)
+            time.sleep(0.4)
             continue
         rows[code] = {
             "sku": code,
@@ -168,9 +195,8 @@ def main() -> int:
         }
         added += 1
         print(f"[OK] {code}", flush=True)
-        if added % 15 == 0:
-            write_rows(rows)
-        time.sleep(0.8)
+        write_rows(rows)
+        time.sleep(0.45)
     write_rows(rows)
     print(f"Wrote {len(rows)} rows, {added} new", flush=True)
     return 0
