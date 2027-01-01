@@ -1634,13 +1634,8 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                         if group_name and frappe.db.exists("Item Group", group_name)
                         else None
                     ),
-                    "companions": [dict(c) for c in product.get("companions", ())]
-                    or [
-                        dict(c)
-                        for c in __import__(
-                            "av_rental.catalog_kit_visibility", fromlist=["default_addon_suggestions"]
-                        ).default_addon_suggestions(product)
-                    ],
+                    # Companion product links are written after every product exists.
+                    "companions": [],
                 }
                 if has_photo_fields:
                     doc_data["image"] = photo["image"] or None
@@ -1734,6 +1729,29 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                     res = create_item_from_product_reference(code)
                     if not res.get("existing"):
                         counts["items_created"] += 1
+
+        if prod_meta.has_field("companions"):
+            addon_suggestions = __import__(
+                "av_rental.catalog_kit_visibility", fromlist=["default_addon_suggestions"]
+            ).default_addon_suggestions
+            for product in catalog_products.GEAR_PRODUCTS:
+                code = product["product_code"]
+                if not frappe.db.exists("Gear Product Reference", code):
+                    continue
+                rows = [dict(c) for c in product.get("companions", ())] or [
+                    dict(c) for c in addon_suggestions(catalog_products.product_map().get(code) or product)
+                ]
+                if not rows:
+                    continue
+                doc = frappe.get_doc("Gear Product Reference", code)
+                if doc.get("companions"):
+                    continue
+                for row in rows:
+                    ref = (row.get("companion_product") or "").strip()
+                    if ref and not frappe.db.exists("Gear Product Reference", ref):
+                        row["companion_product"] = None
+                    doc.append("companions", row)
+                doc.save(ignore_permissions=True)
 
         if prod_meta.has_field("set_contents"):
             for product in catalog_products.GEAR_PRODUCTS:

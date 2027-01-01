@@ -205,3 +205,7 @@ class KitVisibilityTest(unittest.TestCase):
         light = default_addon_suggestions(next(p for p in products.values() if p.get("item_type") == "LT-TUNGSTEN-FRESNEL"))
         light_types = {row["companion_type"] for row in light}
         self.assertTrue({"GR-CLAMP-TRUSS", "LC-GEL-FRAME", "LC-SCRIM"} <= light_types)
+        for row in stand + light:
+            ref = row.get("companion_product")
+            if ref:
+                self.assertIn(ref, products)
