@@ -410,6 +410,14 @@ SET_CONTENTS: dict[str, tuple[dict, ...]] = {
     "PW-IGD-ONERACK": (
         _line("PW-IGD-ONEMAX-UNIT", qty=2, primary=1),
     ),
+    "SUP-CHP-PW4-FULL": (
+        _line("SUP-CHP-SPW4", notes="Super PeeWee IV", primary=1),
+        _line("SUP-CHP-RISER3", notes="3 in camera riser"),
+        _line("SUP-CHP-RISER6", notes="6 in camera riser"),
+        _line("SUP-CHP-RISER12", notes="12 in camera riser"),
+        _line("SUP-CHP-SEAT", notes="Mitchell dolly seat"),
+        _line("SUP-CHP-TRACKBAR", notes="Tracking bar"),
+    ),
 }
 
 
@@ -481,6 +489,7 @@ NOT_COMBINATIONS: dict[str, str] = {
     "LT-KINO-DIVA400": "Diva-Lite 400 is one fixture with onboard ballast.",
     "LT-KINO-SEL30": "Select LED 30 is one LED fixture.",
     "LT-KINO-CEL250": "Celeb 250 is one LED fixture.",
+    "SUP-PAN-GARRY": "Garry Wheels are one skateboard wheel set sold under Panther order code 315288.",
 }
 
 
