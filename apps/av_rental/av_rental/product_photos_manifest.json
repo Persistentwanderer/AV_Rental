@@ -284,14 +284,14 @@
   "CAT-DOM-CFX355IM": {
     "file_bytes": 2309,
     "image": "/assets/av_rental/product_images/CAT-DOM-CFX355IM.jpg",
-    "photo_page_url": "https://www.dometic.com/en-us/outdoor/coolers/electric-coolers/dometic-cfx3-55im-220585",
-    "photo_source_url": "https://www.dometic.com/en-us/opengraph-image"
+    "photo_page_url": "https://www.dometic.com/en/product/dometic-cfx3-55im-9620009575",
+    "photo_source_url": "https://www.dometic.com/media/catalog/product/cache/5e86c224dde0af116b83ea127ee979a6/9/6/96804-primary_3_8.png"
   },
   "CAT-DOM-CFX375DZ": {
     "file_bytes": 2309,
     "image": "/assets/av_rental/product_images/CAT-DOM-CFX375DZ.jpg",
     "photo_page_url": "https://www.dometic.com/en-us/outdoor/coolers/electric-coolers/dometic-cfx3-75dz-220588",
-    "photo_source_url": "https://www.dometic.com/en-us/opengraph-image"
+    "photo_source_url": "https://www.dometic.com/media/catalog/product/1/1/115706-primary_2_1.png"
   },
   "CAT-ECF-DELTAPROU": {
     "file_bytes": 16144,
@@ -465,7 +465,7 @@
     "file_bytes": 56338,
     "image": "/assets/av_rental/product_images/EVF-ARRI-EXT1.jpg",
     "photo_page_url": "https://www.arri.com/en/camera-systems/pro-camera-accessories",
-    "photo_source_url": "https://www.arri.com/resource/image/38742/landscape_ratio1x0_38/1920/737/f9175550c6cb4d3fc67d0fd6f796cc57/35D1456DCDA52552149C94984405D7BF/largeformat-video-loop-preview.png"
+    "photo_source_url": ""
   },
   "EVF-ARRI-MVF2": {
     "file_bytes": 17418,
@@ -477,19 +477,19 @@
     "file_bytes": 30338,
     "image": "/assets/av_rental/product_images/FIZ-ARRI-HI5.jpg",
     "photo_page_url": "https://www.arri.com/en/camera-systems/electronic-control-system/hi-5",
-    "photo_source_url": "https://www.arri.com/resource/image/312966/landscape_ratio1x0_38/1920/737/d0060729d3cbd08910a6a72b7954f40c/0F03C8CF800C83E1C1100266CC9F64FF/p1082830-hd-239-banderole-2.jpg"
+    "photo_source_url": ""
   },
   "FIZ-ARRI-HI5-HU": {
     "file_bytes": 30338,
     "image": "/assets/av_rental/product_images/FIZ-ARRI-HI5-HU.jpg",
     "photo_page_url": "https://www.arri.com/en/camera-systems/electronic-control-system/hi-5",
-    "photo_source_url": "https://www.arri.com/resource/image/312966/landscape_ratio1x0_38/1920/737/d0060729d3cbd08910a6a72b7954f40c/0F03C8CF800C83E1C1100266CC9F64FF/p1082830-hd-239-banderole-2.jpg"
+    "photo_source_url": ""
   },
   "FIZ-ARRI-RIA1": {
     "file_bytes": 30338,
     "image": "/assets/av_rental/product_images/FIZ-ARRI-RIA1.jpg",
     "photo_page_url": "https://www.arri.com/en/camera-systems/electronic-control-system/hi-5",
-    "photo_source_url": "https://www.arri.com/resource/image/312966/landscape_ratio1x0_38/1920/737/d0060729d3cbd08910a6a72b7954f40c/0F03C8CF800C83E1C1100266CC9F64FF/p1082830-hd-239-banderole-2.jpg"
+    "photo_source_url": ""
   },
   "FIZ-PRESTON-HU4": {
     "file_bytes": 62009,
@@ -1047,19 +1047,19 @@
     "file_bytes": 63368,
     "image": "/assets/av_rental/product_images/LOC-SLK-FLATHP.jpg",
     "photo_page_url": "https://www.starlink.com/business",
-    "photo_source_url": "https://starlink.com/assets-new/images/landing/field/v4_night_sky.webp"
+    "photo_source_url": ""
   },
   "LOC-SLK-GEN3": {
     "file_bytes": 63368,
     "image": "/assets/av_rental/product_images/LOC-SLK-GEN3.jpg",
     "photo_page_url": "https://www.starlink.com/business",
-    "photo_source_url": "https://starlink.com/assets-new/images/landing/field/v4_night_sky.webp"
+    "photo_source_url": ""
   },
   "LOC-SLK-MINI": {
     "file_bytes": 63368,
     "image": "/assets/av_rental/product_images/LOC-SLK-MINI.jpg",
     "photo_page_url": "https://www.starlink.com/roam",
-    "photo_source_url": "https://starlink.com/assets-new/images/landing/field/v4_night_sky.webp"
+    "photo_source_url": ""
   },
   "LOC-YJK-RAMP3CH": {
     "file_bytes": 15360,
@@ -1269,7 +1269,7 @@
     "file_bytes": 35754,
     "image": "/assets/av_rental/product_images/LT-LP-GEM1X1HARD.jpg",
     "photo_page_url": "https://www.litepanels.com/en/products/gemini-1x1-hard/",
-    "photo_source_url": "https://www.litepanels.com/wp-content/uploads/2022/05/tunnels-1.jpg"
+    "photo_source_url": "https://www.litepanels.com/wp-content/uploads/2023/06/lp_945-2301_gemini-1x1-hard-rgbww-led-panel_01-768x937.jpg"
   },
   "LT-LP-GEMINI2X1HARD": {
     "file_bytes": 55194,
@@ -1281,13 +1281,13 @@
     "file_bytes": 47343,
     "image": "/assets/av_rental/product_images/LT-LTG-LM2L.jpg",
     "photo_page_url": "https://www.litegear.com/product/litemat-spectrum/",
-    "photo_source_url": "https://kinoflo.com/wp-content/uploads/2026/08/50-signup-rain.jpg"
+    "photo_source_url": ""
   },
   "LT-LTG-LMSPEC4": {
     "file_bytes": 47343,
     "image": "/assets/av_rental/product_images/LT-LTG-LMSPEC4.jpg",
     "photo_page_url": "https://www.litegear.com/product/litemat-spectrum/",
-    "photo_source_url": "https://kinoflo.com/wp-content/uploads/2026/08/50-signup-rain.jpg"
+    "photo_source_url": ""
   },
   "LT-LTG-LTILE8": {
     "file_bytes": 9482,

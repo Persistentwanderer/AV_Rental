@@ -5309,7 +5309,10 @@ def validate_products(manifest_path: Path | None = None, public_dir: Path | None
 
     manifest = load_photo_manifest(manifest_path)
     img_dir = public_dir or PRODUCTS_PUBLIC_DIR
-    prefix = "/assets/av_rental/images/products/"
+    prefixes = (
+        ("/assets/av_rental/product_images/", PRODUCT_IMAGES_DIR),
+        ("/assets/av_rental/images/products/", img_dir),
+    )
     for code, meta in manifest.items():
         if code not in seen_codes:
             errors.append(f"photo manifest references unknown product_code: {code}")
@@ -5318,16 +5321,20 @@ def validate_products(manifest_path: Path | None = None, public_dir: Path | None
             errors.append(f"photo manifest entry for {code} must be an object")
             continue
         image_path = (meta.get("image") or "").strip()
-        if not image_path.startswith(prefix):
-            errors.append(f"{code}: image path must start with {prefix} (got {image_path!r})")
+        matched = next(((prefix, folder) for prefix, folder in prefixes if image_path.startswith(prefix)), None)
+        if not matched:
+            errors.append(
+                f"{code}: image path must start with /assets/av_rental/product_images/ or /assets/av_rental/images/products/ (got {image_path!r})"
+            )
             continue
+        prefix, folder = matched
         filename = image_path[len(prefix):]
         if "/" in filename or not filename.lower().endswith(ALLOWED_RASTER_EXTS):
             errors.append(
                 f"{code}: photo must be a raster manufacturer image ({', '.join(ALLOWED_RASTER_EXTS)}), got {filename!r}"
             )
             continue
-        file_path = img_dir / filename
+        file_path = folder / filename
         if not file_path.exists() or file_path.stat().st_size == 0:
             errors.append(f"{code}: photo file missing or empty on disk: {file_path}")
 

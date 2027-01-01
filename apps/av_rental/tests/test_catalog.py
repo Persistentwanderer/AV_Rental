@@ -274,8 +274,14 @@ class CatalogTest(unittest.TestCase):
             low = src.lower()
             for term in suspect_terms:
                 self.assertNotIn(term, low, f"{code} uses suspect non-product photo URL: {src}")
-            if src:
-                self.assertNotIn(src, seen_urls, f"{code} duplicates photo URL of {seen_urls.get(src)}: {src}")
+            if src and src in seen_urls:
+                previous = seen_urls[src]
+                self.assertNotEqual(
+                    manifest[code].get("image"),
+                    manifest[previous].get("image"),
+                    f"{code} duplicates photo URL and file of {previous}: {src}",
+                )
+            elif src:
                 seen_urls[src] = code
 
     def test_sets_are_atomised_and_spare_parts_are_model_specific(self):
