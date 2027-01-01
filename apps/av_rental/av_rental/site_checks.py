@@ -597,6 +597,8 @@ def browser_fixtures():
             "warehouse": project.warehouse, "status": state, "rfid_tag": "TAG-" + serial,
         }).insert()
         assert unit.status == state
+        if state == "Ready":
+            api.record_unit_inspection(unit.name, "PAT Electrical", 1, 30, "Internal test notes")
         units.append(unit.unit_barcode)
     return {
         "accounts": accounts, "invoice": _browser_invoice(),

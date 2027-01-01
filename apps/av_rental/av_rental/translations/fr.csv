@@ -1583,3 +1583,19 @@ Weight Margin (%),Marge de poids (%)
 margin-adjusted,après marge
 Image source URL,URL source de l’image
 Product page URL,URL de la page produit
+Allow popups to print the PAT inspection list.,Autorisez les fenêtres contextuelles pour imprimer la liste de contrôle PAT.
+Check dates,Vérifier les dates
+Check result,Vérifier le résultat
+Check return date,Vérifier la date de retour
+Check serials,Vérifier les numéros de série
+Due before return,Échéance avant le retour
+Expected return,Retour prévu
+Issued equipment still on hire. Check exceptions against original records. This list does not certify electrical safety.,Matériel sorti et non restitué. Vérifiez les anomalies dans les documents originaux. Cette liste ne certifie pas la sécurité électrique.
+Last PAT,Dernier contrôle PAT
+Loading inspection records…,Chargement des contrôles…
+No PAT record,Aucun contrôle PAT enregistré
+No issued equipment outstanding.,Aucun matériel en attente de retour.
+No serial recorded,Aucun numéro de série enregistré
+PAT inspection list,Liste de contrôle PAT
+Print,Imprimer
+Unable to load inspection records.,Impossible de charger les contrôles.

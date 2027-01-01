@@ -162,6 +162,64 @@ frappe.ui.form.on("Rental Project", {
 			});
 		}, compliance_grp);
 		frm.add_custom_button(__("ATA Carnet Manifest"), print_carnet, compliance_grp);
+		function print_pat() {
+			const win = window.open("", "_blank");
+			if (!win) return frappe.msgprint(__("Allow popups to print the PAT inspection list."));
+			win.opener = null;
+			const doc = win.document;
+			const add = (parent, tag, value) => {
+				const node = doc.createElement(tag);
+				node.textContent = value == null ? "" : String(value);
+				parent.appendChild(node);
+				return node;
+			};
+			doc.title = __("PAT inspection list") + " · " + frm.doc.name;
+			add(doc.head, "style", `
+				body{font:14px/1.5 system-ui;color:#172734;margin:32px}
+				h1{font-size:24px;margin:0} h2{font-size:17px;margin:20px 0 6px}
+				table{width:100%;border-collapse:collapse;font-size:13px}
+				th,td{padding:7px;border-bottom:1px solid #ccd5de;text-align:left;overflow-wrap:anywhere}
+				th{background:#edf3f7} tr{break-inside:avoid} .review{color:#8e340c;font-weight:bold}
+				button{float:right;padding:8px 18px;cursor:pointer}
+				@media print{button{display:none}body{margin:0}table{font-size:10pt}thead{display:table-header-group}}
+			`);
+			const status = add(doc.body, "p", __("Loading inspection records…"));
+			frappe.call({
+				method: "av_rental.api.project_pat_pack",
+				args: {rental_project: frm.doc.name},
+				error: () => { if (!win.closed) status.textContent = __("Unable to load inspection records."); },
+				callback({message: pack}) {
+					if (win.closed || !pack) return;
+					status.remove();
+					add(doc.body, "button", __("Print")).onclick = () => win.print();
+					add(doc.body, "h1", __("PAT inspection list"));
+					add(doc.body, "h2", [pack.title, pack.project, pack.as_of].join(" · "));
+					add(doc.body, "p", __("Issued equipment still on hire. Check exceptions against original records. This list does not certify electrical safety."));
+					if (!pack.rows.length) return add(doc.body, "p", __("No issued equipment outstanding."));
+					const labels = {
+						"Current": __("Current"), "Failed": __("Failed"), "Overdue": __("Overdue"),
+						"Check dates": __("Check dates"), "Check result": __("Check result"),
+						"Missing": __("Missing"), "Check serials": __("Check serials"),
+						"No serial recorded": __("No serial recorded"), "No PAT record": __("No PAT record"),
+						"Check return date": __("Check return date"), "Due before return": __("Due before return"),
+					};
+					const table = add(doc.body, "table");
+					const header = add(add(table, "thead"), "tr");
+					for (const text of [__("Gear List"), __("Item"), __("Qty"), __("Serial No"), __("Last PAT"),
+						__("Next Inspection Due"), __("Expected return"), __("Status")]) add(header, "th", text);
+					const body = add(table, "tbody");
+					for (const row of pack.rows) {
+						const tr = add(body, "tr");
+						const item = [...new Set([row.item_code, row.item_name].filter(Boolean))].join(" · ");
+						for (const value of [row.gear_list, item, row.qty, row.serial_no, row.last_test, row.due, row.expected_return]) {
+							add(tr, "td", value || "—");
+						}
+						const result = add(tr, "td", labels[row.status] || row.status);
+						if (row.status !== "Current") result.className = "review";
+					}
+				},
+			});
+		}
 		function print_carnet() {
 			frappe.call({
 				method: "av_rental.api.generate_carnet_manifest",
@@ -320,11 +378,13 @@ frappe.ui.form.on("Rental Project", {
 					{value:"quote",label:__("Quote")},
 					{value:"contract",label:__("Print Contract / Certificate")},
 					{value:"carnet",label:__("ATA Carnet Manifest")},
+					{value:"pat",label:__("PAT inspection list")},
 				]}], ({document}) => {
 				if (document === "pull") return frappe.set_route("query-report", "Warehouse Pull Sheet", {rental_project:frm.doc.name});
 				if (document === "quote") return window.open("/online_quote?project="+encodeURIComponent(frm.doc.name), "_blank", "noopener");
 				if (document === "contract") print_contract();
 				if (document === "carnet") print_carnet();
+				if (document === "pat") print_pat();
 			}, __("Project Documents"), __("Open"));
 		});
 		if (frappe.model.can_create("Rental Project Template")) {
