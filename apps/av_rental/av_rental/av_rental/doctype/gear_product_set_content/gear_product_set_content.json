@@ -13,6 +13,8 @@
   "returnable",
   "is_mandatory",
   "is_locked",
+  "allow_removal",
+  "shortage_severity",
   "notes"
  ],
  "fields": [
@@ -73,6 +75,20 @@
    "fieldname": "is_locked",
    "fieldtype": "Check",
    "label": "Locked"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_removal",
+   "fieldtype": "Check",
+   "label": "Removable"
+  },
+  {
+   "default": "Blocking",
+   "fieldname": "shortage_severity",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Shortage Severity",
+   "options": "Blocking\nWarning"
   },
   {
    "fieldname": "notes",

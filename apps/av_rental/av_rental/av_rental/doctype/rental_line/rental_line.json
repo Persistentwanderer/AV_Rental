@@ -16,6 +16,8 @@
   "is_locked",
   "show_on_customer_documents",
   "returnable",
+  "allow_removal",
+  "shortage_severity",
   "line_type",
   "kit_source",
   "added_in_warehouse",
@@ -95,6 +97,19 @@
    "fieldname": "returnable",
    "fieldtype": "Check",
    "label": "Returnable"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_removal",
+   "fieldtype": "Check",
+   "label": "Removable"
+  },
+  {
+   "default": "Blocking",
+   "fieldname": "shortage_severity",
+   "fieldtype": "Select",
+   "label": "Shortage Severity",
+   "options": "Blocking\nWarning"
   },
   {
    "fetch_from": "gear_list.rental_project",

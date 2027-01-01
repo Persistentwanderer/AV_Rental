@@ -11,6 +11,11 @@
   "is_primary",
   "is_optional",
   "is_consumable",
+  "show_on_customer_documents",
+  "returnable",
+  "is_locked",
+  "allow_removal",
+  "shortage_severity",
   "daily_rate",
   "unit_weight_kg",
   "unit_power_watts",
@@ -61,6 +66,37 @@
    "fieldname": "is_consumable",
    "fieldtype": "Check",
    "label": "Consumable"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_on_customer_documents",
+   "fieldtype": "Check",
+   "label": "Show on Customer Documents"
+  },
+  {
+   "default": "1",
+   "fieldname": "returnable",
+   "fieldtype": "Check",
+   "label": "Returnable"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_locked",
+   "fieldtype": "Check",
+   "label": "Locked"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_removal",
+   "fieldtype": "Check",
+   "label": "Removable"
+  },
+  {
+   "default": "Blocking",
+   "fieldname": "shortage_severity",
+   "fieldtype": "Select",
+   "label": "Shortage Severity",
+   "options": "Blocking\nWarning"
   },
   {
    "default": "0",

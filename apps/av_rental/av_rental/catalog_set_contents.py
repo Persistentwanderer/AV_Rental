@@ -490,13 +490,24 @@ NOT_COMBINATIONS: dict[str, str] = {
     "LT-KINO-SEL30": "Select LED 30 is one LED fixture.",
     "LT-KINO-CEL250": "Celeb 250 is one LED fixture.",
     "SUP-PAN-GARRY": "Garry Wheels are one skateboard wheel set sold under Panther order code 315288.",
+    "LC-ARRI-SCRIMSET": "Scrim set hired as one bag of full and half scrims.",
 }
 
 
 def set_contents_for(product_code: str) -> list[dict]:
     from av_rental.catalog_kit_visibility import enrich_content_row
 
-    return [enrich_content_row(row) for row in SET_CONTENTS.get((product_code or "").strip().upper(), ())]
+    products = {}
+    try:
+        from av_rental.catalog_products import GEAR_PRODUCTS
+
+        products = {row["product_code"]: row for row in GEAR_PRODUCTS}
+    except Exception:
+        products = {}
+    return [
+        enrich_content_row(row, products.get(row.get("component_product") or ""))
+        for row in SET_CONTENTS.get((product_code or "").strip().upper(), ())
+    ]
 
 
 from av_rental.catalog_power_profiles import grounding_set_contents

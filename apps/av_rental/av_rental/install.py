@@ -362,6 +362,11 @@ def seed_defaults():
             s.band_16_max_watts = DEFAULT_BANDS["band_16_max_watts"]
             s.band_32_max_watts = DEFAULT_BANDS["band_32_max_watts"]
             s.save(ignore_permissions=True)
+        if s.get("sandbags_per_stand") in (None, "", 0):
+            s.auto_add_stand_sandbags = 1
+            s.sandbags_per_stand = 2
+            s.default_sandbag_product = "GR-KPO-SW10B"
+            s.save(ignore_permissions=True)
         if not s.get("warehouse_statuses"):
             from av_rental import warehouse
 

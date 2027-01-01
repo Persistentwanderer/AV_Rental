@@ -32,6 +32,31 @@ frappe.ui.form.on("Rental Project", {
 				warehouse: frm.doc.warehouse || "",
 			});
 		}, reports);
+		frm.add_custom_button(__("To buy or source before prep"), () => {
+			frappe.call({
+				method: "av_rental.api.source_before_prep",
+				args: {
+					from_date: frm.doc.planned_start,
+					to_date: frm.doc.planned_end,
+					warehouse: frm.doc.warehouse || null,
+				},
+				freeze: true,
+				callback(res) {
+					if (res.exc || !res.message) return;
+					const esc = frappe.utils.escape_html;
+					const groups = res.message.source_before_prep || [];
+					const html = groups.length
+						? groups.map((group) => {
+							const items = (group.items || []).map((item) =>
+								`<div><b>${esc(item.item_code)}</b> · ${esc(item.action || "")}</div>`
+							).join("");
+							return `<div style="margin-bottom:8px;"><b>${esc(group.date)}</b>${items}</div>`;
+						}).join("")
+						: `<p class="text-muted">${__("No minor shortages to source.")}</p>`;
+					frappe.msgprint({ title: __("To buy or source before prep"), message: html, wide: true });
+				},
+			});
+		}, reports);
 		frm.add_custom_button(__("Gear lists"), () => {
 			frappe.set_route("List", "Gear List", { rental_project: frm.doc.name });
 		}, reports);

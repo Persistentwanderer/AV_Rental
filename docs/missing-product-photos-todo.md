@@ -2,9 +2,9 @@
 
 Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) are stored in this repository. No AI-generated or placeholder SVG photos are used.
 
-- **Total Catalogue SKUs:** 1204
+- **Total Catalogue SKUs:** 1207
 - **Verified Manufacturer Photos:** 132
-- **Missing (TODO):** 1072
+- **Missing (TODO):** 1075
 
 ## How to add a missing manufacturer photo
 
@@ -564,10 +564,12 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **LT-USH-HPL575** — USHIO HPL 575W/230V Long-Life Source Four Lamp (USHIO, MPN `1000682`) — [Official Product Page](https://www.ushio.com/product/hpl-halogen-lamps/) — Target: `apps/av_rental/av_rental/public/images/products/LT-USH-HPL575.jpg`
 - [ ] **LT-USH-UMI4000** — USHIO UMI-4000W/SE Single-Ended HMI Lamp (USHIO, MPN `5001168`) — [Official Product Page](https://www.ushio.com/product/umi-metal-halide-lamps/) — Target: `apps/av_rental/av_rental/public/images/products/LT-USH-UMI4000.jpg`
 
-## Lighting Control & Modifiers (17 missing)
+## Lighting Control & Modifiers (19 missing)
 
 - [ ] **LC-APU-LDOME3** — Aputure Light Dome III Quick-Setup Softbox (Aputure, MPN `APA0238A10`) — [Official Product Page](https://www.aputure.com/products/light-dome-iii/) — Target: `apps/av_rental/av_rental/public/images/products/LC-APU-LDOME3.jpg`
 - [ ] **LC-APU-SPOTMAX36** — Aputure Spotlight Max 36deg Projection Kit (Aputure, MPN `APA0244A10`) — [Official Product Page](https://www.aputure.com/products/spotlight-max/) — Target: `apps/av_rental/av_rental/public/images/products/LC-APU-SPOTMAX36.jpg`
+- [ ] **LC-ARRI-GELFRAME** — ARRI fixture gel frame (ARRI, MPN ``) — [Official Product Page](https://www.arri.com/en/lighting) — Target: `apps/av_rental/av_rental/public/images/products/LC-ARRI-GELFRAME.jpg`
+- [ ] **LC-ARRI-SCRIMSET** — ARRI fixture scrim set (ARRI, MPN ``) — [Official Product Page](https://www.arri.com/en/lighting) — Target: `apps/av_rental/av_rental/public/images/products/LC-ARRI-SCRIMSET.jpg`
 - [ ] **LC-ARRI-SKYREMOTE** — ARRI SkyPanel Remote (ARRI, MPN `L2.0022690`) — [Official Product Page](https://www.arri.com/en/lighting) — Target: `apps/av_rental/av_rental/public/images/products/LC-ARRI-SKYREMOTE.jpg`
 - [ ] **LC-CHM-MQ500** — ChamSys MagicQ MQ500 Stadium Console (ChamSys, MPN `0100-0601`) — [Official Product Page](https://chamsyslighting.com/products/magicq-mq500-stadium-console) — Target: `apps/av_rental/av_rental/public/images/products/LC-CHM-MQ500.jpg`
 - [ ] **LC-CHM-MQ60** — ChamSys MagicQ MQ60 Compact Console (ChamSys, MPN `0100-0060`) — [Official Product Page](https://chamsyslighting.com/product/magicq-mq60-compact-console/) — Target: `apps/av_rental/av_rental/public/images/products/LC-CHM-MQ60.jpg`
@@ -584,7 +586,7 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **LC-SWI-XSP5B** — Swisson XSP-5B 5-Way RDM/DMX Splitter (Swisson, MPN `SWI-XSP5B`) — [Official Product Page](https://www.swisson.com/en/products/dmx-splitters/xsp-5b/) — Target: `apps/av_rental/av_rental/public/images/products/LC-SWI-XSP5B.jpg`
 - [ ] **LT-LOW-RIFA88** — Lowel Rifa-lite 88 (Lowel, MPN `LC-88`) — [Official Product Page](https://lowel.com.cn/download/LOWEL%202012.pdf) — Target: `apps/av_rental/av_rental/public/images/products/LT-LOW-RIFA88.jpg`
 
-## Grip & Support (47 missing)
+## Grip & Support (48 missing)
 
 - [ ] **GR-AVG-A1035CS** — Avenger A1035CS Steel Combo Stand (3.5m) (Avenger, MPN `A1035CS`) — [Official Product Page](https://www.manfrotto.com/global/avenger-combo-steel-stand-35-a1035cs/) — Target: `apps/av_rental/av_rental/public/images/products/GR-AVG-A1035CS.jpg`
 - [ ] **GR-AVG-A2030D** — Avenger A2030DKIT 40" C-Stand Kit (Avenger, MPN `A2030DKIT`) — [Official Product Page](https://www.manfrotto.com/global/avenger-c-stand-kit-30-with-detachable-base-a2030dkit/) — Target: `apps/av_rental/av_rental/public/images/products/GR-AVG-A2030D.jpg`
@@ -599,6 +601,7 @@ Only genuine **manufacturer product photos** (`.jpg`, `.jpeg`, `.png`, `.webp`) 
 - [ ] **GR-INOV-VOY36** — Inovativ Voyager 36 EVO Collapsible DIT Cart (Inovativ, MPN `501-236`) — [Official Product Page](https://www.inovativ.com/product/voyager-36-evo/) — Target: `apps/av_rental/av_rental/public/images/products/GR-INOV-VOY36.jpg`
 - [ ] **GR-KPO-CSTAND40** — Kupo 40in Master C-Stand w/ Turtle Base & Grip Arm (Kupo, MPN `CT-40MK`) — [Official Product Page](https://kupogrip.com/kupo-40-master-c-stand-w-turtle-base-kit-silver/) — Target: `apps/av_rental/av_rental/public/images/products/GR-KPO-CSTAND40.jpg`
 - [ ] **GR-KPO-KCP700** — Kupo KCP-700 Super Convi Clamp (Kupo, MPN `KCP-700`) — [Official Product Page](https://kupogrip.com/products/convi-clamp/) — Target: `apps/av_rental/av_rental/public/images/products/GR-KPO-KCP700.jpg`
+- [ ] **GR-KPO-SPREAD** — Kupo stand spreader (Kupo, MPN ``) — [Official Product Page](https://kupogrip.com/) — Target: `apps/av_rental/av_rental/public/images/products/GR-KPO-SPREAD.jpg`
 - [ ] **GR-KPO-SW10B** — Kupo SW-10B 10kg Saddle Sandbag (Kupo, MPN `SW-10B`) — [Official Product Page](https://kupogrip.com/products/sandbag/) — Target: `apps/av_rental/av_rental/public/images/products/GR-KPO-SW10B.jpg`
 - [ ] **GR-MAG-GEMINISR** — Magliner Gemini Sr. Convertible Hand Truck (Magliner, MPN `GMK81UA4`) — [Official Product Page](https://www.magliner.com/product/convertible-hand-trucks/gemini-sr) — Target: `apps/av_rental/av_rental/public/images/products/GR-MAG-GEMINISR.jpg`
 - [ ] **GR-MAG-JUNIOR** — Magliner Junior Modified Film Production Cart (Magliner, MPN `MAG-JR-MOD`) — [Official Product Page](https://www.magliner.com/carts) — Target: `apps/av_rental/av_rental/public/images/products/GR-MAG-JUNIOR.jpg`

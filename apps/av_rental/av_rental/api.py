@@ -66,6 +66,8 @@ LINE_COLUMNS = [
     "is_locked",
     "show_on_customer_documents",
     "returnable",
+    "allow_removal",
+    "shortage_severity",
     "line_type",
     "kit_source",
     "external_remarks",
@@ -318,8 +320,29 @@ def warehouse_pull_sheet(
         public["assigned_frankenstein_note"] = (
             (line_match.get("assigned_frankenstein_note") or "") if line_match else ""
         )
+        severity = (line_match or {}).get("shortage_severity") or ""
+        stock = float(public.get("warehouse_stock_qty") or 0)
+        planned = float(public.get("planned_qty") or 0)
+        if severity == "Warning" and planned > stock:
+            public["staff_warning"] = "Source, buy, or sub-hire before prep"
         rows.append(public)
-    return {"columns": _t_cols(PULL_SHEET_COLUMNS), "rows": rows}
+    from av_rental.catalog_kit_visibility import source_before_prep_list
+
+    warnings = [
+        {
+            "item_code": row["item_code"],
+            "qty_short": max(float(row.get("planned_qty") or 0) - float(row.get("warehouse_stock_qty") or 0), 0),
+            "planned_out": row.get("planned_out") or "",
+            "action": row.get("staff_warning"),
+        }
+        for row in rows
+        if row.get("staff_warning")
+    ]
+    return {
+        "columns": _t_cols(PULL_SHEET_COLUMNS + [{"label": "Staff Warning", "fieldname": "staff_warning", "fieldtype": "Data", "width": 220}]),
+        "rows": rows,
+        "source_before_prep": source_before_prep_list(warnings),
+    }
 
 
 @frappe.whitelist()
@@ -564,26 +587,38 @@ def equipment_availability(
     except domain.DomainError as exc:
         _raise_domain(exc)
 
-    from av_rental.catalog_kit_visibility import expand_kit_demand, roll_up_kit_shortages
+    from av_rental.catalog_kit_visibility import (
+        expand_kit_demand,
+        kit_shortage_warnings,
+        roll_up_kit_shortages,
+        source_before_prep_list,
+    )
     from av_rental.catalog_set_contents import set_contents_for
 
     booked_lines = frappe.get_all(
         "Rental Line",
-        fields=["name", "item_code", "parent_rental_line", "qty"],
+        fields=["name", "item_code", "parent_rental_line", "qty", "gear_list", "planned_out", "shortage_severity"],
     )
     kit_codes = {(line.get("item_code") or "").strip().upper() for line in booked_lines}
     contents_by_kit = {code: set_contents_for(code) for code in kit_codes if code}
-    rows = roll_up_kit_shortages(rows, expand_kit_demand(booked_lines, contents_by_kit), contents_by_kit)
+    demand = expand_kit_demand(booked_lines, contents_by_kit)
+    warnings = kit_shortage_warnings(rows, demand, contents_by_kit)
+    rows = roll_up_kit_shortages(rows, demand, contents_by_kit)
     if int(shortages_only or 0):
         rows = [row for row in rows if float(row.get("shortage_incl_holds_qty") or row.get("shortage_qty") or 0) > 0]
     can_view = frappe.session.user == "Administrator" or bool(roles & {"System Manager", "Rental Manager"})
+    staff = can_view or bool(roles & {"Warehouse Technician", "Service Technician", "Sales User"})
     if not can_view:
         # Keep all competing demand, even when the viewer cannot see the bookings.
         rows = availability.redact_availability_rows(rows)
     for row in rows:
         row["peak_at"] = _stamp_public(row.get("peak_at"))
         row["category"] = category_by_item.get(row["item_code"], "")
-    return {"columns": _t_cols(AVAILABILITY_COLUMNS), "rows": rows}
+    payload = {"columns": _t_cols(AVAILABILITY_COLUMNS), "rows": rows}
+    if staff:
+        payload["component_warnings"] = warnings
+        payload["source_before_prep"] = source_before_prep_list(warnings)
+    return payload
 
 
 @frappe.whitelist()
@@ -688,8 +723,10 @@ def _financials(rental_project, lines, events):
         if frappe.db.exists("DocType", "Gear Maintenance Ticket")
         else []
     )
+    from av_rental.catalog_kit_visibility import commercial_billing_lines
+
     summary = pricing.project_financials(
-        lines,
+        commercial_billing_lines(lines),
         events,
         tickets,
         profile=profile,
@@ -1067,6 +1104,12 @@ def add_kit_to_gear_list(gear_list: str, gear_kit: str, multiplier: float = 1, i
             "unit_weight_kg": item["unit_weight_kg"],
             "unit_power_watts": item["unit_power_watts"],
             "description": item["description"],
+            "kit_component": 0 if item["is_primary"] else 1,
+            "show_on_customer_documents": item.get("show_on_customer_documents", 1),
+            "returnable": item.get("returnable", 1),
+            "is_locked": item.get("is_locked", 0 if item["is_primary"] else 1),
+            "allow_removal": item.get("allow_removal", 0),
+            "shortage_severity": item.get("shortage_severity") or "Blocking",
         }
         if not item["is_primary"] and primary_line_name:
             doc_data["parent_rental_line"] = primary_line_name
@@ -1430,7 +1473,13 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                         if group_name and frappe.db.exists("Item Group", group_name)
                         else None
                     ),
-                    "companions": [dict(c) for c in product.get("companions", ())],
+                    "companions": [dict(c) for c in product.get("companions", ())]
+                    or [
+                        dict(c)
+                        for c in __import__(
+                            "av_rental.catalog_kit_visibility", fromlist=["default_addon_suggestions"]
+                        ).default_addon_suggestions(product)
+                    ],
                 }
                 if has_photo_fields:
                     doc_data["image"] = photo["image"] or None
@@ -1451,12 +1500,28 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                     # Child links are written after every product exists.
                     doc_data["is_combination"] = 0
                     doc_data["set_contents"] = []
+                if prod_meta.has_field("default_shortage_severity"):
+                    doc_data["default_shortage_severity"] = (
+                        catalog_products.product_map().get(code, {}).get("default_shortage_severity") or "Blocking"
+                    )
                 if prod_meta.has_field("spare_parts"):
                     category = catalog.item_type_map().get(product.get("item_type"), {}).get("category") or ""
                     doc_data["spare_parts"] = catalog_products.spare_parts_for(product, category)
                 frappe.get_doc(doc_data).insert(ignore_permissions=True)
                 counts["product_references_created"] += 1
-            elif has_photo_fields and photo["image"]:
+            else:
+                if prod_meta.has_field("default_shortage_severity"):
+                    current = frappe.db.get_value("Gear Product Reference", code, "default_shortage_severity")
+                    wanted = catalog_products.product_map().get(code, {}).get("default_shortage_severity") or "Blocking"
+                    if current != wanted:
+                        frappe.db.set_value(
+                            "Gear Product Reference",
+                            code,
+                            "default_shortage_severity",
+                            wanted,
+                            update_modified=False,
+                        )
+            if frappe.db.exists("Gear Product Reference", code) and has_photo_fields and photo["image"]:
                 existing_img = frappe.db.get_value("Gear Product Reference", code, "image")
                 if not existing_img:
                     frappe.db.set_value(
@@ -1484,12 +1549,13 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                 if not contents or not frappe.db.exists("Gear Product Reference", code):
                     continue
                 doc = frappe.get_doc("Gear Product Reference", code)
-                if doc.get("set_contents"):
-                    continue
                 doc.is_combination = 1
                 doc.set("set_contents", [])
                 for row in contents:
                     doc.append("set_contents", dict(row))
+                if prod_meta.has_field("default_shortage_severity"):
+                    product = catalog_products.product_map().get(code) or {}
+                    doc.default_shortage_severity = product.get("default_shortage_severity") or "Blocking"
                 doc.save(ignore_permissions=True)
 
         if frappe.db.exists("DocType", "Gear Kit"):
@@ -1501,7 +1567,9 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                     continue
                 kit_items = []
                 missing_item = False
-                for row in POWER_SET_CONTENTS[kit["package_product"]]:
+                from av_rental.catalog_set_contents import set_contents_for
+
+                for row in set_contents_for(kit["package_product"]):
                     item_code = row["component_product"]
                     if not frappe.db.exists("Item", item_code):
                         missing_item = True
@@ -1512,6 +1580,11 @@ def seed_reference_catalog(seed_products: int = 1, create_items: int = 0):
                             "qty": row["qty"],
                             "is_primary": row.get("is_primary") or 0,
                             "notes": row.get("notes") or "",
+                            "show_on_customer_documents": int(row.get("show_on_customer_documents") or 0),
+                            "returnable": int(row.get("returnable") or 0),
+                            "is_locked": int(row.get("is_locked") or 0),
+                            "allow_removal": int(row.get("allow_removal") or 0),
+                            "shortage_severity": row.get("shortage_severity") or "Blocking",
                         }
                     )
                 if missing_item or not kit_items:
@@ -3768,6 +3841,18 @@ def get_operational_alerts():
             "title": f"Pending Bench QC at {dr.dock_bay}",
             "detail": f"{dr.name} ({dr.cases_received} case(s))",
         })
+    try:
+        prep = source_before_prep()
+        for group in prep.get("source_before_prep") or []:
+            for item in group.get("items") or []:
+                alerts.append({
+                    "severity": "warning",
+                    "category": "source_before_prep",
+                    "title": f"Source {item.get('item_code')} before prep",
+                    "detail": f"{group.get('date')}: {item.get('action') or 'Source, buy, or sub-hire before prep'}",
+                })
+    except Exception:
+        pass
     return {"count": len(alerts), "alerts": alerts}
 
 
@@ -3862,6 +3947,31 @@ def get_smart_suggestions(gear_list: str):
             }
         )
 
+    from av_rental.catalog_kit_visibility import default_addon_suggestions
+    from av_rental.catalog_products import product_map
+
+    products = product_map()
+    for item_code, prod_code in prod_by_item.items():
+        if by_prod.get(prod_code):
+            continue
+        product = products.get(prod_code) or {}
+        extras = []
+        for comp in default_addon_suggestions(product):
+            extras.append(
+                {
+                    "companion_type": comp.get("companion_type") or "",
+                    "companion_product": comp.get("companion_product") or "",
+                    "companion_item_code": comp.get("companion_product") or "",
+                    "companion_item_name": (products.get(comp.get("companion_product") or "") or {}).get("product_name")
+                    or comp.get("companion_type")
+                    or "",
+                    "qty": comp.get("qty") or 1,
+                    "is_required": comp.get("is_required") or 0,
+                    "notes": comp.get("notes") or "",
+                }
+            )
+        if extras:
+            by_prod[prod_code] = extras
     companions_by_item = {ic: by_prod.get(pc, []) for ic, pc in prod_by_item.items()}
     return {
         "gear_list": gear_list,
@@ -4038,7 +4148,45 @@ def get_warehouse_day_board(target_date: str | None = None, wh_filter: str | Non
         turnaround_hours_by_item=turn_map,
     )
     board["allocations"] = planning.day_allocations(t_date, gear_lists, sub_hires, shifts)
+    from av_rental.catalog_kit_visibility import source_before_prep_list
+
+    stock_map = _stock_by_item([line["item_code"] for line in lines if line.get("item_code")])
+    warnings = []
+    for line in lines:
+        if (line.get("shortage_severity") or "") != "Warning":
+            continue
+        stock = float(stock_map.get(line.get("item_code")) or 0)
+        planned = float(line.get("qty") or 0)
+        if planned > stock:
+            warnings.append(
+                {
+                    "item_code": line.get("item_code"),
+                    "qty_short": planned - stock,
+                    "gear_list": line.get("gear_list"),
+                    "planned_out": line.get("planned_out") or t_date,
+                    "action": "Source, buy, or sub-hire before prep",
+                }
+            )
+    board["source_before_prep"] = source_before_prep_list(warnings)
     return board
+
+
+@frappe.whitelist()
+def source_before_prep(from_date: str | None = None, to_date: str | None = None, warehouse: str | None = None):
+    """Staff list of Warning-severity shortages to buy or source before prep, grouped by date."""
+    _require_roles(
+        {"System Manager", "Rental Manager", "Warehouse Technician", "Service Technician", "Sales User"},
+        "Your role does not permit this operation",
+    )
+    start = from_date or nowdate()
+    end = to_date or start
+    payload = equipment_availability(start, end, warehouse=warehouse, shortages_only=0)
+    return {
+        "from_date": start,
+        "to_date": end,
+        "source_before_prep": payload.get("source_before_prep") or [],
+        "component_warnings": payload.get("component_warnings") or [],
+    }
 
 
 @frappe.whitelist()

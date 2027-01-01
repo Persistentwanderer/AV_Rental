@@ -61,6 +61,7 @@
   "daily_rate",
   "replacement_value",
   "is_consumable",
+  "default_shortage_severity",
   "section_break_companions",
   "companions",
   "section_break_set_contents",
@@ -421,6 +422,14 @@
    "fieldname": "is_consumable",
    "fieldtype": "Check",
    "label": "Is Consumable"
+  },
+  {
+   "default": "Blocking",
+   "fieldname": "default_shortage_severity",
+   "fieldtype": "Select",
+   "label": "Default Shortage Severity",
+   "options": "Blocking\nWarning",
+   "description": "Warning shortages stay on the staff prep list and do not make a parent kit short."
   },
   {
    "fieldname": "section_break_companions",

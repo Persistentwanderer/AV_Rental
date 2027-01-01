@@ -28,7 +28,11 @@
   "domestic_connector",
   "domestic_max_watts",
   "band_16_max_watts",
-  "band_32_max_watts"
+  "band_32_max_watts",
+  "sb_crew_addons",
+  "auto_add_stand_sandbags",
+  "sandbags_per_stand",
+  "default_sandbag_product"
  ],
  "fields": [
   {
@@ -165,6 +169,29 @@
    "fieldname": "band_32_max_watts",
    "fieldtype": "Float",
    "label": "32 A Band Max Watts"
+  },
+  {
+   "fieldname": "sb_crew_addons",
+   "fieldtype": "Section Break",
+   "label": "Crew Add-ons"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_add_stand_sandbags",
+   "fieldtype": "Check",
+   "label": "Auto-add Sandbags with Stands"
+  },
+  {
+   "default": "2",
+   "fieldname": "sandbags_per_stand",
+   "fieldtype": "Float",
+   "label": "Sandbags per Stand"
+  },
+  {
+   "default": "GR-KPO-SW10B",
+   "fieldname": "default_sandbag_product",
+   "fieldtype": "Data",
+   "label": "Default Sandbag Product"
   }
  ],
  "index_web_pages_for_search": 0,
