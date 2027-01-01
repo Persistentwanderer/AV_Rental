@@ -10,6 +10,18 @@ from av_rental.guards import lock_baseline, reject_delete_with_events
 class RentalProject(Document):
     def validate(self):
         project_defaults(self)
+        if self.studio_venue:
+            studio = frappe.db.get_value(
+                "Studio Venue",
+                self.studio_venue,
+                ["studio_name", "delivery_address", "phone"],
+                as_dict=True,
+            )
+            if studio:
+                self.venue_name = studio.studio_name
+                self.venue_address = studio.delivery_address
+                if studio.phone and not self.site_phone:
+                    self.site_phone = studio.phone
         before = self.get_doc_before_save()
         if self.customer and (not before or self.customer != before.customer):
             self.customer_planning_notes = frappe.db.get_value("Customer", self.customer, "av_planning_notes") or ""

@@ -38,6 +38,16 @@ ERPNext Subscription bills customers, so it is not used for gear leased in from 
 
 The same rows are on **AV Rental → Rental House Directory**, with filters for country, city, category, brand and status.
 
+## Studios
+
+Studio and venue contacts are in [`apps/av_rental/av_rental/data/studios.json`](../apps/av_rental/av_rental/data/studios.json). The loader writes **Studio Venue** records, including published stages and any on-site rental house already in this directory.
+
+```sh
+./scripts/seed-studios.sh
+```
+
+On a **Rental Project**, choose **Studio Venue**. The form fills Venue Name, Venue Address and, when the phone is published, Site Phone. Quotes and the carnet use that venue name. A hold, sub-hire or shipment can point at the same studio. **Studio Directory** filters by country, city, type and minimum stage size.
+
 ## Coverage notes
 
 Priority markets are Ireland, Northern Ireland, the UK, France, the United States and Hong Kong. Secondary hubs include Spain, Belgium, the Netherlands, Germany, Italy, Singapore, mainland China, Japan, Taiwan, the UAE and Australia. Further markets added for visiting productions include Portugal, Switzerland, Austria, the Czech Republic, Hungary, Poland, Malta, the Nordics, Canada, South Korea, Thailand, Malaysia, the Philippines, Vietnam, India, South Africa, Morocco, Mexico, New Zealand and Puerto Rico. Macau desks are stored with country China and market Macau. South Korea desks are stored with country `Korea, Republic of` and market South Korea. Puerto Rico desks are stored with country and market Puerto Rico. US branch `region` is the state or DC code.

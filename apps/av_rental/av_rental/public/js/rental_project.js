@@ -1,4 +1,24 @@
 frappe.ui.form.on("Rental Project", {
+	studio_venue(frm) {
+		if (!frm.doc.studio_venue) {
+			return;
+		}
+		frappe.db.get_value(
+			"Studio Venue",
+			frm.doc.studio_venue,
+			["studio_name", "delivery_address", "phone"],
+			(r) => {
+				if (!r) {
+					return;
+				}
+				frm.set_value("venue_name", r.studio_name);
+				frm.set_value("venue_address", r.delivery_address);
+				if (r.phone && !frm.doc.site_phone) {
+					frm.set_value("site_phone", r.phone);
+				}
+			},
+		);
+	},
 	refresh(frm) {
 		if (frm.is_new()) {
 			return;
