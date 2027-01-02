@@ -9,6 +9,7 @@ from av_rental import api as av_api
 
 def get_context(context):
     context.no_cache = 1
+    context.services = {}
     project = frappe.form_dict.get("project")
     token = frappe.form_dict.get("token")
     if frappe.session.user == "Guest":
@@ -22,6 +23,10 @@ def get_context(context):
         return context
     try:
         context.quote = av_api.get_online_quote(rental_project=project, quote_token=token)
+        if token:
+            from av_rental.portal import quote_services
+            context.services = quote_services(context.quote["project"], token)
+            context.timezone = frappe.utils.get_system_timezone()
         context.quote_token = token
         context.error = None
     except Exception as exc:

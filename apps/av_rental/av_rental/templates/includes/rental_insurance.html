@@ -1,0 +1,61 @@
+<section class="border rounded p-3 mt-4 d-print-none" id="av-insurance">
+  <h3>{{ _("Insurance Certificate") }}</h3>
+  <p>{{ _("Your PDF is private. Staff check the policy separately before dispatch.") }}</p>
+  <div id="av-insurance-status" role="status" data-status="{{ services.insurance | e }}">
+    {% if services.insurance == "Pending" %}
+      {{ _("Certificate received and awaiting review.") }}
+    {% elif services.insurance == "Replacement Requested" %}
+      {{ _("Please upload a replacement certificate.") }}
+    {% elif services.insurance == "Reviewed" %}
+      {{ _("Certificate reviewed. You can send an updated copy if needed.") }}
+    {% endif %}
+  </div>
+  {% if services.insurance != "Pending" %}
+    <form id="av-certificate-form" class="mt-2">
+      <label>{{ _("Certificate of insurance (PDF up to 5 MiB)") }}
+        <input type="file" class="d-block mt-1" accept=".pdf,application/pdf" required>
+      </label>
+      <button type="submit" class="btn btn-primary">{{ _("Send for review") }}</button>
+      <p role="alert" class="text-danger mt-2" hidden>{{ _("Choose a complete PDF certificate.") }}</p>
+    </form>
+    <script>
+    (function () {
+      const form = document.getElementById("av-certificate-form");
+      const button = form.querySelector("button");
+      const error = form.querySelector("[role=alert]");
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const file = form.querySelector("input").files[0];
+        error.hidden = true;
+        if (!file || !file.size || file.size > 5 * 1024 * 1024 || !/\.pdf$/i.test(file.name)) {
+          error.hidden = false;
+          return;
+        }
+        button.disabled = true;
+        const reader = new FileReader();
+        reader.onerror = () => { error.hidden = false; button.disabled = false; };
+        reader.onload = () => frappe.call({
+          method: "av_rental.portal.submit_insurance",
+          args: {
+            rental_project: {{ quote.project | tojson }},
+            quote_token: {{ quote_token | tojson }},
+            content: reader.result.split(",")[1],
+          },
+          callback({message}) {
+            if (!message) return;
+            const status = document.getElementById("av-insurance-status");
+            status.dataset.status = message.status;
+            status.textContent = message.status === "Pending"
+              ? {{ _("Certificate received and awaiting review.") | tojson }}
+              : {{ _("Certificate reviewed. You can send an updated copy if needed.") | tojson }};
+            form.reset();
+            form.hidden = message.status === "Pending";
+          },
+          always() { button.disabled = false; },
+        });
+        reader.readAsDataURL(file);
+      });
+    })();
+    </script>
+  {% endif %}
+</section>

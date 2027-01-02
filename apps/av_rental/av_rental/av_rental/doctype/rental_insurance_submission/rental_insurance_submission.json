@@ -1,0 +1,96 @@
+{
+ "doctype": "DocType",
+ "module": "AV Rental",
+ "name": "Rental Insurance Submission",
+ "creation": "2027-01-02 09:15:00.000000",
+ "modified": "2027-01-02 09:15:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "autoname": "format:COI-{YYYY}-{#####}",
+ "field_order": [
+  "rental_project",
+  "submitted_by",
+  "certificate",
+  "file_digest",
+  "status",
+  "reviewed_by",
+  "reviewed_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "rental_project",
+   "label": "Rental Project",
+   "fieldtype": "Link",
+   "options": "Rental Project",
+   "in_list_view": 1,
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "submitted_by",
+   "label": "Submitted By",
+   "fieldtype": "Link",
+   "options": "User",
+   "in_list_view": 1,
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "certificate",
+   "label": "Insurance Certificate",
+   "fieldtype": "Attach",
+   "read_only": 1
+  },
+  {
+   "fieldname": "file_digest",
+   "label": "File Digest",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Pending\nReviewed\nReplacement Requested",
+   "default": "Pending",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_by",
+   "label": "Reviewed By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_at",
+   "label": "Reviewed At",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "actions": [],
+ "links": [],
+ "states": []
+}

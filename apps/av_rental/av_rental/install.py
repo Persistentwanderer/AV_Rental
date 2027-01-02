@@ -8,6 +8,7 @@ import frappe
 
 SCRIPTS = (
     ("Sales Invoice", "invoice_delivery.js", "AV Rental Invoice Delivery"),
+    ("Rental Insurance Submission", "insurance_submission.js", "AV Rental Insurance Review"),
     ("Rental Request", "rental_request.js", "AV Rental Request Review"),
     ("Item", "item_webshop.js", "AV Rental Webshop"),
     ("Gear List", "gear_list.js", "AV Rental Gear List"),
@@ -249,6 +250,7 @@ ROLE_MATRIX = {
         "Partner Rental House": ("read", "write", "create", "delete", "report", "export", "print"),
         "Supplier Lease Agreement": ("read", "write", "create", "delete", "report", "export", "print"),
         "Studio Venue": ("read", "write", "create", "delete", "report", "export", "print"),
+        "Rental Insurance Submission": ("read", "write", "report"),
         "Rental Pickup Pass": ("read", "write", "create", "delete", "report", "export", "print"),
         "Vehicle Class": ("read", "write", "create", "delete", "report", "export", "print"),
         "Rental Dropoff Receipt": ("read", "write", "create", "delete", "report", "export", "print"),

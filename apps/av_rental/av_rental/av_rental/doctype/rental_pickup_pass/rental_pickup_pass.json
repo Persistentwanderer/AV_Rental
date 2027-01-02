@@ -11,6 +11,7 @@
   "gear_list",
   "dock_bay",
   "status",
+  "show_on_portal",
   "cb_win",
   "pickup_window_start",
   "pickup_window_end",
@@ -63,6 +64,13 @@
    "options": "Active\nPicked Up\nCancelled\nExpired",
    "default": "Active",
    "in_list_view": 1
+  },
+  {
+   "fieldname": "show_on_portal",
+   "label": "Show appointment on customer portal",
+   "fieldtype": "Check",
+   "default": "0",
+   "no_copy": 1
   },
   {
    "fieldname": "cb_win",
@@ -130,7 +138,7 @@
  "istable": 0,
  "issingle": 0,
  "links": [],
- "modified": "2026-12-27 23:35:00.000000",
+ "modified": "2027-01-02 09:15:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "Rental Pickup Pass",

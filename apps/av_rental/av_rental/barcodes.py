@@ -215,3 +215,16 @@ def reader_tags(tags):
             raise ValueError("Invalid RFID tag")
         unique[value.strip().upper()] = None
     return list(unique)
+
+
+def qr_svg(code):
+    """Render the code locally with the same quiet zone on paper and in the portal."""
+    import pyqrcode
+
+    matrix = pyqrcode.create(code, error="M", mode="binary", encoding="utf-8").code
+    size = len(matrix) + 8
+    path = "".join(f"M{x+4} {y+4}h1v1h-1z" for y, row in enumerate(matrix)
+                   for x, bit in enumerate(row) if bit)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" '
+            'width="38mm" height="38mm" shape-rendering="crispEdges">'
+            f'<rect width="100%" height="100%" fill="white"/><path d="{path}"/></svg>')

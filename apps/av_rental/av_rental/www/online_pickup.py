@@ -22,6 +22,10 @@ def get_context(context):
         return context
     try:
         context.pickup = av_api.get_online_pickup(rental_project=project, pickup_token=token)
+        if token:
+            from av_rental.portal import pickup_services
+            context.passes = pickup_services(context.pickup["project"], token)
+            context.timezone = frappe.utils.get_system_timezone()
         context.error = None
     except Exception as exc:
         context.pickup = None

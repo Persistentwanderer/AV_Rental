@@ -5,6 +5,7 @@
     <div class="alert alert-danger">{{ error | e }}</div>
   {% elif pickup %}
     <h2>{{ _("Pickup Load") }}: {{ pickup.project_title | e }}</h2>
+    {% if passes %}{% include "templates/includes/rental_passes.html" %}{% endif %}
     <p><b>{{ pickup.recommendation.class_rating | e }}</b></p>
     <p>{{ pickup.recommendation.bring_at_least | e }}</p>
     <p>
