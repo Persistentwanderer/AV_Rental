@@ -203,7 +203,10 @@ def _requests():
     frappe.db.set_value(product.doctype, product.name, dict(published_online=0, linked_item=line.item_code))
     start, end = [add_days(nowdate(), n) + "T09:00" for n in (3, 5)]
     row = dict(product=product.name, qty=2, daily_rate=1, item_code="OTHER")
+    frappe.db.set_single_value("AV Rental Settings", "allow_guest_catalogue", 0)
     frappe.set_user("Guest")
+    assert operations.guest_catalogue() is None
+    _reject(operations.published_products, frappe.PermissionError)
     _reject(lambda: operations.submit_request(start, end, [row]), frappe.PermissionError)
     frappe.set_user(customer)
     _reject(lambda: operations.submit_request(start, end, [row]))
@@ -212,17 +215,29 @@ def _requests():
     product.published_online = product.featured_online = 1
     product.online_rate = 45
     product.save()
+    frappe.db.set_single_value("AV Rental Settings", "allow_guest_catalogue", 1)
+    frappe.set_user("Guest")
+    public = operations.guest_catalogue()
+    assert all(set(r) == {"product_name", "featured_online", "online_rate"} for r in public)
+    assert any(r["product_name"] == product.product_name and r["online_rate"] == 45 for r in public)
+    _reject(lambda: operations.submit_request(start, end, [row]), frappe.PermissionError)
     frappe.set_user(customer)
     _reject(lambda: operations.submit_request(end, start, [row]))
     _reject(lambda: operations.submit_request(start, end, [row, row]))
     _reject(lambda: operations.submit_request(start, end, [dict(row, qty=-1)]))
-    name = operations.submit_request(start, end, [row])
+    _reject(lambda: operations.submit_request(start, end, [row], fulfilment_method="Delivery"))
+    _reject(lambda: operations.submit_request(start, end, [row], fulfilment_method="Collection", delivery_address="X"))
+    name = operations.submit_request(start, end, [row], fulfilment_method="Delivery", delivery_address=" Dock 3, Dublin ")
+    collection = operations.submit_request(start, end, [row], fulfilment_method="Collection")
     assert not frappe.has_permission("Rental Request", "read", name)
     args = (name, project.customer, project.company, project.warehouse)
     _reject(lambda: operations.request_hold(*args), frappe.PermissionError)
     frappe.set_user(manager)
     doc = frappe.get_doc("Rental Request", name)
     assert doc.requested_by == customer and not doc.rental_hold
+    assert (doc.fulfilment_method, doc.delivery_address) == ("Delivery", "Dock 3, Dublin")
+    pickup = frappe.get_doc("Rental Request", collection)
+    assert pickup.fulfilment_method == "Collection" and not pickup.delivery_address
     doc.items[0].daily_rate = 1
     _reject(doc.save, frappe.PermissionError)
     hold = operations.request_hold(*args)
@@ -230,6 +245,7 @@ def _requests():
     record = frappe.get_doc("Rental Hold", hold)
     assert record.hold_priority == "2nd Hold" and record.items[0].item_code == line.item_code
     assert record.items[0].daily_rate == 45 and record.items[0].qty == 2
+    assert (record.fulfilment_method, record.delivery_address) == ("Delivery", "Dock 3, Dublin")
 
 
 def _intake():

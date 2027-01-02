@@ -53,6 +53,8 @@
   "studio_venue",
   "venue_name",
   "venue_address",
+  "fulfilment_method",
+  "delivery_address",
   "site_contact",
   "site_phone",
   "column_break_schedule",
@@ -400,6 +402,18 @@
    "label": "Venue Address"
   },
   {
+   "fieldname": "fulfilment_method",
+   "fieldtype": "Select",
+   "label": "Fulfilment Method",
+   "options": "\nCollection\nDelivery"
+  },
+  {
+   "fieldname": "delivery_address",
+   "fieldtype": "Small Text",
+   "label": "Delivery Address",
+   "mandatory_depends_on": "eval:doc.fulfilment_method=='Delivery'"
+  },
+  {
    "fieldname": "site_contact",
    "fieldtype": "Data",
    "label": "Site Contact"
@@ -737,7 +751,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-29 01:00:00.000000",
+ "modified": "2027-01-02 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "Rental Project",

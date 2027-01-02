@@ -13,6 +13,7 @@ frappe.ui.form.on("Sales Invoice", {
 			frm.add_custom_button(__("Accounting Export"), () => frappe.prompt([
 				{fieldname:"target", fieldtype:"Select", label:__("Format"), reqd:1, options:[
 					{value:"quickbooks",label:"QuickBooks CSV"}, {value:"xero",label:"Xero US CSV"},
+					{value:"sage",label:__("Sage 50 review CSV")}, {value:"accountsiq",label:__("AccountsIQ review CSV")},
 					{value:"exact",label:"Exact Online JSON"}, {value:"xrechnung",label:"XRechnung UBL XML"},
 				]},
 				{fieldname:"buyer_reference", fieldtype:"Data", label:__("Buyer Reference"), depends_on:"eval:doc.target==='xrechnung'"},
@@ -22,10 +23,12 @@ frappe.ui.form.on("Sales Invoice", {
 				if (!message) return;
 				const link = document.createElement("a");
 				const format = {xrechnung:"xml", exact:"json"}[values.target] || "csv";
-				link.download = frm.doc.name + "-" + values.target + "." + format;
+				const review = ["sage", "accountsiq"].includes(values.target);
+				link.download = frm.doc.name + "-" + values.target + (review ? "-review." : ".") + format;
 				link.href = URL.createObjectURL(new Blob([message], {type:"application/octet-stream"}));
 				link.click();
 				setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+				if (review) frappe.msgprint(__("Review ledger rows and VAT before import. Each row represents one income account."));
 				if (format === "xml") frappe.msgprint(__("Validate this XML with KoSIT before sending."));
 			}, __("Accounting Export")));
 		}

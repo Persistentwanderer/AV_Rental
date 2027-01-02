@@ -62,14 +62,54 @@ def _csv(records):
     return output.getvalue()
 
 
+def _ledger_review(invoice, target, settings, issued, due, tax_code, vat, total_tax):
+    """Prepare base-currency review rows. Never spread a tax residual between accounts."""
+    customer = required(settings.get("customers", {}), required(invoice, "customer"))
+    reference = required(invoice, "name")
+    if Decimal(str(invoice.get("conversion_rate", 1))) != 1:
+        raise ValueError("Ledger review requires a base currency invoice")
+    if target == "sage":
+        if len(customer) > 8 or len(reference) > 30 or not re.fullmatch(r"T(?:0|[1-9][0-9]?)", tax_code):
+            raise ValueError("Check Sage account, invoice reference and tax code (T0 to T99)")
+        rows = [["Transaction Type", "Account", "Nominal Code", "Department", "Date", "Reference",
+                 "Details", "Net", "T/C", "Tax"]]
+    else:
+        rows = [["Account", "GL Acc", "Date", "External Reference", "Description", "Net Amt",
+                 "VAT Code", "VAT Amt", "Line Total", "Currency", "Due Date"]]
+
+    totals = {}
+    for item in invoice["items"]:
+        account = required(settings.get("accounts", {}), required(item, "income_account"))
+        totals[account] = totals.get(account, Decimal(0)) + amount(item["net_amount"])
+
+    allocated = Decimal(0)
+    for account, net in totals.items():
+        tax = amount(net * vat / 100)
+        allocated += tax
+        date = issued.strftime("%d/%m/%Y")
+        description = f"Sales Invoice {reference}"
+        if target == "sage":
+            if len(account) > 8 or max(net, tax) >= 100000000:
+                raise ValueError("Sage nominal code or amount exceeds the audit trail field size")
+            rows.append(["SI", customer, account, "", date, reference, description, net, tax_code, tax])
+        else:
+            rows.append([customer, account, date, reference, description, net, tax_code, tax, net + tax,
+                         invoice["currency"], due.strftime("%d/%m/%Y")])
+    if allocated != total_tax:
+        raise ValueError("VAT rounded by ledger account differs from the invoice. Review manually.")
+    return _csv(rows)
+
+
 def accounting_file(invoice, target, settings):
-    _, vat, _tax = review(invoice)
+    _, vat, total_tax = review(invoice)
     if invoice["currency"] != required(settings, "currency"):
         raise ValueError("Choose a matching company and currency mapping")
     tax_code = required(settings.get("tax_codes", {}), format(vat.normalize(), "f"))
     customer = invoice["customer_name"]
     name = invoice["name"]
     issued, due = (parse_dt(invoice[field]) for field in ("posting_date", "due_date"))
+    if target in ("sage", "accountsiq"):
+        return _ledger_review(invoice, target, settings, issued, due, tax_code, vat, total_tax)
     if target == "quickbooks":
         rows = [["Invoice number", "Customer", "Invoice date", "Due date", "Product/Service", "Quantity",
                  "Item rate", "Item amount", "Item tax code"]]

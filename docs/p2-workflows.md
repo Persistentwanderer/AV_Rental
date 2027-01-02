@@ -48,6 +48,14 @@ Configure each enabled format under `av_invoice_exports` in the site configurati
     "Example Company": {
       "quickbooks": {"currency":"EUR","tax_codes":{"19":"VAT19"}},
       "xero": {"currency":"EUR","tax_codes":{"19":"VAT19"},"accounts":{"Sales - EC":"4000"}},
+      "sage": {
+        "currency":"EUR","tax_codes":{"23":"T1","13.5":"T2"},
+        "customers":{"CUST-001":"C001"},"accounts":{"Sales - EC":"4000"}
+      },
+      "accountsiq": {
+        "currency":"EUR","tax_codes":{"23":"STANDARD","13.5":"REDUCED"},
+        "customers":{"CUST-001":"C001"},"accounts":{"Sales - EC":"4000"}
+      },
       "exact": {
         "currency":"EUR","journal":"70","tax_codes":{"19":"V19"},
         "customers":{"CUST-001":"replace-with-account-uuid"},
@@ -68,6 +76,15 @@ Configure each enabled format under `av_invoice_exports` in the site configurati
 - The [Xero US invoice template](https://central.xero.com/0/article/Import-customer-invoices-US) uses month/day/year dates. Enter exact account and tax codes. The export uses ERPNext customer names and item codes.
 - The [Exact Online sales invoice](https://support.exactonline.com/community/s/article/All-All-DNO-Content-api--example-sales-invoice?language=en_GB) export is a reviewable JSON draft for an integration that maps customer and item UUIDs. Check the target journal, currency and payment terms. The export does not authenticate or call an API.
 - Exports support a single rate on tax-exclusive line totals in a two-decimal currency. They reject returns, negative lines, multiple instalments, invoice-level discounts, adjustments and mismatched totals. Destination import, tax code correctness and any production posting remain unverified.
+
+### Sage 50 and AccountsIQ review files
+
+Choose the relevant review CSV in Accounting Export. Replace the illustrative tax codes with the company's approved mappings. Map ERPNext Customer IDs to account references and each income account to its destination ledger code. Use the company base currency. The file groups net amounts by mapped code, calculates VAT per group and stops if their sum differs from the submitted VAT. Missing mappings, unsafe cells or foreign exchange also stop the download.
+
+- The [Sage 50 audit trail](https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=250321114601443) layout uses SI, day/month/year dates and a blank department. Account references and nominal codes allow eight characters, invoice references allow 30 and tax codes run from T0 to T99. Check grouping and payment terms separately.
+- The [AccountsIQ sales batch](https://help.accountsiq.com/en_GB/283452-how-does-batch-invoicing-work) worksheet includes the invoice reference, currency and due date. Each batch line can create a separate invoice. Review multi-account invoices together before transferring figures. Check customer terms, dimensions and currency in AccountsIQ.
+
+Both downloads are review worksheets. Neither has been certified for direct import. No file is uploaded or posted by the rental app.
 
 ## Electronic invoice validation (#143)
 

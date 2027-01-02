@@ -110,15 +110,26 @@ def _delivery():
     invoice = api.create_sales_invoice_from_project(project.name)["sales_invoice"]
     args = (invoice, "Test Platform", uid)
     _reject(lambda: desk_tools.record_delivery(*args, "Queued", "No receipt"))
-    frappe.get_doc("Sales Invoice", invoice).submit()
+    _reject(lambda: desk_tools.invoice_export(invoice, "sage"))
+    posted = frappe.get_doc("Sales Invoice", invoice).submit()
+    ledger = dict(currency=project.currency, customers={posted.customer: "C001"},
+                  accounts={r.income_account: "4000" for r in posted.items})
     from unittest.mock import patch
     with patch.dict(frappe.conf, {"av_invoice_exports": {
-        project.company: {"quickbooks": {"currency": project.currency, "tax_codes": {"0": "NONE"}}}
+        project.company: {
+            "quickbooks": {"currency": project.currency, "tax_codes": {"0": "NONE"}},
+            "sage": dict(ledger, tax_codes={"0": "T0"}),
+            "accountsiq": dict(ledger, tax_codes={"0": "ZERO"}),
+        }
     }}):
         assert invoice in desk_tools.invoice_export(invoice, "quickbooks")
         _reject(lambda: desk_tools.invoice_export(invoice, "xero"))
+        for target in ("sage", "accountsiq"):
+            rows = desk_tools.invoice_export(invoice, target)
+            assert invoice in rows and "C001,4000" in rows
         frappe.db.set_value("Sales Invoice", invoice, "av_exclude_accounting_export", 1)
-        _reject(lambda: desk_tools.invoice_export(invoice, "quickbooks"))
+        for target in ("quickbooks", "sage", "accountsiq"):
+            _reject(lambda: desk_tools.invoice_export(invoice, target))
         frappe.db.set_value("Sales Invoice", invoice, "av_exclude_accounting_export", 0)
     first = desk_tools.record_delivery(*args, "Sent", "Ref 1")
     assert desk_tools.record_delivery(*args, "Sent", "Ref 1") == first
@@ -127,6 +138,7 @@ def _delivery():
     assert [r.status for r in desk_tools.delivery_history(invoice)] == ["Accepted", "Sent"]
     frappe.set_user(_user("Warehouse Technician", uid))
     _reject(lambda: desk_tools.delivery_history(invoice), frappe.PermissionError)
+    _reject(lambda: desk_tools.invoice_export(invoice, "accountsiq"), frappe.PermissionError)
 
 
 def _imports():

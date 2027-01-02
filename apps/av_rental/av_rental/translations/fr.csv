@@ -1583,3 +1583,16 @@ Weight Margin (%),Marge de poids (%)
 margin-adjusted,après marge
 Image source URL,URL source de l’image
 Product page URL,URL de la page produit
+Show published products and daily rates to guests,Afficher les produits publiés et les tarifs journaliers aux visiteurs
+Fulfilment Method,Mode de remise
+Collection,Retrait
+Delivery,Livraison
+Choose collection or delivery,Choisissez le retrait ou la livraison
+Enter a plain text delivery address of up to 500 characters,Saisissez une adresse de livraison en texte brut de 500 caractères maximum
+Clear the delivery address or choose delivery,Effacez l’adresse de livraison ou choisissez la livraison
+Sign in to request a quote,Se connecter pour demander un devis
+Search equipment,Rechercher du matériel
+No matching products.,Aucun produit correspondant.
+Sage 50 review CSV,CSV de contrôle Sage 50
+AccountsIQ review CSV,CSV de contrôle AccountsIQ
+Review ledger rows and VAT before import. Each row represents one income account.,Vérifiez les lignes comptables et la TVA avant l’importation. Chaque ligne correspond à un compte de produits.

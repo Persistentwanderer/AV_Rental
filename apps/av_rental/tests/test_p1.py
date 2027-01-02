@@ -6,6 +6,16 @@ from av_rental import availability, custody, domain, planning, pricing, quotes
 
 
 class PlanningTest(unittest.TestCase):
+    def test_fulfilment_requires_consistent_delivery_details(self):
+        self.assertEqual(planning.fulfilment(None, None), ("", ""))
+        self.assertEqual(planning.fulfilment("Collection", ""), ("Collection", ""))
+        self.assertEqual(planning.fulfilment("Delivery", "  Rear gate\nCork "), ("Delivery", "Rear gate\nCork"))
+        for method, address in (("Delivery", " "), ("Collection", "Dublin"), ("", "Dublin"),
+                                ("Courier", ""), ("Delivery", "<b>"), ("Delivery", "A" * 501),
+                                ("Delivery", []), ({"Delivery": True}, None)):
+            with self.subTest(method=method), self.assertRaises(domain.DomainError):
+                planning.fulfilment(method, address)
+
     def test_only_documented_clearance_releases_minor_repairs(self):
         ticket = dict(status="In Repair", severity="Minor", repair_clearance=1, cleared_at="2030-01-01",
                       cleared_by="Manager", clearance_reason="Cosmetic", qty=1, serial_no="123")

@@ -1,7 +1,7 @@
 import frappe
 from frappe.model.document import Document
 
-from av_rental.operations import holiday_dates, project_defaults, update_project_prices
+from av_rental.operations import holiday_dates, project_defaults, update_project_prices, validate_fulfilment
 
 from av_rental import domain
 from av_rental.guards import lock_baseline, reject_delete_with_events
@@ -9,6 +9,7 @@ from av_rental.guards import lock_baseline, reject_delete_with_events
 
 class RentalProject(Document):
     def validate(self):
+        validate_fulfilment(self)
         project_defaults(self)
         if self.studio_venue:
             studio = frappe.db.get_value(
