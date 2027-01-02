@@ -98,6 +98,7 @@ frappe.query_reports["Equipment Availability"] = {
 function resolve_rental_shortage(report, original, qty) {
 	const actions = [];
 	if (frappe.model.can_create("Sub Hire Order")) actions.push({value:"hire", label:__("Sub Hire Order")});
+	if (frappe.model.can_create("Sub Hire RFQ")) actions.push({value:"rfq", label:__("Compare suppliers")});
 	if (frappe.model.can_create("Stock Entry")) actions.push({value:"transfer", label:__("Material Transfer")});
 	if (frappe.model.can_write("Rental Line")) actions.push({value:"swap", label:__("Substitute")});
 	if (!actions.length) return;
@@ -125,9 +126,9 @@ function resolve_rental_shortage(report, original, qty) {
 				return;
 			}
 			if (!(v.qty > 0)) return frappe.msgprint(__("Enter a positive quantity"));
-			if (v.method === "hire") {
+			if (v.method === "hire" || v.method === "rfq") {
 				dialog.hide();
-				frappe.new_doc("Sub Hire Order", {item_code:original, qty:v.qty, status:"Requested",
+				frappe.new_doc(v.method === "rfq" ? "Sub Hire RFQ" : "Sub Hire Order", {item_code:original, qty:v.qty,
 					needed_from:report.get_filter_value("from_date"), needed_until:report.get_filter_value("to_date")});
 			} else if (v.method === "transfer") {
 				if (!v.source || !v.target || v.source === v.target) return frappe.msgprint(__("Choose two different warehouses"));

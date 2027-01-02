@@ -1638,3 +1638,22 @@ No serial recorded,Keine Seriennummer erfasst
 PAT inspection list,PAT-Prüfliste
 Print,Drucken
 Unable to load inspection records.,Prüfprotokolle konnten nicht geladen werden.
+Allocated cost,Zugeordnete Kosten
+Allocated qty,Zugeordnete Menge
+Compare suppliers,Lieferanten vergleichen
+Create one requested order per selected supplier? This locks the comparison.,Je ausgewähltem Lieferanten eine Anfrage anlegen? Der Vergleich wird gesperrt.
+Create requested orders,Anfragen anlegen
+Enter daily rates in company currency. Save to compare costs using the three-day week.,Tagessätze in Firmenwährung eingeben. Zum Kostenvergleich mit der Dreitagewoche speichern.
+Offer cost,Angebotskosten
+Offered qty,Angebotene Menge
+Open the requested orders to review logistics and confirmation.,Anfragen öffnen und Logistik und Bestätigung prüfen.
+Quote reference,Angebotsreferenz
+Save the offers first.,Zuerst Angebote speichern.
+Sub Hire Offer,Zumietangebot
+Sub Hire RFQ,Angebotsanfrage zur Zumietung
+Supplier offers,Lieferantenangebote
+Unallocated quantity,Nicht zugeordnete Menge
+Due from suppliers,Erwartete Lieferungen
+Due back to suppliers,Rückgaben an Lieferanten
+Receive full order,Gesamte Lieferung annehmen
+Confirm receipt of all {0} × {1} from {2} for {3}?,Vollständigen Eingang von {0} × {1} von {2} für {3} bestätigen?

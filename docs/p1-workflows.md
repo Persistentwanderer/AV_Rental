@@ -44,3 +44,11 @@ The [feature checklist](rentman-parity-todo.md) tracks feature scope. The [safet
 ## Verification
 
 Run `./scripts/verify-security.sh` locally. On a disposable `safety.localhost` with demo records, run `bench --site safety.localhost execute av_rental.p1_checks.run` before the concurrent and browser suites. The P1 suite rolls back each case. The [CI workflow](../.github/workflows/domain-tests.yml) shows the order and browser fixture setup.
+
+## Compare suppliers and receive sub-hired equipment
+
+1. In **Equipment Availability**, select **Resolve → Compare suppliers**. The new Sub Hire RFQ starts with the report's item, shortage quantity and date range. Check the actual hire dates and choose the project and gear list. Rental Managers, Stock Users and System Managers can save comparisons.
+2. Enter each supplier once. Leave quantities at zero while waiting for a response. Record offers manually, with a quote reference and daily rate in company currency. Save to compare offer and allocated costs using the same three-day week as Sub Hire Order. The app sends no requests to suppliers.
+3. Allocate the required quantity across one or more offers and save. Recheck availability before choosing **Create requested orders**. This locks the comparison and links each selected row to one Requested Sub Hire Order. The action creates no purchase orders or confirmed supply. Use **Orders** to check dates, logistics, prices and supplier confirmation separately.
+4. **Warehouse Day Board** shows confirmed arrivals by courier ETA or pickup start, falling back to the hire start. Returns use the hire end. Today's board includes overdue movements. The warehouse filter uses the linked gear list.
+5. Use **Receive full order** only after checking the entire delivery. This records the receipt time on the rental order. Partial or disputed deliveries need staff review. Open the order to record **Returned to Supplier** after handback. These actions do not post ERPNext stock or purchasing documents.

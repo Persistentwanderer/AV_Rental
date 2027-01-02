@@ -139,6 +139,8 @@ def shortages(page, data):
     page.goto("/desk/query-report/Equipment%20Availability")
     page.locator(".av-shortage").first.click()
     methods = page.locator('.modal:visible select[data-fieldname="method"]')
+    methods.select_option("rfq")
+    expect(methods).to_have_value("rfq")
     methods.select_option("swap")
     expect(page.locator('.modal:visible input[data-fieldname="replacement"]').first).to_be_visible()
     methods.select_option("hire")
@@ -175,6 +177,13 @@ def board(page, data):
     login(page, data["operator"], data["password"])
     page.wait_for_url("**/desk**")
     page.goto("/desk/warehouse-day-board")
+    incoming = page.locator(".av-supplier-card").filter(has_text=data["inbound"])
+    incoming.locator(".av-receive").click()
+    with page.expect_response("**/av_rental.subhire_actions.receive_order") as receipt:
+        page.locator(".modal:visible .btn-primary").last.click()
+    assert receipt.value.ok and receipt.value.json()["message"]
+    expect(incoming).to_have_count(0)
+    print("PASS confirmed sub-hire receipt on the Day Board", flush=True)
     page.get_by_role("button", name="Scan Return").first.click()
     page.locator('.modal:visible input[data-fieldname="code"]').fill(data["sku"])
     page.get_by_role("button", name="Process Return").click()

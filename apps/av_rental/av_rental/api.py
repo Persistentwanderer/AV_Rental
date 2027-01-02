@@ -4643,7 +4643,8 @@ def get_warehouse_day_board(target_date: str | None = None, wh_filter: str | Non
         frappe.get_list(
             "Sub Hire Order",
             filters={"rental_project": ["in", visible]}, limit_page_length=0,
-            fields=["name", "gear_list", "item_code", "qty", "status", "fulfillment_mode", "vehicle_ref", "fleet_vehicle", "pickup_window_start",
+            fields=["name", "gear_list", "item_code", "qty", "status", "supplier", "courier_eta", "modified",
+                    "fulfillment_mode", "vehicle_ref", "fleet_vehicle", "pickup_window_start",
                     "pickup_window_end", "needed_from", "needed_until", "rental_project"],
         )
         if visible and frappe.has_permission("Sub Hire Order", "read")
@@ -4683,6 +4684,8 @@ def get_warehouse_day_board(target_date: str | None = None, wh_filter: str | Non
         statuses_config=statuses_cfg,
         turnaround_hours_by_item=turn_map,
     )
+    from av_rental import subhire
+    board["supplier_movements"] = subhire.movements(sub_hires, t_date, now_datetime())
     board["allocations"] = planning.day_allocations(t_date, gear_lists, sub_hires, shifts)
     from av_rental.catalog_kit_visibility import source_before_prep_list
 
