@@ -24,15 +24,20 @@ def customer(page, data):
     qr = page.locator("#av-appointments img").first
     expect(qr).to_be_visible()
     assert qr.evaluate("img => img.naturalWidth > 0")
-    certificate = page.context.new_page()
+    certificate = page.context.browser.new_page()
     certificate.set_content("<p>Disposable insurance fixture</p>")
     pdf = certificate.pdf(format="A4")
     certificate.close()
     form = page.locator("#av-certificate-form")
     form.locator("input").set_input_files({"name":"insurance.pdf", "mimeType":"application/pdf", "buffer":pdf})
-    with page.expect_response("**/av_rental.portal.submit_insurance") as uploaded:
+    def is_upload(response):
+        request = response.request
+        return request.method == "POST" and "submit_insurance" in (request.url + (request.post_data or ""))
+
+    with page.expect_response(is_upload) as uploaded:
         form.locator("button").click()
-    assert uploaded.value.ok and uploaded.value.json()["message"] == {"status": "Pending"}
+    assert uploaded.value.ok, uploaded.value.json().get("_server_messages", uploaded.value.status)
+    assert uploaded.value.json()["message"] == {"status": "Pending"}
     expect(form).to_be_hidden()
     pad = page.locator("#av-sig-canvas")
     pad.scroll_into_view_if_needed()
