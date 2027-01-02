@@ -1,6 +1,7 @@
 """Live customer services. Never add mutable paperwork or passes to a quote revision."""
 import base64
 import hashlib
+from io import BytesIO
 
 import frappe
 from frappe.utils import now_datetime
@@ -42,6 +43,17 @@ def submit_insurance(rental_project: str, quote_token: str, content: str):
         pdf = portal_rules.certificate_pdf(upload)
     except domain.DomainError as exc:
         frappe.throw(frappe._(str(exc)))
+    # Parse before creating any review record. Frappe still runs its own File checks.
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    try:
+        reader = PdfReader(BytesIO(pdf))
+        readable = not reader.is_encrypted and len(reader.pages) > 0
+    except (PyPdfError, ValueError, TypeError, KeyError, IndexError, EOFError):
+        readable = False
+    if not readable:
+        frappe.throw(frappe._("Choose a complete PDF certificate."))
     digest = hashlib.sha256(pdf).hexdigest()
     last = _latest(doc.name, lock=True)
     if last and last.file_digest == digest and last.status != "Replacement Requested":

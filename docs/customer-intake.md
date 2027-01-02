@@ -58,7 +58,7 @@ After migration, use the existing **Online Rental Quote** link. The signed-in ac
 ### Insurance certificates
 
 1. On the quote page, choose a PDF up to 5 MiB and select **Send for review**. This works before or after signing. The page shows the review status. Identical retries keep one pending submission. A different upload must wait until a manager has reviewed the pending file.
-2. A Rental Manager or System Manager can open **Rental Project → Reports → Insurance submissions** or filter the Rental Insurance Submission list by Pending. The file is a private attachment on the submission. File checks cover size, type and PDF end marker only. Treat uploads as untrusted and scan them before opening.
+2. A Rental Manager or System Manager can open **Rental Project → Reports → Insurance submissions** or filter the Rental Insurance Submission list by Pending. The file is a private attachment on the submission. Use a readable, unencrypted PDF with at least one page. Treat uploads as untrusted and scan them before opening.
 3. Choose **Mark reviewed** or **Request replacement**. The customer sees the decision on the quote page. Contact them separately if they need instructions. Each replacement creates a new record. Apply the house's retention policy to these records separately from public company intake.
 4. Check the actual policy and enter verified insurance details on the Rental Project separately. Neither upload nor review changes insurance cover, dispatch clearance or the agreed price.
 

@@ -1,6 +1,9 @@
 """Transactional portal cases, called by p1_checks on the disposable site."""
 import base64
 from datetime import timedelta
+from io import BytesIO
+
+from pypdf import PdfWriter
 
 import frappe
 from frappe.utils import now_datetime
@@ -28,7 +31,15 @@ def _portal():
         "dock_bay": "Dock 7", "pickup_window_start": now - timedelta(hours=1),
         "pickup_window_end": now + timedelta(hours=1), "vehicle_hint": "Internal vehicle",
     }).insert()
-    pdf = base64.b64encode(f"%PDF-1.4\n%{uid}\n%%EOF".encode()).decode()
+    def certificate(version):
+        output = BytesIO()
+        writer = PdfWriter()
+        writer.add_blank_page(width=595, height=842)
+        writer.add_metadata({"/Title": f"Fixture {uid} {version}"})
+        writer.write(output)
+        return base64.b64encode(output.getvalue()).decode()
+
+    pdf = certificate(1)
 
     def upload():
         return portal.submit_insurance(project.name, token, pdf)
@@ -41,9 +52,13 @@ def _portal():
     assert not portal.quote_services(project.name, token)["passes"]
     _reject(lambda: portal.submit_insurance(project.name, "wrong", pdf), frappe.PermissionError)
     _reject(lambda: portal.submit_insurance(project.name, token, "eA=="))
+    malformed = base64.b64encode(b"%PDF-1.4\n%%EOF").decode()
+    _reject(lambda: portal.submit_insurance(project.name, token, malformed))
     _reject(lambda: portal.check_pickup_pass(project.name, appointment.name), frappe.PermissionError)
     before = api.get_online_quote(project.name, token)
     assert upload() == upload() == {"status": "Pending"}
+    pdf = certificate(2)
+    _reject(upload)
     assert api.get_online_quote(project.name, token)["revision"] == before["revision"]
     assert portal.quote_services(project.name, token)["insurance"] == "Pending"
     frappe.set_user("Administrator")
