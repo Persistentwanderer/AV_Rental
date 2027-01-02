@@ -180,7 +180,7 @@ def board(page, data):
     incoming = page.locator(".av-supplier-card").filter(has_text=data["inbound"])
     incoming.locator(".av-receive").click()
     with page.expect_response("**/av_rental.subhire_actions.receive_order") as receipt:
-        page.locator(".modal:visible .btn-primary").last.click()
+        page.get_by_role("button", name="Yes", exact=True).click()
     assert receipt.value.ok and receipt.value.json()["message"]
     expect(incoming).to_have_count(0)
     print("PASS confirmed sub-hire receipt on the Day Board", flush=True)
