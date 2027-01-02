@@ -1337,6 +1337,32 @@ GDPR Consent At,Consentement RGPD le
 GDPR Consent Text,Texte de consentement RGPD
 How They Heard About Us,Comment ils nous ont connus
 ID Document,Pièce d'identité
+Rental Insurance Submission,Dépôt d’attestation d’assurance
+Submitted By,Déposé par
+File Digest,Empreinte du fichier
+Reviewed,Examiné
+Replacement Requested,Remplacement demandé
+Review the private PDF and record verified policy details on the project separately.,Examinez le PDF privé et saisissez séparément les données vérifiées du contrat dans le projet.
+Mark reviewed,Marquer comme examiné
+Request replacement,Demander un remplacement
+Record this decision? The customer will see the updated status on the quote page.,Enregistrer cette décision ? Le client verra le nouveau statut sur la page du devis.
+Insurance submissions,Attestations reçues
+Show appointment on customer portal,Afficher le rendez-vous dans le portail client
+Check pickup pass,Vérifier le pass d’enlèvement
+Scan or enter pass reference,Scanner ou saisir la référence du pass
+Current pickup appointment,Rendez-vous de retrait en cours
+Check identity and complete the usual dispatch checks before issue.,Vérifiez l’identité et effectuez les contrôles habituels avant la remise.
+Pickup appointments,Rendez-vous de retrait
+Show the relevant reference at the dock. Staff will check identity and equipment before release.,Présentez la référence correspondante au quai. Le personnel vérifiera votre identité et le matériel avant la remise.
+Your PDF is private. Staff check the policy separately before dispatch.,Votre PDF est privé. Le personnel vérifie le contrat séparément avant la remise.
+Certificate received and awaiting review.,Attestation reçue et en attente de vérification.
+Please upload a replacement certificate.,Veuillez déposer une nouvelle attestation.
+Certificate reviewed. You can send an updated copy if needed.,Attestation examinée. Vous pouvez envoyer une version actualisée si nécessaire.
+Certificate of insurance (PDF up to 5 MiB),Attestation d’assurance (PDF de 5 Mio maximum)
+Send for review,Envoyer pour vérification
+Choose a complete PDF certificate.,Sélectionnez une attestation PDF complète.
+Print signed quote,Imprimer le devis signé
+Allow popups to print the signed quote.,Autorisez les fenêtres contextuelles pour imprimer le devis signé.
 Insurance Certificate,Certificat d'assurance
 Intake Retention Days,Jours de conservation de l'admission
 Intake Token,Jeton d'admission

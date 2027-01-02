@@ -567,6 +567,11 @@ def browser_fixtures():
     first.list_type = "Truck"
     first.list_name = "Truck A " + uid
     first.save()
+    frappe.get_doc({
+        "doctype": "Rental Pickup Pass", "rental_project": project.name, "gear_list": first.name,
+        "dock_bay": "Public dock " + uid, "pickup_window_start": nowdate(),
+        "pickup_window_end": add_days(nowdate(), 2), "show_on_portal": 1,
+    }).insert()
     second = frappe.copy_doc(first)
     second.list_name = "Truck B " + uid
     second.list_barcode = ""

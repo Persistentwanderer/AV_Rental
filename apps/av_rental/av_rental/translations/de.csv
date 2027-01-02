@@ -1337,6 +1337,32 @@ GDPR Consent At,DSGVO-Einwilligung am
 GDPR Consent Text,DSGVO-Einwilligungstext
 How They Heard About Us,Wie sie von uns erfahren haben
 ID Document,Ausweisdokument
+Rental Insurance Submission,Versicherungsnachweis zur Miete
+Submitted By,Eingereicht von
+File Digest,Dateiprüfsumme
+Reviewed,Geprüft
+Replacement Requested,Ersatz angefordert
+Review the private PDF and record verified policy details on the project separately.,Privates PDF prüfen und bestätigte Versicherungsdaten separat im Projekt erfassen.
+Mark reviewed,Als geprüft markieren
+Request replacement,Ersatz anfordern
+Record this decision? The customer will see the updated status on the quote page.,Entscheidung speichern? Der Kunde sieht den neuen Status auf der Angebotsseite.
+Insurance submissions,Eingereichte Nachweise
+Show appointment on customer portal,Termin im Kundenportal anzeigen
+Check pickup pass,Abholschein prüfen
+Scan or enter pass reference,Abholnummer scannen oder eingeben
+Current pickup appointment,Aktueller Abholtermin
+Check identity and complete the usual dispatch checks before issue.,Vor der Ausgabe Identität prüfen und die üblichen Ausgabekontrollen durchführen.
+Pickup appointments,Abholtermine
+Show the relevant reference at the dock. Staff will check identity and equipment before release.,Zeigen Sie die passende Referenz an der Rampe vor. Das Personal prüft vor der Ausgabe Identität und Ausrüstung.
+Your PDF is private. Staff check the policy separately before dispatch.,Ihr PDF bleibt privat. Das Personal prüft die Police vor der Ausgabe separat.
+Certificate received and awaiting review.,Nachweis eingegangen und zur Prüfung vorgemerkt.
+Please upload a replacement certificate.,Bitte laden Sie einen neuen Nachweis hoch.
+Certificate reviewed. You can send an updated copy if needed.,Nachweis geprüft. Bei Bedarf können Sie eine aktualisierte Kopie senden.
+Certificate of insurance (PDF up to 5 MiB),Versicherungsnachweis (PDF bis 5 MiB)
+Send for review,Zur Prüfung senden
+Choose a complete PDF certificate.,Wählen Sie einen vollständigen PDF-Nachweis aus.
+Print signed quote,Unterzeichnetes Angebot drucken
+Allow popups to print the signed quote.,Pop-ups zum Drucken des unterzeichneten Angebots zulassen.
 Insurance Certificate,Versicherungszertifikat
 Intake Retention Days,Aufbewahrungstage der Aufnahme
 Intake Token,Aufnahme-Token

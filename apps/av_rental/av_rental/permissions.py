@@ -8,7 +8,7 @@ import frappe
 OPTIONAL_PROJECT = {"Rental Shipment", "Sub Hire Order", "Supplier Lease Agreement", "Gear Maintenance Ticket", "Bench QC Record"}
 PROJECT_RECORDS = OPTIONAL_PROJECT | {
     "Gear List", "Rental Line", "Rental Event", "Rental Call Sheet", "Rental Dropoff Receipt",
-    "Rental Deposit Hold", "Rental Crew Assignment", "Rental Pickup Pass",
+    "Rental Deposit Hold", "Rental Crew Assignment", "Rental Pickup Pass", "Rental Insurance Submission",
 }
 
 

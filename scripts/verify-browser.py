@@ -20,6 +20,20 @@ def customer(page, data):
     page.locator("#av-signer-name").fill("Test Customer")
     page.locator("#av-signer-email").fill(data["customer"])
     expect(page.get_by_text("Public remark " + data["uid"])).to_be_visible()
+    expect(page.locator("#av-appointments")).to_contain_text("Public dock " + data["uid"])
+    qr = page.locator("#av-appointments img").first
+    expect(qr).to_be_visible()
+    assert qr.evaluate("img => img.naturalWidth > 0")
+    certificate = page.context.new_page()
+    certificate.set_content("<p>Disposable insurance fixture</p>")
+    pdf = certificate.pdf(format="A4")
+    certificate.close()
+    form = page.locator("#av-certificate-form")
+    form.locator("input").set_input_files({"name":"insurance.pdf", "mimeType":"application/pdf", "buffer":pdf})
+    with page.expect_response("**/av_rental.portal.submit_insurance") as uploaded:
+        form.locator("button").click()
+    assert uploaded.value.ok and uploaded.value.json()["message"] == {"status": "Pending"}
+    expect(form).to_be_hidden()
     pad = page.locator("#av-sig-canvas")
     pad.scroll_into_view_if_needed()
     box = pad.bounding_box()
@@ -39,6 +53,16 @@ def customer(page, data):
     digest = signed.value.json()["message"]["signature_hash"]
     expect(page.locator("code").filter(has_text=digest)).to_be_visible(timeout=12000)
     expect(pad).to_have_count(0)
+    expect(page.locator("#av-insurance-status")).to_have_attribute("data-status", "Pending")
+    with page.expect_popup() as printed:
+        page.locator("#av-print-signed").click()
+    copy = printed.value
+    expect(copy.locator("#av-quote-copy")).to_contain_text(digest)
+    assert not copy.locator("#av-insurance, #av-appointments, script").count()
+    assert "Public dock" not in copy.locator("body").inner_text()
+    assert copy.pdf(format="A4").startswith(b"%PDF")
+    copy.close()
+    print("PASS private insurance PDF, pickup QR and isolated signed quote print", flush=True)
     print("PASS customer login redirect, canvas, acceptance and signed reload", flush=True)
 
 

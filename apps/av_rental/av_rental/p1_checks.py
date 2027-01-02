@@ -4,6 +4,7 @@ import frappe
 from frappe.utils import add_days, nowdate
 
 from av_rental import api, assemblies, operations
+from av_rental.portal_checks import _portal
 from av_rental.site_checks import _fixture, _reject, _setup_accounts
 
 
@@ -11,7 +12,7 @@ def run():
     if not __debug__ or frappe.local.site != "safety.localhost":
         raise RuntimeError("Requires assertions and the disposable safety.localhost site")
     results = []
-    for case in (_project, _fleet, _maintenance, _calendar_and_catalogue, _requests, _intake, _losses):
+    for case in (_project, _fleet, _maintenance, _calendar_and_catalogue, _requests, _intake, _losses, _portal):
         try:
             case()
             results.append(case.__name__)

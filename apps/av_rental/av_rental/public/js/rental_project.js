@@ -35,6 +35,29 @@ frappe.ui.form.on("Rental Project", {
 			frm.dashboard.set_headline_alert(parts.join(" &nbsp;|&nbsp; "), "blue");
 		}
 		const reports = __("Reports");
+		const manager = ["System Manager", "Rental Manager"].some(role => frappe.user.has_role(role));
+		if (manager) {
+			frm.add_custom_button(__("Insurance submissions"), () => {
+				frappe.set_route("List", "Rental Insurance Submission", {rental_project:frm.doc.name});
+			}, reports);
+		}
+		if (manager || frappe.user.has_role("Warehouse Technician")) {
+			frm.add_custom_button(__("Check pickup pass"), () => frappe.prompt([
+				{fieldname:"reference", fieldtype:"Data", label:__("Scan or enter pass reference"), reqd:1},
+			], values => frappe.call({
+				method:"av_rental.portal.check_pickup_pass",
+				args:{rental_project:frm.doc.name, reference:values.reference}, freeze:true,
+				callback({message}) {
+					if (!message) return;
+					const esc = frappe.utils.escape_html;
+					frappe.msgprint({
+						title:__("Current pickup appointment"),
+						message:[esc(message.gear_list), esc(message.bay || ""), esc(message.end)].join(" · ")
+							+ "<br>" + __("Check identity and complete the usual dispatch checks before issue."),
+					});
+				},
+			}), __("Check pickup pass")), reports);
+		}
 		frm.add_custom_button(__("Effective on hire"), () => {
 			frappe.set_route("query-report", "Effective On Hire", {
 				rental_project: frm.doc.name,

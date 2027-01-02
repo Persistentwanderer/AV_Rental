@@ -1,0 +1,16 @@
+{% if passes %}
+<section id="av-appointments" class="mt-4 d-print-none">
+  <h3>{{ _("Pickup appointments") }}</h3>
+  <p>{{ _("Show the relevant reference at the dock. Staff will check identity and equipment before release.") }}</p>
+  {% for appointment in passes %}
+    <div class="border rounded p-3 mb-3 d-flex flex-wrap align-items-center">
+      <img width="144" height="144" alt="{{ _('Rental Pickup Pass') }}" src="data:image/svg+xml;base64,{{ appointment.qr | e }}">
+      <div class="ml-3">
+        <strong>{{ appointment.reference | e }}</strong>
+        {% if appointment.bay %}<div>{{ _("Dock Bay") }} · {{ appointment.bay | e }}</div>{% endif %}
+        <div>{{ appointment.start | e }} – {{ appointment.end | e }} ({{ timezone | e }})</div>
+      </div>
+    </div>
+  {% endfor %}
+</section>
+{% endif %}

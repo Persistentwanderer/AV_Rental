@@ -4,6 +4,7 @@
   {% if error %}
     <div class="alert alert-danger">{{ error | e }}</div>
   {% elif quote %}
+    <div id="av-quote-copy">
     <h2>{{ _("Online Rental Quote") }}: {{ quote.project_title | e }}</h2>
     <p class="text-muted">
       <b>{{ _("Ref") }}:</b> {{ quote.project | e }} &nbsp;|&nbsp;
@@ -12,6 +13,8 @@
       <b>{{ _("Valid Until") }}:</b> {{ (quote.quote_expires_at or "-") | e }}
     </p>
 
+    <p>{{ quote.planned_start | e }} – {{ quote.planned_end | e }}
+      {% if quote.venue_name %} · {{ quote.venue_name | e }}{% endif %}</p>
     <table class="table table-bordered table-sm" style="margin-top:16px;">
       <thead>
         <tr>
@@ -52,7 +55,7 @@
     {% if quote.terms %}
       <div style="margin:14px 0;padding:10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;font-size:13px;">
         <b>{{ _("Terms & Conditions") }}</b><br>
-        {{ quote.terms | e }}
+        <div style="white-space:pre-wrap">{{ quote.terms | e }}</div>
       </div>
     {% endif %}
 
@@ -62,6 +65,28 @@
         — {{ quote.signed_at | e }}<br>
         <small>SHA-256: <code>{{ quote.signature_hash | e }}</code></small>
       </div>
+    {% endif %}
+    </div>
+    {% if quote.contract_status == "Signed" %}
+      <button class="btn btn-secondary d-print-none" id="av-print-signed" type="button">{{ _("Print signed quote") }}</button>
+      <p id="av-print-error" hidden>{{ _("Allow popups to print the signed quote.") }}</p>
+      <script>
+      document.getElementById("av-print-signed").addEventListener("click", function() {
+        const win = window.open("", "_blank");
+        if (!win) {
+          document.getElementById("av-print-error").hidden = false;
+          return;
+        }
+        win.opener = null;
+        const doc = win.document;
+        doc.title = this.textContent;
+        const style = doc.createElement("style");
+        style.textContent = "@page{size:A4;margin:16mm}body{font:14px/1.45 sans-serif;color:#17253a;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}tr,.alert{break-inside:avoid}th,td{padding:6px;border-bottom:1px solid #ccc;text-align:left}code{overflow-wrap:anywhere}";
+        doc.head.append(style);
+        doc.body.append(doc.importNode(document.getElementById("av-quote-copy"), true));
+        win.print();
+      });
+      </script>
     {% elif quote.can_sign %}
       <div style="margin-top:20px;border:1px solid #d1d5db;border-radius:8px;padding:16px;">
         <h4>{{ _("Digital Acceptance & Signature") }}</h4>
@@ -142,6 +167,11 @@
         });
       })();
       </script>
+    {% endif %}
+    {% if services and services.insurance %}
+      {% include "templates/includes/rental_insurance.html" %}
+      {% set passes = services.passes %}
+      {% include "templates/includes/rental_passes.html" %}
     {% endif %}
   {% endif %}
 </div>

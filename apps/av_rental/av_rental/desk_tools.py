@@ -180,7 +180,6 @@ def schedule_week(start: str, view: str):
 def qr_labels(source: str, names):
     """Render the existing scan values locally with Frappe's PyQRCode dependency."""
     from av_rental.operations import selected_equipment
-    import pyqrcode
 
     if source in ("Item", "Gear Product Reference"):
         targets = [("Item", code) for code, _ in selected_equipment(source, names)]
@@ -192,12 +191,6 @@ def qr_labels(source: str, names):
     labels = []
     for doctype, name in targets:
         for label in api.get_barcode_labels(doctype, name)["labels"]:
-            matrix = pyqrcode.create(label["code"], error="M", mode="binary", encoding="utf-8").code
-            size = len(matrix) + 8
-            path = "".join(f"M{x+4} {y+4}h1v1h-1z" for y, row in enumerate(matrix)
-                           for x, bit in enumerate(row) if bit)
-            label["svg"] = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" '
-                            'width="38mm" height="38mm" shape-rendering="crispEdges">'
-                            f'<rect width="100%" height="100%" fill="white"/><path d="{path}"/></svg>')
+            label["svg"] = barcodes.qr_svg(label["code"])
             labels.append(label)
     return labels
