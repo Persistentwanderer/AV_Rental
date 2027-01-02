@@ -1064,6 +1064,19 @@ Request a Quote,Angebot anfordern
 Request received,Anfrage eingegangen
 Select at least one product,Mindestens ein Produkt auswählen
 No products are published.,Keine Produkte veröffentlicht.
+Show published products and daily rates to guests,Veröffentlichte Produkte und Tagespreise für Gäste anzeigen
+Fulfilment Method,Übergabeart
+Collection,Abholung
+Delivery,Lieferung
+Choose collection or delivery,Abholung oder Lieferung wählen
+Enter a plain text delivery address of up to 500 characters,Lieferadresse als Klartext mit maximal 500 Zeichen eingeben
+Clear the delivery address or choose delivery,Lieferadresse löschen oder Lieferung wählen
+Sign in to request a quote,Anmelden und Angebot anfordern
+Search equipment,Geräte suchen
+No matching products.,Keine passenden Produkte.
+Sage 50 review CSV,Prüfdatei für Sage 50 (CSV)
+AccountsIQ review CSV,Prüfdatei für AccountsIQ (CSV)
+Review ledger rows and VAT before import. Each row represents one income account.,Buchungen und Umsatzsteuer vor dem Import prüfen. Jede Zeile steht für ein Erlöskonto.
 Accepted,Akzeptiert
 Accounting Export,Buchhaltungsexport
 Active Operators,Aktive Benutzer
@@ -1583,16 +1596,3 @@ Weight Margin (%),Gewichtsmarge (%)
 margin-adjusted,mit Marge
 Image source URL,Bildquellen-URL
 Product page URL,Produktseiten-URL
-Show published products and daily rates to guests,Veröffentlichte Produkte und Tagespreise für Gäste anzeigen
-Fulfilment Method,Übergabeart
-Collection,Abholung
-Delivery,Lieferung
-Choose collection or delivery,Abholung oder Lieferung wählen
-Enter a plain text delivery address of up to 500 characters,Lieferadresse als Klartext mit maximal 500 Zeichen eingeben
-Clear the delivery address or choose delivery,Lieferadresse löschen oder Lieferung wählen
-Sign in to request a quote,Anmelden und Angebot anfordern
-Search equipment,Geräte suchen
-No matching products.,Keine passenden Produkte.
-Sage 50 review CSV,Prüfdatei für Sage 50 (CSV)
-AccountsIQ review CSV,Prüfdatei für AccountsIQ (CSV)
-Review ledger rows and VAT before import. Each row represents one income account.,Buchungen und Umsatzsteuer vor dem Import prüfen. Jede Zeile steht für ein Erlöskonto.

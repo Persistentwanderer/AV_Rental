@@ -1064,6 +1064,19 @@ Request a Quote,Solicitar presupuesto
 Request received,Solicitud recibida
 Select at least one product,Seleccione al menos un producto
 No products are published.,No hay productos publicados.
+Show published products and daily rates to guests,Mostrar los productos publicados y las tarifas diarias a los visitantes
+Fulfilment Method,Modalidad de entrega
+Collection,Recogida
+Delivery,Entrega
+Choose collection or delivery,Elija recogida o entrega
+Enter a plain text delivery address of up to 500 characters,Introduzca una dirección de entrega en texto sin formato de hasta 500 caracteres
+Clear the delivery address or choose delivery,Borre la dirección de entrega o elija entrega
+Sign in to request a quote,Iniciar sesión para solicitar un presupuesto
+Search equipment,Buscar equipos
+No matching products.,No hay productos coincidentes.
+Sage 50 review CSV,CSV de revisión de Sage 50
+AccountsIQ review CSV,CSV de revisión de AccountsIQ
+Review ledger rows and VAT before import. Each row represents one income account.,Revise los apuntes y el IVA antes de importar. Cada fila representa una cuenta de ingresos.
 Accepted,Aceptado
 Accounting Export,Exportación contable
 Active Operators,Operadores activos
@@ -1583,16 +1596,3 @@ Weight Margin (%),Margen de peso (%)
 margin-adjusted,con margen
 Image source URL,URL de origen de la imagen
 Product page URL,URL de la página del producto
-Show published products and daily rates to guests,Mostrar los productos publicados y las tarifas diarias a los visitantes
-Fulfilment Method,Modalidad de entrega
-Collection,Recogida
-Delivery,Entrega
-Choose collection or delivery,Elija recogida o entrega
-Enter a plain text delivery address of up to 500 characters,Introduzca una dirección de entrega en texto sin formato de hasta 500 caracteres
-Clear the delivery address or choose delivery,Borre la dirección de entrega o elija entrega
-Sign in to request a quote,Iniciar sesión para solicitar un presupuesto
-Search equipment,Buscar equipos
-No matching products.,No hay productos coincidentes.
-Sage 50 review CSV,CSV de revisión de Sage 50
-AccountsIQ review CSV,CSV de revisión de AccountsIQ
-Review ledger rows and VAT before import. Each row represents one income account.,Revise los apuntes y el IVA antes de importar. Cada fila representa una cuenta de ingresos.
