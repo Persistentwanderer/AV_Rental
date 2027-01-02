@@ -1,0 +1,144 @@
+{
+ "doctype": "DocType",
+ "module": "AV Rental",
+ "name": "Sub Hire RFQ",
+ "creation": "2027-01-02 10:00:00.000000",
+ "modified": "2027-01-02 10:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "default": "Open",
+   "read_only": 1,
+   "in_list_view": 1,
+   "no_copy": 1,
+   "options": "Open\nConverted"
+  },
+  {
+   "fieldname": "rental_project",
+   "label": "Rental Project",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "Rental Project"
+  },
+  {
+   "fieldname": "gear_list",
+   "label": "Gear List",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Gear List"
+  },
+  {
+   "fieldname": "item_code",
+   "label": "Item",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "Item"
+  },
+  {
+   "fieldname": "qty",
+   "label": "Qty",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "precision": "2",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "needed_from",
+   "label": "Needed From",
+   "fieldtype": "Datetime",
+   "reqd": 1
+  },
+  {
+   "fieldname": "needed_until",
+   "label": "Needed Until",
+   "fieldtype": "Datetime",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Company"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Currency"
+  },
+  {
+   "fieldname": "offers",
+   "label": "Supplier offers",
+   "fieldtype": "Table",
+   "reqd": 1,
+   "options": "Sub Hire Offer"
+  },
+  {
+   "fieldname": "remaining_qty",
+   "label": "Unallocated quantity",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "estimated_cost",
+   "label": "Estimated Cost",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "options": "currency"
+  }
+ ],
+ "field_order": [
+  "status",
+  "rental_project",
+  "gear_list",
+  "item_code",
+  "qty",
+  "needed_from",
+  "needed_until",
+  "company",
+  "currency",
+  "offers",
+  "remaining_qty",
+  "estimated_cost"
+ ],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "autoname": "format:SHQ-{YYYY}-{#####}",
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1
+  },
+  {
+   "role": "Stock User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1
+  }
+ ]
+}

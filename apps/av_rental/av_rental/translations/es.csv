@@ -1638,3 +1638,22 @@ No serial recorded,Sin número de serie registrado
 PAT inspection list,Lista de inspecciones PAT
 Print,Imprimir
 Unable to load inspection records.,No se pudieron cargar los registros de inspección.
+Allocated cost,Coste asignado
+Allocated qty,Cant. asignada
+Compare suppliers,Comparar proveedores
+Create one requested order per selected supplier? This locks the comparison.,¿Crear un pedido solicitado por proveedor seleccionado? Se bloqueará la comparación.
+Create requested orders,Crear pedidos solicitados
+Enter daily rates in company currency. Save to compare costs using the three-day week.,Introduzca las tarifas diarias en la moneda de la empresa. Guarde para comparar costes con la semana de tres días.
+Offer cost,Coste ofertado
+Offered qty,Cant. ofertada
+Open the requested orders to review logistics and confirmation.,Abra los pedidos para revisar la logística y la confirmación.
+Quote reference,Referencia de oferta
+Save the offers first.,Guarde primero las ofertas.
+Sub Hire Offer,Oferta de subalquiler
+Sub Hire RFQ,Solicitud de oferta de subalquiler
+Supplier offers,Ofertas de proveedores
+Unallocated quantity,Cantidad sin asignar
+Due from suppliers,Entregas de proveedores
+Due back to suppliers,Devoluciones a proveedores
+Receive full order,Recibir pedido completo
+Confirm receipt of all {0} × {1} from {2} for {3}?,¿Confirmar la recepción de los {0} × {1} de {2} para {3}?

@@ -10,7 +10,7 @@ def run():
     if not __debug__ or frappe.local.site != "safety.localhost":
         raise RuntimeError("Run only on the disposable safety.localhost site with assertions enabled")
     passed = []
-    for case in (_reports, _contacts, _warehouse, _delivery, _imports, _automation, _ubl, _invalid_xml):
+    for case in (_reports, _contacts, _warehouse, _delivery, _imports, _automation, _ubl, _invalid_xml, _supplier_orders):
         try:
             case()
             passed.append(case.__name__)
@@ -309,3 +309,62 @@ def validation_sample():
         return {"xml": _ubl(preview=False)}
     finally:
         frappe.db.rollback()
+
+
+def _supplier_orders():
+    from av_rental import subhire_actions as actions
+
+    project, truck, line, uid = _fixture()
+    supplier = frappe.db.get_value("Sub Hire Order", {}, "supplier")
+    other = frappe.get_doc(dict(doctype="Supplier", supplier_name="Backup " + uid,
+                                supplier_group="AV Partners", supplier_type="Company")).insert().name
+    manager = _user("Rental Manager", uid)
+    viewer = _user("Availability Viewer", uid)
+    operator = _user("Warehouse Technician", uid)
+    rfq = frappe.get_doc(dict(
+        doctype="Sub Hire RFQ", rental_project=project.name, gear_list=truck.name,
+        item_code=line.item_code, qty=3, needed_from=nowdate(), needed_until=add_days(nowdate(), 2),
+        offers=[dict(supplier=supplier, offered_qty=3, allocated_qty=1, supplier_rate=12),
+                dict(supplier=other, offered_qty=2, allocated_qty=1, supplier_rate=10)],
+    )).insert()
+    assert rfq.remaining_qty == 1
+    version = str(rfq.modified)
+    _reject(lambda: actions.create_orders(rfq.name, version))
+    rfq.reload()
+    rfq.offers[1].allocated_qty = 2
+    rfq.save()
+    assert rfq.estimated_cost == 48
+    frappe.set_user(viewer)
+    _reject(lambda: actions.create_orders(rfq.name, version), frappe.PermissionError)
+    frappe.set_user(manager)
+    _reject(lambda: actions.create_orders(rfq.name, "stale"))
+    version = str(rfq.modified)
+    names = actions.create_orders(rfq.name, version)
+    assert len(names) == 2 and names == actions.create_orders(rfq.name, version)
+    orders = [frappe.get_doc("Sub Hire Order", name) for name in names]
+    assert all(s.status == "Requested" and not s.purchase_order for s in orders)
+    assert sum(s.estimated_cost for s in orders) == 48
+    rfq.reload()
+    rfq.qty = 4
+    _reject(rfq.save)
+    order = orders[0]
+    _reject(lambda: actions.receive_order(order.name, str(order.modified)))
+    order.status = "Confirmed"
+    order.save()
+    frappe.set_user(operator)
+
+    def movements(date):
+        return [r for r in api.get_warehouse_day_board(date, project.warehouse)["supplier_movements"]
+                if r["order"] in names]
+
+    card, = movements(nowdate())
+    assert card["direction"] == "in" and card["order"] == order.name
+    assert "supplier_rate" not in card and "estimated_cost" not in card
+    _reject(lambda: actions.receive_order(order.name, "stale"))
+    received = actions.receive_order(order.name, card["modified"])
+    assert received == actions.receive_order(order.name, card["modified"])
+    assert not movements(nowdate())
+    outbound, = movements(add_days(nowdate(), 2))
+    assert outbound["direction"] == "out" and outbound["status"] == "Received"
+    frappe.set_user(viewer)
+    _reject(lambda: actions.receive_order(order.name, card["modified"]), frappe.PermissionError)

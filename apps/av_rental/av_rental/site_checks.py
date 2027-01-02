@@ -589,6 +589,12 @@ def browser_fixtures():
         }).insert()
         api.issue_lines([{"rental_line": bulk.name, "qty": 1}], "Browser fixture", truck.name)
         lines.append(bulk.name)
+    inbound = frappe.get_doc(dict(
+        doctype="Sub Hire Order", supplier=frappe.db.get_value("Sub Hire Order", {}, "supplier"),
+        company=project.company, rental_project=project.name, gear_list=first.name,
+        item_code=sku, qty=1, status="Confirmed", needed_from=nowdate(), needed_until=add_days(nowdate(), 2),
+        supplier_rate=10,
+    )).insert()
     booking = frappe.copy_doc(first)
     booking.list_name = "Bulk " + uid
     booking.list_barcode = ""
@@ -610,7 +616,7 @@ def browser_fixtures():
             api.record_unit_inspection(unit.name, "PAT Electrical", 1, 30, "Internal test notes")
         units.append(unit.unit_barcode)
     return {
-        "accounts": accounts, "invoice": _browser_invoice(),
+        "accounts": accounts, "invoice": _browser_invoice(), "inbound": inbound.name,
         "operator": operator, "manager": manager, "customer": customer, "password": password, "sku": sku, "lines": lines,
         "source": alternate, "target": project.warehouse, "empty": empty.name,
         "project": project.name, "truck": first.name, "second": second.name, "units": units, "line": line.name,

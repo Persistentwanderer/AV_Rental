@@ -1,0 +1,93 @@
+{
+ "doctype": "DocType",
+ "module": "AV Rental",
+ "name": "Sub Hire Offer",
+ "creation": "2027-01-02 10:00:00.000000",
+ "modified": "2027-01-02 10:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "supplier",
+   "label": "Supplier",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "quote_reference",
+   "label": "Quote reference",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "offered_qty",
+   "label": "Offered qty",
+   "fieldtype": "Float",
+   "precision": "2",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "supplier_rate",
+   "label": "Supplier Daily Rate",
+   "fieldtype": "Currency",
+   "precision": "2",
+   "in_list_view": 1,
+   "columns": 2,
+   "options": "parent.currency"
+  },
+  {
+   "fieldname": "quoted_cost",
+   "label": "Offer cost",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "options": "parent.currency"
+  },
+  {
+   "fieldname": "allocated_qty",
+   "label": "Allocated qty",
+   "fieldtype": "Float",
+   "precision": "2",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "allocated_cost",
+   "label": "Allocated cost",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "options": "parent.currency"
+  },
+  {
+   "fieldname": "sub_hire_order",
+   "label": "Sub Hire Order",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "Sub Hire Order"
+  }
+ ],
+ "field_order": [
+  "supplier",
+  "quote_reference",
+  "offered_qty",
+  "supplier_rate",
+  "quoted_cost",
+  "allocated_qty",
+  "allocated_cost",
+  "sub_hire_order"
+ ],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

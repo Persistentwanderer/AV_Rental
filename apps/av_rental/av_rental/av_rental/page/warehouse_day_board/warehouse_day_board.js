@@ -172,8 +172,35 @@ frappe.pages["warehouse-day-board"].on_page_load = function (wrapper) {
 					<div style="margin-left:${r.offset}%;width:${r.width}%;border-radius:5px;height:18px;background:${r.conflict ? "#c44d32" : kind ? "#267f76" : "#5078b9"}"></div>
 					</div>`).join("")}</div></section>`;
 		}
+		function movements(direction, title) {
+			const rows = (data.supplier_movements || []).filter(r => r.direction === direction);
+			if (!rows.length) return "";
+			const cards = rows.map(r => {
+				const receive = direction === "in" && frappe.model.can_write("Sub Hire Order");
+				return `<div class="av-supplier-card" style="border:1px solid var(--border-color);border-radius:8px;padding:12px">
+					<a href="/desk/sub-hire-order/${encodeURIComponent(r.order)}">${esc(r.order)}</a> · ${esc(r.supplier)}
+					<div><strong>${Number(r.qty)} × ${esc(r.item)}</strong> · ${esc(r.project)}</div>
+					<div class="${r.overdue ? "text-danger" : "text-muted"}">${esc(r.due)} · ${esc(__(r.status))}</div>
+					${receive ? `<button type="button" class="btn btn-sm btn-default av-receive" data-order="${esc(r.order)}">${__("Receive full order")}</button>` : ""}
+				</div>`;
+			}).join("");
+			return `<section style="margin:12px 0"><h5>${esc(title)}</h5>
+				<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:8px">${cards}</div></section>`;
+		}
+		const suppliers = movements("in", __("Due from suppliers")) + movements("out", __("Due back to suppliers"));
 		const timelines = strip(false, __("Vehicle Allocations")) + strip(true, __("Crew Shifts"));
-		$content.html(summaryHtml + loadHtml + timelines + sourceHtml + crossHtml + `<div class="av-day-board-columns">${colsHtml}</div>` + transHtml);
+		$content.html(summaryHtml + suppliers + loadHtml + timelines + sourceHtml + crossHtml + `<div class="av-day-board-columns">${colsHtml}</div>` + transHtml);
+		$content.find(".av-receive").on("click", function () {
+			const r = data.supplier_movements.find(row => row.order === this.dataset.order && row.direction === "in");
+			if (!r) return;
+			frappe.confirm(__("Confirm receipt of all {0} × {1} from {2} for {3}?", [
+				Number(r.qty), esc(r.item), esc(r.supplier), esc(r.order),
+			]), () => frappe.call({
+				method:"av_rental.subhire_actions.receive_order",
+				args:{order:r.order, modified:r.modified}, freeze:true,
+				callback:refreshBoard,
+			}));
+		});
 		$content.find(".av-list-action").on("change", function () {
 			const action = this.value;
 			this.value = "";
