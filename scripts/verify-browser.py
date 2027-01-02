@@ -14,6 +14,14 @@ def login(page, email, password):
 
 
 def customer(page, data):
+    page.goto("/rental_request")
+    expect(page.locator("#catalogue-login")).to_be_visible()
+    expect(page.locator("[data-product], #rental-wishlist")).to_have_count(0)
+    search = page.locator("#catalogue-search")
+    search.fill("missing-" + data["uid"])
+    expect(page.locator("#catalogue-empty")).to_be_visible()
+    search.fill("")
+    expect(page.locator("#rental-catalogue tbody tr").first).to_be_visible()
     page.goto(data["url"])
     assert urlsplit(page.url).path == "/login"
     login(page, data["customer"], data["password"])
@@ -47,6 +55,16 @@ def requests(page, data):
     page.locator("[data-product]").first.fill("2")
     page.locator('[name="requested_from"]').fill("2098-04-04T10:00")
     page.locator('[name="requested_until"]').fill("2098-04-06T10:00")
+    method = page.locator('[name="fulfilment_method"]')
+    address = page.locator('[name="delivery_address"]')
+    method.select_option("Delivery")
+    expect(address).to_be_visible()
+    assert not address.evaluate("e => e.checkValidity()")
+    address.fill("Dock 3, Dublin")
+    method.select_option("Collection")
+    expect(address).to_be_disabled()
+    expect(address).to_be_hidden()
+    method.select_option("Delivery")
     page.locator("#rental-wishlist button").click()
     expect(page.locator("#request-reference")).to_contain_text("RFQ-")
     print("PASS signed-in embedded rental request and receipt", flush=True)

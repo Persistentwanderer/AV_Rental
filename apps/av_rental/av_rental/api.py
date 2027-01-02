@@ -2484,6 +2484,8 @@ def create_rental_hold(
     venue_name: str = "",
     site_contact: str = "",
     notes: str = "",
+    fulfilment_method: str = "",
+    delivery_address: str = "",
 ):
     """Create a temporary Rental Hold (pencil) for requested gear items."""
     _require_perm("Rental Hold", "create")
@@ -2523,6 +2525,8 @@ def create_rental_hold(
             "warehouse": warehouse,
             "pricing_profile": pricing_profile,
             "venue_name": venue_name,
+            "fulfilment_method": fulfilment_method,
+            "delivery_address": delivery_address,
             "site_contact": site_contact,
             "notes": notes,
             "items": hold_items,
@@ -2660,6 +2664,8 @@ def convert_hold_to_project(rental_hold: str, list_name: str = "Main Package"):
             "warehouse": hold.warehouse,
             "pricing_profile": hold.pricing_profile or pricing.PROFILE_3_DAY_WEEK,
             "venue_name": hold.venue_name,
+            "fulfilment_method": hold.fulfilment_method,
+            "delivery_address": hold.delivery_address,
             "site_contact": hold.site_contact,
             "account_manager": hold.get("account_manager"),
             "client_po_number": hold.get("client_po_number"),

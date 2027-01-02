@@ -4,6 +4,21 @@ from datetime import datetime, timedelta
 from av_rental import domain
 
 
+def fulfilment(method, address):
+    """Older requests and projects may have no agreed method."""
+    method = "" if method is None else method
+    address = "" if address is None else address
+    if method not in ("", "Collection", "Delivery") or not isinstance(address, str):
+        raise domain.DomainError("Choose collection or delivery")
+    address = address.strip()
+    if method == "Delivery":
+        if not address or len(address) > 500 or any(c in address for c in "<>\x00"):
+            raise domain.DomainError("Enter a plain text delivery address of up to 500 characters")
+    elif address:
+        raise domain.DomainError("Clear the delivery address or choose delivery")
+    return method, address
+
+
 def working_seconds(start, end, holidays):
     """Exclude the overlap with each local non-working day exactly once."""
     total = (end - start).total_seconds()

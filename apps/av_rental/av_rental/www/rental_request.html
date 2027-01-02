@@ -3,6 +3,9 @@
 {% if embedded %}<style>header,nav.navbar,footer {display:none}</style>{% endif %}
 <h1>{{ _("Rental Request") }}</h1>
 {% if products %}
+{% if browsing %}
+  <a class="btn btn-primary mb-3" id="catalogue-login" href="{{ login_url | e }}">{{ _("Sign in to request a quote") }}</a>
+{% else %}
 <form id="rental-wishlist">
   <p>{{ _("Choose quantities and request a quote. Availability is subject to review.") }}</p>
   <div class="row">
@@ -12,26 +15,74 @@
     </label>
     {% endfor %}
   </div>
-  <table class="table">
-    <thead><tr><th>{{ _("Item") }}</th><th>{{ _("Daily Rate") }} {{ currency | e }}</th><th>{{ _("Qty") }}</th></tr></thead>
+  <div class="row">
+    <label class="col-sm-6">{{ _("Fulfilment Method") }}
+      <select class="form-control" name="fulfilment_method" required>
+        <option value="">{{ _("Choose collection or delivery") }}</option>
+        <option value="Collection">{{ _("Collection") }}</option>
+        <option value="Delivery">{{ _("Delivery") }}</option>
+      </select>
+    </label>
+    <div class="col-sm-6" id="delivery-details" hidden>
+      <label class="w-100">{{ _("Delivery Address") }}
+        <textarea class="form-control" name="delivery_address" maxlength="500" disabled></textarea>
+      </label>
+    </div>
+  </div>
+{% endif %}
+  <label class="w-100">{{ _("Search equipment") }}
+    <input type="search" class="form-control" id="catalogue-search" autocomplete="off">
+  </label>
+  <p id="catalogue-empty" role="status" hidden>{{ _("No matching products.") }}</p>
+  <table class="table" id="rental-catalogue">
+    <thead><tr><th>{{ _("Item") }}</th><th>{{ _("Daily Rate") }} {{ currency | e }}</th>{% if not browsing %}<th>{{ _("Qty") }}</th>{% endif %}</tr></thead>
     <tbody>
     {% for product in products %}
     <tr>
-      <td><label for="item-{{ loop.index }}">{{ product.product_name | e }}</label>
+      <td><span id="product-{{ loop.index }}">{{ product.product_name | e }}</span>
         {% if product.featured_online %}<span class="badge badge-info">{{ _("Featured") }}</span>{% endif %}</td>
       <td>{{ product.online_rate }}</td>
-      <td><input class="form-control" style="max-width:7rem" type="number" min="0" max="10000" step="1"
+      {% if not browsing %}
+      <td><input aria-labelledby="product-{{ loop.index }}" class="form-control" style="max-width:7rem" type="number" min="0" max="10000" step="1"
         value="0" id="item-{{ loop.index }}" data-product="{{ product.name | e }}"></td>
+      {% endif %}
     </tr>
     {% endfor %}
     </tbody>
   </table>
+{% if not browsing %}
   <label class="w-100">{{ _("Notes") }}<textarea class="form-control" name="notes" maxlength="2000"></textarea></label>
   <button class="btn btn-primary" type="submit">{{ _("Request a Quote") }}</button>
 </form>
 <p id="request-reference" role="status" hidden>{{ _("Request received") }} <strong></strong></p>
+{% endif %}
 <script>
-document.getElementById("rental-wishlist").addEventListener("submit", function(event) {
+const catalogueSearch = document.getElementById("catalogue-search");
+catalogueSearch.addEventListener("keydown", event => {
+    if (event.key === "Enter") event.preventDefault();
+});
+catalogueSearch.addEventListener("input", function() {
+    const term = this.value.trim().toLocaleLowerCase();
+    let matches = 0;
+    for (const row of document.querySelectorAll("#rental-catalogue tbody tr")) {
+        const match = row.querySelector("span").textContent.toLocaleLowerCase().includes(term);
+        const quantity = row.querySelector("input");
+        row.hidden = !match && !(quantity && quantity.valueAsNumber > 0);
+        if (match) matches++;
+    }
+    document.getElementById("catalogue-empty").hidden = matches > 0;
+});
+{% if not browsing %}
+const wishlist = document.getElementById("rental-wishlist");
+function updateDelivery() {
+    const delivery = wishlist.elements.fulfilment_method.value === "Delivery";
+    document.getElementById("delivery-details").hidden = !delivery;
+    wishlist.elements.delivery_address.disabled = !delivery;
+    wishlist.elements.delivery_address.required = delivery;
+}
+wishlist.elements.fulfilment_method.addEventListener("change", updateDelivery);
+updateDelivery();
+wishlist.addEventListener("submit", function(event) {
     event.preventDefault();
     const form = this;
     const items = Array.from(form.querySelectorAll("[data-product]"))
@@ -53,6 +104,7 @@ document.getElementById("rental-wishlist").addEventListener("submit", function(e
         always() { button.disabled = false; },
     });
 });
+{% endif %}
 </script>
 {% else %}<p>{{ _("No products are published.") }}</p>{% endif %}
 {% endblock %}

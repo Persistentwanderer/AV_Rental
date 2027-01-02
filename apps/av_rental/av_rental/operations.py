@@ -2,10 +2,18 @@
 import json
 
 import frappe
-from frappe.utils import getdate, now_datetime
+from frappe.utils import cint, getdate, now_datetime
 
 from av_rental import domain, planning
 from av_rental.guards import VALIDATED_INSERT
+
+
+def validate_fulfilment(doc):
+    try:
+        doc.fulfilment_method, doc.delivery_address = planning.fulfilment(
+            doc.get("fulfilment_method"), doc.get("delivery_address"))
+    except domain.DomainError as exc:
+        frappe.throw(frappe._(str(exc)))
 
 
 def holiday_dates(calendar):
@@ -305,8 +313,20 @@ def _signed_in():
 
 
 def published_products(codes=None):
-    """Explicit allowlist for the authenticated portal, including revalidation on submit."""
+    """Internal identifiers are only available to signed-in requesters."""
     _signed_in()
+    return _published_products(codes)
+
+
+def guest_catalogue():
+    """Never pass item links, record names or stock figures to the public template."""
+    if not cint(frappe.db.get_single_value("AV Rental Settings", "allow_guest_catalogue")):
+        return None
+    return [dict(product_name=p.product_name, featured_online=p.featured_online, online_rate=p.online_rate)
+            for p in _published_products()]
+
+
+def _published_products(codes=None):
     filters = {"published_online": 1, "online_rate": [">", 0]}
     if codes is not None:
         filters["name"] = ["in", codes]
@@ -324,7 +344,8 @@ def published_products(codes=None):
 
 
 @frappe.whitelist(methods=["POST"])
-def submit_request(requested_from: str, requested_until: str, items, notes: str = ""):
+def submit_request(requested_from: str, requested_until: str, items, notes: str = "",
+                   fulfilment_method: str = "", delivery_address: str = ""):
     from av_rental import api
     _signed_in()
     try:
@@ -353,6 +374,7 @@ def submit_request(requested_from: str, requested_until: str, items, notes: str 
     doc = frappe.get_doc({
         "doctype": "Rental Request", "requested_by": frappe.session.user, "requested_from": start,
         "requested_until": end, "notes": notes.strip(),
+        "fulfilment_method": fulfilment_method, "delivery_address": delivery_address,
         "items": [dict(item_code=p.linked_item, item_name=p.product_name, qty=quantities[p.name],
                        daily_rate=p.online_rate) for p in products],
     })
@@ -386,6 +408,7 @@ def request_hold(request: str, customer: str, company: str, warehouse: str):
         hold_title=doc.name, customer=customer, company=company, warehouse=warehouse,
         hold_start=str(doc.requested_from), hold_end=str(doc.requested_until),
         items=[_fields(r, "item_code qty daily_rate") for r in doc.items],
+        fulfilment_method=doc.fulfilment_method or "", delivery_address=doc.delivery_address or "",
         site_contact=doc.requested_by, notes=doc.notes or "", hold_priority=holds.PRIORITY_SECOND,
     )
     doc.rental_hold = hold["rental_hold"]

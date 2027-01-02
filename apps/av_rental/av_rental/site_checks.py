@@ -392,6 +392,7 @@ def _holds(project, gl):
     def create():
         return api.create_rental_hold(
             "Test " + project.name, project.customer, start, end, [{"item_code": sku, "qty": 1}],
+            fulfilment_method="Delivery", delivery_address="Stage door, Cork",
             warehouse=project.warehouse, company=project.company,
         )["rental_hold"]
 
@@ -408,6 +409,8 @@ def _holds(project, gl):
         "supplier_rate": 1, "status": "Confirmed",
     }).insert()
     result = api.convert_hold_to_project(first)
+    converted = frappe.get_doc("Rental Project", result["rental_project"])
+    assert (converted.fulfilment_method, converted.delivery_address) == ("Delivery", "Stage door, Cork")
     assert api.convert_hold_to_project(first)["rental_project"] == result["rental_project"]
     second = create()
     _reject(lambda: api.convert_hold_to_project(second))
@@ -551,6 +554,7 @@ def browser_fixtures():
     if not frappe.db.exists("Stock Entry Type", "Material Transfer"):
         frappe.get_doc({"doctype": "Stock Entry Type", "name": "Material Transfer",
                         "purpose": "Material Transfer", "is_standard": 1}).insert()
+    frappe.db.set_single_value("AV Rental Settings", "allow_guest_catalogue", 1)
     product = frappe.db.get_value("Gear Product Reference", {}, "name")
     frappe.db.set_value("Gear Product Reference", product, {
         "linked_item": line.item_code, "online_rate": 45, "published_online": 1, "featured_online": 1,

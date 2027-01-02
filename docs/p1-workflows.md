@@ -27,7 +27,9 @@ The [feature checklist](rentman-parity-todo.md) tracks feature scope. The [safet
 ## Customer requests
 
 - **#065, #240** — Use Webshop Settings on Item or edit the linked Gear Product Reference. Only explicitly published active stock products with positive online daily rates appear. Use one catalogue currency, the site default. Multiple references for one Item are managed in the filtered reference list.
+- Guest browsing is off by default. After checking which daily rates are suitable for public display, a System Manager can enable **Show published products and daily rates to guests** in AV Rental Settings. Visitors to `/rental_request` can search by name and see featured labels and rates. They must sign in to choose quantities and dates. Unpublished, disabled, non-stock and unpriced products stay hidden. Disabling the setting restores the login redirect.
 - **#033, #237, #238** — Signed-in customers use `/rental_request` or the same-origin widget below. Quantities, dates in site time and optional notes produce an immutable Rental Request. Rates and product links come from the server. Review the requester, match a Customer and choose Company and Warehouse before clicking Create 2nd Hold. Repeating the action returns the original non-blocking hold. This does not confirm availability or create an invoice.
+- Choose **Collection** or **Delivery** on the form. Delivery requires a plain text address of up to 500 characters. The request keeps the original instructions. Review them on the 2nd Hold before conversion. The project keeps the delivery address separate from the venue. Older integrations can omit both fields, leaving the choice undecided. The choice does not book transport or add a fee.
 - New companies use `/customer_intake`. Staff approve a Customer Intake before a Customer is created. Dated rental or crew briefs use `/job_enquiry` and then continue on the rental request or quote path. See [customer intake](customer-intake.md).
 
 ```html

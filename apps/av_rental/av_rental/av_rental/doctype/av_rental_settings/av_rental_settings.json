@@ -14,6 +14,7 @@
   "sb_warehouse_statuses",
   "warehouse_statuses",
   "sb_online_quote",
+  "allow_guest_catalogue",
   "default_quote_expiry_days",
   "quote_require_signature",
   "quote_prompt_deposit",
@@ -87,6 +88,12 @@
    "fieldname": "sb_online_quote",
    "fieldtype": "Section Break",
    "label": "Online Quote & Contract Defaults"
+  },
+  {
+   "fieldname": "allow_guest_catalogue",
+   "fieldtype": "Check",
+   "label": "Show published products and daily rates to guests",
+   "default": "0"
   },
   {
    "default": "14",
@@ -246,7 +253,7 @@
  "istable": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-27 23:35:00.000000",
+ "modified": "2027-01-02 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "AV Rental",
  "name": "AV Rental Settings",

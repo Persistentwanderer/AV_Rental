@@ -3,7 +3,7 @@
  "module": "AV Rental",
  "name": "Rental Request",
  "creation": "2026-12-28 23:30:00.000000",
- "modified": "2026-12-28 23:30:00.000000",
+ "modified": "2027-01-02 09:00:00.000000",
  "owner": "Administrator",
  "modified_by": "Administrator",
  "engine": "InnoDB",
@@ -31,6 +31,21 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "fulfilment_method",
+   "fieldtype": "Select",
+   "label": "Fulfilment Method",
+   "options": "\nCollection\nDelivery",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "delivery_address",
+   "fieldtype": "Small Text",
+   "label": "Delivery Address",
+   "mandatory_depends_on": "eval:doc.fulfilment_method=='Delivery'",
+   "read_only": 1
+  },
+  {
    "fieldname": "items",
    "label": "Items",
    "fieldtype": "Table",
@@ -55,6 +70,8 @@
   "requested_by",
   "requested_from",
   "requested_until",
+  "fulfilment_method",
+  "delivery_address",
   "items",
   "notes",
   "rental_hold"

@@ -126,9 +126,11 @@ def invoice_export(invoice: str, target: str, buyer_reference: str = "", service
     if doc.av_exclude_accounting_export:
         frappe.throw("This invoice is excluded from accounting export")
     mappings = (frappe.conf.get("av_invoice_exports") or {}).get(doc.company, {})
-    if target not in ("quickbooks", "xero", "exact", "xrechnung") or not mappings.get(target):
+    if target not in ("quickbooks", "xero", "sage", "accountsiq", "exact", "xrechnung") or not mappings.get(target):
         frappe.throw("Configure this company's accounting target before exporting")
     settings = mappings[target]
+    if target in ("sage", "accountsiq") and doc.currency != frappe.db.get_value("Company", doc.company, "default_currency"):
+        frappe.throw("Ledger review requires a base currency invoice")
     try:
         if target != "xrechnung":
             return invoice_exchange.accounting_file(doc.as_dict(), target, settings)

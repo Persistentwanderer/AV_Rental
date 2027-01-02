@@ -134,6 +134,54 @@ class InvoiceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 accounting_file(invoice, target, dict(mapping, tax_codes={}))
 
+    def test_ledger_reviews_group_mapped_accounts_and_reconcile_vat(self):
+        import csv
+        from av_rental.invoice_exchange import accounting_file
+        invoice, _, _ = invoice_fixture()
+        item = invoice["items"][0]
+        invoice.update(items=[dict(item, qty=1, net_amount=100),
+                              dict(item, qty=1, net_amount=100, income_account="Hire")],
+                       total_taxes_and_charges=27, grand_total=227)
+        invoice["taxes"][0]["rate"] = 13.5
+        mapping = dict(currency="EUR", customers={"C1": "C001"}, accounts={"Sales": "4000", "Hire": "4000"},
+                       tax_codes={"13.5": "T2"})
+        def rows(target):
+            return list(csv.reader(accounting_file(invoice, target, mapping).splitlines()))
+        head, row = rows("sage")
+        self.assertEqual(len(head), len(row))
+        self.assertEqual(row, ["SI", "C001", "4000", "", "15/04/2026", "INV-TEST-1",
+                               "Sales Invoice INV-TEST-1", "200.00", "T2", "27.00"])
+        mapping["accounts"]["Hire"] = "4010"
+        mapping["tax_codes"]["13.5"] = "LOW"
+        head, first, second = rows("accountsiq")
+        self.assertEqual(len(head), len(first))
+        self.assertEqual(first, ["C001", "4000", "15/04/2026", "INV-TEST-1", "Sales Invoice INV-TEST-1",
+                                 "100.00", "LOW", "13.50", "113.50", "EUR", "15/05/2026"])
+        self.assertEqual(second[1], "4010")
+
+    def test_ledger_reviews_fail_closed(self):
+        from av_rental.invoice_exchange import accounting_file
+        invoice, _, _ = invoice_fixture()
+        mapping = dict(currency="EUR", customers={"C1": "C001"}, accounts={"Sales": "4000"}, tax_codes={"19": "T1"})
+        for target in ("sage", "accountsiq"):
+            for bad in (dict(customers={}), dict(accounts={}), dict(tax_codes={}), dict(currency="USD"),
+                        dict(customers={"C1": " =HACK"}), dict(accounts={"Sales": "@HACK"})):
+                with self.assertRaises(ValueError):
+                    accounting_file(invoice, target, dict(mapping, **bad))
+            for bad in (dict(conversion_rate=1.2), dict(docstatus=0), dict(name="+FORMULA"), dict(grand_total=200)):
+                with self.assertRaises(ValueError):
+                    accounting_file(dict(invoice, **bad), target, mapping)
+            # Two three-cent accounts round to two cents of tax, versus one on the invoice.
+            lines = [dict(invoice["items"][0], qty=1, net_rate=0.03, net_amount=0.03, income_account=key)
+                     for key in ("A", "B")]
+            split = dict(invoice, items=lines, net_total=0.06, total_taxes_and_charges=0.01, grand_total=0.07)
+            with self.assertRaisesRegex(ValueError, "VAT rounded"):
+                accounting_file(split, target, dict(mapping, accounts={"A": "4000", "B": "4001"}))
+        for bad in (dict(tax_codes={"19": "T100"}), dict(accounts={"Sales": "1" * 9}),
+                    dict(customers={"C1": "X" * 9})):
+            with self.assertRaises(ValueError):
+                accounting_file(invoice, "sage", dict(mapping, **bad))
+
     def test_kosit_acceptance_requires_positive_assessment(self):
         import runpy
         from pathlib import Path
