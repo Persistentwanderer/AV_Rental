@@ -47,7 +47,7 @@ After verifying the project name, remove only that disposable stack with `docker
 
 Run `bench --site <site> execute av_rental.reconciliation.review` after migration as Administrator or System Manager. Keep results within the rental house. This report only returns record IDs and possible invoice matches. It uses current serial tracking to flag older movements, so a SKU that later gained tracking may produce a review item for an earlier bulk issue.
 
-- Compare incomplete serial events and unmatched ticket quantities with original scan logs and workshop records. A bulk ticket can legitimately have no serial. Confirm it represents distinct stock before adjusting availability.
+- Compare incomplete serial events and unmatched ticket quantities with original scan logs and workshop records. The report uses the same repair clearance rules as availability, including legacy tickets with an unchecked quarantine flag. A bulk ticket can legitimately have no serial. Confirm it represents distinct stock before adjusting availability.
 - For a signed project without archived terms, retrieve the original signed document. Do not infer accepted terms from the current quote.
 - Compare unlinked invoice candidates with the ledger, customer, company, currency, milestones and net amounts. The review recognizes older rental descriptions and project codes in parentheses. Edited descriptions may require a separate ledger search. Resolve uncertain matches before billing again.
 

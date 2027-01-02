@@ -9,6 +9,7 @@ ERPNext bridges (Quotation, Sales Invoice, Purchase Order, Stock Entry).
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from datetime import timedelta
 import json
 from uuid import UUID
 
@@ -889,12 +890,21 @@ def equipment_availability(
     demand = kit_demand_in_window(line_intervals, from_date, to_date)
     kit_codes = {(line.get("item_code") or "").strip().upper() for line in demand}
     contents_by_kit = {code: set_contents_for(code) for code in kit_codes if code}
-    warnings = kit_shortage_warnings(rows, demand, contents_by_kit)
+    # All demand counts against stock. Only share line and list references
+    # for projects the caller can see, including for mixed viewer/sales roles.
+    can_view = frappe.session.user == "Administrator" or bool(roles & {"System Manager", "Rental Manager"})
+    staff = can_view or bool(roles & {"Warehouse Technician", "Service Technician", "Sales User"})
+    warnings = []
+    if staff and demand:
+        projects = sorted({line["rental_project"] for line in demand})
+        visible = set(frappe.get_list(
+            "Rental Project", filters={"name": ["in", projects]}, pluck="name", limit_page_length=0,
+        ))
+        permitted = [line for line in demand if line["rental_project"] in visible]
+        warnings = kit_shortage_warnings(rows, permitted, contents_by_kit)
     rows = roll_up_kit_shortages(rows, demand, contents_by_kit)
     if int(shortages_only or 0):
         rows = [row for row in rows if float(row.get("shortage_incl_holds_qty") or row.get("shortage_qty") or 0) > 0]
-    can_view = frappe.session.user == "Administrator" or bool(roles & {"System Manager", "Rental Manager"})
-    staff = can_view or bool(roles & {"Warehouse Technician", "Service Technician", "Sales User"})
     if not can_view:
         # Keep all competing demand, even when the viewer cannot see the bookings.
         rows = availability.redact_availability_rows(rows)
@@ -3777,6 +3787,30 @@ def _project_compliance(rental_project, extended_until=None, dispatch=False):
 
 
 @frappe.whitelist()
+def project_pat_pack(rental_project: str):
+    """Return current PAT records for outstanding project issues, without unit notes or costs."""
+    from av_rental.pat import inspection_rows
+
+    _require_perm("Rental Project", "read", rental_project)
+    _require_perm("Rental Unit", "read")
+    lists, lines, events = _load_project_rows(rental_project)
+    serials = sorted({code for event in events if event["event_type"] == domain.EVENT_ISSUE
+                      for code in custody.serials(event.get("serial_numbers"))})
+    units = frappe.get_list(
+        "Rental Unit", filters={"serial_no": ["in", serials]},
+        fields=["item_code", "serial_no", "inspection_type", "inspection_status",
+                "last_inspection_date", "next_inspection_due"], limit_page_length=0,
+    ) if serials else []
+    today = nowdate()
+    return {
+        "project": rental_project,
+        "title": frappe.db.get_value("Rental Project", rental_project, "project_title"),
+        "as_of": str(today),
+        "rows": inspection_rows(lists, lines, events, units, today),
+    }
+
+
+@frappe.whitelist()
 def generate_carnet_manifest(rental_project: str):
     """Generate an ATA Carnet / Customs Manifest for all non-consumable items on a project."""
     _require_perm("Rental Project", "read", rental_project)
@@ -4340,18 +4374,15 @@ def get_operational_alerts():
             "title": f"Pending Bench QC at {dr.dock_bay}",
             "detail": f"{dr.name} ({dr.cases_received} case(s))",
         })
-    try:
-        prep = source_before_prep()
-        for group in prep.get("source_before_prep") or []:
-            for item in group.get("items") or []:
-                alerts.append({
-                    "severity": "warning",
-                    "category": "source_before_prep",
-                    "title": f"Source {item.get('item_code')} before prep",
-                    "detail": f"{group.get('date')}: {item.get('action') or 'Source, buy, or sub-hire before prep'}",
-                })
-    except Exception:
-        pass
+    prep = source_before_prep()
+    for group in prep.get("source_before_prep") or []:
+        for item in group.get("items") or []:
+            alerts.append({
+                "severity": "warning",
+                "category": "source_before_prep",
+                "title": f"Source {item.get('item_code')} before prep",
+                "detail": f"{group.get('date')}: {item.get('action') or 'Source, buy, or sub-hire before prep'}",
+            })
     return {"count": len(alerts), "alerts": alerts}
 
 
@@ -4704,7 +4735,10 @@ def source_before_prep(from_date: str | None = None, to_date: str | None = None,
         "Your role does not permit this operation",
     )
     start = from_date or nowdate()
-    end = to_date or start
+    try:
+        end = to_date or _stamp_public(domain.parse_dt(start) + timedelta(days=1))
+    except domain.DomainError as exc:
+        _raise_domain(exc)
     payload = equipment_availability(start, end, warehouse=warehouse, shortages_only=0)
     return {
         "from_date": start,
@@ -4967,7 +5001,6 @@ def prepare_online_quote(
     if not proj.primary_client_email:
         frappe.throw("Set the primary client email before issuing a quote")
     proj.quote_token = quotes.generate_quote_token()
-    from datetime import timedelta
 
     proj.quote_expires_at = now_datetime() + timedelta(days=max(1, days))
     if require_deposit is not None:

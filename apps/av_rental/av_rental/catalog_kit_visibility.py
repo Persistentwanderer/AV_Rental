@@ -292,7 +292,7 @@ def kit_shortage_warnings(rows: list[dict], lines: list[dict], contents_by_kit: 
         if severity != SEVERITY_WARNING:
             continue
         parent = line.get("parent_rental_line") or ""
-        key = (parent, code, str(line.get("planned_out") or "")[:10])
+        key = (line.get("gear_list"), parent, code, str(line.get("planned_out") or "")[:10])
         if key in seen:
             continue
         seen.add(key)

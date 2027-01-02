@@ -25,14 +25,14 @@ P0 items block operational use of the affected workflows. P1 items should be res
 
 ### Follow-up on the 11 acceptance checks
 
-The clean Compose build passed installation, migration, both demo runs, five acceptance scenarios, the original site suite, concurrency checks and four Chromium flows locally. S04, S07 and S09 passed their remaining checks. Eight have additional evidence and still need external verification. The local browser used Playwright 1.60 and the installed Chromium headless shell. The browser fixture provisioned temporary accounts and marked initial setup complete on the test site.
+The clean Compose build passed installation, migration, both demo runs, five acceptance scenarios, the original site suite, concurrency checks and four Chromium flows locally. S04, S07 and S09 passed their remaining checks. The initial run left eight external checks. Hosted CI has since passed. The seven hardware, historical and provider checks still require external evidence. The local browser used Playwright 1.60 and the installed Chromium headless shell. The browser fixture provisioned temporary accounts and marked initial setup complete on the test site.
 
 | Dependency | Outstanding verification |
 | --- | --- |
 | Warehouse hardware | S01, S02 and S05 need the actual device, scanner configuration and warehouse account. |
 | Historical data | S10, S13 and S14 need original records. No existing AV Rental site or historical export was available locally. Run the [read-only review](security-and-safety-testing-protocol.md#historical-records) on a migrated copy before relying on imported data. |
 | Payment provider | S12 needs provider sandbox evidence for the locally simulated state changes. |
-| Hosted CI | S16 needs a run on the published revision. The local checks were run on an uncommitted working tree. |
+| Hosted CI | S16 passed on the published revision. See the run below. |
 
 ## P0 · Dispatch, custody and workshop
 
@@ -174,5 +174,6 @@ The clean Compose build passed installation, migration, both demo runs, five acc
 
 - [x] Added separate offline and disposable ERPNext jobs, including installation, migration, two demo runs, role checks, timeline, returns, invoice balances and independent database sessions. The shell check runs once per script.
 - [x] The fresh local stack ran the same back-end cases and browser scenarios as the workflow. Socket.IO now authenticates against the internal ERPNext service. The browser test checks for connection errors.
-- [ ] Confirm a hosted GitHub Actions run and attach staging evidence for the remaining checks.
+- [x] [GitHub Actions run 53176168805](https://github.com/Persistentwanderer/AV_Rental/actions/runs/53176168805) passed on `042fd89`, whose files match the `7b0c0f5` merge into main. All 183 offline tests, the ERPNext install, migration, double demo, independent sessions and Chromium checks passed. The Warehouse Technician retried the same scan after a lost response and received the original event ID.
+- [ ] Attach the separate staging evidence for S01, S02, S05, S10, S12, S13 and S14. The CI site uses generated records and simulated reader input.
 - **Pass when** a broken API call fails CI even when its pure helper passes. Record test evidence by revision and keep staging-only checks visibly pending until performed.

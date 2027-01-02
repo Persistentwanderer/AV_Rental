@@ -2,7 +2,7 @@
 
 This note compares the ERPNext / Frappe `av_rental` app on the `erpnext` branch with Rentman and ten other rental-house products. It lists features the app can or should implement, and it uses Irish rental-house websites as a second source for catalogue and customer-facing gaps.
 
-Prepared 31 December 2026 in British English. Application code is unchanged. The companion table is [feature-gap-analysis.csv](./feature-gap-analysis.csv).
+Prepared 31 December 2026 in British English. The original research is retained below with a follow-up on the PAT inspection list. The companion table is [feature-gap-analysis.csv](./feature-gap-analysis.csv).
 
 ## How to read this
 
@@ -23,7 +23,7 @@ Prepared 31 December 2026 in British English. Application code is unchanged. The
 
 Effort is **S** (days of focused app work), **M** (a DocType plus Desk and tests), or **L** (provider integration, hardware, or a customer portal).
 
-The earlier [Rentman parity checklist](./rentman-parity-todo.md) marks all 259 Rentman rows as covered. That checklist is a coverage map, not an operational certificate. The [safety backlog](./safety-todo.md) still lists hardware, payment-sandbox, historical-data and hosted-CI checks. This analysis therefore marks several “covered” Rentman items as **Partial** where a competitor workflow is only half-present (for example RFID lookup without a reader, e-invoice validation without Peppol send, or a signed-in RFQ form without a public catalogue).
+The earlier [Rentman parity checklist](./rentman-parity-todo.md) marks all 259 Rentman rows as covered. That checklist is a coverage map, not an operational certificate. The [safety backlog](./safety-todo.md) tracks hardware, payment-sandbox and historical-data checks alongside hosted CI results. This analysis therefore marks several “covered” Rentman items as **Partial** where a competitor workflow is only half-present (for example RFID lookup without a reader, e-invoice validation without Peppol send, or a signed-in RFQ form without a public catalogue).
 
 Open pull request [#4](https://github.com/Persistentwanderer/AV_Rental/pull/4) (`cursor/expand-gear-catalogue-cbcb`) expands the gear catalogue, adds `Gear Product Set Content` and `Gear Product Spare Part`, and atomises combination SKUs. Those items are treated as **in progress**, not as finished `erpnext` behaviour.
 
@@ -76,32 +76,32 @@ Stock ERPNext already supplies Customer/Contact, Asset depreciation, Stock Recon
 
 | Status | Count |
 | --- | ---: |
-| Implemented | 50 |
+| Implemented | 51 |
 | Partial | 52 |
-| Missing | 33 |
+| Missing | 32 |
 | Provided by stock ERPNext | 8 |
 | **Total** | **143** |
 
 | Priority | Count |
 | --- | ---: |
-| Already covered | 56 |
-| Must have | 15 |
+| Already covered | 57 |
+| Must have | 14 |
 | Should have | 46 |
 | Nice to have | 21 |
 | Skip | 5 |
 | **Total** | **143** |
 
-“Already covered” is 50 Implemented plus 6 of the 8 ERPNext-provided rows. Two ERPNext-provided rows (asset depreciation, internal tasks) are **Should have** because they still need configuration or a Desk shortcut.
+“Already covered” is 51 Implemented plus 6 of the 8 ERPNext-provided rows. Two ERPNext-provided rows (asset depreciation, internal tasks) are **Should have** because they still need configuration or a Desk shortcut.
 
-## Top 15 recommended features
+## Original 15 priorities and progress
 
-These are the Must-have rows, in the order a small Irish dry-hire desk would feel them.
+These were the original Must-have rows, in the order a small Irish dry-hire desk would feel them.
 
 1. **Guest catalogue browse** — Irish rental websites are public; `/rental_request` currently redirects guests to login.
 2. **Customer webshop or online catalogue** — published SKUs, photos, daily rates, dated list.
 3. **Incoming rental requests without a staff-created account first** — keep staff review and a non-blocking 2nd Hold.
 4. **Customer COI upload** — productions send insurance PDFs; staff should not retype policy numbers.
-5. **Job-level PAT certificate pack** — electrical kit on the truck, with last PAT dates, as a printable pack.
+5. **Job-level PAT inspection list** is available in Project Documents.
 6. **Irish VAT invoice content** — VAT number, euro, 23% default (and 13.5% / 9% where they apply).
 7. **Irish VAT rates on structured invoices** — do not reuse the German 7%/19% XRechnung exporter.
 8. **Structured e-invoice validation kept current** — Peppol BIS / EN 16931 already preview; extend to Irish profiles, credit notes and mixed rates.
@@ -229,7 +229,7 @@ Quotes, online signing, factor groups, discounts, invoice moments, waiver, COI g
 
 Repair tickets, PAT fields, quarantine and lost-gear billing are **Implemented**. Irish productions expect PAT-tested electrical kit.
 
-**Missing — job PAT pack.** HireHop prints tested assets on the order. **Must have, S.** Print Format from issued serials and `last_inspection_date`.
+**Implemented for outstanding issues.** On a saved Rental Project, open **Project Documents → PAT inspection list → Open** and choose **Print**. The report uses the current Rental Unit record for each issued serial and its effective return date. Returned items, planned lines and consumables are excluded. Check exceptions such as bulk stock, missing records and expiry during hire against the original test documents. The list supplies no new certification or historical test archive.
 
 **Partial — LOLER / rigging.** Current RMS and HireHop store inspector, certificate and SWL. Inspection types today: PAT, lens, drone, pressure vessel, general QC. **Should have, S.**
 
@@ -336,7 +336,7 @@ Safety checks in [safety-todo.md](./safety-todo.md) stay in front of live use. C
 - Land PR #4 set contents and spare-part rows; reserve combination components.
 - Guest catalogue browse and dated rental request, staff-confirmed 2nd Hold.
 - Customer COI upload.
-- Job PAT certificate pack.
+- [x] Print a job PAT inspection list from outstanding issues.
 - Irish VAT on print and Peppol preview (23% / 13.5% / 9%).
 - Deposit sandbox evidence.
 - Sage / AccountsIQ review-only export beside Xero.

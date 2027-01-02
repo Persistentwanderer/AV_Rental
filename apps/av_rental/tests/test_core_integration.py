@@ -185,3 +185,51 @@ class CoreIntegration(unittest.TestCase):
             content = (ROOT / name).read_text()
             self.assertNotIn("seed_rental_house", content)
             self.assertNotIn("seed_studio", content)
+
+    def test_prep_alerts_cover_one_day_and_keep_explicit_end(self):
+        self.f.session.user = "Administrator"
+        with patch.object(self.api, "equipment_availability", return_value={}) as report:
+            self.api.source_before_prep()
+            start, end = report.call_args.args
+            self.assertEqual(self.api.domain.parse_dt(end) - self.api.domain.parse_dt(start), timedelta(days=1))
+            self.api.source_before_prep("2028-02-29", warehouse="East")
+            start, end = report.call_args.args
+            self.assertEqual(self.api.domain.parse_dt(end), datetime(2028, 3, 1))
+            self.assertEqual(report.call_args.kwargs["warehouse"], "East")
+            self.api.source_before_prep("2028-02-29", "2028-03-05")
+            self.assertEqual(report.call_args.args, ("2028-02-29", "2028-03-05"))
+
+    def test_alert_failures_do_not_masquerade_as_empty_results(self):
+        self.f.session.user = "Administrator"
+        with patch.object(self.api, "source_before_prep", side_effect=RuntimeError("unavailable")):
+            with self.assertRaisesRegex(RuntimeError, "unavailable"):
+                self.api.get_operational_alerts()
+
+    def test_warning_details_respect_assignments_without_removing_demand(self):
+        self.f.get_roles.return_value = ["Sales User"]
+        self.f.get_all.return_value = [{"item_code": "LAMP", "item_name": "Lamp"}]
+        self.f.get_list.return_value = ["P1"]
+        self.f.db.exists.return_value = False
+
+        def context(**kwargs):
+            bookings = []
+            for n in range(1, 4):
+                line = dict(name=f"L{n}", item_code="LAMP", gear_list=f"G{n}", planned_out=NOW,
+                            qty=1, rental_project="P1" if n < 3 else "P2", shortage_severity="Warning")
+                interval = dict(item_code="LAMP", start=NOW, end=NOW + timedelta(days=1), qty=1,
+                                project=line["rental_project"])
+                kwargs["line_intervals"].append((line, [interval]))
+                bookings.append(interval)
+            return bookings, [], {}, []
+
+        with patch.object(self.api, "_availability_context", side_effect=context):
+            result = self.api.equipment_availability(NOW, NOW + timedelta(hours=1))
+            self.assertEqual(result["rows"][0]["shortage_qty"], 3)
+            self.assertEqual({w["gear_list"] for w in result["component_warnings"]}, {"G1", "G2"})
+            self.assertNotIn("G3", str(result["source_before_prep"]))
+            self.f.get_list.return_value = []
+            self.f.get_roles.return_value = ["Sales User", "Availability Viewer"]
+            result = self.api.equipment_availability(NOW, NOW + timedelta(hours=1))
+            self.assertEqual(result["rows"][0]["committed_qty"], 3)
+            self.assertFalse(result.get("component_warnings"))
+            self.assertFalse(result.get("source_before_prep"))

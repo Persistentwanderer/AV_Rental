@@ -51,14 +51,15 @@ def review():
         if len(codes) != row.qty or len(set(codes)) != len(codes):
             suspect.append(row.name)
     tickets = frappe.get_all(
-        "Gear Maintenance Ticket", filters={"quarantined": 1, "status": ["!=", "Resolved"]},
-        fields=["name", "qty", "serial_no"],
+        "Gear Maintenance Ticket", filters={"status": ["!=", "Resolved"]},
+        fields=["name", *custody.REPAIR_FIELDS],
     )
     projects = frappe.get_all("Rental Project", fields=["name", "contract_status", "accepted_quote", "sales_invoice"])
     return {
         "incomplete_serial_events": sorted(suspect),
         "unmatched_quarantine_tickets": sorted(
-            t.name for t in tickets if len(set(custody.serials(t.serial_no))) != t.qty
+            t.name for t in tickets
+            if custody.repair_blocks(t) and len(set(custody.serials(t.serial_no))) != t.qty
         ),
         "signed_without_archive": sorted(
             p.name for p in projects if p.contract_status == "Signed" and not p.accepted_quote

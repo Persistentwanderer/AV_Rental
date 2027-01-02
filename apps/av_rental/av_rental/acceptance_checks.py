@@ -14,7 +14,7 @@ def run():
     if not __debug__ or frappe.local.site != "safety.localhost":
         raise RuntimeError("Requires assertions and the disposable safety.localhost site")
     results = []
-    for case in (_stock_serials, _daylight_saving, _exports, _billing, _legacy_records):
+    for case in (_stock_serials, _daylight_saving, _exports, _billing, _legacy_records, _prep_and_pat):
         try:
             case()
             results.append(case.__name__)
@@ -251,7 +251,10 @@ def _legacy_records():
                     "item_code": line.item_code, "warehouse": project.warehouse}).insert()
     event = api.issue_lines([{"rental_line": line.name, "qty": 1}], "Fixture", truck.name, serial)["events"][0]
     frappe.db.set_value("Rental Event", event, "serial_numbers", None)
+    # A legacy unchecked quarantine flag alone does not clear a repair.
+    frappe.db.set_value("Gear Maintenance Ticket", ticket.name, "quarantined", 0)
     findings = reconciliation.review()
+    assert not frappe.db.get_value("Gear Maintenance Ticket", ticket.name, "quarantined")
     assert event in findings["incomplete_serial_events"]
     assert ticket.name in findings["unmatched_quarantine_tickets"]
     assert project.name in findings["signed_without_archive"]
@@ -259,3 +262,56 @@ def _legacy_records():
     assert not frappe.db.get_value("Sales Invoice", invoice, "av_rental_project")
     frappe.set_user(_user("Warehouse Technician", uid))
     _reject(reconciliation.review, frappe.PermissionError)
+
+
+def _prep_and_pat():
+    project, truck, line, uid = _fixture(qty=1)
+    other, second, sibling, _ = _fixture(qty=1)
+    sku = _item(uid)
+    for row in (line, sibling):
+        row.item_code = sku
+        row.shortage_severity = "Warning"
+        row.save()
+    sales = _user("Sales User", uid)
+    viewer = _user("Availability Viewer", uid)
+    manager = _user("Rental Manager", uid)
+    frappe.get_doc("User", viewer).add_roles("Sales User")
+    frappe.db.set_value("Rental Project", project.name, "account_manager", sales)
+
+    def check_prep(expected):
+        report = api.equipment_availability(nowdate(), add_days(nowdate(), 1), sku, project.warehouse)
+        assert report["rows"][0]["shortage_qty"] == 2, report
+        prep = api.source_before_prep(warehouse=project.warehouse)
+        for payload in (report, prep):
+            warnings = [w for w in payload["component_warnings"] if w["item_code"] == sku]
+            assert {w["gear_list"] for w in warnings} == expected, warnings
+            grouped = [w for day in payload["source_before_prep"] for w in day["items"] if w["item_code"] == sku]
+            assert grouped == warnings
+
+    frappe.set_user(sales)
+    check_prep({truck.name})
+    _reject(lambda: api.project_pat_pack(other.name), frappe.PermissionError)
+    frappe.set_user(viewer)
+    check_prep(set())
+    _reject(lambda: api.project_pat_pack(project.name), frappe.PermissionError)
+    frappe.set_user(manager)
+    check_prep({truck.name, second.name})
+    assert any(a["category"] == "source_before_prep" and sku in a["title"]
+               for a in api.get_operational_alerts()["alerts"])
+
+    frappe.set_user("Administrator")
+    serial = "PAT-" + uid
+    unit = frappe.get_doc(dict(doctype="Rental Unit", unit_code=serial, serial_no=serial,
+                               item_code=sku, warehouse=project.warehouse)).insert()
+    api.record_unit_inspection(unit.name, "PAT Electrical", 1, 30, "private workshop notes")
+    frappe.set_user(_user("Warehouse Technician", uid))
+    assert not api.project_pat_pack(project.name)["rows"]
+    specs = [{"rental_line": line.name, "qty": 1}]
+    api.issue_lines(specs, "Fixture", truck.name, serial)
+    pack = api.project_pat_pack(project.name)
+    assert len(pack["rows"]) == 1 and "private workshop notes" not in str(pack)
+    row = pack["rows"][0]
+    assert (row["serial_no"], row["status"], row["last_test"]) == (serial, "Current", nowdate()), row
+    assert not api.project_pat_pack(other.name)["rows"]
+    api.partial_return(specs, "Fixture", truck.name, serial)
+    assert not api.project_pat_pack(project.name)["rows"]
