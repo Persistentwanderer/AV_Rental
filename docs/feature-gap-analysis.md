@@ -1,8 +1,8 @@
 # Feature gap analysis: competitor rental-house software
 
-This note compares the ERPNext / Frappe `av_rental` app on the `erpnext` branch with Rentman and ten other rental-house products. It lists features the app can or should implement, and it uses Irish rental-house websites as a second source for catalogue and customer-facing gaps.
+This study compares the ERPNext / Frappe `av_rental` app with Rentman and ten other rental-house products. Irish rental-house websites provide a second benchmark for catalogue and customer workflows.
 
-Prepared 31 December 2026 in British English. The original research is retained below with a follow-up on the PAT inspection list. The companion table is [feature-gap-analysis.csv](./feature-gap-analysis.csv).
+The original research is dated 31 December 2026. The implementation status below reflects `main` through PR #13 (commit `e2faaff`). The companion [feature matrix](./feature-gap-analysis.csv) uses the same baseline. Open PRs are described where they affect the next implementation steps.
 
 ## How to read this
 
@@ -25,7 +25,7 @@ Effort is **S** (days of focused app work), **M** (a DocType plus Desk and tests
 
 The earlier [Rentman parity checklist](./rentman-parity-todo.md) marks all 259 Rentman rows as covered. That checklist is a coverage map, not an operational certificate. The [safety backlog](./safety-todo.md) tracks hardware, payment-sandbox and historical-data checks alongside hosted CI results. This analysis therefore marks several “covered” Rentman items as **Partial** where a competitor workflow is only half-present (for example RFID lookup without a reader, e-invoice validation without Peppol send, or a signed-in RFQ form without a public catalogue).
 
-Open pull request [#4](https://github.com/Persistentwanderer/AV_Rental/pull/4) (`cursor/expand-gear-catalogue-cbcb`) expands the gear catalogue, adds `Gear Product Set Content` and `Gear Product Spare Part`, and atomises combination SKUs. Those items are treated as **in progress**, not as finished `erpnext` behaviour.
+PR [#4](https://github.com/Persistentwanderer/AV_Rental/pull/4) supplied the catalogue expansion, set contents and spare-part references. PR [#10](https://github.com/Persistentwanderer/AV_Rental/pull/10) integrated component reservations, and PR [#2](https://github.com/Persistentwanderer/AV_Rental/pull/2) brought the integrated ERPNext app into `main`.
 
 Freelance crew marketplaces are out of scope. Internal staff roles, shifts and warehouse users are in scope.
 
@@ -48,7 +48,7 @@ Irish rental-house websites used for catalogue and customer-journey gaps (checke
 | [Cue One](https://www.cueone.ie/hire) | Galway dry hire of lighting, AV, staging and power. |
 | [AVL Ireland](https://avl.ie/concert-production/) | Concert LED and lighting, dry hire or full service, in-house repair. |
 
-Ireland VAT modernisation: [Revenue Peppol page](https://www.revenue.ie/en/corporate/consultations-and-submissions/modernising-vat/einvoicing/peppol/index.aspx) and the 21 October 2026 paper *VAT Modernisation: Implementation of eInvoicing in Ireland*. Finance Bill (No. 2) 2026 is the legislative vehicle and remains subject to enactment. Phase One mandatory issue is 1 November 2028 for VAT-registered large corporates; **all** Irish businesses must be able to **receive** e-invoices from that date. Phase Two (1 November 2029) extends domestic issue to VAT-registered businesses in intra-EU trade. Phase Three (1 July 2030) is ViDA cross-border EU B2B.
+The original study used the 21 October 2026 paper *VAT Modernisation: Implementation of eInvoicing in Ireland*. The research recorded a planned first phase for large-corporate issuance and broad receipt capability in November 2028, followed by wider issuance in November 2029 and cross-border EU B2B under ViDA in July 2030. Check the current timetable and scope when scheduling the integration. [Revenue’s Peppol guidance](https://www.revenue.ie/en/corporate/consultations-and-submissions/modernising-vat/einvoicing/peppol/index.aspx)
 
 ## What this app already does
 
@@ -70,48 +70,48 @@ Already strong, relative to the competitor set:
 
 Stock ERPNext already supplies Customer/Contact, Asset depreciation, Stock Reconciliation, credit notes, Payment Entry, Task, 2FA/SSO, Data Import and the general ledger.
 
+## Progress on main
+
+| Change | Available on main | Remaining work |
+| --- | --- | --- |
+| [ERPNext integration and catalogue](https://github.com/Persistentwanderer/AV_Rental/pull/2) | Expanded catalogue, component reservations on configured kits, catalogue spare-part references and load planning. Public company intake and dated job enquiries are available when enabled. | Workshop spare-part consumption, gaps in working-stock coverage and guest submission of a dated catalogue list. |
+| [PAT and prep checks](https://github.com/Persistentwanderer/AV_Rental/pull/11) | Printable PAT inspection list for outstanding issued serials and corrected prep-alert visibility across project assignments. | Tester CSV import and rigging inspection records. Original certificates remain separate from the printed list. |
+| [Catalogue, fulfilment and ledger review](https://github.com/Persistentwanderer/AV_Rental/pull/12) | Opt-in public catalogue with daily rates, collection or delivery choice and address through to the project, and Sage 50 and AccountsIQ review CSVs. | Transport pricing and scheduling, customer delivery routes, and account-specific destination import checks. |
+| [Customer documents and collection](https://github.com/Persistentwanderer/AV_Rental/pull/13) | Private COI PDFs with review and replacement, archived signed-quote print, and customer pickup appointments with a time-limited staff QR check. | Invoice PDFs and other job documents in the customer portal, online payment and driver handover photos. |
+
+[PR #14](https://github.com/Persistentwanderer/AV_Rental/pull/14) is open. It adds manual comparison of supplier offers, split allocations to requested sub-hire orders, supplier movements on the Day Board and full-order receipt. Sending supplier requests, partial or disputed deliveries, and recording supplier handback still need separate workflows or staff action. The matrix counts only the behaviour on `main`.
+
 ## Counts
 
-143 de-duplicated features.
+The matrix contains 143 distinct features.
 
 | Status | Count |
 | --- | ---: |
-| Implemented | 51 |
-| Partial | 52 |
-| Missing | 32 |
+| Implemented | 58 |
+| Partial | 49 |
+| Missing | 28 |
 | Provided by stock ERPNext | 8 |
 | **Total** | **143** |
 
 | Priority | Count |
 | --- | ---: |
-| Already covered | 57 |
-| Must have | 14 |
-| Should have | 46 |
+| Already covered | 64 |
+| Must have | 9 |
+| Should have | 44 |
 | Nice to have | 21 |
 | Skip | 5 |
 | **Total** | **143** |
 
-“Already covered” is 51 Implemented plus 6 of the 8 ERPNext-provided rows. Two ERPNext-provided rows (asset depreciation, internal tasks) are **Should have** because they still need configuration or a Desk shortcut.
+The nine remaining Must-have rows cover six workflows. Payment links and customer online payment share one implementation, and printed Irish invoices, structured VAT and e-invoice validation share an invoice workstream.
 
-## Original 15 priorities and progress
-
-These were the original Must-have rows, in the order a small Irish dry-hire desk would feel them.
-
-1. **Guest catalogue browse** — Irish rental websites are public; `/rental_request` currently redirects guests to login.
-2. **Customer webshop or online catalogue** — published SKUs, photos, daily rates, dated list.
-3. **Incoming rental requests without a staff-created account first** — keep staff review and a non-blocking 2nd Hold.
-4. **Customer COI upload** — productions send insurance PDFs; staff should not retype policy numbers.
-5. **Job-level PAT inspection list** is available in Project Documents.
-6. **Irish VAT invoice content** — VAT number, euro, 23% default (and 13.5% / 9% where they apply).
-7. **Irish VAT rates on structured invoices** — do not reuse the German 7%/19% XRechnung exporter.
-8. **Structured e-invoice validation kept current** — Peppol BIS / EN 16931 already preview; extend to Irish profiles, credit notes and mixed rates.
-9. **Sage and AccountsIQ export** — common Irish SME ledgers; Xero/QuickBooks files already exist as review-only downloads.
-10. **Security deposit and card pre-authorisation** — finish provider sandbox evidence (safety S12).
-11. **Payment capture, payment links and reminders** — deposit invoices customers can actually pay.
-12. **Customer online payment** — same payment work, on the portal.
-13. **Barcode scanning hardware acceptance** — software path exists; live jobs need a real scanner.
-14. **Global check-in across active jobs** — unsorted festival returns.
-15. **Combination default contents** — land PR #4 so a lens set reserves each prime.
+| Workflow | Remaining Must-have rows |
+| --- | --- |
+| Warehouse hardware | Barcode and QR hardware acceptance |
+| Guest requests | Dated catalogue request without a staff-created account |
+| Irish invoicing | Printed VAT invoice content, Irish VAT on structured invoices and maintained e-invoice validation |
+| Deposits | Provider sandbox acceptance for deposit and card pre-authorisation |
+| Returns | Global check-in across active jobs |
+| Payments | Capture, payment links and reminders, and customer online payment |
 
 ## Gap detail by domain
 
@@ -119,7 +119,7 @@ Implementation notes assume ERPNext stays upstream. Prefer new DocTypes, `hooks.
 
 ### Projects and planning
 
-**Partial — incoming rental requests.** Competitors: Rentman, HireHop, RentalPoint, Locasyst, Booqable, Goodshuffle Pro. FEH lets a customer pick dates and build a list before anyone confirms stock. The app has `Rental Request` and `/rental_request`, but the page requires login. **Must have, M.** Keep `Create 2nd Hold`. Add a guest or magic-link submit that creates a Website User or a tokenised request.
+**Partial — incoming rental requests.** Competitors: Rentman, HireHop, RentalPoint, Locasyst, Booqable, Goodshuffle Pro. FEH lets a customer pick dates and build a list before anyone confirms stock. Public `/job_enquiry` accepts a dated brief when enabled. Guests can browse the catalogue, and choosing items and dates on `/rental_request` still requires sign-in. **Must have, M.** Link a tokenised catalogue request to staff review and the existing non-blocking `Create 2nd Hold` action.
 
 **Partial — kit-list upload.** Staff can import SKU and quantity onto an empty draft (`p2-workflows.md`). FEH also accepts PDF, spreadsheet, Word or a photographed list. **Should have, M.** Reuse the existing parser on `Rental Request`; treat image OCR as a later Nice-to-have.
 
@@ -135,15 +135,15 @@ Implementation notes assume ERPNext stays upstream. Prefer new DocTypes, `hooks.
 
 ### Inventory and equipment
 
-**Partial — combination default contents.** Rentman, Flex, RentalPoint. `erpnext` has `Gear Product Assembly` and `Gear Kit`. PR #4 adds set contents. **Must have, M** after that PR lands: booking a combination must reserve component stock.
+**Implemented — combination default contents.** Configured gear kits and set contents reserve component stock when booked. This covers the Rentman, Flex and RentalPoint comparison.
 
-**Partial — spare parts.** HireHop, Flex, Point of Rental. PR #4 adds catalogue spare rows. Tickets still store a cost, not a spare issue. **Should have, M.** Link `Gear Product Spare Part` to `Gear Maintenance Ticket` and ERPNext stock.
+**Implemented — spare-part catalogue references.** `Gear Product Spare Part` records part references. Workshop consumption on a maintenance ticket remains a separate **Should-have** item.
 
 **Partial — multi-warehouse transfers.** ERPNext Warehouse is real; the app creates a **draft** Stock Entry. Current RMS uses a transfer number, note and confirm step. **Should have, M.** Availability should treat in-transit stock as unavailable at the source and not yet available at the destination.
 
 **Provided by stock ERPNext — depreciation.** HireHop, Point of Rental. **Should have, S.** Create Asset records for cameras and fixtures; use ERPNext depreciation schedules.
 
-**Partial — photos.** 132 verified photos against 459 SKUs on `erpnext` (PR #4 grows the SKU count). Irish catalogues are photo-led. **Should have, M.** Finish genuine manufacturer photos only.
+**Partial — photos.** The [photo inventory](./missing-product-photos-todo.md) records 325 verified manufacturer photos across 1,207 SKUs. **Should have, M.** Prioritise genuine photos for stocked and published products.
 
 **Partial — RFID tags.** Lookup exists. **Nice to have, M** after barcode hardware is proven.
 
@@ -167,7 +167,7 @@ Implementation notes assume ERPNext stays upstream. Prefer new DocTypes, `hooks.
 
 **Partial — driver handover.** Handoff sign-off, pickup pass and drop-off receipt exist. EasyJob, RentalPoint, HireHop add photos and a driver worksheet. **Should have, M.**
 
-**Partial — pickup pass.** `Rental Pickup Pass` exists. **Should have, S.** Show it to the collecting customer.
+**Implemented — pickup pass.** Staff can share a booked appointment with the collecting customer and check its QR against the active window on the project. See [Customer documents and collection](./customer-intake.md#customer-documents-and-collection).
 
 **Missing — 3D / running-metre load.** EasyJob. **Nice to have, L.** Start with case dimensions.
 
@@ -181,9 +181,9 @@ Shortage detection, resolution and external sub-hire are **Implemented**.
 
 **Partial — purchase orders.** Draft PO from `Sub Hire Order`. HireHop adds authorise, send and expected arrival. **Should have, S.**
 
-**Missing — multi-supplier RFQ.** Locasyst, IntelliEvent, EasyJob. **Should have, M.** New `Sub Hire RFQ` with partner quotes; convert the winner to `Sub Hire Order`.
+**Missing on main — multi-supplier RFQ.** Locasyst, IntelliEvent, EasyJob. **Should have, M.** Open PR #14 records and compares supplier offers and allocates quantities to one or more requested sub-hire orders. Supplier outreach remains manual.
 
-**Partial — subs in/out board.** Day Board transports and Subrental Analytics exist. **Should have, S.** Inbound/outbound partner cards with one-click receive.
+**Partial — subs in/out board.** Day Board transports and Subrental Analytics exist. **Should have, S.** Open PR #14 adds inbound and outbound supplier cards and full-order receipt. Partial receipt remains a staff exception.
 
 **Partial — internal depot hire.** Draft transfer only. **Should have, M.**
 
@@ -197,17 +197,17 @@ Quotes, online signing, factor groups, discounts, invoice moments, waiver, COI g
 
 **Missing — payment capture and links.** Current RMS, Flex, HireHop, Booqable, RentalPoint, Point of Rental, Goodshuffle Pro. README states payment capture is outside the verified workflow. **Must have, L.** ERPNext Payment Request plus a PCI-compliant provider. Never store card numbers.
 
-**Partial — e-invoice validation.** UBL 2.3, Factur-X EN 16931 XML and Peppol BIS 3.0 preview exist. PDF/A-3 and network delivery do not. Rentman, EasyJob and Locasyst go further on country profiles. **Must have, L** to finish an Irish send path; validation itself should stay.
+**Partial — e-invoice validation.** Local UBL 2.3, Factur-X EN 16931 XML and Peppol BIS 3.0 checks exist. Rentman, EasyJob and Locasyst go further on country profiles. **Must have, L.** Keep those checks current and validate the Irish profile. PDF/A-3 packaging and network delivery are separate gaps.
 
-**Partial — Irish VAT on structured invoices.** XRechnung export requires a German seller and 7% or 19%. Irish standard VAT is 23%. **Must have, M.** New IE Peppol profile in `invoice_exchange.py`.
+**Partial — Irish VAT on structured invoices.** XRechnung export requires a German seller and 7% or 19%. Irish standard VAT is 23%. **Must have, M.** Validate Irish tax treatments, party identifiers and totals in the Peppol preview.
 
-**Partial — Peppol delivery and Revenue reporting.** `Invoice Delivery Update` stores manual status. **Should have, L.** After the IE profile validates, connect a Peppol Access Point. Phase One issue duty is aimed at large corporates in November 2028; receive-capability applies to all businesses then.
+**Partial — Peppol delivery and Revenue reporting.** `Invoice Delivery Update` stores manual status. **Should have, L.** After the Irish profile validates, connect a Peppol Access Point and record delivery acknowledgements.
 
-**Missing — receive supplier e-invoices.** Locasyst. **Should have, M.** Required for all Irish businesses from 1 November 2028.
+**Missing — receive supplier e-invoices.** Locasyst. **Should have, M.** Add inbound Peppol receipt and connect reviewed supplier documents to ERPNext Purchase Invoices.
 
 **Partial — Xero / QuickBooks / Exact.** Review-only files; Xero dates are US format. **Should have, S** if the accountant is not on ERPNext.
 
-**Missing — Sage and AccountsIQ.** Current RMS, HireHop, Point of Rental. **Must have, M** for Irish accountants who are not on Xero.
+**Implemented — Sage 50 and AccountsIQ review exports.** Configured CSV downloads cover Sage 50 audit-trail and AccountsIQ sales-batch layouts. Verify the destination import and mappings in the accountant’s sandbox. See [review files](./p2-workflows.md#sage-50-and-accountsiq-review-files).
 
 **Provided by stock ERPNext — credit notes.** **Should have, S.** Draft a credit note when a billed loss is later Found.
 
@@ -239,7 +239,7 @@ Repair tickets, PAT fields, quarantine and lost-gear billing are **Implemented**
 
 **Missing — hours-based maintenance.** Flex, EasyJob, HireHop, IntelliEvent. **Nice to have, M.**
 
-**Missing — consume spare parts.** **Should have, M** after PR #4.
+**Missing — consume spare parts.** **Should have, M.** Link maintenance tickets to the existing catalogue spare-part reference and ERPNext stock.
 
 **Partial — planned downtime.** **Should have, S.** Dated service hold.
 
@@ -251,7 +251,7 @@ Customer records are **Provided by stock ERPNext**.
 
 **Partial — venues.** **Should have, S.** Reusable Venue DocType.
 
-**Missing — customer COI upload.** **Must have, S.** Attach on the quote or request page; staff still confirm cover versus replacement value.
+**Implemented — customer COI upload.** Customer intake accepts insurance files, and signed-in quote recipients can submit a private PDF for manager review or replacement. Staff still verify the policy and record cover on the project.
 
 **Provided by stock ERPNext — pipeline CRM.** **Nice to have, S.**
 
@@ -263,7 +263,7 @@ Vehicles, roles and personal schedules are **Implemented**. Self-hosting already
 
 **Provided by stock ERPNext — tasks.** **Should have, S.** Project shortcut to ERPNext Task.
 
-**Partial — routes.** `routing.py` optimises sub-hire pickups. **Should have, M.** Extend to customer delivery and collection.
+**Partial — routes.** `routing.py` optimises sub-hire pickups. Requests capture collection or delivery and the delivery address. **Should have, M.** Extend route planning and driver worksheets to customer delivery and collection.
 
 **Missing — telematics.** **Skip.**
 
@@ -277,7 +277,7 @@ The report suite, utilization, audit trail, self-hosting and localisation are **
 
 **Partial — public API.** Frappe REST exists. **Should have, S.** A short rental API note.
 
-**Partial — WooCommerce / website sync.** Published products feed the signed-in request form. **Should have, M.**
+**Partial — WooCommerce / website sync.** Published products feed the request form and optional guest catalogue. **Should have, M.** External store synchronisation remains open.
 
 **Missing — iCal.** **Nice to have, S.**
 
@@ -285,15 +285,13 @@ The report suite, utilization, audit trail, self-hosting and localisation are **
 
 ### Webshop and customer portal
 
-**Partial — catalogue.** Publish flags exist; the request page is signed-in. **Must have, M.**
-
-**Missing — guest browse.** **Must have, S.**
+**Implemented — catalogue and guest browse.** Site managers can enable public search of published SKUs and approved daily rates. Customers still sign in to choose quantities and dates in the catalogue request.
 
 **Missing — live availability on the catalogue.** Booqable, RentalPoint, Point of Rental, HireHop. **Should have, L.** Show availability; staff still confirm before a 1st Hold.
 
 **Implemented — embeddable RFQ iframe.**
 
-**Partial — customer portal.** Quote page only. **Should have, M.** Quotes, contract, PAT pack, invoice PDF.
+**Partial — customer portal.** The quote page includes signed-quote printing, insurance submission status and pickup appointments. **Should have, M.** Add invoice PDFs and customer access to the applicable PAT list and other job documents.
 
 **Missing — customer online payment.** **Must have, L.**
 
@@ -307,81 +305,66 @@ The report suite, utilization, audit trail, self-hosting and localisation are **
 
 ## Catalogue gaps from rental-house websites
 
-These are hire items and services Irish houses advertise, compared with [gear-catalog-reference.md](./gear-catalog-reference.md) on `erpnext` (459 SKUs). PR #4 grows that catalogue; re-check after it merges.
+These are hire items and services Irish houses advertise, compared with the expanded catalogue on `main`. See the [product reference](./gear-catalog-reference.md) and [photo inventory](./missing-product-photos-todo.md). The catalogue is a master reference. Audit the products the rental house actually stocks before publishing new categories.
 
 | Gap | Website evidence | App today | Priority |
 | --- | --- | --- | --- |
 | Tungsten fixture bodies | Cine Electric lists tungsten lighting, not only lamps | Lamps exist; few fixture bodies | Should have |
-| Follow spots, uplighters, battery practicals | Soundworks, AV Star Systems | Cinema/touring LED and movers | Should have |
-| LED walls, processors, ground support | AVL, AV Hire | Projectors and monitors; no LED tiles | Should have |
-| Truss, staging, pipe and drape | BUMPER, Cue One, Soundworks | Stands and clamps; no truss/drape SKUs | Should have |
-| 16A/32A site power and adapters | AV Hire, BUMPER | LEX distro and Socapex; thin 16A loom range | Should have |
+| Follow spots, uplighters, battery practicals | Soundworks, AV Star Systems | Cinema and touring LED and movers are present; audit follow-spot, uplighter and battery-practical coverage | Should have |
+| LED walls, processors, ground support | AVL, AV Hire | Some screen processors are present; add compatible tiles, ground support and bookable wall kits where stocked | Should have |
+| Truss, staging, pipe and drape | BUMPER, Cue One, Soundworks | Prolyte and Global Truss lengths are present; staging decks and pipe-and-drape sets need coverage | Should have |
+| 16A/32A site power and adapters | AV Hire, BUMPER | 16A/32A distro and a 16A location package are present; check extension, adapter, reel and loom coverage | Should have |
 | Metalwork (gaffer clamps, turtle bases) | Cine Electric | Some clamps and C-stands | Should have |
 | Snow, bubble, low fog, UV | Soundworks | Haze, fog, fans | Nice to have |
 | Profoto / studio flash | FEH | None | Nice to have |
 | Conference TVs and projection packages | Soundworks, AV Hire | High-end monitors and laser projectors | Nice to have |
 | Billable PAT and workshop services | BUMPER, AVL | Services child table; no seeded service Items | Should have |
-| Collection versus nationwide delivery | FEH, Soundworks, AVL | Venue address; no fulfilment flag | Should have |
+| Collection versus nationwide delivery | FEH, Soundworks, AVL | The request captures collection or delivery and the address; pricing, routes and scheduling remain open | Should have |
 | Rent-to-buy | BUMPER | None | Skip |
 
 Cinema cameras, lenses, HMI heads, SkyPanels, Astera, grip stands, generators and location audio are already represented. The website gap is the **working stock** around that hero kit: metalwork, distro, truss, event lighting and LED volume.
 
 ## Roadmap
 
-Safety checks in [safety-todo.md](./safety-todo.md) stay in front of live use. Catalogue work in PR #4 can land in parallel.
+Use the [operational acceptance checklist](./safety-todo.md) before live use. The phases below give the recommended order for the remaining work, with catalogue work and provider setup able to proceed in parallel.
 
-### Phase 1 — MVP gaps (run a real Irish dry-hire week)
+### Phase 1 — live dry-hire readiness
 
-- Close barcode hardware acceptance.
-- Land PR #4 set contents and spare-part rows; reserve combination components.
-- Guest catalogue browse and dated rental request, staff-confirmed 2nd Hold.
-- Customer COI upload.
-- [x] Print a job PAT inspection list from outstanding issues.
-- Irish VAT on print and Peppol preview (23% / 13.5% / 9%).
-- Deposit sandbox evidence.
-- Sage / AccountsIQ review-only export beside Xero.
-- Seed missing working-stock SKUs: metalwork, 16A looms, a small truss/drape set.
+1. Close physical scanner and printer acceptance with the intended devices, labels and warehouse role. Capture the evidence for S01, S02 and S05.
+2. Build global check-in across visible active jobs. Resolve outstanding serials first, then apply the existing return gates. This is the next warehouse feature after hardware acceptance.
+3. Connect guest catalogue selection to a dated, tokenised request and staff-approved, non-blocking 2nd Hold. Reuse public intake and the existing request queue. Follow with customer kit-list uploads and availability display.
+4. Verify Irish VAT particulars and totals on printed invoices and the local structured preview. In parallel, gather deposit and card-authorisation sandbox evidence for S12, including retries, expiry, capture and refunds.
+5. Audit the stocked catalogue in parallel. Fill remaining working-stock gaps in metalwork, 16A/32A looms and adapters, staging and drape, and event lighting. Prioritise manufacturer photos for the published range.
 
-### Phase 2 — warehouse, money and portal
+### Phase 2 — warehouse, payments and customer portal
 
-- Global check-in across jobs.
-- Sealed-case scan.
-- In-transit warehouse transfers.
-- Multi-supplier sub-hire RFQ and subs in/out board.
-- Payment links, reminders and portal invoice PDFs.
-- Batch draft invoicing.
-- PAT tester CSV import and LOLER fields.
-- Scan stocktake that understands on-hire kit.
-- Delivery versus collection on the request; customer delivery routes.
-- Driver handover photos.
-- Enable 2FA.
+1. Review PR #14 in parallel with Phase 1. After supplier comparisons and full receipt land, address supplier purchasing follow-through, partial and disputed receipts, and handback from the Day Board.
+2. Extend returns to sealed cases and scan-based stocktake that accounts for on-hire equipment. Add in-transit depots to the transfer and availability workflow.
+3. After the invoice and provider checks, add payment capture, links, reminders and customer invoice PDFs. Follow with batch draft invoicing.
+4. Add PAT tester CSV import and rigging inspection fields. Build customer delivery routing and driver handover photos on the existing fulfilment fields. Enable ERPNext 2FA before live customer data.
 
 ### Phase 3 — compliance depth and scale
 
-- Peppol Access Point send and inbound e-invoice receive (prepare before November 2028 receive-capability).
-- Credit-note and mixed-rate e-invoice profiles.
-- Job-to-job scanned transfer.
-- Hours-based maintenance and spare-part consumption.
-- PWA warehouse client; optional offline queue.
-- LED wall / processor kits if the house stocks them.
-- Multi-currency price lists for UK work.
-- iCal feeds.
+1. After validating the Irish profile, integrate outbound Peppol delivery and inbound supplier invoices. Confirm access-point onboarding and the current Revenue timetable when planning that release. Extend validation to mixed-rate invoices and credit notes.
+2. Add scanned job-to-job transfers, hours-based maintenance and workshop spare-part consumption.
+3. Extend the mobile warehouse workflow with a PWA and optional offline queue. Add multi-currency price lists and calendar feeds as needed.
+4. Build LED wall and processor kits if the house stocks them.
 
-Skip unless the business changes shape: public sub-hire marketplace, smart lockers, telematics, rent-to-buy, Mailchimp.
+The companion matrix retains smaller improvements outside this sequence. The study puts the public sub-hire marketplace, smart lockers, telematics, rent-to-buy and Mailchimp out of scope.
 
-## Implementation notes for ERPNext / Frappe
+## Implementation notes for ERPNext and Frappe
 
 - New customer pages stay in `www/` with the same permission rules as `online_quote.py`. Guest browse can be public; writes stay authenticated or tokenised.
 - Payments: ERPNext Payment Request and Payment Entry. Provider webhooks update `Rental Deposit Hold`. No PAN, no automatic capture without a sandbox record.
 - E-invoicing: extend `invoice_exchange.py` and `invoice_validator.py`. Keep validation local. Delivery stays a separate Access Point step, logged on `Invoice Delivery Update`.
 - Warehouse: reuse `commit_scan_batch` and `dispatch.validate_movement`. New modes (global check-in, case scan, job-to-job) must remain atomic and retry-safe.
 - Maintenance: extend `Rental Unit` inspection types; Print Format for the PAT pack; Data Import or a small CSV parser for PATGuard/Seaward.
-- Accounting exports: add Sage and AccountsIQ beside `quickbooks` / `xero` / `exact` in `invoice_exchange.accounting_file`. Review-only files, as today.
-- Catalogue: add SKUs through `catalog_products*.py` after PR #4, with verified MPNs and genuine photos only.
+- Accounting exports: Sage 50 and AccountsIQ are review-only downloads alongside QuickBooks, Xero and Exact. Validate company mappings and the destination import before using the files.
+- Catalogue: extend the existing `catalog_products*.py` modules with verified MPNs and genuine manufacturer photos.
 
 ## Relationship to existing docs
 
 - [rentman-parity-todo.md](./rentman-parity-todo.md) remains the 259-row Rentman map.
 - [rental-software-feature-roadmap.md](./rental-software-feature-roadmap.md) is an older mixed-branch benchmark; some rows still cite the abandoned Go app.
 - [safety-todo.md](./safety-todo.md) is the operational gate.
-- This file is the competitor-union gap list for planning the next `erpnext` work.
+- This file and its companion matrix track competitor gaps for the ERPNext app on `main`.
